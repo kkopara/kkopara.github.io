@@ -67,6 +67,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
   <p>Clear all three missions for the Spotlight Day bonus.</p>
   <div id="planList"></div>
   <div class="bonus" id="bonusBox"></div>
+  <button class="bonus" id="ccBtn" data-view="journal" style="width:100%;margin-top:10px;text-align:left;color:inherit"></button>
  </div>
 </div></section>
 
@@ -79,10 +80,13 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .chase{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin:16px 0 8px;padding:18px;border-radius:20px;background:linear-gradient(100deg,#5a0f2e,#2d1840);border:2px solid var(--org)}
 .chase h3{font-size:32px}.chase p{margin:4px 0 0;color:#ffd6e6}
 .chase .go{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.wpick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px;border-radius:20px;background:linear-gradient(100deg,#2a1840,#120a1c);border:2px solid #9b7bd1}
+@media(max-width:600px){.wpick{grid-template-columns:minmax(0,1fr)}}
 .foot{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 40px}
 @media(max-width:600px){.chase{grid-template-columns:minmax(0,1fr)}.chase .go{justify-content:flex-start}}
 </style>
 <div class="wrap">
+ <button class="wpick" id="worldsBtn" data-view="worlds" style="width:100%;text-align:left;color:inherit;font:inherit;margin-top:22px"></button>
  <div class="wings" id="wings"></div>
  <div class="chase">
   <div><h3>Backstage: Starstitch Studio</h3><p id="studioTxt">Design costumes, scenes and comics. Spend gems on the Spotlight Collection.</p></div>
@@ -208,6 +212,8 @@ textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;backgro
 <script src="lessons.js"></script>
 <script src="lessons-art.js"></script>
 <script src="ahead.js"></script>
+<script src="journal.js"></script>
+<script src="worlds.js"></script>
 <script src="app.js"></script>
 <script src="sync-config.js"></script>
 <script src="sync.js" data-main="1"></script>

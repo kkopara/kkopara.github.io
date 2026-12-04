@@ -36,7 +36,7 @@ function renderTop(){
 const VIEWS=['home','wing','mission','results','info','lesson'];
 function show(v){stopSpeak();if(v!=='lesson'&&window.HQ_LESSON)HQ_LESSON.close();VIEWS.forEach(x=>$('#'+x).classList.toggle('hidden',x!==v));window.scrollTo(0,0);renderTop()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;const v=b.dataset.view;
-  if(v==='home')goHome();else if(['teks','parent','news','save','prizes','notebook'].includes(v))showInfo(v)});
+  if(v==='home')goHome();else if(['teks','parent','news','save','prizes','notebook','journal','worlds'].includes(v))showInfo(v)});
 $('#logoBtn').addEventListener('click',goHome);
 function goHome(){renderPlan();renderWings();show('home');if(window.HQ_NOTEBOOK)HQ_NOTEBOOK.badge()}
 
@@ -92,7 +92,11 @@ function renderPlan(){
   const got=w.plan.d===today()&&w.plan.bonus;
   $('#bonusBox').className='bonus'+(got?' got':'');
   $('#bonusBox').innerHTML=got?'<span>Spotlight Day bonus earned today ✓</span><span>+100 gems</span>':`<span>Spotlight Day bonus: clear all ${ids.length===4?'four':'three'}</span><span>${ids.filter(clearedToday).length} of ${ids.length} · +100 gems</span>`;
-  renderTop()}
+  renderJournalBtn();renderWorldsBtn();renderTop()}
+function renderWorldsBtn(){const el=$('#worldsBtn');if(!el||!window.HQ_WORLDS)return;const p=HQ.wallet().worldPick;
+  el.innerHTML=p&&p.first?`<span><b>🗝️ Next world:</b> you picked ${HQ_WORLDS.WORLDS.find(x=>x.id===p.first).nm}. Dad's on it.</span><span class="dim">Change your pick</span>`:`<span><b>🗝️ A new world is coming to Spotlight HQ.</b> Ghost manor, your own manga, or a gothic fashion house? You choose.</span><span class="btn pri" style="pointer-events:none">Pick it</span>`}
+function renderJournalBtn(){const el=$('#ccBtn');if(!el||!window.HQ_JOURNAL)return;const d=HQ_JOURNAL.doneToday(),n=HQ_JOURNAL.streak();
+  el.classList.toggle('got',d);el.innerHTML=d?`<span>🕯️ Curtain Call journal done ✓</span><span>${n} night${n===1?'':'s'} in a row</span>`:`<span>🕯️ Tonight: write your Curtain Call journal</span><span>+${HQ_JOURNAL.DATA.gems} gems${n?' · '+n+' night streak':''}</span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)launch(b.dataset.start)});
 
 function renderWings(){
@@ -326,7 +330,16 @@ document.addEventListener('keydown',e=>{
 
 function teksRows(sub){const w=HQ.wallet();return window.HQ_TEKS.filter(t=>t.sub===sub).map(t=>{const ms=M.filter(m=>m.teks===t.id||(m.kind==='read'&&window.HQ_PASSAGES[m.passage].q.some(q=>q.teks===t.id)));const s=w.teks[t.id];
   return`<tr><td>${esc(t.code)}</td><td>${esc(t.name)}</td><td>${tag(t.id)}</td><td>${ms.length?ms.filter(m=>m.kind!=='soon').map(m=>esc(m.name)).join(', ')||'Lab coming':'<span class="dim">Coming</span>'}</td><td class="n">${s&&s.n?Math.round(100*s.c/s.n)+'% of '+s.n:'—'}</td><td class="n">${s?fmt(s.coins):0}</td></tr>`}).join('')}
-const NEWS=`<div class="news"><h3>December 4, 2026 — The whole school year, and a winter break head start</h3><ul>
+const NEWS=`<div class="news"><h3>December 4, 2026 — Pick the next world</h3><ul>
+ <li>Dad is building a new world inside Spotlight HQ, and you choose it: <b>Hollow House</b> (ghost mysteries in a gothic manor), <b>Ink &amp; Shadow</b> (make your own manga) or <b>Nightshade Atelier</b> (a gothic fashion house).</li>
+ <li>Tap <b>🗝️ Pick it</b> on the home screen, choose your #1 and #2, and tell Dad what would make it cooler.</li></ul>
+ <p><b>Why:</b> Dad wants your HQ to have something you build and collect because you want to, not just practice.</p></div>
+<div class="news"><h3>December 4, 2026 — Curtain Call: your review of the day</h3><ul>
+ <li>New on the home screen: <b>🕯️ Curtain Call</b>. At the end of the day, write one thing you learned, what you turned in, what you still owe, and your one thing for tomorrow.</li>
+ <li>Finish it for <b>+30 gems</b> once a day. Every night in a row lights another candle.</li>
+ <li>Dad and Mama Net can read it in the Parent corner.</li></ul>
+ <p><b>Why:</b> Dad wants you to look back at each day so nothing slips, like late work you forgot about, and to catch what you learned while it's fresh.</p></div>
+<div class="news"><h3>December 4, 2026 — The whole school year, and a winter break head start</h3><ul>
  <li><b>Social Studies now follows your teacher's real calendar.</b> 10 new stops: Culture and religion, Human geography, then every spring region in class order: Europe (starts Jan 5), Russia, East Asia, Southeast Asia, South Asia, Southwest Asia and North Africa, Africa south of the Sahara, and Australia and the Pacific.</li>
  <li><b>New in Math:</b> Ticket Price Patterns (independent and dependent, y = kx) and Box Office Money Smarts (debit, credit, paying for college).</li>
  <li><b>New in English:</b> Poems and Plays (line breaks, stage directions) and Author's Craft (purpose, point of view, figurative language, tone).</li>
@@ -388,13 +401,15 @@ const NEWS=`<div class="news"><h3>December 4, 2026 — The whole school year, an
  <p><b>Why:</b> Dad wanted you to have the same kind of HQ your brother has, with all your subjects in one place and practice that feels like a game.</p></div>`;
 function showInfo(v){
   const B=$('#infoBody');const w=HQ.wallet();
+  if(v==='worlds'&&window.HQ_WORLDS){B.innerHTML=HQ_WORLDS.kidHtml();HQ_WORLDS.wireKid(B,()=>{const y=scrollY;showInfo('worlds');scrollTo(0,y)});show('info');return}
+  if(v==='journal'&&window.HQ_JOURNAL){B.innerHTML=HQ_JOURNAL.kidHtml();HQ_JOURNAL.wireKid(B,()=>showInfo('journal'));show('info');return}
   if(v==='notebook'&&window.HQ_NOTEBOOK){B.innerHTML=HQ_NOTEBOOK.kidHtml();HQ_NOTEBOOK.wireKid(B,()=>showInfo('notebook'));show('info');return}
   if(v==='teks')B.innerHTML=`<h2>My TEKS map</h2><p class="dim">Everything 6th grade covers this year. Science timing follows the class pacing calendar. Other subjects are our best guess until those teachers share their plans.</p>`+
     WINGS.map(s=>`<div class="panel"><h3 style="color:${SUB[s].col}">${SUB[s].name}</h3><div class="scroll"><table class="stack"><thead><tr><th>TEKS</th><th>Skill</th><th>In class</th><th>Missions</th><th>Right</th><th>Gems</th></tr></thead><tbody>${teksRows(s)}</tbody></table></div></div>`).join('');
   if(v==='news')B.innerHTML=`<h2>What's new</h2><div class="panel">${NEWS}</div>`;
   if(v==='parent'){const played=Object.values(w.missions).reduce((a,r)=>a+r.plays,0),clears=Object.values(w.missions).reduce((a,r)=>a+r.clears,0),lost=Object.values(w.missions).reduce((a,r)=>a+(r.lost||0),0);
     const pf=w.proof&&w.proof.n?Math.round(100*w.proof.first/w.proof.n)+'% ('+w.proof.first+' of '+w.proof.n+')':'—';
-    B.innerHTML=`<h2>Parent corner</h2>${window.HQ_NOTEBOOK?HQ_NOTEBOOK.parentHtml():''}
+    B.innerHTML=`<h2>Parent corner</h2>${window.HQ_WORLDS?HQ_WORLDS.parentHtml():''}${window.HQ_JOURNAL?HQ_JOURNAL.parentHtml():''}${window.HQ_NOTEBOOK?HQ_NOTEBOOK.parentHtml():''}
     <div class="panel"><h3>At a glance</h3><div class="scroll"><table><tbody>
      <tr><td>Spotlight Gems now</td><td class="n">${fmt(w.coins)}</td></tr><tr><td>Earned in all / spent</td><td class="n">${fmt(w.earned)} / ${fmt(w.spent)}</td></tr>
      <tr><td>HQ missions played / cleared / curtain came down</td><td class="n">${played} / ${clears} / ${lost}</td></tr>
@@ -410,7 +425,7 @@ function showInfo(v){
     <div class="panel"><h3>How gems work</h3><p>Right answers: math 15, science 20, social studies 20, English 25 (15 if the proof took more than one try). A small hint halves that question. Passing a Learn it first lesson the first time pays 10. Clearing a mission adds 40. Then the TEKS timing multiplies it: review ×1, in class now ×1.5, ahead of class ×2. Energy Detective pays 6 a first-try answer plus 30 for finishing a case.</p>
      <p class="dim">Science timing follows her teacher's official 26-27 pacing calendar. Math, English and Social Studies are estimated from typical 6th-grade pacing and her recent classwork, and get updated when those teachers share their plans.</p></div>
     <div class="panel"><h3>By TEKS</h3>${WINGS.map(s=>`<h3 style="font-size:19px;margin-top:10px;color:${SUB[s].col}">${SUB[s].name}</h3><div class="scroll"><table class="stack"><thead><tr><th>TEKS</th><th>Skill</th><th>In class</th><th>Missions</th><th>Right</th><th>Gems</th></tr></thead><tbody>${teksRows(s)}</tbody></table></div>`).join('')}</div>
-    <div class="panel"><h3>Latest gems</h3><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>From</th><th>Skill</th><th>Gems</th></tr></thead><tbody>${w.log.slice(-20).reverse().map(e=>`<tr><td>${esc(new Date(e.d).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td>${esc(BY[e.src]?BY[e.src].name:e.src==='plan'?'Spotlight Day bonus':e.src==='shop'?'Wardrobe':e.src==='prize'?'Prize Booth':e.src)}${e.note&&e.note!=='answers'?' · '+esc(e.note):''}</td><td>${e.teks&&HQ.TEKS[e.teks]?esc(HQ.TEKS[e.teks].code):''}</td><td class="n">${e.got<0?'−'+fmt(-e.got):'+'+fmt(e.got)}</td></tr>`).join('')||'<tr><td colspan="4" class="dim">No gems yet.</td></tr>'}</tbody></table></div></div>`}
+    <div class="panel"><h3>Latest gems</h3><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>From</th><th>Skill</th><th>Gems</th></tr></thead><tbody>${w.log.slice(-20).reverse().map(e=>`<tr><td>${esc(new Date(e.d).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td>${esc(BY[e.src]?BY[e.src].name:e.src==='plan'?'Spotlight Day bonus':e.src==='shop'?'Wardrobe':e.src==='prize'?'Prize Booth':e.src==='journal'?'Curtain Call journal':e.src)}${e.note&&e.note!=='answers'?' · '+esc(e.note):''}</td><td>${e.teks&&HQ.TEKS[e.teks]?esc(HQ.TEKS[e.teks].code):''}</td><td class="n">${e.got<0?'−'+fmt(-e.got):'+'+fmt(e.got)}</td></tr>`).join('')||'<tr><td colspan="4" class="dim">No gems yet.</td></tr>'}</tbody></table></div></div>`}
   {const ps=$('#pinSave');if(ps&&v==='parent')ps.onclick=()=>{const a=$('#pinOld').value.trim(),nw=$('#pinNew'),b=nw?nw.value.trim():a;
     if(PIN.has()&&!PIN.check(a)){$('#pinMsg').textContent='Current PIN is not right.';return}
     if(!/^\d{4,8}$/.test(b)){$('#pinMsg').textContent='Use 4 to 8 digits.';return}PIN.set(b);$('#pinMsg').textContent='Saved.';$('#pinOld').value='';if(nw)nw.value=''}}
@@ -441,8 +456,10 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 
 drawScene();
 if(window.HQ_NOTEBOOK)HQ_NOTEBOOK.init({wallet:()=>HQ.wallet(),save:w=>HQ.saveWallet(w),lessons:LESSONS,kid:'Star',he:'she',open:t=>openLesson(t,null,false)});
+if(window.HQ_WORLDS)HQ_WORLDS.init({wallet:()=>HQ.wallet(),save:w=>HQ.saveWallet(w)});
+if(window.HQ_JOURNAL)HQ_JOURNAL.init({wallet:()=>HQ.wallet(),save:w=>HQ.saveWallet(w),grant:(n,s,note)=>HQ.grant(n,s,note),pop:(n,id,x)=>HQ.pop(n,id,x)});
 const start=(location.hash||'').slice(1);
-if(['teks','parent','news','save','prizes','notebook'].includes(start))showInfo(start);else goHome();
-window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(['teks','parent','news','save','prizes','notebook'].includes(h))showInfo(h);else if(!h)goHome()});
+if(['teks','parent','news','save','prizes','notebook','journal','worlds'].includes(start))showInfo(start);else goHome();
+window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(['teks','parent','news','save','prizes','notebook','journal','worlds'].includes(h))showInfo(h);else if(!h)goHome()});
 window.__hq={mission:id=>BY[id],onBreak,monthsUntil,PIN,lockedSkills,needLesson,openLesson,lessonRec,LESSONS,launch,openWing,GEN,build,startMission,answer:i=>answer(i),proof:(s)=>{const b=$(`#passage [data-s="${s}"]`);proof(s,b)},get R(){return R},planIds,clearedToday,finish:(c)=>finish(c)};
 }
