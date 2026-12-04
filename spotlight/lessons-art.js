@@ -193,6 +193,112 @@ const ART={
     3:P(V.cols([{icon:'❌',h:'Changed two things',col:no,lines:['more light AND more water','which one made it grow?']},{icon:'✅',h:'Changed one thing',col:ok,lines:['more light only','now you know']}]),'Change two things and you can\'t tell which one caused the result.')},
   ex:P(V.cols([{icon:'🎛️',h:'Change',col:Y,lines:['sunlight']},{icon:'📏',h:'Measure',col:ok,lines:['plant height']},{icon:'🔒',h:'Keep the same',col:B,lines:['water','soil','pot','plant type']}]),'The plant experiment sorted into the three kinds of variables.')}
 };
-V.merge(window.HQ_LESSONS,ART);
+const S=(art,cap)=>({art,cap}),G=ok,R=no,D='#7c8fa3';
+const rd=(text,marks,items,end,caps,o)=>V.chainSteps(items,Object.assign({end,caps,top:k=>V.read(text,marks,k)},o||{}));
+const CS=(items,end,caps,o)=>V.chainSteps(items,Object.assign({end,caps},o||{}));
+const STEPS={
+'m6.3':[
+  S(V.numline({min:-6,max:3,step:1,every:1,marks:[{v:2,t:'2'},{v:-5,t:'−5'},{v:0,t:'0'},{v:-1,t:'−1'}]}),'Each number gets a dot on the number line. Numbers below zero sit to the LEFT of 0.'),
+  S(V.numline({min:-6,max:3,step:1,every:1,marks:[{v:2,t:'2',col:D},{v:-5,t:'−5 smallest',col:G},{v:0,t:'0',col:D},{v:-1,t:'−1',col:D}]}),'The farther left, the smaller. −5 is farthest left, so it is the least, even though 5 looks big.'),
+  S(V.numline({min:-6,max:3,step:1,every:1,marks:[{v:-5,t:'1st',col:G},{v:-1,t:'2nd',col:G},{v:0,t:'3rd',col:G},{v:2,t:'4th',col:G}],jumps:[{a:-5,b:-1},{a:-1,b:0},{a:0,b:2}]}),'Read the dots left to right: −5, −1, 0, 2. That is least to greatest.')],
+'m6.7':[
+  S(V.math([['3','+','4','×',{t:'(6 − 2)',bx:Y,c:Y},'²'],['3','+','4','×',{t:'4',c:Y,bx:Y},'²']],{links:[{a:[0,4],b:[1,4],t:'6 − 2 = 4'}]}),'Parentheses go first. The yellow box (6 − 2) becomes 4, and everything else is copied down unchanged.'),
+  S(V.math([['3','+','4','×',{t:'4²',bx:O,c:O}],['3','+','4','×',{t:'16',c:O,bx:O}]],{links:[{a:[0,4],b:[1,4],t:'4 × 4 = 16',c:O}]}),'Exponents are next. 4² means 4 × 4, so it becomes 16.'),
+  S(V.math([['3','+',{t:'4 × 16',bx:B,c:B}],['3','+',{t:'64',c:B,bx:B}],[{t:'67',c:G,bx:G}]],{links:[{a:[0,2],b:[1,2],t:'4 × 16 = 64',c:B},{a:[1,0],b:[2,0],c:G},{a:[1,2],b:[2,0],c:G,t:'add last'}]}),'Multiply before adding: 4 × 16 = 64. Adding comes last: 3 + 64 = 67.')],
+'m6.9':[
+  S(V.math([[{t:'4',c:O,bx:O,sub:'times 4'},{t:'x',c:Y},'=','28']],{s:30}),'4x means 4 times x. Something was multiplied by 4 to make 28.'),
+  S(V.math([[{t:'4x',c:Y},'=','28'],[{t:'4x ÷ 4',c:Y},'=',{t:'28 ÷ 4',c:B}]],{s:26,links:[{a:[0,0],b:[1,0],t:'÷ 4',dx:-8},{a:[0,2],b:[1,2],t:'÷ 4',c:B}]}),'Undo the multiply with a divide, and do it to BOTH sides so the equation stays balanced.'),
+  S(V.math([[{t:'x',c:Y},'=',{t:'7',c:G,bx:G}],[{t:'4 × 7 = 28 ✓',c:G}]],{s:28,gap:12}),'x = 7. Check it by putting 7 back in: 4 × 7 = 28, so it works.')],
+'m6.4':[
+  S(V.math([[{t:'5 songs'},'→',{t:'20 min'}],[{t:'1 song',c:Y,bx:Y},'→',{t:'4 min',c:Y,bx:Y}]],{s:22,links:[{a:[0,0],b:[1,0],t:'÷ 5',dx:-8},{a:[0,2],b:[1,2],t:'÷ 5'}]}),'Divide both sides of the ratio by 5 to find the time for ONE song: 20 ÷ 5 = 4 minutes. That is the unit rate.'),
+  S(V.math([[{t:'1 song',c:Y},'→',{t:'4 min',c:Y}],[{t:'8 songs',c:G,bx:G},'→',{t:'32 min',c:G,bx:G}]],{s:22,links:[{a:[0,0],b:[1,0],t:'× 8',dx:-8},{a:[0,2],b:[1,2],t:'× 8',c:G}]}),'Now multiply both sides by 8: 8 songs take 8 × 4 = 32 minutes.')],
+'m6.8':[
+  S(V.halfbox({b:10,h:6,note:'the triangle is half of the 10 × 6 box'}),'Draw the box around the triangle. The triangle fills exactly half of it, which is why the formula has ½.'),
+  S(V.math([['½','×',{t:'10',c:Y},'×',{t:'6',c:G}],['½','×',{t:'60',c:B,bx:B,sub:'the whole box'}],[{t:'30',c:G,bx:G,sub:'half the box'}]],{links:[{a:[0,2],b:[1,2],c:B},{a:[0,4],b:[1,2],c:B},{a:[1,2],b:[2,0],c:G,t:'half of 60'}]}),'10 × 6 = 60 is the whole box. Half of the box is the triangle: 30 square cm.')],
+'m6.11':[
+  S(V.colm(V.bars([['4',4],['7',7],['10',10]],{max:10}),V.math([['4','+','7','+','10','=',{t:'21',c:Y,bx:Y}]],{s:22})),'Three bars of different heights. Adding them gives the total: 21.'),
+  S(V.colm(V.bars([['share 1',7,G],['share 2',7,G],['share 3',7,G]],{max:10}),V.math([['21','÷','3','=',{t:'7',c:G,bx:G}]],{s:22})),'Share the 21 equally among the 3 numbers: each gets 7. The mean is what every bar would be if they were evened out.')],
+'m6.6':[
+  S(V.flow([['🎟️','tickets t: you choose'],['💵','cost c: depends on t']],{sym:'changes →'}),'You pick how many tickets (independent). The cost follows from that choice (dependent).'),
+  S(V.table([['1','8'],['2','16'],['3','24'],['t','8 × t']],['tickets t','cost c'],{hi:[1]}),'Each new ticket adds $8, so the cost is always 8 times the tickets: c = 8t.'),
+  S(V.math([['c','=','8',{t:'t',c:Y,bx:Y}],['c','=','8','×',{t:'5',c:Y,bx:Y}],['c','=',{t:'40',c:G,bx:G}]],{links:[{a:[0,3],b:[1,4],t:'put in 5'},{a:[1,4],b:[2,2],c:G,t:'8 × 5'}]}),'Swap t for 5 and do the math: 8 × 5 = 40. Five tickets cost $40.')],
+'m6.14':[
+  S(V.numline({min:0,max:100,step:5,every:20,marks:[{v:80,t:'80',col:B},{v:55,t:'55',col:Y}],jumps:[{a:80,b:55,t:'− 25 debit',col:R}]}),'Start at $80. The debit card takes $25 out right away, so jump back 25: 55.'),
+  S(V.numline({min:0,max:100,step:5,every:20,marks:[{v:55,t:'55',col:D},{v:95,t:'95',col:G}],jumps:[{a:55,b:95,t:'+ 40 deposit',col:G}]}),'A deposit puts money in, so jump forward 40 from 55: $95.')],
+'ss.hum':[
+  S(V.colm(V.math([['5,000','÷','50','=',{t:'100',c:B,bx:B}]],{s:22}),V.bars([['Town A',100,B]],{max:300,unit:' per sq mi'})),'Density means people per square mile. Town A spreads 5,000 people over 50 square miles: 100 in each one.'),
+  S(V.colm(V.math([['3,000','÷','10','=',{t:'300',c:O,bx:O}]],{s:22}),V.bars([['Town A',100,B],['Town B',300,O]],{unit:' per sq mi'})),'Town B packs 3,000 people into just 10 square miles: 300 in each. Its bar is three times taller, so B is denser.')],
+'e6.2':rd('The usually talkative girl was reticent at the audition, barely saying a word.',[['reticent',0,'new word',Y],['barely saying a word',0,'clue',B],['usually talkative',1,'contrast',O]],
+  [['🔎','clue: "barely saying a word"'],['↔️','contrast: "usually talkative"']],['📖','reticent = quiet, holding back'],
+  ['The blue clue right after the word tells what she did: almost nothing.','"Usually" sets up a contrast: she normally talks a lot, but not this time. Both clues point to quiet.']),
+'e6.6':rd('Mara checked the clock again and tapped her foot.',[['checked the clock again',0,'clue',B],['tapped her foot',0,'clue',O]],
+  [['📄','clues: clock, foot tapping'],['🧠','I know: that is waiting']],['💡','Mara is impatient'],
+  ['Two clues from the text: she keeps checking the time and tapping her foot.','Add what you know: people do both when they are tired of waiting. Clues + what you know = inference.'],{syms:['+']}),
+'e6.7':CS([['😰','conflict: stage fright'],['🧊','climax: she freezes'],['🤝','change: she asks for help']],['💡','asking for help makes you stronger'],
+  ['The problem she has to face.','The most intense moment: the fear wins for a second.','What she learns to do differently. Turn that change into a life lesson.']),
+'e6.8d':CS([['🔎','signals: "the problem", "to fix this"'],['🧱','structure: problem → solution']],['☂️','bee loss is serious, and people are fixing it'],
+  ['Signal words tell you how the article is built.','A problem first and a fix after is problem and solution. The central idea covers both halves.']),
+'e6.8e':rd('Schools should start later. Teens who sleep 8+ hours score higher (study). Some say buses cost more, but districts that switched saved on absences.',
+  [['Schools should start later.',0,'claim',Y],['Teens who sleep 8+ hours score higher (study).',1,'evidence',B],['Some say buses cost more',2,'counter',R],['districts that switched saved on absences',2,'rebuttal',G]],
+  [['📣','claim'],['📊','evidence'],['🔄','counterargument']],['🛡️','rebuttal: savings on absences'],
+  ['The claim is what the writer wants you to believe.','The evidence is the proof: a study.','The counterargument is the other side. Right after "but" comes the rebuttal, the writer\'s answer to it.']),
+'e6.12':CS([['📣','claim: shy → confident'],['📄','evidence 1: "She whispered her lines."'],['📄','evidence 2: "She stepped forward and sang."']],['🧠','explain: fear → courage'],
+  ['Start with a claim that answers the question.','Proof from the beginning of the story.','Proof from the end. Then explain how the two quotes show the change.']),
+'e6.8b':rd('MAX: (Looking at his shoes.) "Sure. I\'ll sing the solo."',[['"Sure. I\'ll sing the solo."',0,'words',B],['(Looking at his shoes.)',1,'action',O]],
+  [['🗣️','words: yes'],['👟','action: looks down'],['⚖️','they don\'t match']],['😟','nervous or unwilling'],
+  ['His words agree to sing.','The stage direction in parentheses shows what he does: he looks at his shoes.','When words and actions disagree, believe the actions.']),
+'e6.9':rd('The old house groaned and sighed as the storm clawed at its windows.',[['groaned and sighed',0,'human action',B],['clawed',0,'human/animal action',O],['old house',1,'mood',R]],
+  [['🏚️','a house can\'t groan; a storm can\'t claw'],['😨','it feels alive and threatening']],['💡','personification for a spooky mood'],
+  ['Things that are not alive are doing living things\' actions: that is personification.','Why the author did it: a house that groans and a storm that claws make the scene tense and spooky.']),
+'s6.6':[
+  S(V.math([['30 g','÷',{t:'10 cm³'},'=',{t:'3 g/cm³',c:Y,bx:Y}]],{s:22}),'Density is mass divided by volume: how much stuff is packed into each cube. Here 3 grams fill each cubic cm.'),
+  S(V.scale('block 3','water 1',{tip:-1,note:'3 is more than 1'}),'The block is three times as dense as water, so it is heavier for its size. Denser than water means it sinks.')],
+'s6.7':[
+  S(V.forces([{dir:'R',n:20,t:'20 N'},{dir:'L',n:5,t:'5 N',col:R}],{icon:'📦',note:'push 20 N right · friction 5 N left'}),'Two forces pull opposite ways. When they point opposite ways, subtract.'),
+  S(V.forces([{dir:'R',n:15,t:'15 N',col:G}],{icon:'📦',note:'20 − 5 = 15 N to the right'}),'What is left over after they cancel is the net force: 15 N toward the bigger push, so the box speeds up to the right.')],
+'s6.8':CS([['⬆️','held up: stored (potential)'],['⬇️','falling: potential → kinetic']],['💥','hit: kinetic → sound and heat'],
+  ['Up high, the ball has stored energy because of gravity.','As it falls, the stored energy turns into motion energy. Faster and faster.'],{top:k=>V.coaster()}),
+'s6.8c':[
+  S(V.colm(V.wave('t',{amp:22,n:2,plain:1,label:'lower note'}),V.wave('t',{amp:22,n:4,plain:1,label:'higher note',col:'#ff8fc1'})),'A higher note is a higher pitch. Look at the pink wave: its waves are squeezed closer together.'),
+  S(V.colm(V.wave('t',{amp:22,n:2,plain:1,label:'2 waves'}),V.wave('t',{amp:22,n:4,plain:1,label:'4 waves: higher frequency',col:'#ff8fc1'})),'More waves pass each second, so the frequency is higher. But both waves are just as tall: same amplitude, so the same loudness.')],
+'s6.10':CS([['🌋','geosphere: lava, new rock'],['🌫️','atmosphere: ash and gas'],['🦌','biosphere: living things affected']],['💧','hydrosphere: ash in rivers'],
+  ['The rock part of Earth changes first.','The air fills with ash and gas.','Plants and animals are hit next. The last sphere, water, shows up in the answer.']),
+'s6.9':CS([['🌍','north half tilts toward the Sun'],['☀️','direct light, longer days']],['🔥','warmer: summer'],
+  ['In June the Northern Hemisphere leans toward the Sun.','Light hits more straight on and days are longer, so Texas heats up.'],{top:k=>k===0?V.tilt():V.flash()}),
+'s6.11':CS([['⏳','formed over millions of years'],['🏭','we use it much faster']],['🚫','nonrenewable'],
+  ['Natural gas takes millions of years to form.','We burn it far faster than nature can make more, so it can run out.']),
+'s6.12':CS([['🐠','clownfish: protected (+)'],['🌺','anemone: cleaned (+)']],['🤝','both +: mutualism'],
+  ['The clownfish gets a safe home. That is a plus for it.','The anemone gets cleaned. A plus for it too. Plus and plus is mutualism.'],{syms:['+'],endSym:'='}),
+'s6.13':CS([['🍄','no chlorophyll: can\'t make food'],['🪵','absorbs food from dead stuff']],['🍽️','heterotroph'],
+  ['Autotrophs make food from sunlight with chlorophyll. Mushrooms do not have it.','Mushrooms get food by breaking down dead material, so they are heterotrophs.']),
+'s6.lab':CS([['🔧','independent: hours of sunlight'],['📏','dependent: plant height']],['⚖️','controlled: same water, soil, pot, plant'],
+  ['The thing YOU change on purpose.','The thing you measure to see what happened. Everything else stays the same so the test is fair.']),
+'ss.geo':CS([['⬆️','30°N: north of the Equator'],['⬅️','95°W: west of the Prime Meridian']],['🌎','Northern and Western Hemispheres'],
+  ['Latitude counts up or down from the Equator. N means north.','Longitude counts left or right from the Prime Meridian. W means west.'],{top:k=>V.globe({pin:'Houston'})}),
+'ss.econ':CS([['❓','who decides what to make?'],['👵','custom and tradition decide']],['🌾','traditional economy'],
+  ['The key question for every economy.','Not a government and not buyers and sellers: the way it has always been done.']),
+'ss.gov':CS([['👑','how many rule? one: a monarch'],['📜','limited? yes, by law']],['🏛️','constitutional monarchy'],
+  ['One ruler means a monarchy.','A parliament and a constitution limit the power. A limited monarchy is a constitutional monarchy.']),
+'ss.usc':CS([['🥶','north: very cold, permafrost'],['🌾','south: milder, farmland, U.S. trade']],['🏙️','cities near the border'],
+  ['The far north is frozen ground. Hard to farm or build.','The south is warmer, can grow food and trades with the U.S. People go where life is easier.']),
+'ss.lat':CS([['📜','1494 treaty splits the Americas'],['🇵🇹','Brazil is on Portugal\'s side']],['🗣️','Portuguese is spoken'],
+  ['Spain and Portugal drew a line through the Americas.','Brazil fell on Portugal\'s side, so Portugal settled it and brought its language.'])
+};
+const WALK={
+'m6.7':{2:[{t:'12 ÷ 3 × 2: ÷ and × are a tie, so start on the LEFT: 12 ÷ 3 = 4.',art:V.math([[{t:'12 ÷ 3',bx:Y,c:Y},'×','2'],[{t:'4',c:Y,bx:Y},'×','2']],{links:[{a:[0,0],b:[1,0],t:'left first'}]}),cap:'The leftmost of the tied steps goes first. 12 ÷ 3 becomes 4.'},
+          {t:'Then 4 × 2 = 8.',art:V.math([[{t:'4 × 2',bx:B,c:B}],[{t:'8',c:ok,bx:ok}]],{links:[{a:[0,0],b:[1,0],c:B}]}),cap:'Now only one step is left. The answer is 8.'},
+          {t:'Going right to left would give 12 ÷ 6 = 2. That is the wrong answer.',art:V.math([['12','÷',{t:'3 × 2',bx:no,c:no}],[{t:'2 ✗',c:no}]],{links:[{a:[0,2],b:[1,0],c:no,t:'wrong order'}]}),cap:'Doing the × first changes the answer. Ties always go left to right.'}],
+         3:[{t:'3 + 4 × 2: multiply comes before add, even though + is first.',art:V.math([['3','+',{t:'4 × 2',bx:Y,c:Y}],['3','+',{t:'8',c:Y,bx:Y}]],{links:[{a:[0,2],b:[1,2],t:'× first'}]}),cap:'The × part is boxed because it goes first: 4 × 2 = 8.'},
+          {t:'Then add: 3 + 8 = 11.',art:V.math([['3','+','8'],[{t:'11 ✓',c:ok,bx:ok}]],{links:[{a:[0,0],b:[1,0],c:ok},{a:[0,2],b:[1,0],c:ok}]}),cap:'Adding comes last: 11.'},
+          {t:'The trap: adding first gives 7 × 2 = 14.',art:V.math([[{t:'3 + 4',bx:no,c:no},'×','2'],[{t:'14 ✗',c:no}]],{links:[{a:[0,0],b:[1,0],c:no,t:'wrong order'}]}),cap:'Same numbers, wrong order, wrong answer.'}]},
+'m6.9':{0:[{t:'x + 5 = 12 is a balanced scale: x and 5 on the left, 12 on the right.',art:V.scale('x + 5','12',{tip:0,note:'balanced'}),cap:'Both sides weigh the same. That is what the = sign means.'},
+          {t:'Take 5 off BOTH sides so it stays balanced.',art:V.math([['x','+','5','=','12'],['x','+','5',{t:'− 5',c:no,bx:no},'=','12',{t:'− 5',c:no,bx:no}],['x','=',{t:'7',c:ok,bx:ok}]],{s:24,gap:14}),cap:'Whatever you do to one side, you do to the other.'},
+          {t:'12 − 5 = 7, so x = 7.',art:V.scale('x','7',{tip:0,note:'x = 7'}),cap:'The scale is still balanced, and now x is alone: x = 7.'}]},
+'m6.4':{2:[{t:'Percent means out of 100. 10% is one tenth: 60 ÷ 10 = 6.',art:V.math([['10%','of','60'],[{t:'6',c:Y,bx:Y}]],{links:[{a:[0,2],b:[1,0],t:'÷ 10'}]}),cap:'10% is the easy one: move the decimal one place, or divide by 10.'},
+          {t:'20% is two 10%s: 6 + 6 = 12.',art:V.colm(V.bars([['10%',6,'#6fa8ff'],['10%',6,'#6fa8ff'],['20%',12,ok]],{max:14}),V.math([['6','+','6','=',{t:'12',c:ok,bx:ok}]])),cap:'Two bars of 6 make one bar of 12. So 20% of 60 is 12.'}]}
+};
+for(const k in WALK){if(!ART[k])ART[k]={};ART[k].ways=ART[k].ways||{};for(const i in WALK[k])ART[k].ways[i]=Object.assign({},ART[k].ways[i],{walk:WALK[k][i]})}
+const STEP_ART={};for(const k in STEPS)STEP_ART[k]={ex:{steps:STEPS[k]}};window.HQ_LESSON_STEPS=STEP_ART;
+V.merge(window.HQ_LESSONS,ART);V.merge(window.HQ_LESSONS,STEP_ART);
 window.HQ_LESSON_ART=ART;
 })();

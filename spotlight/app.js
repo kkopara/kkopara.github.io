@@ -330,7 +330,13 @@ document.addEventListener('keydown',e=>{
 
 function teksRows(sub){const w=HQ.wallet();return window.HQ_TEKS.filter(t=>t.sub===sub).map(t=>{const ms=M.filter(m=>m.teks===t.id||(m.kind==='read'&&window.HQ_PASSAGES[m.passage].q.some(q=>q.teks===t.id)));const s=w.teks[t.id];
   return`<tr><td>${esc(t.code)}</td><td>${esc(t.name)}</td><td>${tag(t.id)}</td><td>${ms.length?ms.filter(m=>m.kind!=='soon').map(m=>esc(m.name)).join(', ')||'Lab coming':'<span class="dim">Coming</span>'}</td><td class="n">${s&&s.n?Math.round(100*s.c/s.n)+'% of '+s.n:'—'}</td><td class="n">${s?fmt(s.coins):0}</td></tr>`}).join('')}
-const NEWS=`<div class="news"><h3>December 4, 2026 — Pick the next world</h3><ul>
+const NEWS=`<div class="news"><h3>December 4, 2026 — Step-by-step pictures: see where every number comes from</h3><ul>
+  <li>In every <b>Watch me do one</b>, each step now has its own picture. Press <b>Next step</b> and the picture changes to show that step, with arrows from the pieces to what they make.</li>
+  <li><b>Math:</b> order of operations shows each part turning into its answer, equations show the same move on both sides, ratios show the ÷ and × arrows, and the triangle shows why there is a ½.</li>
+  <li>Reading lessons light up the proof words in the passage, one step at a time. Science and social studies build the answer one box at a time.</li>
+  <li><b>◀ Step back</b> goes back one step if you want to look again.</li></ul>
+  <p><b>Why:</b> Reading the steps is not the same as seeing them. Now every step shows where its numbers and answers come from.</p></div>
+<div class="news"><h3>December 4, 2026 — Pick the next world</h3><ul>
  <li>Dad is building a new world inside Spotlight HQ, and you choose it: <b>Hollow House</b> (ghost mysteries in a gothic manor), <b>Ink &amp; Shadow</b> (make your own manga) or <b>Nightshade Atelier</b> (a gothic fashion house).</li>
  <li>Tap <b>🗝️ Pick it</b> on the home screen, choose your #1 and #2, and tell Dad what would make it cooler.</li></ul>
  <p><b>Why:</b> Dad wants your HQ to have something you build and collect because you want to, not just practice.</p></div>

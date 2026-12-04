@@ -467,6 +467,28 @@ const ART={
     3:P(V.cols([{icon:'❌',h:'Trap',col:no,lines:['Sydney']},{icon:'✅',h:'Capital',col:ok,lines:['Canberra']}]),'The biggest city is not the capital.')},
   ex:P(V.cols([{icon:'🤠',h:'Texas in December',col:B,lines:['tilted away','winter']},{icon:'🦘',h:'Australia in December',col:O,lines:['tilted toward','summer']}]),'Opposite hemispheres, opposite seasons.')}
 };
-V.merge(window.HQ_LESSONS,ART);
+const CS=(items,end,caps,o)=>V.chainSteps(items,Object.assign({end,caps},o||{}));
+const STEPS={
+'ss.cult':CS([['🍣','food is a culture trait'],['✈️','came from Japan by migration and trade'],['📍','spread to a new place']],['🌐','cultural diffusion'],
+  ['Food, language and music are all traits of a culture.','People and trade carried sushi from Japan.','A trait showing up somewhere new is diffusion.']),
+'ss.eur':CS([['⛏️','coal and iron'],['🚢','rivers and ports'],['💰','money from trade']],['🏭','factories started there first'],
+  ['Resources to power and build machines.','Ways to ship goods.','Money to build factories. All three came together in Britain.'],{syms:['+','+']}),
+'ss.rus':CS([['🥶','extremely cold'],['🧊','permafrost'],['🛤️','huge distances']],['🏙️','people live in the west'],
+  ['Siberia has some of the coldest winters on Earth.','Frozen ground makes farming and building hard.','Far from everything, so travel and trade cost a lot.'],{syms:['+','+']}),
+'ss.eas':CS([['⛰️','Japan: mostly mountains'],['🏖️','flat land: on the coasts'],['🏙️','farms, ports, cities there']],['📍','people packed on the coasts'],
+  ['Most of Japan is too steep to build on.','The flat land is mostly by the sea.','People need flat land for farms and cities, and the sea for ports.']),
+'ss.sea':CS([['🌾','rice needs lots of water'],['🌧️','summer monsoon: heavy rain'],['💧','rain floods the paddies']],['✅','the monsoon waters the rice'],
+  ['Rice grows standing in water.','The monsoon brings months of rain.','That rain fills the paddies, so farmers depend on it.']),
+'ss.sas':CS([['🕉️','most of India: Hindu'],['☪️','northwest and east: many Muslims'],['✂️','divided mostly by religion']],['🗺️','India and Pakistan'],
+  ['The biggest group was Hindu.','Large Muslim areas were in the northwest and east.','Leaders drew borders mostly along those lines.']),
+'ss.swa':CS([['🏜️','most of Egypt: desert'],['🌊','the Nile: water and rich soil'],['🏘️','farms and cities need both']],['📍','people live by the Nile'],
+  ['Very little rain falls in most of Egypt.','The river brings water and leaves rich soil along its banks.','So almost everyone lives in that green strip.']),
+'ss.ssa':CS([['☀️','droughts come often'],['🐐','overgrazing and cutting trees'],['💨','bare soil blows away']],['🏜️','desertification'],
+  ['Dry years hit the Sahel again and again.','Too many animals and too few trees leave the ground bare.','Wind carries the soil away, and the land turns to desert.']),
+'ss.aus':CS([['🌏','Southern Hemisphere'],['☀️','in December it tilts toward the Sun'],['🏖️','December = summer there']],['🔄','opposite seasons'],
+  ['Australia is below the Equator.','In December the southern half leans toward the Sun.','So while Texas has winter, Australia has summer.'],{top:k=>k===1?V.tilt():''})
+};
+for(const k in STEPS){if(ART[k])ART[k].ex=Object.assign({},ART[k].ex,{steps:STEPS[k]})}
+V.merge(window.HQ_LESSONS,ART);if(window.HQ_LESSON_STEPS)V.merge(window.HQ_LESSONS,window.HQ_LESSON_STEPS);
 if(window.HQ_LESSON_ART)Object.assign(window.HQ_LESSON_ART,ART);
 })();

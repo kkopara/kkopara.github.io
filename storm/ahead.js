@@ -240,6 +240,25 @@ const ART={
     3:P(V.cols([{icon:'❌',h:'Trap',col:no,lines:['the governor makes laws']},{icon:'✅',h:'Truth',col:ok,lines:['the Legislature makes laws','the governor carries them out']}]),'Who makes vs who does.')},
   ex:P(V.flow([['📜','Legislature passes it'],['🏛️','governor carries it out'],['⚖️','courts settle arguments']]),'One law, three branches.')}
 };
+const CS=(items,end,caps,o)=>V.chainSteps(items,Object.assign({end,caps},o||{}));
+const STEPS={
+'ss4.1':CS([['🏖️','Gulf Coast home'],['🐟','food moves with the seasons'],['🛶','so they move too']],['🔁','nomads who followed their food'],
+  ['Where they lived decides what they ate: the coast meant fish and shellfish.','Fish and shellfish are in different places in different seasons.','To keep eating, the Karankawa moved camp to follow the food.']),
+'ss4.2':CS([['🇫🇷','La Salle\'s French fort'],['😟','Spain is worried'],['⛪','missions and presidios']],['🗺️','keep France out of Texas'],
+  ['The cause: France built a fort on land Spain claimed.','Spain feared losing Texas to France.','Spain answered by putting its own people on the land.']),
+'ss4.3':CS([['🏚️','Alamo falls, March 6'],['😠','Texans are angry'],['📣','the battle cry at San Jacinto']],['⭐','fired up to win, April 21'],
+  ['Every defender of the Alamo died. That loss is the cause.','The loss made Texans angry and determined.','They shouted "Remember the Alamo!" as they charged, and won Texas its freedom.']),
+'ss4.3c':CS([['🗺️','land set aside'],['💵','money from the land pays for schools']],['🏫','"Father of Texas Education"'],
+  ['Lamar set aside public land.','The money that land earned was meant for public schools. That plan earned him the nickname.']),
+'ss4.4':CS([['🚂','trains bring people and goods'],['🐄','farmers and ranchers ship out'],['🏪','stores and jobs follow']],['🏘️','towns grow along the tracks'],
+  ['A train stop brings new people and supplies.','Now farms and ranches can sell far away.','People with money and jobs need stores, so the town grows.']),
+'ss4.5':CS([['🛢️','huge gusher: lots of oil'],['🏗️','companies rush to drill'],['💼','jobs, towns and money']],['🚀','the Texas oil boom'],
+  ['Spindletop proved there was a lot of oil underground.','Oil companies hurried in to drill their own wells.','Workers came for jobs, and towns and money grew fast.']),
+'ss4.13':CS([['🏛️','governor carries it out'],['⚖️','courts decide what it means']],['✅','executive does it, judicial judges it'],
+  ['The Legislature already made the law. Carrying it out is the executive branch\'s job: the governor.','When people argue about what a law means, the judicial branch, the courts, decides.'],
+  {top:k=>V.cols([{icon:'📜',h:'Legislative',col:'#7c8fa3',lines:['made the law']},{icon:'🏛️',h:'Executive',col:k===0?'#ffc83d':'#7c8fa3',lines:['carries it out']},{icon:'⚖️',h:'Judicial',col:k===1?'#ffc83d':'#7c8fa3',lines:['settles arguments']}])})
+};
+for(const k in STEPS){if(ART[k])ART[k].ex=Object.assign({},ART[k].ex,{steps:STEPS[k]})}
 function C2(cap){return{art:V.table([['Oct 2, 1835','Gonzales'],['Mar 2, 1836','Declaration'],['Mar 6, 1836','Alamo falls'],['Apr 21, 1836','San Jacinto']],['Date','Event']),cap}}
 V.merge(window.HQ_LESSONS,ART);
 if(window.HQ_LESSON_ART)Object.assign(window.HQ_LESSON_ART,ART);

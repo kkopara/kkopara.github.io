@@ -41,12 +41,12 @@ window.HQ_LESSONS={
   big:'Break the numbers apart by <b>place value</b>, multiply the pieces, then add the pieces back together.',
   words:[['partial products','the pieces you add up'],['area model','a rectangle split into parts']],
   ways:[
-    {name:'Area model',icon:'🟧',text:'Draw a rectangle. Split 34 into 30 + 4 and 26 into 20 + 6. Fill each box, then add all four boxes.',
+    {name:'Area model',icon:'🟧',text:'An <b>area model is a rectangle</b>. A rectangle 34 wide and 26 tall holds 34 × 26 squares, so its area IS the answer. Splitting the rectangle into smaller boxes makes it easy to count. Watch it step by step.',
      art:T([['<b>20</b>','600','80'],['<b>6</b>','180','24']],['×','30','4'])},
     {name:'Partial products',icon:'📝',text:'The same pieces, written in a list:<br>30 × 20 = 600<br>4 × 20 = 80<br>30 × 6 = 180<br>4 × 6 = 24<br>600 + 80 + 180 + 24 = <b>884</b>'},
     {name:'Tens patterns',icon:'🔟',text:'Multiplying by a tens number? Do the fact, then put on the zero.<br><b>34 × 20</b> = 34 × 2 × 10 = 68 × 10 = <b>680</b>. And 40 × 30 = 4 × 3 = 12, plus two zeros = <b>1,200</b>.'},
     {name:'Standard way',icon:'✏️',text:'The stacked method is the area model squeezed onto two lines: first multiply by the ones (34 × 6 = 204), then by the tens (34 × 20 = 680), then add: <b>884</b>. If you get lost, go back to the area model to check.'}],
-  example:{q:'A storm kit has 23 supplies. How many supplies are in 14 kits? (23 × 14)',steps:['Split: 23 = 20 + 3 and 14 = 10 + 4.','20 × 10 = 200 and 3 × 10 = 30.','20 × 4 = 80 and 3 × 4 = 12.','Add: 200 + 30 + 80 + 12.'],answer:'23 × 14 = 322 supplies.'},
+  example:{q:'A storm kit has 23 supplies. How many supplies are in 14 kits? (23 × 14)',steps:['23 × 14 is 14 groups of 23. Draw it as a rectangle 23 wide and 14 tall. The answer is how much fits inside (its area).','Split each number by place value: 23 = 20 + 3 and 14 = 10 + 4. Cut the rectangle on those lines: now there are 4 boxes.','<b>Every piece of 23 multiplies every piece of 14.</b> Start with the 20. It hops to the 10: 20 × 10 = 200.','The 20 hops to the 4: 20 × 4 = 80. The 20 is done.','Now the 3 takes its turn. It hops to the 10: 3 × 10 = 30.','The 3 hops to the 4: 3 × 4 = 12. Every piece has met every piece.','Four hops made four boxes. Add them: 200 + 80 + 30 + 12 = 322.'],answer:'23 × 14 = 322 supplies. Check: 20 × 15 = 300, so 322 makes sense.'},
   why:{now:'Your class does 2-digit × 2-digit and 4-digit × 1-digit this year.',later:'In 5th grade you multiply decimals with the same area model. In algebra, (x + 3)(x + 2) is the exact same rectangle.',life:'26 kids at $34 each, how many miles in 12 days of driving, how many seats in 18 rows.'},
   check:[
     {q:'23 × 4 = ?',c:['92','82','812','27'],why:'20 × 4 = 80 and 3 × 4 = 12. 80 + 12 = 92.'},

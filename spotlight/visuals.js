@@ -19,6 +19,9 @@ const CSS=`
 .vz-cols ul{margin:0;padding-left:18px}.vz-cols li{margin:2px 0}
 .vz-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;width:100%}
 .vz-tiles>div{background:#0b141c;border-radius:12px;padding:8px;text-align:center;border-bottom:4px solid #3b5671;font-size:15px;line-height:1.25}
+.vz-chain .bx.now{border-color:#ffc83d;box-shadow:0 0 0 3px rgba(255,200,61,.25)}.vz-chain .bx.wait{border-style:dashed;opacity:.5}.vz-chain .bx.end{border-color:#5fd17a;background:#0f2a18}
+.vz-pass{background:#f3ecd2;color:#1b2430;border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.6;max-width:560px;font-family:Georgia,serif}
+.vz-hl{background:var(--hc);color:#111;border-radius:4px;padding:1px 3px;font-weight:700}.vz-hl.old{background:transparent;box-shadow:inset 0 -4px 0 var(--hc);font-weight:600}.vz-hl sup{font:700 11px system-ui,sans-serif;margin-left:3px;color:#111;background:#fff8;border-radius:4px;padding:0 3px}
 .vz-tiles i{display:block;font-style:normal;font-size:34px;line-height:1.15}.vz-tiles b{display:block;font-size:16px}.vz-tiles span{color:#b6c6d6;font-size:14px}
 `;
 function css(){if(typeof document==='undefined'||document.getElementById('vzCss'))return;const s=document.createElement('style');s.id='vzCss';s.textContent=CSS;document.head.appendChild(s)}
@@ -137,7 +140,7 @@ function globe(o){o=o||{};const W=380,H=230,c=115,R=100;let b=`<circle cx="${c}"
   if(o.pin)b+=`<circle cx="${c-38}" cy="${c-50}" r="7" fill="${C.red}" stroke="${C.ink}" stroke-width="2"/>`+tx(c-38,c-62,o.pin,{s:13,b:1,c:C.red});
   if(o.only)return svg(2*R+30,H+6,b,o.only==='lat'?'Latitude lines':'Longitude lines');
   const lx=2*R+40;b+=tx(lx,40,'— Latitude: side to side',{a:'start',s:14,b:1,c:C.sky})+tx(lx+12,58,'measures N or S',{a:'start',s:13})+tx(lx,96,'— Equator = 0°',{a:'start',s:14,b:1,c:C.yel})+tx(lx,134,'| Longitude: pole to pole',{a:'start',s:14,b:1,c:C.pink})+tx(lx+12,152,'measures E or W',{a:'start',s:13})+tx(lx,190,'| Prime Meridian = 0°',{a:'start',s:14,b:1,c:C.org});
-  return svg(W+20,H,b,'Globe with latitude and longitude lines')}
+  return svg(W+56,H,b,'Globe with latitude and longitude lines')}
 function circuit(closed){const W=360,H=180;let b='';const c=closed?C.yel:C.dim;
   b+=`<rect x="30" y="70" width="40" height="60" rx="6" fill="${C.dark}" stroke="${C.ink}" stroke-width="2"/>`+tx(50,105,'🔋',{s:22})+tx(50,150,'battery',{s:13});
   b+=`<path d="M50 70V30H170" fill="none" stroke="${c}" stroke-width="4"/><path d="M220 30H310V100" fill="none" stroke="${c}" stroke-width="4"/><path d="M310 140V160H50V130" fill="none" stroke="${c}" stroke-width="4"/>`;
@@ -145,8 +148,8 @@ function circuit(closed){const W=360,H=180;let b='';const c=closed?C.yel:C.dim;
   b+=`<circle cx="170" cy="30" r="5" fill="${C.ink}"/><circle cx="220" cy="30" r="5" fill="${C.ink}"/>`+tx(195,closed?56:56,closed?'switch closed':'switch open',{s:13,b:1,c:closed?C.grn:C.red});
   b+=`<circle cx="310" cy="120" r="20" fill="${closed?'#ffe680':'#2a3540'}" stroke="${C.ink}" stroke-width="2"/>`+(closed?`<circle cx="310" cy="120" r="32" fill="${C.yel}" fill-opacity=".18"/>`:'')+tx(340,124,'bulb',{s:13,a:'start'});
   return svg(W+20,H,b,closed?'Closed circuit, bulb on':'Open circuit, bulb off')}
-function tilt(){const W=400,H=200;let b=`<circle cx="200" cy="100" r="34" fill="${C.yel}"/>`+tx(200,150,'Sun',{s:14,b:1,c:C.yel});
-  [[70,'June: Texas tilts toward the Sun',1],[330,'December: Texas tilts away',-1]].forEach(([x,t,s])=>{b+=`<g transform="rotate(${s>0?23:23} ${x} 100)"><circle cx="${x}" cy="100" r="28" fill="#2f6fb0"/>${ln(x,60,x,140,C.ink,2)}</g>`;b+=tx(x,180,t,{s:12,b:1})});
+function tilt(){const W=400,H=200;/* labels on two lines so they fit (Dec 4, 2026) */let b=`<circle cx="200" cy="100" r="34" fill="${C.yel}"/>`+tx(200,150,'Sun',{s:14,b:1,c:C.yel});
+  [[70,'June: Texas is','tilted toward Sun',1],[330,'December: Texas','tilts away',-1]].forEach(([x,t,t2,s])=>{b+=`<g transform="rotate(${s>0?23:23} ${x} 100)"><circle cx="${x}" cy="100" r="28" fill="#2f6fb0"/>${ln(x,60,x,140,C.ink,2)}</g>`;b+=tx(x,172,t,{s:12,b:1})+tx(x,188,t2,{s:12,b:1})});
   b+=`<circle cx="${70+28*Math.sin(23*Math.PI/180)*0.3}" cy="88" r="4" fill="${C.red}"/><circle cx="${330-28*0.4}" cy="88" r="4" fill="${C.red}"/>`;
   b+=`<path d="M104 100H160" stroke="${C.yel}" stroke-width="3"/><path d="M240 100H296" stroke="${C.yel}" stroke-width="3"/>`+tx(70,32,'more direct light',{s:12,c:C.grn})+tx(330,32,'slanted light',{s:12,c:C.sky});
   return svg(W,H,b,'Earth tilted toward and away from the Sun')}
@@ -223,10 +226,104 @@ function flash(){const W=380,H=170;let b='';
   b+=`<rect x="80" y="10" width="24" height="40" rx="4" fill="${C.dim}"/><path d="M80 50L60 120h64l-20-70z" fill="${C.yel}" fill-opacity=".35"/><ellipse cx="92" cy="122" rx="32" ry="10" fill="${C.yel}"/>`+tx(92,150,'straight down: small, bright',{s:13,b:1,c:C.yel})+tx(92,166,'(summer)',{s:12});
   b+=`<g transform="rotate(40 280 30)"><rect x="268" y="10" width="24" height="40" rx="4" fill="${C.dim}"/></g><path d="M262 48L200 122h170l-70-74z" fill="${C.yel}" fill-opacity=".18"/><ellipse cx="285" cy="122" rx="85" ry="12" fill="${C.yel}" fill-opacity=".45"/>`+tx(285,150,'tilted: spread out, dim',{s:13,b:1,c:C.sky})+tx(285,166,'(winter)',{s:12});
   return svg(W,H+4,b,'Direct versus slanted light')}
-window.HQ_VIS={C,row,colm,table,barmodel,rect,states,moonOrbit,web,profile,fronts,board,thermo,halfbox,trapz,heightvs,pillars,coaster,flash,fig,flow,cols,tiles,numline,bars,groups,grid,frac,stack,rings,cycle,hub,scale,plane,forces,moon,shadows,compass,globe,circuit,tilt,tides,wave,cell,css,
+const MONO='ui-monospace,Menlo,Consolas,monospace';
+const tok=t=>typeof t==='object'&&t?t:{t:String(t)};
+const tw=(t,s)=>String(t).replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,'x').length*s*0.62+10;
+function math(rows,o){o=o||{};const s0=o.s||22,links=o.links||[];rows=rows.map(r=>Array.isArray(r)?{t:r}:r);
+  const up=rows.map(()=>0),dn=rows.map(()=>0);
+  links.forEach(l=>{if(l.a[0]!==l.b[0])return;const r=l.a[0];const h=26+(l.h||0);if(l.side==='down')dn[r]=Math.max(dn[r],h+(l.t?16:4));else up[r]=Math.max(up[r],h+(l.t?16:4))});
+  const sub=rows.map(r=>r.t.some(x=>tok(x).sub)?16:0);
+  const widths=rows.map(r=>{const s=r.s||s0;return r.t.reduce((a,x)=>a+tw(tok(x).t,s)+4,0)+(r.note?tw(r.note,13)*0.95+16:0)});
+  const W=Math.max(o.w||0,Math.max(...widths)+30+(links.some(l=>l.t&&l.a[0]!==l.b[0])?110:0),240);let y=8,b='';const P=[];const ids={};
+  rows.forEach((r,ri)=>{const s=r.s||s0;y+=up[ri];const base=y+s;const tot=widths[ri]-(r.note?tw(r.note,13)*0.95+16:0);let x=(W-widths[ri])/2;P[ri]=[];
+    r.t.forEach((x0,ti)=>{const k=tok(x0),w=tw(k.t,s),cx=x+w/2;
+      if(k.bx)b+=`<rect x="${x+1}" y="${base-s-2}" width="${w-2}" height="${s+12}" rx="8" fill="${k.bf?col(k.bf):'none'}" fill-opacity=".25" stroke="${col(k.bx)}" stroke-width="2.5"/>`;
+      b+=`<text x="${cx}" y="${base}" fill="${col(k.c||C.ink)}" font-size="${s}" font-family="${MONO}" text-anchor="middle" font-weight="700"${k.dim?' opacity=".45"':''}>${k.t}</text>`;
+      if(k.sub)b+=tx(cx,base+s*0.5+10,k.sub,{s:12,c:k.c||C.dim,b:1});
+      P[ri][ti]={x:cx,top:base-s-2,bot:base+10+sub[ri]};x+=w+4});
+    if(r.note)b+=`<text x="${x+12}" y="${base-s*0.25}" fill="${col(r.nc||C.dim)}" font-size="13" font-weight="700">${r.note}</text>`;
+    y=base+14+sub[ri]+dn[ri]+(ri<rows.length-1?(r.gap!=null?r.gap:o.gap!=null?o.gap:26):0)});
+  links.forEach(l=>{const A=P[l.a[0]][l.a[1]],B=P[l.b[0]][l.b[1]],c=col(l.c||C.yel),k=(l.c||'y')+'';if(!ids[k]){ids[k]=nid();b+=arrowHead(ids[k],c)}
+    const wd=l.w||2.5;
+    if(l.a[0]===l.b[0]){const d=l.side==='down',yy=d?A.bot+2:A.top-2,h=26+(l.h||0),cy=d?yy+h*1.3:yy-h*1.3,mx=(A.x+B.x)/2;
+      b+=`<path d="M${A.x} ${yy}Q${mx} ${cy} ${B.x} ${yy}" fill="none" stroke="${c}" stroke-width="${wd}" marker-end="url(#${ids[k]})"${l.dash?' stroke-dasharray="5 4"':''}/>`;
+      if(l.t)b+=`<text x="${mx}" y="${d?yy+h+14:yy-h-4}" fill="${c}" font-size="13" font-weight="700" text-anchor="middle" stroke="#0b141c" stroke-width="4" paint-order="stroke">${l.t}</text>`}
+    else{const y1=A.bot+2,y2=B.top-4,my=(y1+y2)/2;b+=`<path d="M${A.x} ${y1}C${A.x} ${my} ${B.x} ${my} ${B.x} ${y2}" fill="none" stroke="${c}" stroke-width="${wd}" marker-end="url(#${ids[k]})"${l.dash?' stroke-dasharray="5 4"':''}/>`;
+      if(l.t)b+=`<text x="${(A.x+B.x)/2+(l.dx||12)}" y="${my+5}" fill="${c}" font-size="13" font-weight="700" text-anchor="${l.dx<0?'end':'start'}" stroke="#0b141c" stroke-width="4" paint-order="stroke">${l.t}</text>`}});
+  return svg(W,y+8,b,o.aria||'math steps')}
+
+function area(a,b,stage,o){o=o||{};const A=a.reduce((x,y)=>x+y,0),B=b.reduce((x,y)=>x+y,0),fmt=n=>n.toLocaleString('en-US');
+  const RW=o.w||300,RH=o.h||170,x0=88,y0=64;const pw=a.map(v=>Math.max(RW*0.24,RW*v/A)),sw=pw.reduce((x,y)=>x+y,0);const ws=pw.map(v=>v*RW/sw);
+  const ph=b.map(v=>Math.max(RH*0.3,RH*v/B)),sh=ph.reduce((x,y)=>x+y,0);const hs=ph.map(v=>v*RH/sh);
+  const xs=[x0];ws.forEach((w,i)=>xs.push(xs[i]+w));const ys=[y0];hs.forEach((h,i)=>ys.push(ys[i]+h));
+  const order=[];a.forEach((_,i)=>b.forEach((_,j)=>order.push([i,j])));const pc=[C.blu,C.org,C.grn,C.pur,C.pink,C.teal];
+  const split=stage!=='whole',n=typeof stage==='number'?stage:stage==='add'?order.length:0;const W=x0+RW+30,H=y0+RH+(stage==='add'?96:24);
+  const id=nid();let s=arrowHead(id,C.yel);
+  s+=`<rect x="${x0}" y="${y0}" width="${RW}" height="${RH}" fill="#16324a" stroke="${C.yel}" stroke-width="3"/>`;
+  if(!split){s+=tx(x0+RW/2,y0-16,fmt(A)+' wide',{s:18,b:1,c:C.yel})+tx(x0-12,y0+RH/2+6,fmt(B),{s:18,b:1,c:C.yel,a:'end'})+tx(x0-12,y0+RH/2+24,'tall',{s:13,c:C.dim,a:'end'})+tx(x0+RW/2,y0+RH/2-4,'area = '+fmt(A)+' × '+fmt(B),{s:17,b:1})+tx(x0+RW/2,y0+RH/2+20,'(the answer is how much is inside)',{s:13,c:C.dim});return svg(W,H,s,o.aria||'A rectangle for '+A+' times '+B)}
+  const cur=typeof stage==='number'?order[stage-1]:null;
+  order.forEach(([i,j],k)=>{const on=k<n,now=cur&&cur[0]===i&&cur[1]===j,X=xs[i],Y=ys[j],w=ws[i],h=hs[j];
+    s+=`<rect x="${X}" y="${Y}" width="${w}" height="${h}" fill="${on?pc[k%pc.length]:'#16324a'}" fill-opacity="${now?.55:on?.4:1}" stroke="${now?C.yel:C.ink}" stroke-width="${now?4:2}"/>`;
+    if(on){s+=tx(X+w/2,Y+h/2-4,fmt(a[i])+' × '+fmt(b[j]),{s:13,c:C.ink});s+=tx(X+w/2,Y+h/2+16,fmt(a[i]*b[j]),{s:19,b:1,c:now?C.yel:C.ink})}
+    else s+=tx(X+w/2,Y+h/2+6,'?',{s:18,c:C.dim})});
+  a.forEach((v,i)=>{const hot=cur&&cur[0]===i;s+=tx(xs[i]+ws[i]/2,hot?y0-34:y0-14,fmt(v),{s:hot?22:18,b:1,c:hot?C.yel:C.blu})});
+  b.forEach((v,j)=>{const hot=cur&&cur[1]===j;s+=tx(hot?x0-38:x0-14,ys[j]+hs[j]/2+7,fmt(v),{s:hot?22:18,b:1,c:hot?C.yel:C.org,a:'end'})});
+  if(stage==='split'){s+=tx(x0+RW/2,18,fmt(A)+' = '+a.map(fmt).join(' + '),{s:14,b:1,c:C.blu});
+    s+=`<text x="10" y="${y0+RH+20}" fill="${C.org}" font-size="14" font-weight="700">${fmt(B)} = ${b.map(fmt).join(' + ')}</text>`}
+  if(cur){/* follow the piece's column down and the other piece's row across: they meet at the new box */
+    const [i,j]=cur,bx=xs[i]+ws[i]/2,by=ys[j]+hs[j]/2;
+    s+=`<rect x="${xs[i]}" y="${y0}" width="${ws[i]}" height="${RH}" fill="${C.yel}" fill-opacity=".10" stroke="${C.yel}" stroke-width="2" stroke-dasharray="6 5"/>`;
+    s+=`<rect x="${x0}" y="${ys[j]}" width="${RW}" height="${hs[j]}" fill="${C.yel}" fill-opacity=".10" stroke="${C.yel}" stroke-width="2" stroke-dasharray="6 5"/>`;
+    s+=`<rect x="${xs[i]}" y="${ys[j]}" width="${ws[i]}" height="${hs[j]}" fill="none" stroke="${C.yel}" stroke-width="4"/>`;
+    s+=`<path d="M${bx} ${y0-30}V${y0-4}" stroke="${C.yel}" stroke-width="3" marker-end="url(#${id})"/>`;
+    s+=`<path d="M${x0-34} ${by}H${x0-4}" stroke="${C.yel}" stroke-width="3" marker-end="url(#${id})"/>`}
+  if(stage==='add'){/* each part sits in a pill the same color as its box, so you can see which box it came from */
+    const parts=order.map(([i,j])=>a[i]*b[j]),tot=parts.reduce((x,y)=>x+y,0),sy=y0+RH+58,pw2=58,gap=24,n2=parts.length,tw2=n2*pw2+(n2-1)*gap+90;let x=(W-tw2)/2;
+    parts.forEach((v,k)=>{s+=`<rect x="${x}" y="${sy-20}" width="${pw2}" height="30" rx="8" fill="${pc[k%pc.length]}" fill-opacity=".45" stroke="${pc[k%pc.length]}" stroke-width="2"/>`+tx(x+pw2/2,sy+1,fmt(v),{s:17,b:1});x+=pw2;if(k<n2-1){s+=tx(x+gap/2,sy+1,'+',{s:18,b:1});x+=gap}});
+    s+=tx(x+8,sy+1,'= '+fmt(tot),{s:19,b:1,c:C.grn,a:'start'});s+=tx(W/2,sy+30,'same color = same box',{s:12,c:C.dim})}
+  return svg(W,H,s,o.aria||'Area model for '+A+' times '+B)}
+
+function hops(a,b,n,o){o=o||{};const fmt=v=>v.toLocaleString('en-US');const t=['('];a.forEach((v,i)=>{if(i)t.push('+');t.push({t:fmt(v),c:C.blu})});t.push(')','×','(');
+  const bi0=t.length;b.forEach((v,j)=>{if(j)t.push('+');t.push({t:fmt(v),c:C.org})});t.push(')');
+  const ai=a.map((_,i)=>1+i*2),bi=b.map((_,j)=>bi0+j*2);const order=[];a.forEach((_,i)=>b.forEach((_,j)=>order.push([i,j])));
+  const links=[];const prods=[];order.slice(0,n).forEach(([i,j],k)=>{const now=k===n-1;const ti=ai[i],tj=bi[j];
+    const lit=now&&!o.done;links.push({a:[0,ti],b:[0,tj],side:i===0?'up':'down',h:j*14,c:lit?C.yel:o.done?[C.blu,C.grn,C.pur][i%3]:'#7c8fa3',w:lit?3.5:2.5,t:lit?fmt(a[i])+' × '+fmt(b[j])+' = '+fmt(a[i]*b[j]):''});
+    if(lit){t[ti]=Object.assign({},t[ti],{bx:C.yel});t[tj]=Object.assign({},t[tj],{bx:C.yel})}prods.push({t:fmt(a[i]*b[j]),c:now?C.yel:C.ink})});
+  const rows=[t];if(o.list!==false&&prods.length){const r=[];prods.forEach((p,k)=>{if(k)r.push('+');r.push(p)});if(n===order.length&&o.total!==false){r.push('=');r.push({t:fmt(order.reduce((s,[i,j])=>s+a[i]*b[j],0)),c:C.grn,bx:C.grn})}rows.push({t:r,s:18})}
+  return math(rows,{links,s:24,gap:o.gap||14,aria:o.aria||'Each piece times each piece'})}
+
+function longdiv(n,d,stage){const t=Math.floor(n/10),o=n%10,q1=Math.floor(t/d),r1=t-q1*d,two=r1*10+o,q2=Math.floor(two/d),r2=two-q2*d;
+  const W=360,H=268,cw=26,X=120,Y=60;let s='';const id=nid();s+=arrowHead(id,C.yel);
+  const dig=(x,y,v,c,b)=>`<text x="${x}" y="${y}" fill="${col(c||C.ink)}" font-size="26" font-family="${MONO}" font-weight="${b?900:700}" text-anchor="middle">${v}</text>`;
+  s+=dig(X-28,Y+32,d,C.org)+`<path d="M${X-10} ${Y+40}Q${X} ${Y+20} ${X-6} ${Y+4}H${X+2*cw+20}" fill="none" stroke="${C.ink}" stroke-width="2.5"/>`;
+  s+=dig(X+10,Y+32,t,stage===1?C.yel:C.ink,stage===1)+dig(X+10+cw,Y+32,o,stage===3?C.yel:C.ink);
+  if(stage>=1)s+=dig(X+10,Y-6,q1,stage===1?C.yel:C.grn,1);
+  if(stage===1)s+=`<rect x="${X-2}" y="${Y+6}" width="${cw}" height="34" rx="6" fill="none" stroke="${C.yel}" stroke-width="2.5"/>`+tx(X+80,Y+30,`how many ${d}s in ${t} tens? ${q1}`,{s:14,b:1,c:C.yel,a:'start'});
+  if(stage>=2){s+=dig(X+10,Y+68,q1*d,stage===2?C.yel:C.ink)+tx(X-14,Y+66,'−',{s:22,b:1})+ln(X-6,Y+78,X+cw+4,Y+78,C.ink,2.5)+dig(X+10,Y+102,r1,stage===2?C.yel:C.ink);
+    if(stage===2)s+=tx(X+80,Y+68,`${q1} × ${d} = ${q1*d}`,{s:14,b:1,c:C.yel,a:'start'})+tx(X+80,Y+100,`${t} − ${q1*d} = ${r1}`,{s:14,b:1,c:C.yel,a:'start'})}
+  if(stage>=3){s+=dig(X+10+cw,Y+102,o,stage===3?C.yel:C.ink)+dig(X+10+cw,Y-6,q2,stage===3?C.yel:C.grn,1);
+    if(stage===3)s+=`<path d="M${X+10+cw+14} ${Y+38}C${X+cw+60} ${Y+60} ${X+cw+50} ${Y+84} ${X+10+cw+14} ${Y+92}" fill="none" stroke="${C.yel}" stroke-width="2.5" marker-end="url(#${id})"/>`+tx(X+cw+62,Y+70,'bring down',{s:13,b:1,c:C.yel,a:'start'})+tx(X+cw+62,Y+124,`how many ${d}s in ${two}? ${q2}`,{s:14,b:1,c:C.yel,a:'start'});
+    s+=dig(X+10+cw,Y+134,q2*d)+tx(X+cw-12,Y+132,'−',{s:22,b:1})+ln(X+cw-6,Y+144,X+2*cw+6,Y+144,C.ink,2.5)+dig(X+10+cw,Y+168,r2,C.org,1)+tx(X+2*cw+14,Y+166,'left over (R'+r2+')',{s:13,b:1,c:C.org,a:'start'})}
+  if(stage>=4)s+=tx(W/2,H-8,`check: ${q1*10+q2} × ${d} = ${(q1*10+q2)*d}, + ${r2} = ${n} ✓`,{s:15,b:1,c:C.grn});
+  return svg(W,H,s,`Long division: ${n} divided by ${d}`)}
+
+function chain(items,k,o){o=o||{};const last=k>=items.length-1;const all=items.concat(o.end?[o.end]:[]);
+  return`<div class="vz-flow vz-chain">${all.map((x,i)=>{const isEnd=o.end&&i===items.length,show=i<=k||(isEnd&&last),now=i===k;
+    const cls=isEnd&&show?'bx end':now?'bx now':show?'bx':'bx wait';const body=show?`<i>${x[0]}</i>${x[1]}`:'<i>❔</i>'+(isEnd?'the answer':'next step');
+    return(i?`<span class="ar">${isEnd?(o.endSym||'='):o.sym||'→'}</span>`:'')+`<div class="${cls}">${body}</div>`}).join('')}</div>`}
+const passage=h=>`<div class="vz-pass">${h}</div>`;
+const hl=(t,c,tag,dim)=>`<mark class="vz-hl${dim?' old':''}" style="--hc:${col(c||C.yel)}">${t}${tag?`<sup>${tag}</sup>`:''}</mark>`;
+function read(text,marks,k,o){o=o||{};let h=esc(text);marks.forEach(m=>{if(m[1]>k)return;const p=esc(m[0]);const i=h.indexOf(p);if(i<0)return;h=h.slice(0,i)+hl(p,m[3]||C.yel,m[2],m[1]<k)+h.slice(i+p.length)});
+  return colm(passage('“'+h+'”'),o.under||'')}
+function chainSteps(items,o){o=o||{};const n=items.length;return items.map((x,k)=>{const top=o.top?o.top(k):'';const ch=chain(items,k,o);
+  const cap=(o.caps&&o.caps[k])||(k<n-1?`The yellow box is this step. The arrows show how each step leads to the next, and the ❔ boxes are still to come.`:`Every step leads to the answer${o.end?' in the green box':''}.`);
+  return{art:top?colm(top,ch):ch,cap}})}
+window.HQ_VIS={C,chainSteps,math,area,hops,longdiv,chain,passage,hl,read,row,colm,table,barmodel,rect,states,moonOrbit,web,profile,fronts,board,thermo,halfbox,trapz,heightvs,pillars,coaster,flash,fig,flow,cols,tiles,numline,bars,groups,grid,frac,stack,rings,cycle,hub,scale,plane,forces,moon,shadows,compass,globe,circuit,tilt,tides,wave,cell,css,
   merge(lessons,art){if(!lessons||!art)return lessons;for(const k in art){const L=lessons[k],A=art[k];if(!L||!A)continue;
     if(A.big){L.bigArt=A.big.art;L.bigCap=A.big.cap}
     if(A.ways)for(const i in A.ways){const w=(L.ways||[])[+i],x=A.ways[i];if(!w||!x)continue;if(x.art&&!w.art)w.art=x.art;if(x.cap)w.cap=x.cap}
-    if(A.ex&&L.example){L.example.art=A.ex.art;L.example.cap=A.ex.cap}}
+    if(A.ways)for(const i in A.ways){const w=(L.ways||[])[+i],x=A.ways[i];if(w&&x&&x.walk)w.walk=x.walk}
+    if(A.ex&&L.example){if(A.ex.art){L.example.art=A.ex.art;L.example.cap=A.ex.cap}
+      if(A.ex.steps){L.example.stepArt=A.ex.steps.map(x=>x&&x.art||'');L.example.stepCap=A.ex.steps.map(x=>x&&x.cap||'')}}}
     return lessons}};
 })();

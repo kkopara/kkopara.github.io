@@ -38,6 +38,7 @@ const CSS=`
 .lz-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .lz-tabs button{border-radius:999px;border:2px solid var(--line,#2c4760);background:transparent;color:inherit;padding:4px 12px;font:700 15px inherit;cursor:pointer;min-height:36px}
 .lz-tabs button.sel{border-color:var(--yel,#ffc83d);background:#2c240c}
+.lz-steps li.now{background:#2c240c}
 .lz-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--line,#2c4760)}
 .lz-tools button{border-radius:999px;border:2px solid var(--line,#2c4760);background:transparent;color:inherit;padding:6px 14px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;min-height:42px}
 .lz-tools button.sel{border-color:var(--teal,#35c2b4);background:#0e2b2a}
@@ -63,7 +64,7 @@ function steps(L){const a=[{k:'big'}];(L.ways||[]).forEach((w,i)=>a.push({k:'way
 function head(kick){const L=S.L,o=S.o;return`<div class="lz-top"><div><div class="lz-kick">${esc(kick)}</div><h2>${esc(L.title)}</h2></div></div>`}
 function skipBtn(){if(!S.o.allowSkip)return S.o.mission?'':`<button class="btn ghost lz-skip" data-lz="leave">Done for now</button>`;return S.o.mission?`<button class="btn ghost lz-skip" data-lz="skip">Skip to ${esc(S.o.mission)} ▶</button>`:`<button class="btn ghost lz-skip" data-lz="leave">Done for now</button>`}
 function pic(a,c){if(!a)return'';if(a.indexOf('class="vz"')>=0)return a;return`<figure class="vz"><div class="lz-art">${a}</div>${c?`<figcaption><b>👀 What you're seeing:</b> ${c}</figcaption>`:''}</figure>`}
-function where(){const s=S;if(!s)return'';const L=s.L;if(s.mode==='teach'){const cur=steps(L)[s.i];return cur.k==='big'?'The big idea':cur.k==='way'?`Way ${cur.i+1}: ${plain(L.ways[cur.i].name)}`:cur.k==='ex'?'Watch me do one':'Why this matters'}
+function where(){const s=S;if(!s)return'';const L=s.L;if(s.mode==='teach'){const cur=steps(L)[s.i];return cur.k==='big'?'The big idea':cur.k==='way'?`Way ${cur.i+1}: ${plain(L.ways[cur.i].name)}${L.ways[cur.i].walk?`, step ${s.exShown||1}`:''}`:cur.k==='ex'?`Watch me do one, step ${s.exShown||1}`:'Why this matters'}
   if(s.mode==='check'){const q=s.qs[s.qi];return`Quick check: ${plain(q&&q.q).slice(0,120)}`}return s.mode==='door'?'Start of the lesson':s.mode==='lock'?'Locked for a parent':'End of the lesson'}
 function canNote(){return!!(S&&S.o.notes)&&S.mode!=='check'}
 function tools(){const s=S;if(!s||!(s.o.notes||s.o.ask))return'';if(s.pad==='notes'&&!canNote())s.pad=null;
@@ -90,12 +91,15 @@ function render(){
     const dots=`<div class="lz-dots" aria-hidden="true">${st.map((_,j)=>`<i class="${j<s.i?'done':j===s.i?'on':''}"></i>`).join('')}<i></i></div>`;
     let body='';
     if(cur.k==='big')body=`<h3>The big idea</h3><p class="lz-big">${L.big}</p>${pic(L.bigArt,L.bigCap)}${L.words&&L.words.length?`<div class="lz-words">${L.words.map(w=>`<span><b>${esc(w[0])}</b>: ${esc(w[1])}</span>`).join('')}</div>`:''}`;
-    if(cur.k==='way'){const w=L.ways[cur.i];body=`<div class="lz-way">Way ${cur.i+1} of ${L.ways.length}</div><h3>${w.icon?w.icon+' ':''}${esc(w.name)}</h3><p>${w.text}</p>${w.art?(w.art.indexOf('class="vz"')>=0?w.art:`<div class="lz-art">${w.art}</div>`):''}${w.cap&&w.art&&w.art.indexOf('figcaption')<0?`<p class="lz-cap"><b>👀 What you're seeing:</b> ${w.cap}</p>`:''}`}
-    if(cur.k==='ex'){const ex=L.example,shown=s.exShown||1;body=`<h3>Watch me do one</h3><p class="lz-big">${ex.q}</p><ol class="lz-steps">${ex.steps.slice(0,shown).map((t,j)=>`<li><b>Step ${j+1}.</b> ${t}</li>`).join('')}</ol>${shown>=ex.steps.length&&ex.answer?`<p class="lz-big">✅ ${ex.answer}</p>`:''}${shown>=ex.steps.length?pic(ex.art,ex.cap):''}`}
+    if(cur.k==='way'&&L.ways[cur.i].walk){const w=L.ways[cur.i],wk=w.walk,shown=Math.min(s.exShown||1,wk.length),f=wk[shown-1];
+      body=`<div class="lz-way">Way ${cur.i+1} of ${L.ways.length}</div><h3>${w.icon?w.icon+' ':''}${esc(w.name)}</h3><p>${w.text}</p><ol class="lz-steps">${wk.slice(0,shown).map((x,j)=>`<li class="${j===shown-1?'now':''}"><b>Step ${j+1}.</b> ${x.t}</li>`).join('')}</ol>${pic(f.art,f.cap)}`}
+    else if(cur.k==='way'){const w=L.ways[cur.i];body=`<div class="lz-way">Way ${cur.i+1} of ${L.ways.length}</div><h3>${w.icon?w.icon+' ':''}${esc(w.name)}</h3><p>${w.text}</p>${w.art?(w.art.indexOf('class="vz"')>=0?w.art:`<div class="lz-art">${w.art}</div>`):''}${w.cap&&w.art&&w.art.indexOf('figcaption')<0?`<p class="lz-cap"><b>👀 What you're seeing:</b> ${w.cap}</p>`:''}`}
+    if(cur.k==='ex'){const ex=L.example,shown=s.exShown||1,end=shown>=ex.steps.length,sa=ex.stepArt&&ex.stepArt[shown-1];
+      body=`<h3>Watch me do one</h3><p class="lz-big">${ex.q}</p><ol class="lz-steps">${ex.steps.slice(0,shown).map((t,j)=>`<li class="${sa&&j===shown-1?'now':''}"><b>Step ${j+1}.</b> ${t}</li>`).join('')}</ol>${end&&ex.answer?`<p class="lz-big">✅ ${ex.answer}</p>`:''}${sa?pic(sa,ex.stepCap&&ex.stepCap[shown-1]):end?pic(ex.art,ex.cap):''}`}
     if(cur.k==='why'){const w=L.why;body=`<h3>Why this matters</h3><div class="lz-why">${w.now?`<div><b>In school now</b>${w.now}</div>`:''}${w.later?`<div><b>Where it leads</b>${w.later}</div>`:''}${w.life?`<div><b>In real life</b>${w.life}</div>`:''}</div>`}
-    const exMore=cur.k==='ex'&&(s.exShown||1)<L.example.steps.length;
+    const exMore=(cur.k==='ex'&&(s.exShown||1)<L.example.steps.length)||(cur.k==='way'&&L.ways[cur.i].walk&&(s.exShown||1)<L.ways[cur.i].walk.length);
     h=head('Learn it first')+dots+`<div class="lz-card" id="lzCard">${body}</div>
-     <div class="lz-acts">${s.i>0?'<button class="btn" data-lz="back">◀ Back</button>':''}${exMore?'<button class="btn pri" data-lz="step">Next step ▶</button>':`<button class="btn pri" data-lz="next">${s.i<st.length-1?'Next ▶':'Quick check ▶'}</button>`}${readBtn()}${skipBtn()}</div>`}
+     <div class="lz-acts">${s.i>0||(s.exShown||1)>1?`<button class="btn" data-lz="back">${(s.exShown||1)>1?'◀ Step back':'◀ Back'}</button>`:''}${exMore?'<button class="btn pri" data-lz="step">Next step ▶</button>':`<button class="btn pri" data-lz="next">${s.i<st.length-1?'Next ▶':'Quick check ▶'}</button>`}${readBtn()}${skipBtn()}</div>`}
   else if(s.mode==='check'){
     const q=s.qs[s.qi];
     h=head('Quick check')+`<div class="lz-dots" aria-hidden="true">${s.qs.map((_,j)=>`<i class="${j<s.qi?'done':j===s.qi?'on':''}"></i>`).join('')}</div>
@@ -143,7 +147,7 @@ function click(e){const b=e.target.closest('[data-lz]');if(!b||!S||!S.o.root.con
   if(a==='teach'){s.mode='teach';s.i=0;s.exShown=1}
   else if(a==='check')return startCheck();
   else if(a==='next'){const st=steps(s.L);if(s.i<st.length-1){s.i++;s.exShown=1}else return startCheck()}
-  else if(a==='back'){s.i=Math.max(0,s.i-1);s.exShown=1}
+  else if(a==='back'){if((s.exShown||1)>1&&s.mode==='teach')s.exShown--;else{s.i=Math.max(0,s.i-1);s.exShown=1}}
   else if(a==='step')s.exShown=(s.exShown||1)+1;
   else if(a==='ans')return answer(+b.dataset.j);
   else if(a==='nextq'){if(s.qi<s.qs.length-1)s.qi++;else afterCheck()}

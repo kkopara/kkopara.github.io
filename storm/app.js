@@ -360,7 +360,14 @@ document.addEventListener('keydown',e=>{
 
 function teksRows(sub){const w=HQ.wallet();return window.HQ_TEKS.filter(t=>t.sub===sub).map(t=>{const ms=M.filter(m=>m.teks===t.id||(m.kind==='read'&&window.HQ_PASSAGES[m.passage].q.some(q=>q.teks===t.id))||(m.kind==='test'&&m.passages.some(p=>window.HQ_PASSAGES[p].q.some(q=>q.teks===t.id)))).filter(m=>!m.hide);const s=w.teks[t.id];
   return`<tr><td>${esc(t.code)}</td><td>${esc(t.name)}</td><td>${tag(t.id)}</td><td>${ms.length?ms.filter(m=>m.kind!=='soon').map(m=>esc(m.name)).join(', ')||'Lab coming':'<span class="dim">Coming</span>'}</td><td class="n">${s&&s.n?Math.round(100*s.c/s.n)+'% of '+s.n:'—'}</td><td class="n">${s?fmt(s.coins):0}</td></tr>`}).join('')}
-const NEWS=`<div class="news"><h3>December 4, 2026 — Texas history, and a winter break head start</h3><ul>
+const NEWS=`<div class="news"><h3>December 4, 2026 — Step-by-step pictures: see where every number comes from</h3><ul>
+  <li>In every <b>Watch me do one</b>, each step now has its own picture. Press <b>Next step</b> and the picture changes to show that step, with arrows from the pieces to what they make.</li>
+  <li><b>Multiplying bigger numbers (23 × 14):</b> first the rectangle and what it means, then the split (20 + 3 and 10 + 4), then one hop at a time: 20 × 10, 20 × 4, 3 × 10, 3 × 4. Each hop lights up its box. Last, the four boxes add up to 322.</li>
+  <li>The <b>Area model</b> and <b>Partial products</b> ways walk step by step too, and so do the long division, break-apart and partial quotients ways.</li>
+  <li>Reading lessons light up the proof words in the passage, one step at a time. Science and social studies build the answer one box at a time.</li>
+  <li><b>◀ Step back</b> goes back one step if you want to look again.</li></ul>
+  <p><b>Why:</b> Dad saw that you could read 200, 80, 30 and 12 but not see where they came from. Now the picture shows every piece meeting every piece.</p></div>
+<div class="news"><h3>December 4, 2026 — Texas history, and a winter break head start</h3><ul>
   <li><b>7 new Texas missions</b>, in the order class will teach them: First Texans, Explorers and Missions, Storm of Revolution, Lone Star Republic, Cattle Drives and Rails, Gusher! and Texas Capitol.</li>
   <li>Every one has a Learn it first lesson with pictures. Same rules: no skip, and a parent unlock if a check is missed after the lesson.</li>
   <li><b>❄️ Winter break (Dec 19 – Jan 4):</b> your daily plan grows to 4 missions, one from every wing, aimed at what class starts next. Spring break works the same way.</li></ul>
