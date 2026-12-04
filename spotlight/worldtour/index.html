@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>World Tour</title>
+<script src="../teks.js"></script><script src="../hq.js"></script><script src="../sync-config.js"></script><script src="../sync.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#33263F;--soft:#6D5F78;--bg:#FFF4F1;--card:#fff;--line:#EED9D3;--acc:#D6457A;--acc2:#2BA99A;--gold:#F2B632;--ok:#2E9E5B;--okbg:#E5F7EC;--no:#C9503A;--nobg:#FFF0E8;
+ --ev:#E3A21A;--wd:#8E63F0;--st:#F07155;--ar:#2BA99A;--ec:#D6457A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg) radial-gradient(circle at 10% 6%,#FFE1E8 0,transparent 34%),radial-gradient(circle at 92% 28%,#DDF5F1 0,transparent 30%);background-attachment:fixed;color:var(--ink);font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;font-size:18px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 80px}
+h1,h2,h3{margin:.2em 0;line-height:1.2}
+h1{font-size:30px;font-weight:900}h2{font-size:24px;font-weight:900}h3{font-size:20px;font-weight:800}
+p{margin:.4em 0}
+.muted{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 16px;border-radius:16px;border:3px solid var(--ink);background:#fff;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 4px 0 var(--ink);text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,.choice:focus-visible,.room:focus-visible,.op:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sun{background:var(--gold)}
+.btn.mint{background:#C9EFE8}
+.btn.sm{min-height:42px;font-size:16px;padding:5px 12px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:10px 14px;box-shadow:0 5px 0 var(--ink)}
+.hero svg.peb{width:84px;height:84px;flex:none}
+.hero .ttl{flex:1;min-width:0}.hero .ttl p{margin:0;color:var(--soft);font-weight:700}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;margin:14px 0;box-shadow:0 4px 0 var(--ink)}
+.bubble{background:#FFFBEA;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin:14px 0 6px;font-weight:700}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.room{position:relative;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px;cursor:pointer;box-shadow:0 5px 0 var(--ink);display:flex;flex-direction:column;gap:6px;min-width:0}
+.room:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.room .band{height:10px;border-radius:8px;margin:-2px 0 4px}
+.room b{font-size:20px;line-height:1.15}
+.room .sk{font-size:15px;color:var(--soft);font-weight:700}
+.stars{display:flex;gap:3px}.stars svg{width:26px;height:26px}
+.tag{display:inline-block;font-size:13px;font-weight:900;letter-spacing:.04em;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;background:#fff}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:2px dashed var(--line)}
+.lv:first-of-type{border-top:0}
+.lv .nm{font-weight:900;font-size:19px}
+.cards{display:grid;gap:12px}
+.lcard{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 4px 0 var(--ink)}
+.lcard h3{display:flex;gap:8px;align-items:center}
+.vis{display:flex;justify-content:center;margin:8px 0}
+.vis svg{max-width:100%;height:auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.dot.ok{background:var(--ok)}.dot.no{background:var(--gold)}.dot.cur{background:var(--acc)}
+.cust{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--soft)}
+.qtext{font-size:22px;font-weight:800;margin:10px 0}
+.eq{font-family:"Courier New",ui-monospace,monospace;font-weight:900;background:#F6EEFF;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}
+.choice{min-height:58px;border:3px solid var(--ink);border-radius:16px;background:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--ink);padding:8px 12px;text-align:center}
+.choice .k{display:inline-block;min-width:24px;font-size:14px;color:var(--soft);margin-right:6px}
+.choice.ok{background:var(--okbg);border-color:var(--ok)}
+.choice.no{background:var(--nobg);border-color:var(--no);text-decoration:line-through}
+.choice[disabled]{cursor:default}
+.fb{border:3px solid var(--ink);border-radius:18px;padding:12px 14px;margin:10px 0}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb ol{margin:6px 0;padding-left:24px}.fb li{margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:17px}
+.tbl th,.tbl td{border-bottom:2px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap}
+.rtab{border-collapse:collapse;margin:6px auto;font-size:19px;font-weight:800}
+.rtab td,.rtab th{border:2px solid var(--ink);padding:6px 10px;text-align:center;min-width:44px}
+.rtab th{background:#FFF1D6;text-align:left}
+.rtab td.hl{background:#FFE08A}
+.rtab td.q{background:#FFD3E0}
+.scroll{overflow-x:auto;max-width:100%}
+.garms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.garm{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px;text-align:center;font-weight:800;font-size:15px;line-height:1.2}
+.garm svg{width:100%;height:auto;max-height:150px}
+.garm.lock{border-style:dashed;color:var(--soft);background:#FFF9F7}
+.stepper{display:inline-flex;align-items:center;gap:6px;font-weight:900}
+.stepper .btn{min-width:44px;padding:4px}
+.toolmsg{min-height:2.6em;font-weight:800;text-align:center;margin:8px 0}
+.expr{font-size:28px;font-weight:900;text-align:center;line-height:2;margin:10px 0;word-break:break-word}
+.op{border:3px solid var(--ink);border-radius:12px;background:#FFE08A;font-weight:900;font-size:26px;min-width:44px;min-height:44px;cursor:pointer;margin:0 4px;box-shadow:0 3px 0 var(--ink)}
+.op sup{font-size:18px}
+.op.bad{background:#FFC2B3}
+.say{position:fixed;right:10px;bottom:10px;z-index:50;display:none;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 8px;box-shadow:0 4px 0 var(--ink)}
+.say.on{display:flex}
+.say button{border:0;background:#F6EEFF;border-radius:999px;min-width:44px;min-height:40px;font-weight:900;cursor:pointer}
+.toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;z-index:60;max-width:92vw;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.news h3{font-size:19px}.news ul{padding-left:22px;margin:6px 0}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:70;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+textarea{width:100%;min-height:90px;font:600 15px/1.3 ui-monospace,monospace;border:3px solid var(--ink);border-radius:12px;padding:8px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.foot{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.hide{display:none!important}
+.psg{background:#FFFDF7;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;margin:10px 0;font-size:18px;line-height:1.6}
+.psg h3{margin:0 0 6px}.psg .kind{font-size:13px;font-weight:900;color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
+.sn{border-radius:6px;padding:1px 2px;transition:background .2s}
+.psg.tap .sn{cursor:pointer;background:#F4EEFF;box-shadow:inset 0 -2px 0 #D9CCF5;margin-right:2px}
+.psg.tap .sn:hover{background:#E8DDFF}
+.sn.gold{background:#FFE08A!important;box-shadow:inset 0 -3px 0 #E3A21A!important}
+.sn.bad{background:#FFC2B3!important}
+.sn.now{background:#FFE08A;box-shadow:inset 0 -3px 0 #E3A21A}
+.sn .btag{font-size:12px;font-weight:900;border-radius:999px;padding:0 7px;margin-left:4px;color:#fff;white-space:nowrap}
+.step{font-weight:900;color:var(--acc);font-size:15px;letter-spacing:.03em}
+.choices.off .choice{opacity:.45;pointer-events:none}
+.mtn{display:grid;gap:8px;margin:10px 0}
+.slot{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center;border:3px dashed #C9B6E8;border-radius:14px;padding:8px 10px;min-height:52px;background:#fff}
+.slot.full{border-style:solid;border-color:var(--ink);background:#FFF1D6}
+.slot b{font-size:14px;color:var(--soft)}
+.evts{display:grid;gap:8px;margin:10px 0}
+.evt{border:3px solid var(--ink);border-radius:14px;background:#fff;text-align:left;padding:10px 12px;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.evt.bad{background:#FFC2B3}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.tile{border:3px solid var(--ink);border-radius:12px;background:#EFE6FF;font-weight:900;font-size:22px;min-width:56px;min-height:52px;padding:4px 12px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.tile[disabled]{opacity:.3}
+.built{min-height:60px;border:3px dashed var(--ink);border-radius:14px;display:flex;gap:4px;justify-content:center;align-items:center;font-size:28px;font-weight:900;flex-wrap:wrap;padding:6px;background:#fff}
+.built span{background:#FFE08A;border-radius:8px;padding:0 6px}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.poster{border:3px solid var(--ink);border-radius:12px;min-height:170px;padding:12px 10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 4px 0 var(--ink);position:relative;overflow:hidden}
+.poster:before{content:"";position:absolute;inset:6px;border:2px dashed rgba(255,255,255,.6);border-radius:8px;pointer-events:none}
+.poster .pt{font-size:20px;font-weight:900;line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.poster .pk{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.poster.lock{background:#FFF9F7!important;color:var(--soft);border-style:dashed}
+.poster.lock .pt{text-shadow:none;font-size:16px}
+.ecrbox{border:3px solid var(--ink);border-radius:16px;padding:12px;background:#fff;line-height:1.6;margin:10px 0}
+.ecrbox .c{background:#FFD3E0;border-radius:6px;padding:1px 3px}.ecrbox .e{background:#FFE08A;border-radius:6px;padding:1px 3px}.ecrbox .x{background:#C9EFE8;border-radius:6px;padding:1px 3px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800}.legend span{border-radius:999px;padding:1px 10px}
+
+.card-sort{background:#FFFBEA;border:3px solid var(--ink);border-radius:16px;padding:14px;font-size:20px;font-weight:800;margin:10px 0;box-shadow:0 4px 0 var(--ink)}
+.stamps{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.stamp{width:150px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:15px;line-height:1.2}
+.stamp svg{transform:rotate(-8deg)}.stamp.lock{opacity:.7}
+@media (max-width:520px){.slot{grid-template-columns:1fr}}
+@media (max-width:520px){h1{font-size:25px}.qtext{font-size:20px}.hero svg.peb{width:64px;height:64px}.expr{font-size:23px}.op{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="say" id="sayBar" role="group" aria-label="Read-aloud controls">
+ <button id="sayPause" aria-label="Pause">❚❚</button><button id="sayStop" aria-label="Stop">■</button>
+ <button id="sayQuiet" aria-label="Quieter">🔉</button><button id="sayLoud" aria-label="Louder">🔊</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===================== World Tour: content =====================
+   The Spotlight troupe tours the world; every stop is a set of 6th-grade social studies challenges.
+   Map: simple low-poly continents drawn from longitude/latitude points (not to exact scale, good for grid practice).
+   City coordinates are real (rounded to whole degrees in questions). */
+const ROOMS=[
+ {id:'nav',nm:'Navigator\'s Deck',teks:'ss.geo',code:'6.3–6.4',sk:'Latitude, longitude and hemispheres',hex:'#2B7DE9',blurb:'Read the grid like a ship\'s navigator: find places by latitude and longitude.'},
+ {id:'usc',nm:'Northern Tour',teks:'ss.usc',code:'Unit 6',sk:'The United States and Canada',hex:'#D6457A',blurb:'Compare the two countries and find their places on the map.'},
+ {id:'eco',nm:'Market Day',teks:'ss.econ',code:'6.9–6.10',sk:'Economic systems and free enterprise',hex:'#E3A21A',blurb:'Traditional, command, market or mixed? Sort how each place decides what to make.'},
+ {id:'gov',nm:'Throne Room',teks:'ss.gov',code:'6.11–6.12',sk:'Types of government',hex:'#8E63F0',blurb:'Who holds the power, and is it limited? Sort governments by how they work.'},
+ {id:'lat',nm:'Southern Tour',teks:'ss.lat',code:'Next unit',sk:'Latin America preview',hex:'#2BA99A',blurb:'Get ahead: the Andes, the Amazon, the Panama Canal and more.'}
+];
+const RBY=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
+
+/* low-poly land, [longitude, latitude] */
+const LAND=[
+ [[-168,66],[-162,70],[-140,70],[-125,70],[-95,72],[-80,73],[-62,66],[-55,52],[-66,45],[-70,42],[-76,35],[-81,31],[-80,26],[-82,28],[-84,30],[-90,29],[-97,26],[-97,22],[-95,18],[-90,21],[-87,21],[-88,16],[-83,10],[-79,9],[-80,8],[-85,11],[-92,15],[-105,20],[-110,24],[-112,29],[-115,30],[-117,33],[-122,37],[-124,42],[-124,48],[-130,55],[-140,60],[-150,60],[-158,57],[-165,60],[-168,66]],
+ [[-73,78],[-60,82],[-30,83],[-20,75],[-25,69],[-42,60],[-50,64],[-55,70],[-73,78]],
+ [[-80,8],[-77,9],[-72,12],[-62,11],[-52,5],[-50,0],[-35,-5],[-39,-13],[-41,-22],[-48,-26],[-53,-34],[-58,-38],[-65,-42],[-68,-50],[-69,-55],[-74,-52],[-74,-42],[-72,-30],[-71,-18],[-76,-14],[-81,-5],[-80,0],[-78,2],[-80,8]],
+ [[-10,36],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[10,57],[5,58],[5,62],[15,69],[25,71],[40,68],[45,68],[60,70],[60,55],[50,45],[40,45],[30,46],[29,41],[26,40],[23,36],[20,40],[16,38],[12,44],[8,44],[3,43],[-2,37],[-10,36]],
+ [[-17,21],[-16,28],[-10,31],[-6,36],[10,37],[11,33],[20,31],[32,31],[34,28],[39,16],[43,12],[51,12],[48,5],[40,-3],[39,-10],[35,-20],[33,-26],[27,-34],[18,-35],[15,-27],[12,-17],[14,-10],[9,-1],[9,4],[4,6],[-5,5],[-13,8],[-17,14],[-17,21]],
+ [[26,40],[36,36],[35,32],[43,13],[52,16],[57,24],[60,25],[67,24],[73,20],[77,8],[80,15],[88,22],[92,21],[98,16],[100,6],[104,1],[104,9],[107,11],[109,17],[106,21],[110,21],[117,24],[122,30],[121,37],[126,38],[129,35],[130,43],[140,48],[143,53],[156,52],[163,60],[180,65],[180,71],[140,72],[110,77],[90,76],[70,73],[60,70],[60,55],[50,45],[40,45],[30,46],[29,41],[26,40]],
+ [[114,-22],[122,-17],[130,-12],[137,-12],[142,-11],[146,-19],[153,-25],[150,-37],[141,-38],[135,-35],[129,-32],[115,-34],[114,-22]],
+ [[-5,50],[1,51],[-2,56],[-5,58],[-6,55],[-5,50]],[[130,31],[135,34],[140,36],[142,40],[141,45],[139,42],[136,36],[131,34],[130,31]],
+ [[44,-25],[47,-25],[50,-15],[49,-12],[44,-17],[44,-25]],[[172,-34],[178,-38],[174,-41],[167,-46],[172,-34]],[[95,5],[105,-6],[115,-8],[110,-2],[98,3],[95,5]],[[109,1],[117,7],[119,1],[116,-4],[110,-2],[109,1]]
+];
+const WATER=[[[-95,59],[-94,63],[-87,64],[-80,63],[-78,58],[-77,55],[-80,51],[-82,53],[-86,55],[-92,57],[-95,59]],
+ [[-92,46.7],[-89,48.4],[-85,47.9],[-84.6,46.5],[-88,46.4],[-92,46.7]],[[-87.8,42],[-87.2,45.5],[-85.5,45.8],[-86.3,42.5],[-87.8,42]],[[-84.5,46],[-81,45.8],[-80,44.5],[-82.5,43],[-83.5,44],[-84.5,46]],
+ [[-83.4,41.7],[-79,42.9],[-78.9,42.5],[-81.5,41.5],[-83.4,41.7]],[[-79.8,43.3],[-76.2,44.1],[-76.1,43.3],[-79.2,43.2],[-79.8,43.3]]];
+const RIVERS=[[[-73,-4.5],[-65,-3.5],[-60,-3],[-55,-2.5],[-50,-1]],[[-95,47],[-91,43],[-90,38],[-89,35],[-91,31],[-90,29]],[[-76,46],[-72,46.8],[-68,49],[-64,49.5]]];
+// name, latitude, longitude (real, rounded to 0.1°)
+const CITIES=[['Houston',29.8,-95.4],['Ottawa',45.4,-75.7],['Washington, D.C.',38.9,-77.0],['Mexico City',19.4,-99.1],['Lima',-12.0,-77.0],['Rio de Janeiro',-22.9,-43.2],
+ ['Buenos Aires',-34.6,-58.4],['Cairo',30.0,31.2],['Nairobi',-1.3,36.8],['Cape Town',-33.9,18.4],['Moscow',55.8,37.6],['New Delhi',28.6,77.2],['Beijing',39.9,116.4],
+ ['Tokyo',35.7,139.7],['Sydney',-33.9,151.2],['Anchorage',61.2,-149.9],['Vancouver',49.3,-123.1],['Santiago',-33.4,-70.7],['Paris',48.9,2.4],['Havana',23.1,-82.4]];
+const HEMI_OK=CITIES.filter(c=>Math.abs(c[1])>5&&Math.abs(c[2])>5);
+const NAV_FACTS=[
+ {q:'The equator is 0° of...',c:['Latitude','Longitude','Elevation','Time'],why:'The equator circles the middle of Earth. Latitude measures how far north or south of it you are.'},
+ {q:'The prime meridian is 0° of...',c:['Longitude','Latitude','Temperature','Elevation'],why:'The prime meridian runs north to south through Greenwich, England. Longitude measures east or west of it.'},
+ {q:'Lines of latitude are also called...',c:['Parallels','Meridians','Borders','Contours'],why:'Latitude lines are parallel: they never meet.'},
+ {q:'Lines of longitude are also called...',c:['Meridians','Parallels','Equators','Scales'],why:'Meridians meet at the North and South Poles.'},
+ {q:'Latitude goes from 0° at the equator up to...',c:['90° at the poles','180° at the poles','360°','45°'],why:'The North Pole is 90°N and the South Pole is 90°S.'},
+ {q:'Longitude goes from 0° at the prime meridian up to...',c:['180° east or west','90° east or west','360° north','60°'],why:'The 180° line is on the other side of the world from the prime meridian.'},
+ {q:'In a coordinate like 30°N, 95°W, which comes first?',c:['Latitude, then longitude','Longitude, then latitude','It doesn\'t matter','The hemisphere names only'],why:'Latitude first, then longitude, just like you\'d say it.'},
+ {q:'Houston is about 30°N. That means it is...',c:['About a third of the way from the equator to the North Pole','On the equator','South of the equator','At the North Pole'],why:'0° is the equator and 90° is the pole, so 30° is a third of the way.'}
+];
+
+/* ---- sorting sets: [card text, bucket, why] ---- */
+const USC=[
+ ['Its capital is Ottawa.','Canada','Ottawa is in the province of Ontario.'],
+ ['Its capital is Washington, D.C.','United States','D.C. is a federal district, not part of any state.'],
+ ['It is divided into provinces and territories.','Canada','Canada has 10 provinces and 3 territories.'],
+ ['It is divided into 50 states.','United States','Plus Washington, D.C., and several territories.'],
+ ['English and French are its official languages.','Canada','Most people in Quebec speak French.'],
+ ['A prime minister leads the government.','Canada','The prime minister leads the party with the most seats in Parliament.'],
+ ['Voters choose a president through the Electoral College.','United States','Each state gets electors based on its members of Congress.'],
+ ['It is a democracy with a federal system, sharing power between national and state or provincial governments.','Both','Both split power between a national government and smaller governments.'],
+ ['The British monarch is its head of state.','Canada','Canada is a constitutional monarchy and a parliamentary democracy.'],
+ ['It borders the Great Lakes.','Both','The border between the two countries runs through four of the five Great Lakes.'],
+ ['It belongs to the USMCA trade agreement.','Both','USMCA links the United States, Mexico and Canada.'],
+ ['The Rocky Mountains run through it.','Both','The Rockies stretch from New Mexico into northern Canada.'],
+ ['The Mississippi River flows through the middle of it to the Gulf.','United States','The Mississippi flows south to the Gulf.'],
+ ['Hudson Bay cuts deep into it.','Canada','Hudson Bay is a huge inland sea in northern Canada.'],
+ ['Most of its people live close to its southern border.','Canada','The far north is very cold, so most Canadians live near the U.S. border.'],
+ ['It declared independence from Great Britain in 1776.','United States','The Declaration of Independence was signed in 1776.'],
+ ['It became a country gradually and peacefully, starting with Confederation in 1867.','Canada','Canada gained self-rule step by step, without a war of independence.'],
+ ['The Canadian Shield, ancient rock full of lakes, covers much of it.','Canada','The Canadian Shield covers about half of Canada.'],
+ ['The Great Plains stretch across it.','Both','The Great Plains run from Texas north into Canada\'s prairie provinces.'],
+ ['It has a mixed economy with mostly private businesses.','Both','Both have free enterprise plus government rules and programs.']
+];
+const ECON=[
+ ['A family farms and hunts the same way their grandparents did and trades extra food with neighbors.','Traditional','Decisions follow custom and the way things have always been done.'],
+ ['Children learn the same jobs their parents do, like herding reindeer.','Traditional','Jobs are passed down by tradition.'],
+ ['Goods are shared by custom, not sold for prices.','Traditional','Traditional economies run on custom and sharing.'],
+ ['The government decides how many shoes each factory makes and sets every price.','Command','In a command economy the government plans production and prices.'],
+ ['The government owns almost all businesses and plans what gets made, as in North Korea.','Command','North Korea has one of the world\'s strictest command economies.'],
+ ['People must work where the government assigns them.','Command','Command economies limit people\'s choices.'],
+ ['Businesses decide what to make, and prices rise and fall with what buyers want, with no government rules at all.','Market','A pure market economy runs on supply and demand alone.'],
+ ['Anyone can start a business and compete for customers, and the best product wins.','Market','Competition and free choice drive a market economy.'],
+ ['Most businesses are private, but the government runs the mail and sets safety rules.','Mixed','Mixed economies combine free enterprise with some government control.'],
+ ['The United States: free enterprise, plus government rules and programs like Social Security.','Mixed','The U.S. is a mixed economy that leans toward market.'],
+ ['Canada: mostly private businesses, with health care paid for by the government.','Mixed','Canada is a mixed economy too.']
+];
+const ECON_MC=[
+ {q:'Scarcity means...',c:['Resources are limited but wants are unlimited','There is too much of everything','Prices never change','Only rich people buy things'],why:'Every economy has to decide how to use limited resources.'},
+ {q:'Profit is...',c:['The money left after a business pays its costs','All the money a business takes in','A tax','A kind of loan'],why:'If a lemonade stand sells $20 and the lemons and cups cost $8, the profit is $12.'},
+ {q:'Concert tickets are in high demand and the supply is small. What usually happens to the price?',c:['It goes up','It goes down','It stays at zero','Tickets become free'],why:'High demand plus low supply pushes prices up.'},
+ {q:'A store has too many winter coats in April. What will it probably do?',c:['Lower the price','Raise the price','Burn the coats','Make more coats'],why:'When supply is greater than demand, sellers lower prices.'},
+ {q:'Free enterprise means...',c:['People can own businesses and decide what to make and sell','The government owns every business','Everything is free','Prices are set by tradition'],why:'Free enterprise is the heart of a market economy.'},
+ {q:'Which question must every economy answer?',c:['What to make, how to make it, and who gets it','Who is the best athlete','What is the capital','Which language to speak'],why:'These three questions define an economic system.'},
+ {q:'In a command economy, who answers "what should we make?"',c:['The government','Buyers and sellers','Family customs','Each worker alone'],why:'The government plans the economy.'},
+ {q:'Why do most countries have mixed economies?',c:['They want free enterprise but also some government rules and services','They can\'t decide','Command economies are illegal','Traditional economies are too fast'],why:'Mixing keeps choice and competition while protecting people.'}
+];
+const GOVS=[
+ ['Citizens vote to elect leaders, and leaders must follow a constitution.','Democracy','Demo means people. Power comes from the citizens.'],
+ ['In ancient Athens, citizens met and voted on laws themselves.','Democracy','That is a direct democracy.'],
+ ['People elect members of Congress to make laws for them.','Democracy','That is a representative democracy, like the United States.'],
+ ['A king or queen inherits power from their family.','Monarchy','Power passes down through a royal family.'],
+ ['The king holds most of the power and is not limited by elected lawmakers, as in Saudi Arabia.','Monarchy','That is an absolute monarchy.'],
+ ['A king or queen is head of state, but a constitution and an elected parliament limit their power, as in the United Kingdom.','Monarchy','That is a constitutional monarchy.'],
+ ['One leader took power by force and holds elections that are not free.','Dictatorship','A dictator rules without real consent of the people.'],
+ ['The leader controls the newspapers and jails people who disagree.','Dictatorship','Dictatorships take away rights like free speech.']
+];
+const LIMIT=[
+ ['Leaders must follow a constitution like everyone else.','Limited','The rule of law limits the government.'],
+ ['Citizens have rights the government cannot take away, like free speech.','Limited','A bill of rights limits government power.'],
+ ['Power is split among branches that check each other.','Limited','Checks and balances keep any one part from taking over.'],
+ ['Regular free elections let people replace their leaders.','Limited','Leaders answer to voters.'],
+ ['The ruler can make any law and ignore the courts.','Unlimited','Nothing limits the ruler\'s power.'],
+ ['There is no constitution the leader has to obey.','Unlimited','No written limits means unlimited power.'],
+ ['Newspapers can only print what the leader approves.','Unlimited','Controlling the press is a sign of unlimited government.'],
+ ['An absolute monarch\'s word is law.','Unlimited','Absolute means total power.']
+];
+
+/* ---- map taps: name, latitude, longitude, why ---- */
+const NA_MAP={bounds:[-170,-50,75,15],pts:[
+ ['Ottawa, capital of Canada',45.4,-75.7,'Ottawa sits on the border of Ontario and Quebec.'],
+ ['Washington, D.C., capital of the United States',38.9,-77.0,'On the Potomac River, near the Atlantic coast.'],
+ ['the Great Lakes',45,-84,'Five huge freshwater lakes on the U.S.–Canada border.'],
+ ['Hudson Bay',60,-85,'A large inland sea in north-central Canada.'],
+ ['the Rocky Mountains',48,-113,'The Rockies run north and south through the West.'],
+ ['the Mississippi River valley',35,-90,'The Mississippi runs down the middle of the U.S. to the Gulf of Mexico.'],
+ ['Quebec, where most people speak French',47,-71,'Quebec is in eastern Canada, along the St. Lawrence River.'],
+ ['Alaska',64,-150,'Alaska is the largest U.S. state, west of Canada.'],
+ ['Texas',31,-99,'Home! Texas borders Mexico and the Gulf of Mexico.'],
+ ['the Canadian Shield',55,-80,'Old rock and thousands of lakes around Hudson Bay.']]};
+const LA_MAP={bounds:[-120,-30,33,-58],pts:[
+ ['the Andes Mountains',-20,-68,'The Andes run down the whole west side of South America.'],
+ ['the Amazon River',-3,-60,'The Amazon flows east across Brazil to the Atlantic Ocean.'],
+ ['the Panama Canal',9.1,-79.7,'The canal cuts across Panama to connect the Atlantic and Pacific Oceans.'],
+ ['Mexico City',19.4,-99.1,'Built where the Aztec capital, Tenochtitlan, once stood.'],
+ ['Brazil',-10,-52,'Brazil is the largest country in South America.'],
+ ['the Atacama Desert',-24,-69,'In northern Chile, one of the driest places on Earth.'],
+ ['the Caribbean Sea',15,-75,'Islands like Cuba and Jamaica sit around it.'],
+ ['Patagonia',-45,-69,'The cold, windy southern tip shared by Argentina and Chile.'],
+ ['Lima, capital of Peru',-12,-77,'On the Pacific coast, west of the Andes.'],
+ ['Cuba',21.5,-79,'The largest island in the Caribbean.']]};
+const LAT_MC=[
+ {q:'What is the largest country in South America?',c:['Brazil','Argentina','Peru','Chile'],why:'Brazil covers almost half of South America.'},
+ {q:'Most people in Brazil speak...',c:['Portuguese','Spanish','French','English'],why:'Brazil was a colony of Portugal. Most other Latin American countries were Spanish colonies.'},
+ {q:'Most countries in Latin America speak...',c:['Spanish','Portuguese','German','Dutch'],why:'Spain colonized most of the region.'},
+ {q:'The Panama Canal connects which two oceans?',c:['The Atlantic and the Pacific','The Indian and the Pacific','The Arctic and the Atlantic','The Atlantic and the Indian'],why:'Ships save thousands of miles by not sailing around South America.'},
+ {q:'The Inca Empire was centered in which mountains?',c:['The Andes','The Rockies','The Alps','The Himalayas'],why:'Machu Picchu, in Peru, was built by the Inca high in the Andes.'},
+ {q:'The Aztec capital, Tenochtitlan, stood where which city is today?',c:['Mexico City','Lima','Buenos Aires','Havana'],why:'It was built on an island in a lake that was later drained.'},
+ {q:'The world\'s largest rainforest is the...',c:['Amazon','Sahara','Gobi','Atacama'],why:'The Amazon rainforest covers much of Brazil and its neighbors.'},
+ {q:'Why do many people in the Andes live in high valleys and on plateaus?',c:['The weather is cooler there, even near the equator','There is no gravity there','The ocean is too cold','The rainforest is underground'],why:'Elevation makes it cooler, so highlands near the equator can be pleasant.'}
+];
+const HELPER='Juniper';
+</script>
+<script>
+/* ===================== World Tour: screens ===================== */
+const KEY='world-tour-v1';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const WORLD=[-180,180,85,-60];
+const fmtC=(lat,lon)=>`${Math.abs(Math.round(lat))}°${lat>=0?'N':'S'}, ${Math.abs(Math.round(lon))}°${lon>=0?'E':'W'}`;
+
+/* ---- the map ---- */
+function mapSVG(o={}){const [w,e,n,s]=o.bounds||WORLD,k=720/(e-w),H=(n-s)*k,X=lon=>(lon-w)*k,Y=lat=>(n-lat)*k,step=o.step||((e-w)>200?30:10);
+ let g=`<rect x="0" y="0" width="720" height="${H}" fill="#CFE8FF"/>`;
+ for(const poly of LAND)g+=`<polygon points="${poly.map(([lo,la])=>X(lo).toFixed(1)+','+Y(la).toFixed(1)).join(' ')}" fill="#F4E3B5" stroke="#9C8A5A" stroke-width="1.5" stroke-linejoin="round"/>`;
+ const big=(e-w)>200,fs=big?22:16;
+ for(const poly of WATER)g+=`<polygon points="${poly.map(([lo,la])=>X(lo).toFixed(1)+','+Y(la).toFixed(1)).join(' ')}" fill="#CFE8FF" stroke="#7FA8D0" stroke-width="1.2"/>`;
+ if(!big)for(const r of RIVERS)g+=`<polyline points="${r.map(([lo,la])=>X(lo).toFixed(1)+','+Y(la).toFixed(1)).join(' ')}" fill="none" stroke="#4F93D6" stroke-width="3" stroke-linecap="round"/>`;
+ for(let la=Math.ceil(s/step)*step;la<=n;la+=step){const eq=la===0;g+=`<line x1="0" y1="${Y(la)}" x2="720" y2="${Y(la)}" stroke="${eq?'#D6457A':'#5B7FA8'}" stroke-width="${eq?3:1}" opacity="${eq?1:.55}"/>${la>s+step/2?`<text x="4" y="${Y(la)-3}" font-size="${fs}" font-weight="800" fill="${eq?'#D6457A':'#2E4A6B'}" stroke="#CFE8FF" stroke-width="3" paint-order="stroke">${la===0?'0°':Math.abs(la)+'°'+(la>0?'N':'S')}</text>`:''}`}
+ for(let lo=Math.ceil(w/step)*step;lo<=e;lo+=step){const pm=lo===0;g+=`<line x1="${X(lo)}" y1="0" x2="${X(lo)}" y2="${H}" stroke="${pm?'#2B7DE9':'#5B7FA8'}" stroke-width="${pm?3:1}" opacity="${pm?1:.55}"/>${lo>w+step/2&&lo<e-step/2&&((lo-w)/step)%2===0?`<text x="${X(lo)+3}" y="${H-5}" font-size="${fs}" font-weight="800" fill="${pm?'#2B7DE9':'#2E4A6B'}" stroke="#CFE8FF" stroke-width="3" paint-order="stroke">${lo===0?'0°':Math.abs(lo)+'°'+(lo>0?'E':'W')}</text>`:''}`}
+ for(const d of o.dots||[])g+=`<g><circle cx="${X(d.lon)}" cy="${Y(d.lat)}" r="${d.r||9}" fill="${d.c||'#F2B632'}" stroke="#33263F" stroke-width="3"/>${d.star?`<path transform="translate(${X(d.lon)} ${Y(d.lat)}) scale(1.1)" d="M0 -8 L2.4 -2.4 L8 -2.4 L3.6 1.4 L5 8 L0 4 L-5 8 L-3.6 1.4 L-8 -2.4 L-2.4 -2.4Z" fill="#fff"/>`:''}${d.label?`<text x="${X(d.lon)>500?X(d.lon)-12:X(d.lon)+12}" text-anchor="${X(d.lon)>500?'end':'start'}" y="${Y(d.lat)-10}" font-size="18" font-weight="900" fill="#33263F" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(d.label)}</text>`:''}</g>`;
+ return`<svg class="map" viewBox="0 0 720 ${H.toFixed(0)}" width="100%" role="img" aria-label="map with latitude and longitude lines" ${o.id?`id="${o.id}"`:''} style="max-width:720px;border:3px solid #33263F;border-radius:14px;${o.id?'cursor:crosshair;touch-action:manipulation':''}">${g}<g id="${o.id?o.id+'Marks':''}"></g></svg>`}
+function svgToLL(svg,ev,bounds){const [w,e,n]=bounds||WORLD,k=720/(e-w);const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return{lon:q.x/k+w,lat:n-q.y/k}}
+
+/* ---- sets ---- */
+function navCity(){const T=pick(CITIES),others=shuffle(CITIES.filter(c=>Math.abs(c[1]-T[1])+Math.abs(c[2]-T[2])>40)).slice(0,3);
+ return{type:'mc',q:`Your next tour stop is at about <b>${fmtC(T[1],T[2])}</b>. Which city is it?`,vis:mapSVG(),c:shuffle([T[0],...others.map(c=>c[0])]),a:T[0],sk:'Find a place from coordinates',
+  why:`${Math.abs(Math.round(T[1]))}°${T[1]>=0?'N is north':'S is south'} of the equator, and ${Math.abs(Math.round(T[2]))}°${T[2]>=0?'E is east':'W is west'} of the prime meridian. That's ${T[0]}.`,whyVis:mapSVG({dots:[{lat:T[1],lon:T[2],label:T[0],c:'#2E9E5B'}]})}}
+function navTap(){const T=pick(CITIES);return{type:'tap',q:`Tap the map at about <b>${fmtC(T[1],T[2])}</b>.`,lat:Math.round(T[1]),lon:Math.round(T[2]),name:T[0],tol:12,sk:'Plot a point from coordinates',
+ why:`Go ${T[1]>=0?'up (north)':'down (south)'} from the equator to ${Math.abs(Math.round(T[1]))}°, and ${T[2]>=0?'right (east)':'left (west)'} from the prime meridian to ${Math.abs(Math.round(T[2]))}°. That's ${T[0]}.`}}
+function navRead(){const T=pick(CITIES),la=Math.round(T[1]),lo=Math.round(T[2]),ok=fmtC(la,lo);
+ const wr=[fmtC(-la,lo),fmtC(la,-lo),Math.abs(lo)<=90?fmtC(lo,la):fmtC(la+(la>0?-20:20),lo),fmtC(-la,-lo)].filter(x=>x!==ok);
+ return{type:'mc',q:'What are the coordinates of the star?',vis:mapSVG({dots:[{lat:T[1],lon:T[2],star:true,c:'#D6457A'}]}),c:shuffle([ok,...[...new Set(wr)].slice(0,3)]),a:ok,sk:'Read coordinates on a map',
+  why:`Latitude first: the star is ${T[1]>=0?'north':'south'} of the equator, so ${la>=0?'N':'S'}. Then longitude: it is ${T[2]>=0?'east':'west'} of the prime meridian, so ${lo>=0?'E':'W'}. It's ${T[0]}: ${ok}.`}}
+function hemi(){const T=pick(HEMI_OK),ans=`${T[1]>0?'Northern':'Southern'} and ${T[2]<0?'Western':'Eastern'}`;
+ return{type:'mc',q:`Which two hemispheres is <b>${T[0]}</b> in?`,vis:mapSVG({dots:[{lat:T[1],lon:T[2],label:T[0]}]}),c:['Northern and Western','Northern and Eastern','Southern and Western','Southern and Eastern'],a:ans,sk:'Hemispheres',
+  why:`The equator splits north and south; ${T[0]} is ${T[1]>0?'above':'below'} it. The prime meridian splits east and west; ${T[0]} is to its ${T[2]<0?'left (west)':'right (east)'}.`}}
+const sorter=(rows,buckets,sk)=>shuffle(rows).map(([t,a,why])=>({type:'sort',t,a,buckets,why,sk:sk||'Sort: '+a}));
+const mcs=(rows,sk)=>rows.map(x=>({type:'mc',q:x.q,c:shuffle(x.c),a:x.c[0],why:x.why,sk}));
+const taps=(M,sk)=>shuffle(M.pts).slice(0,8).map(([nm,lat,lon,why])=>({type:'tap',q:`Tap <b>${nm}</b>.`,lat,lon,name:nm.replace(/^the /,'The '),bounds:M.bounds,tol:/Brazil|Shield|Caribbean|Alaska|Hudson|Amazon|Andes|Patagonia/.test(nm)?11:8,why,sk}));
+const SCRIPTS=[
+ {id:'nav-coords',room:'nav',title:'Coordinates Challenge',make:()=>shuffle([navCity(),navCity(),navCity(),navTap(),navTap(),navTap(),navRead(),navRead()])},
+ {id:'nav-hemi',room:'nav',title:'Hemispheres and Grid Lines',make:()=>shuffle([hemi(),hemi(),hemi(),hemi(),...mcs(shuffle(NAV_FACTS).slice(0,4),'Latitude and longitude facts')])},
+ {id:'usc-sort',room:'usc',title:'U.S., Canada or Both?',make:()=>sorter(USC,['United States','Canada','Both'],'U.S. and Canada').slice(0,10)},
+ {id:'usc-map',room:'usc',title:'Map the North',make:()=>taps(NA_MAP,'U.S. and Canada map')},
+ {id:'eco-sort',room:'eco',title:'Name That Economy',make:()=>sorter(ECON,['Traditional','Command','Market','Mixed']).slice(0,8)},
+ {id:'eco-mc',room:'eco',title:'Market Words',make:()=>mcs(shuffle(ECON_MC),'Supply, demand and free enterprise')},
+ {id:'gov-sort',room:'gov',title:'Who Holds the Power?',make:()=>sorter(GOVS,['Democracy','Monarchy','Dictatorship'])},
+ {id:'gov-limit',room:'gov',title:'Limited or Unlimited?',make:()=>sorter(LIMIT,['Limited','Unlimited'],'Limited vs unlimited government')},
+ {id:'lat-map',room:'lat',title:'Map Latin America',make:()=>taps(LA_MAP,'Latin America map')},
+ {id:'lat-mc',room:'lat',title:'Latin America Facts',make:()=>mcs(shuffle(LAT_MC),'Latin America facts')}
+];
+const SBY=Object.fromEntries(SCRIPTS.map(s=>[s.id,s]));
+
+/* ---- save ---- */
+let MEM=null;
+function store(){try{const k='__wt';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage}catch(e){return null}}
+function defState(){return{v:1,sc:{},skills:{},hist:[],vol:.8,rate:.92,made:Date.now()}}
+function norm(x){const d=defState();if(!x||typeof x!=='object')x=d;for(const k of Object.keys(d))if(x[k]===undefined)x[k]=d[k];
+ for(const s of SCRIPTS)x.sc[s.id]=Object.assign({plays:0,best:0,of:0,star:false},x.sc[s.id]||{});return x}
+function load(){const st=store();if(!st)return norm(MEM);try{return norm(JSON.parse(st.getItem(KEY)))}catch(e){return norm(null)}}
+let S=load();
+function save(){MEM=S;const st=store();if(st)try{st.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---- drawings ---- */
+function bird(sz=84,cls='peb'){return`<svg class="${cls}" viewBox="0 0 100 100" width="${sz}" height="${sz}" role="img" aria-label="Juniper the hummingbird">
+ <ellipse cx="50" cy="94" rx="24" ry="4" fill="#33263F" opacity=".15"/>
+ <path d="M50 52 Q20 20 8 34 Q26 44 46 58Z" fill="#7FD3C7" stroke="#33263F" stroke-width="2"/><path d="M54 52 Q82 18 94 30 Q76 44 58 58Z" fill="#7FD3C7" stroke="#33263F" stroke-width="2"/>
+ <ellipse cx="52" cy="60" rx="18" ry="22" fill="#2BA99A" stroke="#33263F" stroke-width="2.5"/><ellipse cx="52" cy="68" rx="10" ry="12" fill="#E7FFF9"/>
+ <path d="M50 82 L44 94 L52 88 L60 94 L54 82Z" fill="#2BA99A" stroke="#33263F" stroke-width="2"/>
+ <circle cx="52" cy="36" r="13" fill="#2BA99A" stroke="#33263F" stroke-width="2.5"/><circle cx="56" cy="34" r="3.4" fill="#33263F"/><circle cx="57" cy="33" r="1.1" fill="#fff"/>
+ <path d="M64 37 L92 40 L64 41Z" fill="#33263F"/><path d="M42 48 q10 6 20 0" fill="#D6457A"/>
+ <path d="M40 26 q4 -10 14 -8" stroke="#F2B632" stroke-width="3" fill="none"/><circle cx="55" cy="18" r="3" fill="#F2B632"/></svg>`}
+function star(on,sz=26){return`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="${on?'#F2B632':'#fff'}" stroke="#33263F" stroke-width="1.8" stroke-linejoin="round"/></svg>`}
+function stamp(s,on){const R0=RBY[s.room],c=on?R0.hex:'#C9BFD3';
+ return`<div class="stamp ${on?'':'lock'}"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="${c}" stroke-width="5" ${on?'':'stroke-dasharray="8 6"'}/><circle cx="60" cy="60" r="42" fill="none" stroke="${c}" stroke-width="2"/>
+ <text x="60" y="54" font-size="12" font-weight="900" text-anchor="middle" fill="${c}">${on?'SPOTLIGHT':'NOT YET'}</text><text x="60" y="70" font-size="12" font-weight="900" text-anchor="middle" fill="${c}">${on?'WORLD TOUR':'STAMPED'}</text>${on?`<path transform="translate(60 88) scale(.9)" d="M0 -8 L2.4 -2.4 L8 -2.4 L3.6 1.4 L5 8 L0 4 L-5 8 L-3.6 1.4 L-8 -2.4 L-2.4 -2.4Z" fill="${c}"/>`:''}</svg><b>${esc(s.title)}</b><span class="muted">${esc(R0.nm)}</span></div>`}
+
+/* ---- helpers ---- */
+let tT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)}
+function confetti(){const c=['#D6457A','#2BA99A','#F2B632','#8E63F0','#2B7DE9'];for(let k=0;k<40;k++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[k%5];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+const strip=s=>String(s).replace(/<br>/g,'. ').replace(/<[^>]+>/g,'').replace(/°N/g,' degrees north').replace(/°S/g,' degrees south').replace(/°E/g,' degrees east').replace(/°W/g,' degrees west').replace(/\s+/g,' ').trim();
+const need=n=>Math.ceil(n*.75);
+const totalStars=()=>SCRIPTS.filter(s=>S.sc[s.id].star).length;
+
+/* ---- read-aloud ---- */
+let SAY={on:false,paused:false,text:''};
+function say(text){try{if(!('speechSynthesis' in window)){toast('Read-aloud isn\'t available on this device');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=S.rate;u.volume=S.vol;u.pitch=1.05;
+ u.onend=()=>{SAY.on=false;$('#sayBar').classList.remove('on')};speechSynthesis.speak(u);SAY={on:true,paused:false,text};$('#sayBar').classList.add('on');$('#sayPause').textContent='❚❚'}catch(e){}}
+function hush(){try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}SAY.on=false;$('#sayBar').classList.remove('on')}
+$('#sayPause').onclick=()=>{try{if(SAY.paused){speechSynthesis.resume();SAY.paused=false;$('#sayPause').textContent='❚❚'}else{speechSynthesis.pause();SAY.paused=true;$('#sayPause').textContent='▶'}}catch(e){}};
+$('#sayStop').onclick=hush;
+$('#sayQuiet').onclick=()=>{S.vol=Math.max(.2,Math.round((S.vol-.2)*10)/10);save();toast('Volume '+Math.round(S.vol*100)+'%');if(SAY.on)say(SAY.text)};
+$('#sayLoud').onclick=()=>{S.vol=Math.min(1,Math.round((S.vol+.2)*10)/10);save();toast('Volume '+Math.round(S.vol*100)+'%');if(SAY.on)say(SAY.text)};
+
+/* ---- router ---- */
+let view='home',arg={};
+function go(v,a={}){hush();view=v;arg=a;render();window.scrollTo(0,0)}
+function render(){$('#app').innerHTML=view==='home'?homeV():view==='room'?roomV(arg.r):view==='play'?playV():view==='done'?doneV():view==='passport'?passV():view==='parent'?parentV():view==='news'?newsV():'';if(view==='play')bindPlay()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const [v,r]=b.dataset.go.split(':');go(v,{r})});
+
+function homeV(){const ts=totalStars();
+ return`<div class="hero">${bird()}<div class="ttl"><h1>World Tour</h1><p>The Spotlight troupe is going on tour. Navigate by latitude and longitude, learn how each place is run, and fill your passport with stamps.</p></div></div>
+ <div class="bubble">${ts?`${ts} stamp${ts>1?'s':''} in your passport. Where to next?`:`Hi, I'm ${HELPER}, the troupe's tour guide! Every stop is a challenge. Clear it and I'll stamp your passport.`}</div>
+ <div class="rooms">${ROOMS.map(r=>{const L=SCRIPTS.filter(s=>s.room===r.id);return`<button class="room" data-go="room:${r.id}"><div class="band" style="background:${r.hex}"></div><b>${r.nm}</b><span class="sk">${r.sk} · ${/^\d/.test(r.code)?'TEKS ':''}${r.code}</span><span class="stars">${L.map(s=>star(S.sc[s.id].star,22)).join('')}</span></button>`}).join('')}
+  <button class="room" data-go="passport"><div class="band" style="background:linear-gradient(90deg,#2B7DE9,#D6457A,#E3A21A,#8E63F0,#2BA99A)"></div><b>My Passport</b><span class="sk">${ts} of ${SCRIPTS.length} stamps</span></button></div>
+ <div class="foot"><button class="btn sm" data-go="parent">Parent corner</button><button class="btn sm" data-go="news">What's new</button></div>`}
+function roomV(r){const R0=RBY[r];return`<div class="row"><button class="btn sm" data-go="home">◀ World Tour</button></div>
+ <div class="panel"><div class="band" style="height:10px;border-radius:8px;background:${R0.hex};margin-bottom:8px"></div><h2>${R0.nm}</h2><p>${R0.blurb}</p><p class="muted">${R0.code}: ${R0.sk}</p></div>
+ <div class="panel"><h3>Tour stops</h3><p class="muted">Get 3 out of 4 right on the first try for a passport stamp. Questions change every time you play.</p>
+ ${SCRIPTS.filter(s=>s.room===r).map(s=>{const x=S.sc[s.id];return`<div class="lv"><div><span class="nm">${esc(s.title)}</span><br><span class="muted">${x.plays?`best ${x.best}/${x.of}`:'New'}</span></div><div class="row">${star(x.star,28)}<button class="btn pri" data-play="${s.id}">${x.plays?'Play again':'Start'}</button></div></div>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)start(b.dataset.play)});
+
+/* ---- play ---- */
+let sess=null;
+function start(id){const s=SBY[id],steps=s.make();sess={id,s,queue:steps.map(st=>({st,retry:0})),idx:0,base:steps.length,first:0,res:[],start:Date.now()};go('play')}
+const cur=()=>sess&&sess.queue[sess.idx];
+function playV(){const it=cur(),st=it.st,R0=RBY[sess.s.room];let body='';
+ const head=`<div class="qhead"><button class="btn sm" id="qQuit">◀ Leave</button><div class="dots">${sess.queue.slice(0,sess.base).map((x,i)=>`<span class="dot ${sess.res[i]===true?'ok':sess.res[i]===false?'no':i===sess.idx?'cur':''}"></span>`).join('')}</div></div>`;
+ const top=`<div class="cust">${bird(40,'')}<span>${esc(sess.s.title)} · <span style="color:${R0.hex}">${R0.nm}</span>${it.retry?' · second look':''}</span></div>`;
+ if(st.type==='mc')body=`<div class="qtext">${st.q}</div>${st.vis?`<div class="vis">${st.vis}</div>`:''}<div class="choices">${st.c.map((c,i)=>`<button class="choice" data-c="${i}"><span class="k">${i+1}</span>${esc(c)}</button>`).join('')}</div>`;
+ else if(st.type==='sort')body=`<div class="qtext">Which one fits?</div><div class="card-sort">${esc(st.t)}</div><div class="bks">${st.buckets.map((b,i)=>`<button class="choice" data-b="${i}">${b}</button>`).join('')}</div>`;
+ else if(st.type==='tap')body=`<div class="qtext">${st.q}</div><div class="vis">${mapSVG({bounds:st.bounds,id:'tapMap'})}</div><p class="muted" style="text-align:center">Tap right on the map.</p>`;
+ return head+`<div class="panel" style="border-color:${R0.hex}">${top}${body}<div class="row"><button class="btn sm" id="readQ">🔈 Read the question</button></div><div id="qFb"></div></div>`}
+function bindPlay(){const it=cur(),st=it.st;
+ $('#qQuit').onclick=()=>go('room',{r:sess.s.room});
+ $('#readQ').onclick=()=>say(strip(st.type==='sort'?st.t+'. Which one fits: '+st.buckets.join(', ')+'?':st.q)+(st.c?'. The choices are: '+st.c.join('; '):''));
+ $$('.choice[data-c]').forEach(b=>b.onclick=()=>answer(st.c[+b.dataset.c],b));
+ $$('.choice[data-b]').forEach(b=>b.onclick=()=>answer(st.buckets[+b.dataset.b],b));
+ const m=$('#tapMap');if(m)m.onclick=ev=>{if(it.done)return;const p=svgToLL(m,ev,st.bounds);tapAt(p.lat,p.lon)}}
+function markFirst(clean){const it=cur();if(it.retry||sess.idx>=sess.base)return;sess.res[sess.idx]=clean;if(clean)sess.first++;const k=it.st.sk||'Other',sk=S.skills[k]||(S.skills[k]={n:0,c:0,room:sess.s.room});sk.n++;if(clean)sk.c++;save()}
+function fb(ok,html){$('#qFb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${html}</div><button class="btn pri" id="qNext">Next stop ▶</button>`;$('#qNext').onclick=next;$('#qNext').focus({preventScroll:true})}
+function answer(v,btn){const it=cur(),st=it.st,ok=v===st.a;hush();if(it.done)return;it.done=true;
+ $$('.choice').forEach(b=>{b.disabled=true;const x=b.dataset.c!==undefined?st.c[+b.dataset.c]:st.buckets[+b.dataset.b];if(x===st.a)b.classList.add('ok')});if(!ok)btn.classList.add('no');
+ markFirst(ok);if(!ok&&!it.retry)sess.queue.push({st,retry:1});
+ fb(ok,(ok?`<b>${pick(['Stamped!','Bravo!','Right on course!','Spot on!'])} ✓</b> `:`<b>Not quite. The answer is ${esc(st.a)}.</b> `)+st.why+(st.whyVis&&!ok?`<div class="vis">${st.whyVis}</div>`:'')+(!ok&&!it.retry?'<p class="muted">This one comes back at the end for another try.</p>':''))}
+function tapAt(lat,lon){const it=cur(),st=it.st;it.done=true;const d=Math.hypot(lat-st.lat,lon-st.lon),ok=d<=st.tol;
+ const [w,e,n]=st.bounds||WORLD,k=720/(e-w),X=l=>(l-w)*k,Y=l=>(n-l)*k;
+ $('#tapMapMarks').innerHTML=`<circle cx="${X(lon)}" cy="${Y(lat)}" r="9" fill="${ok?'#2E9E5B':'#C9503A'}" stroke="#fff" stroke-width="3"/>`+(ok?'':`<circle cx="${X(st.lon)}" cy="${Y(st.lat)}" r="${st.tol*k}" fill="#2E9E5B" opacity=".25"/><circle cx="${X(st.lon)}" cy="${Y(st.lat)}" r="9" fill="#2E9E5B" stroke="#33263F" stroke-width="3"/>`)+
+  `<text x="${X(st.lon)>480?X(st.lon)-12:X(st.lon)+12}" text-anchor="${X(st.lon)>480?'end':'start'}" y="${Y(st.lat)-12}" font-size="22" font-weight="900" fill="#33263F" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(st.name)}</text>`;
+ markFirst(ok);if(!ok&&!it.retry)sess.queue.push({st,retry:1});
+ fb(ok,(ok?`<b>Right on target! ✓</b> `:`<b>Close, but the spot is the green dot.</b> `)+esc(st.why)+(!ok&&!it.retry?'<p class="muted">This one comes back at the end for another try.</p>':''))}
+function next(){sess.idx++;if(sess.idx>=sess.queue.length)finish();else{render();window.scrollTo(0,0)}}
+let LAST=null;
+function finish(){const s=sess,x=S.sc[s.id],n=need(s.base);let newStar=false;
+ x.plays++;x.of=s.base;x.best=Math.max(x.best,s.first);if(s.first>=n&&!x.star){x.star=true;newStar=true}
+ S.hist.unshift({d:new Date().toISOString(),id:s.id,title:s.s.title,first:s.first,base:s.base,mins:Math.max(1,Math.round((Date.now()-s.start)/60000))});S.hist=S.hist.slice(0,40);save();
+ let gems=0;if(window.HQ){try{const tk=RBY[s.s.room].teks;gems=HQ.earn(s.first*4+30,tk,'worldtour','finished');HQ.tally(tk,s.base,s.first);setTimeout(()=>HQ.pop(gems,tk),500)}catch(e){}}
+ LAST={s,newStar,gems};if(newStar)setTimeout(confetti,200);go('done')}
+function doneV(){const {s,newStar,gems}=LAST,n=need(s.base);
+ return`<div class="hero">${bird()}<div class="ttl"><h1>${s.first===s.base?'Perfect tour!':s.first>=n?'Stop cleared!':'Good practice run!'}</h1><p>${esc(s.s.title)} · ${RBY[s.s.room].nm}</p></div></div>
+ <div class="panel"><h2>${s.first} of ${s.base} on the first try</h2><p class="muted">${s.first>=n?'That earns a passport stamp.':`${n} on the first try earns a stamp. You were ${n-s.first} away.`}</p>${gems?`<p><b>+${gems} Spotlight Gems</b></p>`:''}
+ ${newStar?`<div class="stamps" style="justify-content:center">${stamp(s.s,true)}</div>`:''}</div>
+ <div class="row"><button class="btn pri" data-play="${s.id}">Play again</button><button class="btn" data-go="room:${s.s.room}">Back</button><button class="btn" data-go="passport">My Passport</button></div>`}
+function passV(){return`<div class="row"><button class="btn sm" data-go="home">◀ World Tour</button></div><div class="hero">${bird()}<div class="ttl"><h1>My Passport</h1><p>${totalStars()} of ${SCRIPTS.length} stamps</p></div></div><div class="stamps">${SCRIPTS.map(s=>stamp(s,S.sc[s.id].star)).join('')}</div>`}
+function parentV(){const sk=Object.entries(S.skills).filter(([k,v])=>v.n>=3).map(([k,v])=>({k,n:v.n,p:Math.round(100*v.c/v.n)})).sort((a,b)=>a.p-b.p);
+ return`<div class="row"><button class="btn sm" data-go="home">◀ World Tour</button></div><h2>Parent corner</h2>
+ <div class="panel"><h3>Tour stops</h3><div class="scroll"><table class="tbl"><tr><th>Room</th><th>Stop</th><th>Best</th><th>Plays</th></tr>${SCRIPTS.map(s=>{const x=S.sc[s.id];return`<tr><td>${RBY[s.room].nm}</td><td>${x.star?'★ ':''}${esc(s.title)}</td><td class="n">${x.plays?x.best+'/'+x.of:'–'}</td><td class="n">${x.plays}</td></tr>`}).join('')}</table></div></div>
+ <div class="panel"><h3>Weak spots</h3>${sk.length?`<table class="tbl">${sk.map(x=>`<tr><td>${esc(x.k)}</td><td class="n">${x.p}%</td><td class="n muted">${x.n} tries</td></tr>`).join('')}</table>`:'<p class="muted">Not enough play yet.</p>'}</div>
+ <div class="panel"><h3>Recent</h3>${S.hist.length?`<table class="tbl">${S.hist.slice(0,12).map(h=>`<tr><td>${esc(new Date(h.d).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</td><td>${esc(h.title)}</td><td class="n">${h.first}/${h.base}</td></tr>`).join('')}</table>`:'<p class="muted">No stops played yet.</p>'}</div>
+ <div class="panel"><h3>How it works</h3><p>Map questions use real city coordinates on a simplified map (shapes are rough on purpose; the grid is what counts). Taps count if they land within about 8 to 12 degrees. Latin America is a preview of her next unit. Wrong answers explain why and come back once.</p></div>
+ <div class="panel"><h3>Save code</h3><textarea id="code" readonly>${esc(exportCode())}</textarea><p>Paste a code to load it:</p><textarea id="codeIn" aria-label="Paste a save code"></textarea><div class="row"><button class="btn sm" id="codeLoad">Load code</button><span id="codeMsg" class="muted" role="status"></span></div></div>`}
+function exportCode(){try{return'WT1-'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){return''}}
+function readCode(c){c=String(c||'').trim();if(!c.startsWith('WT1-'))throw 0;const x=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!x||x.v!==1||!x.sc)throw 0;return norm(x)}
+document.addEventListener('click',e=>{if(!e.target.closest('#codeLoad'))return;try{S=readCode($('#codeIn').value);save();$('#codeMsg').textContent='Loaded!';setTimeout(()=>go('parent'),600)}catch(err){$('#codeMsg').textContent='That code didn\'t work. Check you copied all of it.'}});
+document.addEventListener('keydown',e=>{if(view!=='play')return;const n=+e.key;if(n>=1&&n<=4){const b=$(`.choice[data-c="${n-1}"]:not([disabled])`)||$(`.choice[data-b="${n-1}"]:not([disabled])`);if(b)b.click()}});
+function newsV(){return`<div class="row"><button class="btn sm" data-go="home">◀ World Tour</button></div><h2>What's new</h2>
+ <div class="panel news" id="news-2026-12-03-open"><h3>December 3, 2026 — World Tour opens</h3><ul>
+  <li><b>Navigator's Deck:</b> find cities from latitude and longitude, tap the map at a coordinate, read a star's coordinates, and name hemispheres.</li>
+  <li><b>Northern Tour:</b> sort facts into U.S., Canada or both, and find places on the map. <b>Market Day</b> and the <b>Throne Room</b> sort economies and governments.</li>
+  <li><b>Southern Tour:</b> a head start on Latin America, your next unit.</li>
+  <li>Every cleared stop stamps your passport. Inside Spotlight HQ, every stop earns Spotlight Gems.</li></ul>
+  <p><b>Why:</b> Dad wanted Social Studies to have a real game too, with maps you can actually tap.</p></div>`}
+window.__wt={S:()=>S,sess:()=>sess,cur,go,start,SCRIPTS,tapAt,setS:x=>{S=norm(x);save()}};
+go('home');
+</script>
+<a id="hqBtn" href="../" style="position:fixed;left:10px;bottom:10px;z-index:9998;background:#2a1030;color:#ffd166;border:2px solid #ffd166;border-radius:999px;padding:8px 14px;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">&#9664; Spotlight HQ</a>
+</body>
+</html>

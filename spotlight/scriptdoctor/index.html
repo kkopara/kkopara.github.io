@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Script Doctor</title>
+<script src="../teks.js"></script><script src="../hq.js"></script><script src="../sync-config.js"></script><script src="../sync.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#33263F;--soft:#6D5F78;--bg:#FFF4F1;--card:#fff;--line:#EED9D3;--acc:#D6457A;--acc2:#2BA99A;--gold:#F2B632;--ok:#2E9E5B;--okbg:#E5F7EC;--no:#C9503A;--nobg:#FFF0E8;
+ --ev:#E3A21A;--wd:#8E63F0;--st:#F07155;--ar:#2BA99A;--ec:#D6457A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg) radial-gradient(circle at 10% 6%,#FFE1E8 0,transparent 34%),radial-gradient(circle at 92% 28%,#DDF5F1 0,transparent 30%);background-attachment:fixed;color:var(--ink);font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;font-size:18px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 80px}
+h1,h2,h3{margin:.2em 0;line-height:1.2}
+h1{font-size:30px;font-weight:900}h2{font-size:24px;font-weight:900}h3{font-size:20px;font-weight:800}
+p{margin:.4em 0}
+.muted{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 16px;border-radius:16px;border:3px solid var(--ink);background:#fff;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 4px 0 var(--ink);text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,.choice:focus-visible,.room:focus-visible,.op:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sun{background:var(--gold)}
+.btn.mint{background:#C9EFE8}
+.btn.sm{min-height:42px;font-size:16px;padding:5px 12px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:10px 14px;box-shadow:0 5px 0 var(--ink)}
+.hero svg.peb{width:84px;height:84px;flex:none}
+.hero .ttl{flex:1;min-width:0}.hero .ttl p{margin:0;color:var(--soft);font-weight:700}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;margin:14px 0;box-shadow:0 4px 0 var(--ink)}
+.bubble{background:#FFFBEA;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin:14px 0 6px;font-weight:700}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.room{position:relative;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px;cursor:pointer;box-shadow:0 5px 0 var(--ink);display:flex;flex-direction:column;gap:6px;min-width:0}
+.room:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.room .band{height:10px;border-radius:8px;margin:-2px 0 4px}
+.room b{font-size:20px;line-height:1.15}
+.room .sk{font-size:15px;color:var(--soft);font-weight:700}
+.stars{display:flex;gap:3px}.stars svg{width:26px;height:26px}
+.tag{display:inline-block;font-size:13px;font-weight:900;letter-spacing:.04em;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;background:#fff}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:2px dashed var(--line)}
+.lv:first-of-type{border-top:0}
+.lv .nm{font-weight:900;font-size:19px}
+.cards{display:grid;gap:12px}
+.lcard{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 4px 0 var(--ink)}
+.lcard h3{display:flex;gap:8px;align-items:center}
+.vis{display:flex;justify-content:center;margin:8px 0}
+.vis svg{max-width:100%;height:auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.dot.ok{background:var(--ok)}.dot.no{background:var(--gold)}.dot.cur{background:var(--acc)}
+.cust{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--soft)}
+.qtext{font-size:22px;font-weight:800;margin:10px 0}
+.eq{font-family:"Courier New",ui-monospace,monospace;font-weight:900;background:#F6EEFF;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}
+.choice{min-height:58px;border:3px solid var(--ink);border-radius:16px;background:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--ink);padding:8px 12px;text-align:center}
+.choice .k{display:inline-block;min-width:24px;font-size:14px;color:var(--soft);margin-right:6px}
+.choice.ok{background:var(--okbg);border-color:var(--ok)}
+.choice.no{background:var(--nobg);border-color:var(--no);text-decoration:line-through}
+.choice[disabled]{cursor:default}
+.fb{border:3px solid var(--ink);border-radius:18px;padding:12px 14px;margin:10px 0}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb ol{margin:6px 0;padding-left:24px}.fb li{margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:17px}
+.tbl th,.tbl td{border-bottom:2px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap}
+.rtab{border-collapse:collapse;margin:6px auto;font-size:19px;font-weight:800}
+.rtab td,.rtab th{border:2px solid var(--ink);padding:6px 10px;text-align:center;min-width:44px}
+.rtab th{background:#FFF1D6;text-align:left}
+.rtab td.hl{background:#FFE08A}
+.rtab td.q{background:#FFD3E0}
+.scroll{overflow-x:auto;max-width:100%}
+.garms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.garm{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px;text-align:center;font-weight:800;font-size:15px;line-height:1.2}
+.garm svg{width:100%;height:auto;max-height:150px}
+.garm.lock{border-style:dashed;color:var(--soft);background:#FFF9F7}
+.stepper{display:inline-flex;align-items:center;gap:6px;font-weight:900}
+.stepper .btn{min-width:44px;padding:4px}
+.toolmsg{min-height:2.6em;font-weight:800;text-align:center;margin:8px 0}
+.expr{font-size:28px;font-weight:900;text-align:center;line-height:2;margin:10px 0;word-break:break-word}
+.op{border:3px solid var(--ink);border-radius:12px;background:#FFE08A;font-weight:900;font-size:26px;min-width:44px;min-height:44px;cursor:pointer;margin:0 4px;box-shadow:0 3px 0 var(--ink)}
+.op sup{font-size:18px}
+.op.bad{background:#FFC2B3}
+.say{position:fixed;right:10px;bottom:10px;z-index:50;display:none;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 8px;box-shadow:0 4px 0 var(--ink)}
+.say.on{display:flex}
+.say button{border:0;background:#F6EEFF;border-radius:999px;min-width:44px;min-height:40px;font-weight:900;cursor:pointer}
+.toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;z-index:60;max-width:92vw;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.news h3{font-size:19px}.news ul{padding-left:22px;margin:6px 0}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:70;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+textarea{width:100%;min-height:90px;font:600 15px/1.3 ui-monospace,monospace;border:3px solid var(--ink);border-radius:12px;padding:8px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.foot{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.hide{display:none!important}
+.psg{background:#FFFDF7;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;margin:10px 0;font-size:18px;line-height:1.6}
+.psg h3{margin:0 0 6px}.psg .kind{font-size:13px;font-weight:900;color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
+.sn{border-radius:6px;padding:1px 2px;transition:background .2s}
+.psg.tap .sn{cursor:pointer;background:#F4EEFF;box-shadow:inset 0 -2px 0 #D9CCF5;margin-right:2px}
+.psg.tap .sn:hover{background:#E8DDFF}
+.sn.gold{background:#FFE08A!important;box-shadow:inset 0 -3px 0 #E3A21A!important}
+.sn.bad{background:#FFC2B3!important}
+.sn.now{background:#FFE08A;box-shadow:inset 0 -3px 0 #E3A21A}
+.sn .btag{font-size:12px;font-weight:900;border-radius:999px;padding:0 7px;margin-left:4px;color:#fff;white-space:nowrap}
+.step{font-weight:900;color:var(--acc);font-size:15px;letter-spacing:.03em}
+.choices.off .choice{opacity:.45;pointer-events:none}
+.mtn{display:grid;gap:8px;margin:10px 0}
+.slot{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center;border:3px dashed #C9B6E8;border-radius:14px;padding:8px 10px;min-height:52px;background:#fff}
+.slot.full{border-style:solid;border-color:var(--ink);background:#FFF1D6}
+.slot b{font-size:14px;color:var(--soft)}
+.evts{display:grid;gap:8px;margin:10px 0}
+.evt{border:3px solid var(--ink);border-radius:14px;background:#fff;text-align:left;padding:10px 12px;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.evt.bad{background:#FFC2B3}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.tile{border:3px solid var(--ink);border-radius:12px;background:#EFE6FF;font-weight:900;font-size:22px;min-width:56px;min-height:52px;padding:4px 12px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.tile[disabled]{opacity:.3}
+.built{min-height:60px;border:3px dashed var(--ink);border-radius:14px;display:flex;gap:4px;justify-content:center;align-items:center;font-size:28px;font-weight:900;flex-wrap:wrap;padding:6px;background:#fff}
+.built span{background:#FFE08A;border-radius:8px;padding:0 6px}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.poster{border:3px solid var(--ink);border-radius:12px;min-height:170px;padding:12px 10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 4px 0 var(--ink);position:relative;overflow:hidden}
+.poster:before{content:"";position:absolute;inset:6px;border:2px dashed rgba(255,255,255,.6);border-radius:8px;pointer-events:none}
+.poster .pt{font-size:20px;font-weight:900;line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.poster .pk{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.poster.lock{background:#FFF9F7!important;color:var(--soft);border-style:dashed}
+.poster.lock .pt{text-shadow:none;font-size:16px}
+.ecrbox{border:3px solid var(--ink);border-radius:16px;padding:12px;background:#fff;line-height:1.6;margin:10px 0}
+.ecrbox .c{background:#FFD3E0;border-radius:6px;padding:1px 3px}.ecrbox .e{background:#FFE08A;border-radius:6px;padding:1px 3px}.ecrbox .x{background:#C9EFE8;border-radius:6px;padding:1px 3px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800}.legend span{border-radius:999px;padding:1px 10px}
+@media (max-width:520px){.slot{grid-template-columns:1fr}}
+@media (max-width:520px){h1{font-size:25px}.qtext{font-size:20px}.hero svg.peb{width:64px;height:64px}.expr{font-size:23px}.op{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="say" id="sayBar" role="group" aria-label="Read-aloud controls">
+ <button id="sayPause" aria-label="Pause">❚❚</button><button id="sayStop" aria-label="Stop">■</button>
+ <button id="sayQuiet" aria-label="Quieter">🔉</button><button id="sayLoud" aria-label="Louder">🔊</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===================== The Script Doctor: content =====================
+   All passages are original. Sentences are arrays so they can be tapped as proof.
+   Step types: mc (optional proof: sentence numbers that prove it), pick2 (tap 2 proof sentences for an ECR),
+   order (put story events in order), bucket (sort one argument sentence), build (make a word from parts). */
+const ROOMS=[
+ {id:'ev',nm:'Evidence Spotlight',teks:'e6.6',code:'6.6–6.8D',sk:'Inferences, central idea and text structure',hex:'#E3A21A',blurb:'Prove it first: tap the sentence that proves the answer, then answer.'},
+ {id:'wd',nm:'Word Workshop',teks:'e6.2',code:'6.2A–C',sk:'Roots, affixes and context clues',hex:'#8E63F0',blurb:'Build words from Greek and Latin parts and crack hard words with context clues.'},
+ {id:'st',nm:'Story Mountain',teks:'e6.7',code:'6.7A–D',sk:'Plot, climax and theme',hex:'#F07155',blurb:'Climb the plot: put events in order, find the turning point, name the theme.'},
+ {id:'ar',nm:'Argument Arena',teks:'e6.8e',code:'6.8E',sk:'Claim, evidence, counterargument, rebuttal',hex:'#2BA99A',blurb:'Sort every sentence of an argument into its job.'},
+ {id:'ec',nm:'ECR Builder',teks:'e6.12',code:'6.6–6.12C',sk:'Writing an extended constructed response',hex:'#D6457A',blurb:'Build an ECR one part at a time: claim, two pieces of evidence, explanation.'}
+];
+const RBY=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
+
+const PASSAGES={
+ radio:{title:'The Lighthouse Radio',kind:'Story',s:[
+  'Imani had fixed every radio in her grandfather\'s repair shop except one.',
+  'The old lighthouse radio sat on the top shelf, its dial cracked and its speaker silent for twenty years.',
+  '"That one belonged to your great-grandmother," Grandpa Eli said, not looking up from his soldering iron. "She kept the fishing boats talking to shore."',
+  'Imani climbed the ladder and brought it down, coughing at the dust.',
+  'For three afternoons she worked alone, testing tubes and tracing wires, and for three afternoons the radio only hissed.',
+  'On the fourth day her shoulders slumped. She had been too proud to ask Grandpa for help, because she wanted to surprise him.',
+  'Finally she carried the radio to his bench. "I can\'t find the problem," she admitted, her face hot.',
+  'Grandpa turned it over in his wrinkled hands and smiled. "Neither could I, when I was your age. Your great-grandmother showed me this."',
+  'He tapped a tiny loose wire hidden behind the dial, and together they soldered it in place.',
+  'When Imani turned the knob, a fisherman\'s voice crackled through the speaker, calling in the evening weather from far out on the bay.',
+  'Grandpa laughed out loud, and Imani realized the surprise was better because they had found it together.']},
+ violin:{title:'Second Chair',kind:'Story',s:[
+  'Marisol had played first-chair violin for two years, so when a new girl named Wren took the seat beside her, Marisol barely said hello.',
+  'At the first rehearsal, Wren played the hardest passage in the spring concert piece perfectly.',
+  'Mr. Okafor smiled at Wren, and that night Marisol practiced until her fingers ached.',
+  'At the chair test on Friday, Wren won first chair.',
+  'Marisol stared at her music stand, and the notes blurred.',
+  'The next week, in the middle of the hard passage, Wren\'s E string snapped with a twang.',
+  'For a moment, Marisol thought about how easy it would be to let Wren struggle.',
+  'Instead, she slid her own violin into Wren\'s hands and whispered, "Keep going. I\'ll fix yours."',
+  'Marisol restrung the broken violin in the back row while the orchestra played on, and she slipped back in for the final measures.',
+  'After rehearsal, Wren caught her arm. "Will you practice the duet with me?" she asked. "You hear things I miss."',
+  'Marisol grinned. Second chair, she decided, was still a seat in the same orchestra.']},
+ lantern:{title:'Lantern Night',kind:'Story',s:[
+  'Every fall, Abuela Rosa and Tomás built a paper lantern for the river festival.',
+  'This year Tomás wanted to make his own, and he wanted it to be the biggest lantern on the river.',
+  'Abuela showed him how to soak the bamboo strips in water so they would bend without cracking.',
+  '"Soaking takes all night," she said. "The river will wait."',
+  'Tomás did not want to wait, so he bent the dry strips anyway, and two of them split with a sharp snap.',
+  'He glued the cracks, stretched the tissue paper tight, and set the lantern by the window.',
+  'By morning the frame had sagged, and the paper had torn along both cracks.',
+  'Tomás sat on the floor with the broken lantern in his lap, too embarrassed to look at Abuela.',
+  'She sat down beside him and set a bowl of water and a new bundle of bamboo in front of him.',
+  'This time he soaked every strip overnight, and the frame curved smooth and strong.',
+  'On festival night his lantern was not the biggest on the river, but it floated the longest, glowing all the way past the bridge.']},
+ penguin:{title:'How Emperor Penguins Stay Warm',kind:'Informational',s:[
+  'Emperor penguins raise their chicks during the Antarctic winter, when temperatures can fall below −40°F and winds can blow faster than 100 miles per hour.',
+  'To survive, their bodies use several kinds of protection.',
+  'First, their feathers are short, stiff and packed tightly together, overlapping like shingles on a roof to block wind and water.',
+  'Under the feathers is a thick layer of fat that holds in body heat.',
+  'Their feet and flippers have a special trick: warm blood flowing out passes right next to cold blood flowing back, so heat is handed back to the body instead of escaping.',
+  'Penguins also work together.',
+  'In the worst storms, thousands of them crowd into a tight huddle and share their warmth.',
+  'The penguins slowly shuffle, so birds on the cold outside edge take turns in the warm middle.',
+  'Scientists have found that a huddle can get so warm inside that penguins sometimes step out to cool off.',
+  'Feathers, fat, clever blood flow and teamwork together let emperor penguins thrive where few other animals can.']},
+ leaves:{title:'Why Leaves Change Color',kind:'Informational',s:[
+  'All summer, leaves are green because they are full of chlorophyll, the chemical plants use to turn sunlight into food.',
+  'But green is not the only color in a leaf.',
+  'Yellow and orange chemicals called carotenoids are there all summer too; the bright green simply covers them up.',
+  'In fall the days grow shorter, and many trees respond by slowly shutting down food-making for the winter.',
+  'As a result, the chlorophyll breaks down and is not replaced.',
+  'When the green fades, the yellows and oranges that were hiding underneath finally show.',
+  'Reds and purples are different: some trees, like many maples, make new red chemicals called anthocyanins in the fall.',
+  'Sunny days and cool nights help them make more, which is one reason some autumns are brighter than others.',
+  'So when you see a blazing red maple, you are watching a tree get ready for winter.']}
+};
+
+/* ---- Evidence Spotlight: prove it, then answer ---- */
+const EV={
+ radio:[
+  {q:'How does Imani feel on the fourth day?',c:['Discouraged','Bored','Angry at Grandpa','Excited'],a:'Discouraged',proof:[5],why:'"Her shoulders slumped" after three days of the radio only hissing. Slumped shoulders show she is discouraged.'},
+  {q:'Why didn\'t Imani ask for help at first?',c:['She wanted to surprise Grandpa','Grandpa was too busy to help','Grandpa told her to work alone','She didn\'t know Grandpa could fix radios'],a:'She wanted to surprise Grandpa',proof:[5],why:'The story says she "had been too proud to ask Grandpa for help, because she wanted to surprise him."'},
+  {q:'What can you infer about the radio from Grandpa\'s words?',c:['It connects Grandpa to his mother and his own childhood','It is the most valuable radio in the shop','Grandpa never liked the radio','It was made in a factory by the bay'],a:'It connects Grandpa to his mother and his own childhood',proof:[7,2],why:'Grandpa says his mother owned it and showed him the same trick "when I was your age." It is a family memory, not just a machine.'}
+ ],
+ violin:[
+  {q:'Why does Marisol barely say hello to Wren at first?',c:['She sees Wren as a threat to her first-chair seat','She is too shy to talk to anyone','Wren was rude to her','She is busy tuning her violin'],a:'She sees Wren as a threat to her first-chair seat',proof:[0],why:'The sentence links two ideas with "so": Marisol has been first chair for two years, so a new violinist next to her feels like a threat.'},
+  {q:'What does "the notes blurred" suggest about Marisol?',c:['Her eyes filled with tears','The lights went out','She needs glasses','The music was printed badly'],a:'Her eyes filled with tears',proof:[4],why:'Right after losing first chair, the notes blur. The author is showing her tears without saying "she cried."'},
+  {q:'Which action best shows Marisol putting the team first?',c:['She gives Wren her own violin in the middle of the song','She practices until her fingers ache','She stares at her music stand','She plays first chair for two years'],a:'She gives Wren her own violin in the middle of the song',proof:[7],why:'Handing over her own violin lets Wren and the orchestra keep going, even though Marisol could have let Wren struggle.'}
+ ],
+ lantern:[
+  {q:'Why do two bamboo strips split?',c:['Tomás bent them without soaking them first','Abuela stepped on them','The glue was too strong','The tissue paper was too heavy'],a:'Tomás bent them without soaking them first',proof:[4],why:'Abuela said soaking keeps the strips from cracking. Tomás "bent the dry strips anyway, and two of them split."'},
+  {q:'What does Abuela mean when she says, "The river will wait"?',c:['There is time to do the job right','The festival has been canceled','The river is frozen','They should go to the river right now'],a:'There is time to do the job right',proof:[3],why:'She says it right after "Soaking takes all night." She means there is no need to rush.'},
+  {q:'How is Tomás different at the end of the story?',c:['He is patient and follows each step','He gives up on making lanterns','He lets Abuela build it for him','He still rushes to finish first'],a:'He is patient and follows each step',proof:[9],why:'"This time he soaked every strip overnight." He takes the time he skipped before.'}
+ ],
+ penguin:[
+  {q:'What is the central idea of the article?',c:['Emperor penguins survive extreme cold using their bodies and teamwork','Antarctica has very fast winds','Penguins like to stand in groups','Scientists study penguins in winter'],a:'Emperor penguins survive extreme cold using their bodies and teamwork',proof:[9],why:'The last sentence sums up the whole article: feathers, fat, blood flow and teamwork. The other choices are single details.'},
+  {q:'How is most of the article organized?',c:['It lists ways penguins stay warm, one after another','It tells the life of one penguin in time order','It compares penguins with polar bears','It argues that people should protect penguins'],a:'It lists ways penguins stay warm, one after another',proof:[1],why:'"Several kinds of protection" sets up a list, and signal words like "First" and "also" walk through it. That is a description (list) structure.'},
+  {q:'What happens because the penguins slowly shuffle?',c:['Every penguin gets a turn in the warm middle','The huddle breaks apart','The chicks learn to swim','The wind stops blowing'],a:'Every penguin gets a turn in the warm middle',proof:[7],why:'Cause: they shuffle. Effect: "birds on the cold outside edge take turns in the warm middle."'},
+  {q:'In the last sentence, what does "thrive" mean?',c:['Grow strong and do well','Barely stay alive','Move to a new place','Sleep through winter'],a:'Grow strong and do well',proof:[9],why:'The sentence says they thrive "where few other animals can," so it means more than surviving: doing well.'}
+ ],
+ leaves:[
+  {q:'How is this article mostly organized?',c:['Cause and effect','Compare and contrast','Time order of one tree\'s life','Problem and solution'],a:'Cause and effect',proof:[4],why:'"As a result" is a cause-and-effect signal. The article explains what causes each color change.'},
+  {q:'Why do leaves turn yellow in the fall?',c:['The yellow was there all along, and the green fades away','Trees soak up yellow from the soil','Cold air paints the leaves','The leaves are sick'],a:'The yellow was there all along, and the green fades away',proof:[5,2],why:'Carotenoids are "there all summer too," and "when the green fades" they finally show.'},
+  {q:'Why are some autumns more colorful than others?',c:['Sunny days and cool nights help trees make more red chemicals','Some years have more trees','Rain washes the green away','Leaves are bigger in some years'],a:'Sunny days and cool nights help trees make more red chemicals',proof:[7],why:'The article says sunny days and cool nights "help them make more, which is one reason some autumns are brighter."'},
+  {q:'What is the central idea?',c:['Leaves change color as green chlorophyll fades and other color chemicals show or are made','Maple trees are the prettiest trees','Chlorophyll is a chemical','Leaves fall off in winter'],a:'Leaves change color as green chlorophyll fades and other color chemicals show or are made',proof:[5,6],why:'The whole article explains the color change. The other choices are details or not stated.'}
+ ]
+};
+
+/* ---- Story Mountain ---- */
+const PLOT=['Exposition','Rising action','Climax','Falling action','Resolution'];
+const ST={
+ radio:{events:['Imani has fixed every radio in the shop except the old lighthouse radio.','She works alone for three afternoons, but the radio only hisses.','She finally admits to Grandpa that she can\'t find the problem.','Grandpa shows her the loose wire, and they fix it together.','The radio plays, and Imani sees the surprise is better because they found it together.'],
+  theme:{q:'Which is the best theme of the story?',c:['Asking for help can make success even sweeter','Old things should be thrown away','It is always best to work alone','Fishing is a dangerous job'],a:'Asking for help can make success even sweeter',proof:[10],why:'The last sentence states the lesson: the surprise was better because they did it together. A theme is a message about life, not a topic.'}},
+ violin:{events:['Marisol is first chair, and a new girl named Wren sits beside her.','Wren plays perfectly and wins first chair at the chair test.','When Wren\'s string snaps, Marisol chooses to give Wren her own violin.','Marisol restrings the violin and joins in for the last measures.','Wren asks Marisol to practice the duet, and Marisol is happy in second chair.'],
+  theme:{q:'Which is the best theme of the story?',c:['Being a good teammate matters more than being the best','Practice always makes you the winner','New students should not join the orchestra','Violin strings break easily'],a:'Being a good teammate matters more than being the best',proof:[10,7],why:'Marisol helps her rival, and in the end second chair is "still a seat in the same orchestra." The message is about teamwork.'}},
+ lantern:{events:['Tomás wants to build the biggest lantern for the river festival.','He skips soaking the strips, and two of them split.','In the morning the lantern is torn, and he is too embarrassed to look at Abuela.','Abuela gives him new bamboo, and he soaks every strip overnight.','His lantern floats the longest on festival night.'],
+  theme:{q:'Which is the best theme of the story?',c:['Doing something carefully beats rushing to finish','Bigger is always better','Grandparents should do the hard work','Festivals are fun'],a:'Doing something carefully beats rushing to finish',proof:[10,9],why:'When he rushes, the lantern breaks. When he takes his time, it floats the longest. That contrast is the theme.'}}
+};
+
+/* ---- Argument Arena ---- */
+const BUCKETS=['Claim','Reason or evidence','Counterargument','Rebuttal'];
+const BWHY={'Claim':'The claim is the writer\'s main position: what they want you to agree with.','Reason or evidence':'Reasons and evidence support the claim with facts, examples or expert ideas.','Counterargument':'A counterargument is what the other side says. Look for "Some people argue" or "Others worry."','Rebuttal':'A rebuttal answers the other side. Look for "However," "But," or "Yet" right after a counterargument.'};
+const AR={
+ later:{title:'School Should Start Later',s:[
+  ['Middle schools should start at 8:30 a.m. or later.','Claim'],
+  ['The American Academy of Pediatrics, a group of children\'s doctors, recommends that middle and high schools start at 8:30 a.m. or later.','Reason or evidence'],
+  ['Sleep experts say kids ages 6 to 12 need 9 to 12 hours of sleep each night.','Reason or evidence'],
+  ['Students who are short on sleep have a harder time paying attention and remembering what they learned.','Reason or evidence'],
+  ['Some people argue that a later start would make after-school sports end too late.','Counterargument'],
+  ['However, schools can move practice times, and rested athletes can focus better at practice.','Rebuttal'],
+  ['Others worry that changing bus schedules would cost money.','Counterargument'],
+  ['But the cost of a new bus schedule is small compared to the cost of students who are too tired to learn.','Rebuttal']]},
+ cook:{title:'Every Student Should Learn to Cook',s:[
+  ['Every middle school should teach students how to cook.','Claim'],
+  ['Cooking uses real math, like measuring fractions and doubling a recipe.','Reason or evidence'],
+  ['Students who can cook simple meals can help their families on busy nights.','Reason or evidence'],
+  ['Following a recipe means doing steps in order, a skill students also use in science labs.','Reason or evidence'],
+  ['Some people say there is no time in the school day for another class.','Counterargument'],
+  ['However, cooking could be part of math or science class instead of a separate subject.','Rebuttal'],
+  ['Others say school kitchens are too dangerous for students.','Counterargument'],
+  ['Yet students already use hot plates and sharp tools safely in science labs with a teacher watching.','Rebuttal']]},
+ weekend:{title:'No Homework on Weekends',s:[
+  ['Teachers should not assign homework over the weekend.','Claim'],
+  ['Weekends give families time to rest, visit relatives and do activities together.','Reason or evidence'],
+  ['Many students spend weekends on sports, music, chores or religious activities.','Reason or evidence'],
+  ['Students who take a real break often come back on Monday ready to focus.','Reason or evidence'],
+  ['Some teachers worry that students will forget what they learned if they take two days off.','Counterargument'],
+  ['But a short review on Monday morning can refresh their memory without taking away the weekend.','Rebuttal'],
+  ['Others say weekend homework teaches responsibility.','Counterargument'],
+  ['However, students can learn responsibility by finishing weekday work on time and helping at home.','Rebuttal']]}
+};
+
+/* ---- ECR Builder ---- */
+const ECR={
+ radio:{prompt:'How does Imani change from the beginning of the story to the end? Use evidence from the text.',
+  claim:{c:['Imani changes from wanting to fix the radio alone to realizing that working with Grandpa made the success better.','Imani fixes radios in her grandfather\'s repair shop.','Imani is a smart girl who likes radios.','Grandpa Eli changes because he learns how to fix the radio.'],a:0,why:'A strong claim answers every part of the prompt. The prompt asks how she changes, so the claim names where she starts and where she ends up.'},
+  ev:[4,5,6,10],evWhy:'Strong evidence shows her at the start (working alone, too proud to ask) and at the end (realizing together was better).',
+  ex:{c:['At first her pride keeps her from asking for help, but by the end she sees that sharing the work with Grandpa made the moment special, so she has learned to value help.','The radio was twenty years old and had a cracked dial.','Grandpa should have helped her sooner.','This shows that Imani changes.'],a:0,why:'The explanation connects the evidence back to the claim and says how and why. The others are a detail, an opinion, or just a repeat.'}},
+ violin:{prompt:'What is a theme of "Second Chair"? Use evidence from the text to support your answer.',
+  claim:{c:['A theme of the story is that being a good teammate matters more than winning the top spot.','The story is about a girl who plays the violin.','Marisol loses first chair to Wren.','A theme is that violins need new strings.'],a:0,why:'A theme claim states a message about life. The other choices are a topic, a plot event, and a detail.'},
+  ev:[6,7,9,10],evWhy:'The best evidence shows her choice to help instead of letting Wren struggle, and how she feels at the end.',
+  ex:{c:['Marisol could have let her rival fail, but she helps Wren instead, and in the end she is proud to be part of the orchestra, which shows that helping your team is worth more than a title.','Wren won first chair at the chair test on Friday.','Marisol is a very good violin player.','In conclusion, that is the theme.'],a:0,why:'A strong explanation tells how the evidence proves the theme. The others are a plot detail, an unrelated opinion, and a repeat.'}},
+ lantern:{prompt:'How does Abuela help Tomás learn a lesson? Use evidence from the text.',
+  claim:{c:['Abuela helps Tomás learn patience by letting him try his own way and then giving him a second chance to do it right.','Abuela and Tomás make lanterns every fall.','Tomás is embarrassed about his lantern.','Abuela builds the lantern for Tomás.'],a:0,why:'The prompt asks how Abuela helps him learn, so the claim must say what she does and what he learns.'},
+  ev:[2,3,8,9],evWhy:'Strong evidence shows what Abuela teaches or does, and how Tomás uses it.',
+  ex:{c:['Abuela tells him soaking takes time, and instead of scolding him after the lantern breaks, she hands him new bamboo, so he learns to slow down and follow each step.','The festival happens on the river every fall.','Lanterns are made of bamboo and tissue paper.','That is how Abuela helps.'],a:0,why:'The explanation links Abuela\'s actions to the lesson. The others are details or a repeat.'}},
+ penguin:{prompt:'Explain how emperor penguins work together to survive. Use evidence from the article.',
+  claim:{c:['Emperor penguins work together by huddling and taking turns in the warm middle, so the whole group survives the cold.','Emperor penguins live in Antarctica.','Penguins have feathers and fat.','Penguins work together.'],a:0,why:'The claim answers the prompt fully: how they work together and why it matters. "Penguins work together" is too thin; feathers and fat are not teamwork.'},
+  ev:[6,7,8,5],evWhy:'The best evidence is about the huddle and the turn-taking, because the prompt is about working together.',
+  ex:{c:['By shuffling, no penguin is stuck on the freezing edge for long, and the huddle gets warm enough to share heat, so teamwork keeps every bird alive.','Winds in Antarctica can blow over 100 miles per hour.','Penguins are my favorite animal.','This proves penguins work together.'],a:0,why:'A strong explanation says how the evidence proves the claim. The others are a detail, an opinion, and a repeat.'}},
+ leaves:{prompt:'Explain why leaves turn yellow in the fall. Use evidence from the article.',
+  claim:{c:['Leaves turn yellow in the fall because the green chlorophyll breaks down and uncovers yellow chemicals that were there all along.','Leaves change color in the fall.','Maple leaves turn red.','Leaves turn yellow because it gets cold.'],a:0,why:'The strong claim gives the real cause from the article. "Because it gets cold" is not what the article says; the others don\'t answer why.'},
+  ev:[2,4,5,3],evWhy:'Strong evidence explains the chlorophyll breaking down and the yellow carotenoids that were hidden.',
+  ex:{c:['Since the yellow carotenoids are in the leaf all summer, they only need the green to disappear to show, so the color comes from uncovering, not from something new.','Some trees make red chemicals called anthocyanins.','Fall is the best season.','That is why leaves turn yellow.'],a:0,why:'This explanation ties both pieces of evidence to the claim. The others are about red leaves, an opinion, and a repeat.'}}
+};
+
+/* ---- Word Workshop ---- */
+const PARTS={port:'carry',able:'able to be',ible:'able to be',trans:'across',ex:'out',e:'out',in:'not, or into',spect:'look',or:'person who',pre:'before',dict:'say',contra:'against',inter:'between',rupt:'break',con:'together',struct:'build',auto:'self',graph:'write',bio:'life',logy:'study of',tele:'far',scope:'look at',micro:'small',phone:'sound',aud:'hear',vis:'see',re:'back or again',ject:'throw',pro:'forward',tract:'pull',cred:'believe',manu:'hand',script:'write',hope:'hope',less:'without',sub:'under',way:'road',mis:'wrongly',spell:'spell',view:'see',ion:'act of',dis:'apart or not',ful:'full of'};
+const WORDS=[
+ ['portable',['port','able'],'able to be carried'],['transport',['trans','port'],'to carry across from one place to another'],['export',['ex','port'],'to carry goods out of a country'],
+ ['inspector',['in','spect','or'],'a person who looks closely into things'],['predict',['pre','dict'],'to say what will happen before it happens'],['contradict',['contra','dict'],'to say the opposite; speak against'],
+ ['interrupt',['inter','rupt'],'to break in between'],['erupt',['e','rupt'],'to break out'],['construct',['con','struct'],'to build by putting parts together'],
+ ['autograph',['auto','graph'],'a name written by the person themself'],['biology',['bio','logy'],'the study of life'],['telescope',['tele','scope'],'a tool for looking at things far away'],
+ ['microphone',['micro','phone'],'a tool that picks up small sounds'],['audible',['aud','ible'],'able to be heard'],['invisible',['in','vis','ible'],'not able to be seen'],
+ ['reject',['re','ject'],'to throw back; refuse'],['project',['pro','ject'],'to throw forward'],['extract',['ex','tract'],'to pull out'],
+ ['incredible',['in','cred','ible'],'not able to be believed'],['manuscript',['manu','script'],'something written by hand'],['hopeless',['hope','less'],'without hope'],
+ ['subway',['sub','way'],'a train line under the ground'],['misspell',['mis','spell'],'to spell wrongly'],['preview',['pre','view'],'to see before']
+];
+const AFFIX=[ // part, meaning, kind, example, meaning-group (so two "look" choices never appear together)
+ ['spect','look','root','inspect','see'],['port','carry','root','transport','carry'],['dict','say','root','predict','say'],['rupt','break','root','interrupt','break'],['struct','build','root','construct','build'],
+ ['graph','write','root','autograph','write'],['tele','far','root','telescope','far'],['aud','hear','root','audience','hear'],['ject','throw','root','reject','throw'],['tract','pull','root','tractor','pull'],
+ ['phon','sound','root','symphony','hear'],['bio','life','root','biology','life'],['cred','believe','root','incredible','believe'],['vis','see','root','visible','see'],['manu','hand','root','manual','hand'],
+ ['re','again or back','prefix','rewrite','re'],['pre','before','prefix','preview','pre'],['inter','between','prefix','international','inter'],['trans','across','prefix','transport','trans'],['sub','under','prefix','submarine','sub'],
+ ['mis','wrongly','prefix','misspell','mis'],['auto','self','prefix','autograph','auto'],['micro','small','prefix','microscope','micro'],['un','not','prefix','unhappy','not'],['ex','out','prefix','exit','ex'],
+ ['able','able to be','suffix','readable','able'],['less','without','suffix','fearless','less'],['ful','full of','suffix','joyful','ful'],['ology','study of','suffix','geology','ology'],['er','a person who','suffix','teacher','er']
+];
+const CTX=[
+ ['Maya was so meticulous about her costume that she checked every stitch twice with a magnifying glass.','meticulous','very careful about small details',['messy and rushed','nervous','proud'],'checked every stitch twice'],
+ ['Leo was reluctant to sing alone, so he hid behind the curtain until the teacher came to find him.','reluctant','not wanting to do something',['excited','loud','ready'],'hid behind the curtain'],
+ ['The ominous clouds rolled in, dark and heavy, and everyone hurried to pack up the picnic before the storm.','ominous','seeming to warn that something bad will happen',['fluffy and white','very small','colorful'],'dark and heavy … before the storm'],
+ ['My frugal aunt reuses wrapping paper and never buys anything that isn\'t on sale.','frugal','careful not to waste money',['generous','rich','forgetful'],'reuses … never buys anything that isn\'t on sale'],
+ ['Sorting ten thousand buttons by color was a tedious job that took all weekend and bored us to tears.','tedious','long and boring',['exciting','quick','dangerous'],'took all weekend and bored us to tears'],
+ ['After weeks of rehearsal, the cast was elated when the audience gave them a standing ovation.','elated','extremely happy',['exhausted','confused','angry'],'standing ovation'],
+ ['The garden was abundant with tomatoes; we had so many that we gave bags of them to the neighbors.','abundant','more than enough; plentiful',['empty','rotten','expensive'],'so many that we gave bags of them away'],
+ ['Handle the glass ornament gently, because it is fragile and could shatter if you drop it.','fragile','easily broken',['heavy','valuable','shiny'],'could shatter'],
+ ['Unlike her shy brother, Priya was candid and told the director exactly what she thought of the script.','candid','honest and direct',['shy','rude','quiet'],'Unlike her shy brother … told exactly what she thought'],
+ ['The resilient little tree was bent flat by the storm, but within a week it stood straight again.','resilient','able to bounce back after something hard',['weak','tall','old'],'bent flat … stood straight again'],
+ ['In his bright orange suit, the conductor was conspicuous among the musicians dressed in black.','conspicuous','easy to notice; standing out',['hidden','famous','late'],'bright orange … among musicians in black'],
+ ['The diligent student finished her project early because she worked on it a little every single day.','diligent','hardworking and steady',['lazy','lucky','talented'],'worked on it a little every single day'],
+ ['Dad paused to ponder the chess board, resting his chin on his hand for a long time before he moved.','ponder','think about carefully',['knock over','clean','ignore'],'resting his chin on his hand for a long time'],
+ ['The colors in the painting were so vivid that the red poppies almost seemed to glow.','vivid','bright and strong',['faded','dull','tiny'],'almost seemed to glow'],
+ ['The rules were ambiguous: some players thought you could pass backward, and others thought you couldn\'t.','ambiguous','unclear; could mean more than one thing',['strict','fair','new'],'some thought … others thought'],
+ ['After the long hike, the scouts were famished and ate three plates of spaghetti each.','famished','very hungry',['sleepy','lost','cold'],'ate three plates of spaghetti each']
+];
+const HELPER='Inky';
+</script>
+<script>
+/* ===================== The Script Doctor: screens ===================== */
+const KEY='script-doctor-v1';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---- scripts: every playable set ---- */
+const SCRIPTS=[];
+for(const k of Object.keys(EV))SCRIPTS.push({id:'ev-'+k,room:'ev',title:PASSAGES[k].title,p:k,make:()=>EV[k].map(x=>({type:'mc',p:k,skill:x.proof?'Prove it: inference':'',q:x.q,c:shuffle(x.c),a:x.a,proof:x.proof,why:x.why,sk:PASSAGES[k].kind==='Story'?'Inference in stories':'Informational: central idea and structure'}))});
+SCRIPTS.push({id:'wd-build',room:'wd',title:'Build-a-Word',make:()=>shuffle(WORDS).slice(0,8).map(w=>{const pool=shuffle(Object.keys(PARTS).filter(p=>!w[1].includes(p))).slice(0,3);
+ return{type:'build',word:w[0],parts:w[1],meaning:w[2],tiles:shuffle([...w[1],...pool]),sk:'Build words from parts',why:`${w[0]} = ${w[1].map(p=>`<b>${p}</b> (${PARTS[p]})`).join(' + ')}: ${w[2]}.`}})});
+SCRIPTS.push({id:'wd-parts',room:'wd',title:'Root Detective',make:()=>shuffle(AFFIX).slice(0,8).map(([p,m,kind,ex,g])=>{const others=shuffle(AFFIX.filter(x=>x[2]===kind&&x[4]!==g)).slice(0,3).map(x=>x[1]);
+ return{type:'mc',q:`In the word <b>${ex}</b>, what does the ${kind} <b>${kind==='suffix'?'-':''}${p}${kind==='prefix'?'-':''}</b> mean?`,c:shuffle([m,...others]),a:m,sk:'Greek and Latin roots and affixes',why:`The ${kind} <b>${p}</b> means "${m}." Think of ${ex}.`}})});
+SCRIPTS.push({id:'wd-ctx',room:'wd',title:'Context Clues',make:()=>shuffle(CTX).slice(0,8).map(([s,w,m,wr,clue])=>({type:'mc',q:`${s.replace(w,`<b>${w}</b>`)}<br><br>What does <b>${w}</b> mean?`,c:shuffle([m,...wr]),a:m,sk:'Context clues',why:`Clue: "${clue}." So <b>${w}</b> means ${m}.`}))});
+for(const k of Object.keys(ST))SCRIPTS.push({id:'st-'+k,room:'st',title:PASSAGES[k].title,p:k,make:()=>{const S0=ST[k];return[
+ {type:'order',p:k,events:S0.events,sk:'Plot order',why:'Exposition sets up the story, rising action builds the problem, the climax is the turning point, falling action follows it, and the resolution wraps it up.'},
+ {type:'mc',p:k,q:'Which event is the <b>climax</b>, the turning point of the story?',c:shuffle(S0.events.slice()),a:S0.events[2],sk:'Climax',why:`The climax is the moment of biggest tension where the main character makes a choice or things turn: "${S0.events[2]}"`},
+ {type:'mc',p:k,q:S0.theme.q,c:shuffle(S0.theme.c),a:S0.theme.a,proof:S0.theme.proof,sk:'Theme',why:S0.theme.why}]}});
+for(const k of Object.keys(AR))SCRIPTS.push({id:'ar-'+k,room:'ar',title:AR[k].title,ar:k,make:()=>{const A=AR[k].s,claim=A.find(x=>x[1]==='Claim')[0];
+ const wrong=[A.find(x=>x[1]==='Reason or evidence')[0],A.find(x=>x[1]==='Counterargument')[0],A.find(x=>x[1]==='Rebuttal')[0]];
+ return[{type:'mc',ar:k,q:'What is the writer\'s <b>claim</b>?',c:shuffle([claim,...wrong]),a:claim,sk:'Find the claim',why:BWHY.Claim+' Every other sentence supports it or argues with it.'},
+  ...A.map((x,i)=>({type:'bucket',ar:k,i,t:x[0],a:x[1],sk:'Sort: '+x[1],why:BWHY[x[1]]}))]}});
+for(const k of Object.keys(ECR))SCRIPTS.push({id:'ec-'+k,room:'ec',title:PASSAGES[k].title,p:k,make:()=>{const E0=ECR[k];return[
+ {type:'mc',p:k,ecr:'claim',q:`<span class="step">STEP 1 OF 3 · CLAIM</span><br>${esc(E0.prompt)}<br><br>Which is the strongest claim?`,c:shuffle(E0.claim.c),a:E0.claim.c[E0.claim.a],sk:'ECR: claim',why:E0.claim.why},
+ {type:'pick2',p:k,ecr:'ev',q:`<span class="step">STEP 2 OF 3 · EVIDENCE</span><br>Tap <b>two</b> sentences that best prove your claim.`,ok:E0.ev,sk:'ECR: evidence',why:E0.evWhy},
+ {type:'mc',p:k,ecr:'ex',q:`<span class="step">STEP 3 OF 3 · EXPLAIN</span><br>Which sentence best explains how your evidence proves the claim?`,c:shuffle(E0.ex.c),a:E0.ex.c[E0.ex.a],sk:'ECR: explanation',why:E0.ex.why}]}});
+const SBY=Object.fromEntries(SCRIPTS.map(s=>[s.id,s]));
+
+/* ---- save ---- */
+let MEM=null;
+function store(){try{const k='__sd';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage}catch(e){return null}}
+function defState(){return{v:1,sc:{},skills:{},hist:[],vol:.8,rate:.92,made:Date.now()}}
+function norm(x){const d=defState();if(!x||typeof x!=='object')x=d;for(const k of Object.keys(d))if(x[k]===undefined)x[k]=d[k];
+ for(const s of SCRIPTS)x.sc[s.id]=Object.assign({plays:0,best:0,of:0,star:false},x.sc[s.id]||{});return x}
+function load(){const st=store();if(!st)return norm(MEM);try{return norm(JSON.parse(st.getItem(KEY)))}catch(e){return norm(null)}}
+let S=load();
+function save(){MEM=S;const st=store();if(st)try{st.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---- drawings ---- */
+function inky(sz=84,cls='peb'){return`<svg class="${cls}" viewBox="0 0 100 100" width="${sz}" height="${sz}" role="img" aria-label="Inky the octopus">
+ <ellipse cx="50" cy="95" rx="30" ry="4" fill="#33263F" opacity=".15"/>
+ ${[18,32,46,60,74].map((x,i)=>`<path d="M${x+4} 62 q${i%2?6:-6} 14 ${i%2?-2:2} 28" stroke="#8E63F0" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}
+ <ellipse cx="50" cy="44" rx="32" ry="30" fill="#A07BFF" stroke="#33263F" stroke-width="2.5"/>
+ <circle cx="39" cy="42" r="7" fill="#fff"/><circle cx="61" cy="42" r="7" fill="#fff"/><circle cx="40" cy="43" r="3.4" fill="#33263F"/><circle cx="60" cy="43" r="3.4" fill="#33263F"/>
+ <path d="M43 55 q7 6 14 0" stroke="#33263F" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="52" r="4" fill="#FF9CB8" opacity=".8"/><circle cx="70" cy="52" r="4" fill="#FF9CB8" opacity=".8"/>
+ <path d="M78 22 l12 -14 l4 4 l-14 12 z" fill="#F2B632" stroke="#33263F" stroke-width="2"/><path d="M78 22 l-4 6 l6 -2 z" fill="#33263F"/>
+ <path d="M30 18 q20 -12 40 0" stroke="#33263F" stroke-width="2" fill="none"/><circle cx="50" cy="10" r="3" fill="#D6457A"/></svg>`}
+function star(on,sz=26){return`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="${on?'#F2B632':'#fff'}" stroke="#33263F" stroke-width="1.8" stroke-linejoin="round"/></svg>`}
+function poster(s,on){const R0=RBY[s.room];return on?`<div class="poster" style="background:${R0.hex}"><span class="pk">${esc(R0.nm)}</span><span class="pt">${esc(s.title)}</span><span class="pk">★ Now playing</span></div>`
+ :`<div class="poster lock"><span class="pk">${esc(R0.nm)}</span><span class="pt">${esc(s.title)}</span><span class="pk">Earn a star to open</span></div>`}
+
+/* ---- helpers ---- */
+let tT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)}
+function confetti(){const c=['#D6457A','#2BA99A','#F2B632','#8E63F0','#F07155'];for(let k=0;k<40;k++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[k%5];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+const strip=s=>String(s).replace(/<br>/g,'. ').replace(/<[^>]+>/g,'').replace(/·/g,'.').replace(/\s+/g,' ').trim();
+const need=n=>Math.ceil(n*.75);
+const roomStars=r=>SCRIPTS.filter(s=>s.room===r&&S.sc[s.id].star).length;
+const totalStars=()=>SCRIPTS.filter(s=>S.sc[s.id].star).length;
+
+/* ---- read-aloud: pause, stop, volume ---- */
+let SAY={on:false,paused:false,text:''};
+function say(text){try{if(!('speechSynthesis' in window)){toast('Read-aloud isn\'t available on this device');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=S.rate;u.volume=S.vol;u.pitch=1.05;
+ u.onend=()=>{SAY.on=false;$('#sayBar').classList.remove('on')};speechSynthesis.speak(u);SAY={on:true,paused:false,text};$('#sayBar').classList.add('on');$('#sayPause').textContent='❚❚'}catch(e){}}
+function hush(){try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}SAY.on=false;$('#sayBar').classList.remove('on')}
+$('#sayPause').onclick=()=>{try{if(SAY.paused){speechSynthesis.resume();SAY.paused=false;$('#sayPause').textContent='❚❚'}else{speechSynthesis.pause();SAY.paused=true;$('#sayPause').textContent='▶'}}catch(e){}};
+$('#sayStop').onclick=hush;
+$('#sayQuiet').onclick=()=>{S.vol=Math.max(.2,Math.round((S.vol-.2)*10)/10);save();toast('Volume '+Math.round(S.vol*100)+'%');if(SAY.on)say(SAY.text)};
+$('#sayLoud').onclick=()=>{S.vol=Math.min(1,Math.round((S.vol+.2)*10)/10);save();toast('Volume '+Math.round(S.vol*100)+'%');if(SAY.on)say(SAY.text)};
+
+/* ---- router ---- */
+let view='home',arg={};
+function go(v,a={}){hush();view=v;arg=a;render();window.scrollTo(0,0)}
+function render(){const A=$('#app');A.innerHTML=view==='home'?homeV():view==='room'?roomV(arg.r):view==='play'?playV():view==='done'?doneV():view==='wall'?wallV():view==='parent'?parentV():view==='news'?newsV():'';if(view==='play')bindPlay()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const [v,r]=b.dataset.go.split(':');go(v,{r})});
+
+function homeV(){const ts=totalStars();
+ return`<div class="hero">${inky()}<div class="ttl"><h1>The Script Doctor</h1><p>The Spotlight Theater's scripts need fixing. Prove it with evidence, build words, climb the story, sort arguments and write ECRs.</p></div></div>
+ <div class="bubble">${ts?`${ts} show${ts>1?'s':''} on your playbill wall. Which room next?`:`Hi, I'm ${HELPER}! I write the theater's scripts, and I need a doctor. Every room fixes a different part of reading and writing.`}</div>
+ <div class="rooms">${ROOMS.map(r=>{const n=SCRIPTS.filter(s=>s.room===r.id).length;return`<button class="room" data-go="room:${r.id}"><div class="band" style="background:${r.hex}"></div><b>${r.nm}</b><span class="sk">${r.sk} · TEKS ${r.code}</span><span class="stars">${SCRIPTS.filter(s=>s.room===r.id).map(s=>star(S.sc[s.id].star,22)).join('')}</span><span class="sk">${roomStars(r.id)} of ${n} scripts fixed</span></button>`}).join('')}
+  <button class="room" data-go="wall"><div class="band" style="background:linear-gradient(90deg,#E3A21A,#8E63F0,#F07155,#2BA99A,#D6457A)"></div><b>Playbill Wall</b><span class="sk">Every fixed script becomes a show poster</span><span class="sk">${ts} of ${SCRIPTS.length} posters</span></button></div>
+ <div class="foot"><button class="btn sm" data-go="parent">Parent corner</button><button class="btn sm" data-go="news">What's new</button></div>`}
+
+function roomV(r){const R0=RBY[r],list=SCRIPTS.filter(s=>s.room===r);
+ return`<div class="row"><button class="btn sm" data-go="home">◀ Script Doctor</button></div>
+ <div class="panel"><div class="band" style="height:10px;border-radius:8px;background:${R0.hex};margin-bottom:8px"></div><h2>${R0.nm}</h2><p>${R0.blurb}</p><p class="muted">TEKS ${R0.code}: ${R0.sk}</p></div>
+ <div class="panel"><h3>Scripts</h3><p class="muted">Get 3 out of 4 right on the first try to fix a script and earn its poster.${r==='wd'?' Word sets are new every time you play.':''}</p>
+ ${list.map(s=>{const x=S.sc[s.id];return`<div class="lv"><div><span class="nm">${esc(s.title)}</span><br><span class="muted">${s.p?PASSAGES[s.p].kind:s.ar?'Argument':'Word set'}${x.plays?` · best ${x.best}/${x.of}`:''}</span></div><div class="row">${star(x.star,28)}<button class="btn pri" data-play="${s.id}">${x.plays?'Play again':'Start'}</button></div></div>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)start(b.dataset.play)});
+
+/* ---- a script session ---- */
+let sess=null;
+function start(id){const s=SBY[id],steps=s.make();sess={id,s,queue:steps.map(st=>({st,retry:0})),idx:0,base:steps.length,first:0,res:[],miss:0,phase:'',ecr:{claim:'',ev:[],ex:''},start:Date.now()};go('play')}
+const cur=()=>sess&&sess.queue[sess.idx];
+function passageHTML(k,mode){const P=PASSAGES[k],it=cur();
+ return`<div class="psg ${mode?'tap':''}" id="psg"><span class="kind">${P.kind}</span><h3>${esc(P.title)}</h3>${P.s.map((t,i)=>`<span class="sn ${it.picked&&it.picked.includes(i)?'gold':''}" data-s="${i}">${esc(t)}</span> `).join('')}
+ <div class="row" style="margin-top:8px"><button class="btn sm" id="readP">🔈 Read the passage</button></div></div>`}
+function argHTML(k,curI){const A=AR[k];const done=sess.queue.slice(0,sess.idx).filter(x=>x.st.type==='bucket'&&x.ok).map(x=>x.st.i);const col={'Claim':'#D6457A','Reason or evidence':'#E3A21A','Counterargument':'#F07155','Rebuttal':'#2BA99A'};
+ return`<div class="psg"><span class="kind">Argument</span><h3>${esc(A.title)}</h3>${A.s.map((x,i)=>`<span class="sn ${i===curI?'now':''}">${esc(x[0])}${done.includes(i)?`<span class="btag" style="background:${col[x[1]]}">${x[1]}</span>`:''}</span> `).join('')}</div>`}
+function ecrBox(){const E0=ECR[sess.s.p],e=sess.ecr;if(!e.claim)return'';
+ return`<div class="ecrbox"><b>Your ECR so far</b><br><span class="c">${esc(e.claim)}</span> ${e.ev.map(i=>`<span class="e">The text says, "${esc(PASSAGES[sess.s.p].s[i])}"</span>`).join(' ')} ${e.ex?`<span class="x">${esc(e.ex)}</span>`:''}</div>`}
+function playV(){const it=cur(),st=it.st,R0=RBY[sess.s.room];let body='';
+ const head=`<div class="qhead"><button class="btn sm" id="qQuit">◀ Leave</button><div class="dots">${sess.queue.slice(0,sess.base).map((x,i)=>`<span class="dot ${sess.res[i]===true?'ok':sess.res[i]===false?'no':i===sess.idx?'cur':''}"></span>`).join('')}</div></div>`;
+ const top=`<div class="cust">${inky(40,'')}<span>${esc(sess.s.title)} · <span style="color:${R0.hex}">${R0.nm}</span>${it.retry?' · second look':''}</span></div>`;
+ if(st.type==='mc'){const needProof=st.proof&&!it.proofDone;
+  body=`${st.p?passageHTML(st.p,needProof):''}${st.ar?argHTML(st.ar,-1):''}${sess.s.room==='ec'?ecrBox():''}<div class="qtext">${st.q}</div>
+  ${st.proof?`<p class="step" id="proofMsg">${needProof?'STEP 1: Tap the sentence in the passage that proves the answer.':'✓ Proof found. STEP 2: Now answer.'}</p>`:''}
+  <div class="choices ${needProof?'off':''}">${st.c.map((c,i)=>`<button class="choice" data-c="${i}"><span class="k">${i+1}</span>${c}</button>`).join('')}</div>`}
+ else if(st.type==='pick2'){body=`${passageHTML(st.p,true)}${ecrBox()}<div class="qtext">${st.q}</div><p class="step" id="proofMsg">${(it.picked||[]).length} of 2 picked</p>`}
+ else if(st.type==='order'){const placed=it.placed||[],left=shuffle0(it);
+  body=`${passageHTML(st.p,false)}<div class="qtext">Climb the story mountain: tap the events in the order they happen.</div>
+  <div class="mtn">${PLOT.map((p,i)=>`<div class="slot ${placed[i]!==undefined?'full':''}"><b>${i+1}. ${p}</b><span>${placed[i]!==undefined?esc(st.events[placed[i]]):''}</span></div>`).join('')}</div>
+  <div class="evts">${left.filter(i=>!placed.includes(i)).map(i=>`<button class="evt" data-e="${i}">${esc(st.events[i])}</button>`).join('')}</div><p class="step" id="proofMsg"></p>`}
+ else if(st.type==='bucket'){body=`${argHTML(st.ar,st.i)}<div class="qtext">What job does the highlighted sentence do?</div><div class="bks">${BUCKETS.map((b,i)=>`<button class="choice" data-b="${i}">${b}</button>`).join('')}</div>`}
+ else if(st.type==='build'){const b=it.built||[];
+  body=`<div class="qtext">Build the word that means: <b>"${esc(st.meaning)}"</b></div><div class="built" id="built">${b.length?b.map(i=>`<span>${esc(st.tiles[i])}</span>`).join(''):'<span style="background:none;color:#B8A9C4">tap the parts</span>'}</div>
+  <div class="tiles">${st.tiles.map((t,i)=>`<button class="tile" data-t="${i}" ${b.includes(i)?'disabled':''}>${esc(t)}</button>`).join('')}</div>
+  <div class="row" style="justify-content:center"><button class="btn sm" id="tClear">Clear</button><button class="btn sm pri" id="tCheck" ${b.length?'':'disabled'}>Check</button></div>`}
+ return head+`<div class="panel" style="border-color:${R0.hex}">${top}${body}<div class="row">${st.type!=='build'?'<button class="btn sm" id="readQ">🔈 Read the question</button>':''}</div><div id="qFb"></div></div>`}
+function shuffle0(it){if(!it.order)it.order=shuffle(it.st.events.map((_,i)=>i));return it.order}
+function bindPlay(){const it=cur(),st=it.st;
+ const rp=$('#readP');if(rp)rp.onclick=()=>say(PASSAGES[st.p].s.join(' '));
+ const rq=$('#readQ');if(rq)rq.onclick=()=>say(strip(st.type==='bucket'?st.t+'. Is it a claim, a reason or evidence, a counterargument, or a rebuttal?':st.type==='order'?'Put the events in order.':st.q)+(st.c?'. The choices are: '+st.c.map(strip).join('; '):''));
+ $('#qQuit').onclick=()=>go('room',{r:sess.s.room});
+ $$('.choice[data-c]').forEach(b=>b.onclick=()=>answerMC(+b.dataset.c));
+ $$('.choice[data-b]').forEach(b=>b.onclick=()=>answerBucket(+b.dataset.b));
+ if((st.type==='mc'&&st.proof&&!it.proofDone)||st.type==='pick2')$$('#psg .sn').forEach(sp=>sp.onclick=()=>tapSentence(+sp.dataset.s,sp));
+ $$('.evt').forEach(b=>b.onclick=()=>tapEvent(+b.dataset.e,b));
+ $$('.tile').forEach(b=>b.onclick=()=>{(it.built=it.built||[]).push(+b.dataset.t);render()});
+ if($('#tClear')){$('#tClear').onclick=()=>{it.built=[];render()};$('#tCheck').onclick=checkBuild}}
+function markFirst(clean){const it=cur();if(it.retry||sess.idx>=sess.base)return;sess.res[sess.idx]=clean;if(clean)sess.first++;const k=it.st.sk||'Other',sk=S.skills[k]||(S.skills[k]={n:0,c:0,room:sess.s.room});sk.n++;if(clean)sk.c++;save()}
+function again(){const it=cur();if(!it.retry)sess.queue.push({st:it.st,retry:1})}
+function fb(ok,html){$('#qFb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${html}</div><button class="btn pri" id="qNext">Next ▶</button>`;$('#qNext').onclick=next;$('#qNext').focus({preventScroll:true})}
+function tapSentence(i,sp){const it=cur(),st=it.st;if(sp.classList.contains('gold'))return;
+ const okSet=st.type==='pick2'?st.ok:st.proof;
+ if(okSet.includes(i)){sp.classList.add('gold');(it.picked=it.picked||[]).push(i);
+  if(st.type==='mc'){it.proofDone=true;$('#psg').classList.remove('tap');$$('#psg .sn').forEach(s=>s.onclick=null);$('#proofMsg').textContent='✓ Proof found. STEP 2: Now answer.';$('.choices').classList.remove('off')}
+  else{$('#proofMsg').textContent=`${it.picked.length} of 2 picked`;if(it.picked.length===2){sess.ecr.ev=it.picked.slice();$$('#psg .sn').forEach(s=>s.onclick=null);const clean=!it.miss;markFirst(clean);fb(clean,`<b>${clean?'Strong evidence!':'You found it.'} ✓</b> ${st.why}`)}}}
+ else{it.miss=(it.miss||0)+1;sp.classList.add('bad');setTimeout(()=>sp.classList.remove('bad'),900);
+  const m=$('#proofMsg');if(m)m.textContent=st.type==='pick2'?'That sentence doesn\'t really prove this claim. '+(it.miss>=2?st.why:'Look for one that shows the claim is true.'):it.miss>=2?'Here\'s a hint: the proof is glowing.':'Not that one. Read the question again: which sentence is about that?';
+  if(it.miss>=2&&st.type==='mc'){const g=$(`#psg .sn[data-s="${st.proof[0]}"]`);if(g){g.classList.add('now');setTimeout(()=>g.classList.remove('now'),1600)}}}}
+function answerMC(i){const it=cur(),st=it.st,v=st.c[i],ok=v===st.a;hush();
+ $$('.choice').forEach(b=>{b.disabled=true;const x=st.c[+b.dataset.c];if(x===st.a)b.classList.add('ok');else if(+b.dataset.c===i)b.classList.add('no')});
+ const clean=ok&&!it.miss;markFirst(clean);if(!ok)again();
+ if(st.ecr==='claim')sess.ecr.claim=st.a;if(st.ecr==='ex')sess.ecr.ex=st.a;
+ fb(ok,ok?`<b>${pick(['Script fixed!','Bravo!','That\'s the one!','Spot on!'])} ✓</b> ${st.why}`:`<b>Not quite. Here's why:</b> ${st.why}<p class="muted">The answer is <b>${st.a}</b>.${it.retry?'':' This one comes back at the end for another try.'}</p>`)}
+function answerBucket(i){const it=cur(),st=it.st,v=BUCKETS[i],ok=v===st.a;$$('.choice[data-b]').forEach(b=>{b.disabled=true;if(BUCKETS[+b.dataset.b]===st.a)b.classList.add('ok');else if(+b.dataset.b===i)b.classList.add('no')});
+ it.ok=true;markFirst(ok);if(!ok)again();fb(ok,ok?`<b>Right: ${st.a}. ✓</b> ${st.why}`:`<b>This one is a ${st.a}.</b> ${st.why}`)}
+function tapEvent(e,b){const it=cur(),st=it.st,placed=it.placed=it.placed||[];
+ if(e===placed.length){placed.push(e);if(placed.length===5){const clean=!it.miss;markFirst(clean);render();fb(clean,`<b>${clean?'Perfect climb!':'You made it to the top.'} ✓</b> ${st.why}`)}else render()}
+ else{it.miss=(it.miss||0)+1;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),800);$('#proofMsg').textContent=`Not yet. What happens ${placed.length?'right after "'+st.events[placed.length-1].slice(0,40)+'…"':'first, to set up the story'}?`}}
+function checkBuild(){const it=cur(),st=it.st,got=(it.built||[]).map(i=>st.tiles[i]),ok=got.join('|')===st.parts.join('|');
+ $$('.tile').forEach(b=>b.disabled=true);$('#tCheck').disabled=true;$('#tClear').disabled=true;markFirst(ok);if(!ok)again();
+ fb(ok,ok?`<b>${st.word}! ✓</b> ${st.why}`:`<b>That makes "${got.join('')}". The word is <u>${st.word}</u>.</b> ${st.why}`)}
+function next(){sess.idx++;if(sess.idx>=sess.queue.length)finish();else{render();window.scrollTo(0,0)}}
+let LAST=null;
+function finish(){const s=sess,x=S.sc[s.id],n=need(s.base);let newStar=false;
+ x.plays++;x.of=s.base;x.best=Math.max(x.best,s.first);if(s.first>=n&&!x.star){x.star=true;newStar=true}
+ S.hist.unshift({d:new Date().toISOString(),id:s.id,title:s.s.title,room:s.s.room,first:s.first,base:s.base,mins:Math.max(1,Math.round((Date.now()-s.start)/60000))});S.hist=S.hist.slice(0,40);save();
+ let gems=0;if(window.HQ){try{const tk=RBY[s.s.room].teks;gems=HQ.earn(s.first*4+30,tk,'scriptdoctor','finished');HQ.tally(tk,s.base,s.first);setTimeout(()=>HQ.pop(gems,tk),500)}catch(e){}}
+ LAST={s,newStar,gems,ecr:s.s.room==='ec'?JSON.parse(JSON.stringify(s.ecr)):null};if(newStar)setTimeout(confetti,200);go('done')}
+function doneV(){const {s,newStar,gems,ecr}=LAST,n=need(s.base);
+ return`<div class="hero">${inky()}<div class="ttl"><h1>${s.first===s.base?'Standing ovation!':s.first>=n?'Script fixed!':'Good rehearsal!'}</h1><p>${esc(s.s.title)} · ${RBY[s.s.room].nm}</p></div></div>
+ <div class="panel"><h2>${s.first} of ${s.base} on the first try</h2><p class="muted">${s.first>=n?'That fixes the script.':`${n} on the first try fixes the script. You were ${n-s.first} away.`}</p>${gems?`<p><b>+${gems} Spotlight Gems</b></p>`:''}
+ ${newStar?`<div class="posters" style="max-width:200px;margin:10px auto">${poster(s.s,true)}</div><p style="text-align:center"><b>New poster on your Playbill Wall!</b></p>`:''}</div>
+ ${ecr&&ecr.claim?`<div class="panel"><h3>Your finished ECR</h3><div class="legend"><span style="background:#FFD3E0">Claim</span><span style="background:#FFE08A">Evidence</span><span style="background:#C9EFE8">Explanation</span></div>
+  <div class="ecrbox"><span class="c">${esc(ecr.claim)}</span> ${ecr.ev.map((i,k)=>`<span class="e">${k?'The text also says':'The text says'}, "${esc(PASSAGES[s.s.p].s[i])}"</span>`).join(' ')} <span class="x">${esc(ecr.ex)}</span></div>
+  <p class="muted">On a test, write it in your own words, and quote the evidence exactly. Claim, two pieces of evidence, explain: that's the whole recipe.</p></div>`:''}
+ <div class="row"><button class="btn pri" data-play="${s.id}">Play again</button><button class="btn" data-go="room:${s.s.room}">Back to the room</button><button class="btn" data-go="wall">Playbill Wall</button></div>`}
+
+function wallV(){const ts=totalStars();return`<div class="row"><button class="btn sm" data-go="home">◀ Script Doctor</button></div><div class="hero">${inky()}<div class="ttl"><h1>Playbill Wall</h1><p>${ts} of ${SCRIPTS.length} shows open</p></div></div>
+ <div class="posters" style="margin-top:14px">${SCRIPTS.map(s=>poster(s,S.sc[s.id].star)).join('')}</div>`}
+
+function parentV(){const sk=Object.entries(S.skills).filter(([k,v])=>v.n>=3).map(([k,v])=>({k,n:v.n,p:Math.round(100*v.c/v.n)})).sort((a,b)=>a.p-b.p);
+ return`<div class="row"><button class="btn sm" data-go="home">◀ Script Doctor</button></div><h2>Parent corner</h2>
+ <div class="panel"><h3>Scripts</h3><div class="scroll"><table class="tbl"><tr><th>Room (TEKS)</th><th>Script</th><th>Best</th><th>Plays</th></tr>
+ ${SCRIPTS.map(s=>{const x=S.sc[s.id];return`<tr><td>${RBY[s.room].nm} <span class="muted">(${RBY[s.room].code})</span></td><td>${x.star?'★ ':''}${esc(s.title)}</td><td class="n">${x.plays?x.best+'/'+x.of:'–'}</td><td class="n">${x.plays}</td></tr>`}).join('')}</table></div></div>
+ <div class="panel"><h3>Weak spots</h3>${sk.length?`<p class="muted">First-try accuracy by skill (3 or more tries). Lowest first. A first try only counts if the proof sentence was right too.</p><table class="tbl">${sk.map(x=>`<tr><td>${esc(x.k)}</td><td class="n">${x.p}%</td><td class="n muted">${x.n} tries</td></tr>`).join('')}</table>`:'<p class="muted">Not enough play yet.</p>'}</div>
+ <div class="panel"><h3>Recent</h3>${S.hist.length?`<table class="tbl">${S.hist.slice(0,12).map(h=>`<tr><td>${esc(new Date(h.d).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</td><td>${esc(h.title)}</td><td class="n">${h.first}/${h.base}</td><td class="n muted">${h.mins} min</td></tr>`).join('')}</table>`:'<p class="muted">No scripts played yet.</p>'}</div>
+ <div class="panel"><h3>How it works</h3><p>Built around where her points go: assessments, ECRs and argument writing. Evidence questions make her find the proof sentence before answering, the way strong test-takers do. ECR Builder walks claim, two pieces of evidence and explanation, then shows the finished paragraph color-coded. All passages are original. Wrong answers explain why and come back once at the end.</p></div>
+ <div class="panel"><h3>Save code</h3><textarea id="code" readonly>${esc(exportCode())}</textarea><p>Paste a code to load it:</p><textarea id="codeIn" aria-label="Paste a save code"></textarea><div class="row"><button class="btn sm" id="codeLoad">Load code</button><span id="codeMsg" class="muted" role="status"></span></div></div>`}
+function exportCode(){try{return'SD1-'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){return''}}
+function readCode(c){c=String(c||'').trim();if(!c.startsWith('SD1-'))throw 0;const x=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!x||x.v!==1||!x.sc)throw 0;return norm(x)}
+document.addEventListener('click',e=>{if(!e.target.closest('#codeLoad'))return;try{S=readCode($('#codeIn').value);save();$('#codeMsg').textContent='Loaded!';setTimeout(()=>go('parent'),600)}catch(err){$('#codeMsg').textContent='That code didn\'t work. Check you copied all of it.'}});
+document.addEventListener('keydown',e=>{if(view!=='play')return;const n=+e.key;if(n>=1&&n<=4){const b=$(`.choice[data-c="${n-1}"]:not([disabled])`)||$(`.choice[data-b="${n-1}"]:not([disabled])`);if(b&&!b.closest('.off'))b.click()}});
+
+function newsV(){return`<div class="row"><button class="btn sm" data-go="home">◀ Script Doctor</button></div><h2>What's new</h2>
+ <div class="panel news" id="news-2026-12-03-open"><h3>December 3, 2026 — The Script Doctor opens</h3><ul>
+  <li><b>Evidence Spotlight:</b> tap the sentence that proves the answer first, then answer. Five original passages, stories and articles.</li>
+  <li><b>Word Workshop:</b> build words from Greek and Latin parts, crack roots, and use context clues. New words every time.</li>
+  <li><b>Story Mountain:</b> put events in order, find the climax and name the theme.</li>
+  <li><b>Argument Arena:</b> sort every sentence into claim, evidence, counterargument or rebuttal.</li>
+  <li><b>ECR Builder:</b> build an ECR one step at a time and see your finished paragraph.</li>
+  <li>Every fixed script puts a poster on your Playbill Wall. Inside Spotlight HQ, every finished script earns Spotlight Gems.</li></ul>
+  <p><b>Why:</b> You read really well. Dad wants the English wing to help you show it on tests and ECRs, where the points go.</p></div>`}
+
+window.__sd={S:()=>S,sess:()=>sess,cur,go,start,SCRIPTS,setS:x=>{S=norm(x);save()}};
+go('home');
+</script>
+<a id="hqBtn" href="../" style="position:fixed;left:10px;bottom:10px;z-index:9998;background:#2a1030;color:#ffd166;border:2px solid #ffd166;border-radius:999px;padding:8px 14px;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">&#9664; Spotlight HQ</a>
+</body>
+</html>

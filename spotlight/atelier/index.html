@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pebble's Atelier</title>
+<script src="../teks.js"></script><script src="../hq.js"></script><script src="../sync-config.js"></script><script src="../sync.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#33263F;--soft:#6D5F78;--bg:#FFF4F1;--card:#fff;--line:#EED9D3;--acc:#D6457A;--acc2:#2BA99A;--gold:#F2B632;--ok:#2E9E5B;--okbg:#E5F7EC;--no:#C9503A;--nobg:#FFF0E8;
+ --b:#2BA99A;--i:#F07155;--r:#E3A21A;--a:#8E63F0;--o:#3FAE5E;--fin:#D6457A}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg) radial-gradient(circle at 10% 6%,#FFE1E8 0,transparent 34%),radial-gradient(circle at 92% 28%,#DDF5F1 0,transparent 30%);background-attachment:fixed;color:var(--ink);font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;font-size:18px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 80px}
+h1,h2,h3{margin:.2em 0;line-height:1.2}
+h1{font-size:30px;font-weight:900}h2{font-size:24px;font-weight:900}h3{font-size:20px;font-weight:800}
+p{margin:.4em 0}
+.muted{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 16px;border-radius:16px;border:3px solid var(--ink);background:#fff;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 4px 0 var(--ink);text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible,.choice:focus-visible,.room:focus-visible,.op:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sun{background:var(--gold)}
+.btn.mint{background:#C9EFE8}
+.btn.sm{min-height:42px;font-size:16px;padding:5px 12px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:10px 14px;box-shadow:0 5px 0 var(--ink)}
+.hero svg.peb{width:84px;height:84px;flex:none}
+.hero .ttl{flex:1;min-width:0}.hero .ttl p{margin:0;color:var(--soft);font-weight:700}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;margin:14px 0;box-shadow:0 4px 0 var(--ink)}
+.bubble{background:#FFFBEA;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin:14px 0 6px;font-weight:700}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.room{position:relative;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px;cursor:pointer;box-shadow:0 5px 0 var(--ink);display:flex;flex-direction:column;gap:6px;min-width:0}
+.room:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.room .band{height:10px;border-radius:8px;margin:-2px 0 4px}
+.room b{font-size:20px;line-height:1.15}
+.room .sk{font-size:15px;color:var(--soft);font-weight:700}
+.stars{display:flex;gap:3px}.stars svg{width:26px;height:26px}
+.tag{display:inline-block;font-size:13px;font-weight:900;letter-spacing:.04em;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;background:#fff}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:2px dashed var(--line)}
+.lv:first-of-type{border-top:0}
+.lv .nm{font-weight:900;font-size:19px}
+.cards{display:grid;gap:12px}
+.lcard{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 4px 0 var(--ink)}
+.lcard h3{display:flex;gap:8px;align-items:center}
+.vis{display:flex;justify-content:center;margin:8px 0}
+.vis svg{max-width:100%;height:auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.dot.ok{background:var(--ok)}.dot.no{background:var(--gold)}.dot.cur{background:var(--acc)}
+.cust{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--soft)}
+.qtext{font-size:22px;font-weight:800;margin:10px 0}
+.eq{font-family:"Courier New",ui-monospace,monospace;font-weight:900;background:#F6EEFF;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}
+.choice{min-height:58px;border:3px solid var(--ink);border-radius:16px;background:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--ink);padding:8px 12px;text-align:center}
+.choice .k{display:inline-block;min-width:24px;font-size:14px;color:var(--soft);margin-right:6px}
+.choice.ok{background:var(--okbg);border-color:var(--ok)}
+.choice.no{background:var(--nobg);border-color:var(--no);text-decoration:line-through}
+.choice[disabled]{cursor:default}
+.fb{border:3px solid var(--ink);border-radius:18px;padding:12px 14px;margin:10px 0}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb ol{margin:6px 0;padding-left:24px}.fb li{margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:17px}
+.tbl th,.tbl td{border-bottom:2px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.tbl td.n{text-align:right;white-space:nowrap}
+.rtab{border-collapse:collapse;margin:6px auto;font-size:19px;font-weight:800}
+.rtab td,.rtab th{border:2px solid var(--ink);padding:6px 10px;text-align:center;min-width:44px}
+.rtab th{background:#FFF1D6;text-align:left}
+.rtab td.hl{background:#FFE08A}
+.rtab td.q{background:#FFD3E0}
+.scroll{overflow-x:auto;max-width:100%}
+.garms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.garm{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px;text-align:center;font-weight:800;font-size:15px;line-height:1.2}
+.garm svg{width:100%;height:auto;max-height:150px}
+.garm.lock{border-style:dashed;color:var(--soft);background:#FFF9F7}
+.stepper{display:inline-flex;align-items:center;gap:6px;font-weight:900}
+.stepper .btn{min-width:44px;padding:4px}
+.toolmsg{min-height:2.6em;font-weight:800;text-align:center;margin:8px 0}
+.expr{font-size:28px;font-weight:900;text-align:center;line-height:2;margin:10px 0;word-break:break-word}
+.op{border:3px solid var(--ink);border-radius:12px;background:#FFE08A;font-weight:900;font-size:26px;min-width:44px;min-height:44px;cursor:pointer;margin:0 4px;box-shadow:0 3px 0 var(--ink)}
+.op sup{font-size:18px}
+.op.bad{background:#FFC2B3}
+.say{position:fixed;right:10px;bottom:10px;z-index:50;display:none;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 8px;box-shadow:0 4px 0 var(--ink)}
+.say.on{display:flex}
+.say button{border:0;background:#F6EEFF;border-radius:999px;min-width:44px;min-height:40px;font-weight:900;cursor:pointer}
+.toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;z-index:60;max-width:92vw;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.news h3{font-size:19px}.news ul{padding-left:22px;margin:6px 0}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:70;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+textarea{width:100%;min-height:90px;font:600 15px/1.3 ui-monospace,monospace;border:3px solid var(--ink);border-radius:12px;padding:8px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.foot{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.hide{display:none!important}
+@media (max-width:520px){h1{font-size:25px}.qtext{font-size:20px}.hero svg.peb{width:64px;height:64px}.expr{font-size:23px}.op{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="say" id="sayBar" role="group" aria-label="Read-aloud controls">
+ <button id="sayPause" aria-label="Pause">❚❚</button><button id="sayStop" aria-label="Stop">■</button>
+ <button id="sayQuiet" aria-label="Quieter">🔉</button><button id="sayLoud" aria-label="Louder">🔊</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===================== Pebble's Atelier: data and problem makers =====================
+   Content lives here (rooms, cards, outfits, skills, generators); screens live in the next block.
+   Every problem is generated, so practice never runs out. Each generator returns:
+   {room,lvl,skill,t (html), c (choices), a (the correct choice), why (steps), vis/whyVis (svg), m (raw numbers for tests)} */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=n=>{n=Math.round(n*100)/100;return n<0?'−'+(-n):String(n)};
+const pn=n=>n<0?'('+nf(n)+')':nf(n);           // wraps negatives: 5 − (−3)
+const money=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
+const sq=n=>nf(n)+' sq in';
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const E=s=>`<span class="eq">${s}</span>`;
+const strip=s=>String(s).replace(/<sup>(\d+)<\/sup>/g,' to the power $1').replace(/<[^>]+>/g,'').replace(/−/g,'minus ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/≥/g,' is at least ').replace(/≤/g,' is at most ').replace(/\s+/g,' ').trim();
+
+const ROOMS=[
+ {id:'b',nm:'Balance Room',teks:'m6.9',code:'6.9–6.10',sk:'Equations and inequalities',color:'var(--b)',hex:'#2BA99A',
+  blurb:'Every equation is a balanced scale. Keep it balanced and x has nowhere to hide.',lv:['Add and subtract equations','Multiply and divide equations','Inequalities']},
+ {id:'i',nm:'Number Line Runway',teks:'m6.3',code:'6.2–6.3',sk:'Integers',color:'var(--i)',hex:'#F07155',
+  blurb:'Walk the runway left and right of zero: negatives, absolute value and integer operations.',lv:['Compare, order, absolute value','Add and subtract integers','Multiply and divide integers']},
+ {id:'r',nm:'Pattern Table',teks:'m6.4',code:'6.4–6.5',sk:'Ratios, rates and percents',color:'var(--r)',hex:'#E3A21A',
+  blurb:'Fabric, sequins and price tags: ratio tables, unit rates and percents.',lv:['Ratio tables','Unit rates and better buys','Percents']},
+ {id:'a',nm:'Fabric Cutting Table',teks:'m6.8',code:'6.8A–D',sk:'Area',color:'var(--a)',hex:'#8E63F0',
+  blurb:'Cut the cloth just right: rectangles, parallelograms, triangles and trapezoids.',lv:['Rectangles and parallelograms','Triangles','Trapezoids and missing sides']},
+ {id:'o',nm:'Order Board',teks:'m6.7',code:'6.7A–D',sk:'Order of operations and expressions',color:'var(--o)',hex:'#3FAE5E',
+  blurb:'Customers\' orders get done in the right order: parentheses, exponents, then the rest.',lv:['Order of operations','Exponents','Variables and equivalent expressions']}
+];
+const RBY=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
+const LVNAME=['','Rehearsal','Dress rehearsal','Opening night'];
+const NEED={8:6,12:9};
+const OUTFITS={
+ b:['Balance Bow Top','Teal Scale Dress','Equilibrium Gown'],
+ i:['Coral Runway Top','Below-Zero Party Dress','Absolute Value Gown'],
+ r:['Golden Ratio Top','Sequin Rate Dress','Percent Perfect Gown'],
+ a:['Patchwork Violet Top','Parallelogram Dress','Trapezoid Train Gown'],
+ o:['Order-Up Green Top','Exponent Sparkle Dress','Grand Order Gown']
+};
+const FINALE='Runway Finale Gown';
+const CUSTOMERS=['Madame Pip','Coco the seal','Baron Puff','Lumi the fox','Sir Waddles','Miss Juniper','Captain Fizz','Tilly the otter','Professor Plume','Nova the owl','Duchess Marmalade','Kiko the crane'];
+const SKILLS={
+ 'add-eq':'Solve x + a = b and x − a = b','write-eq':'Write an equation from a story','mul-eq':'Solve ax = b and x ÷ a = b','solve-story':'Solve a story with an equation',
+ 'ineq':'Solve an inequality','ineq-val':'Test a value in an inequality','ineq-write':'Write an inequality from words',
+ 'int-cmp':'Compare and order integers','abs':'Absolute value','int-ctx':'Integers in real life','int-add':'Add and subtract integers','int-mul':'Multiply and divide integers',
+ 'ratio-tab':'Ratio tables','ratio-eq':'Equivalent ratios','rate':'Unit rates','buy':'Better buy','pct':'Percent of a number','pct-conv':'Fractions as percents','pct-find':'Find the percent or the whole',
+ 'area-rect':'Rectangle area','area-para':'Parallelogram area','area-tri':'Triangle area','area-trap':'Trapezoid area','area-miss':'Missing side from area',
+ 'ops':'Order of operations','exp':'Exponents in expressions','var':'Evaluate with a variable','equiv':'Equivalent expressions'
+};
+
+/* ---- learn cards (short, kind, with a picture) ---- */
+const CARDS={
+ b:[
+  ['An equation is a balanced scale','The = sign means both sides weigh the same. Whatever you do to one side, do to the other side, and it stays balanced.','scale'],
+  ['Undo adding by subtracting','x + 7 = 19. Take 7 off both sides: x = 12. Always check: 12 + 7 = 19 ✓. For x − 5 = 9, add 5 to both sides: x = 14.',null],
+  ['Undo multiplying by dividing','4x means 4 times x. For 4x = 36, divide both sides by 4: x = 9. For x ÷ 3 = 5, multiply both sides by 3: x = 15.','scale2'],
+  ['Inequalities have lots of answers','> more than, < less than, ≥ at least, ≤ at most. x + 2 > 5 means x > 3: 4, 5 and 10 all work, but 3 does not. Words: "at least" → ≥, "at most" or "no more than" → ≤, "more than" → >, "fewer than" → <.',null]
+ ],
+ i:[
+  ['Negatives live left of zero','On a number line, farther right is greater. −3 is greater than −8 because it is to the right. Think temperature: −8° is colder.','line'],
+  ['Absolute value is distance from zero','|−6| = 6 and |6| = 6. Both are 6 steps from zero. Distance is never negative.',null],
+  ['Adding and subtracting','Adding a positive moves right. Adding a negative moves left. Subtracting means add the opposite: 5 − (−3) = 5 + 3 = 8.','line2'],
+  ['Multiplying and dividing','Same signs → positive: (−4) × (−3) = 12. Different signs → negative: (−4) × 3 = −12. Dividing follows the same rule.',null]
+ ],
+ r:[
+  ['A ratio compares two amounts','3 red : 2 gold means for every 3 red sequins there are 2 gold. You can write 3:2, 3 to 2, or 3/2.','tape'],
+  ['Ratio tables: multiply, don\'t add','Multiply both rows by the same number: 3:2 → 6:4 → 9:6. Adding the same number to both (3:2 → 5:4) breaks the pattern.','rtab'],
+  ['Unit rate: how much for 1','$12 for 4 yards → 12 ÷ 4 = $3 per yard. To find the better buy, compare the price for 1.',null],
+  ['Percent means out of 100','25% = 25/100 = 1/4. So 25% of 80 = 80 ÷ 4 = 20. 10% is easy: divide by 10. 50% is half.','pct']
+ ],
+ a:[
+  ['Rectangle: length × width','A 6 in by 4 in piece of fabric covers 6 × 4 = 24 square inches. Area is counted in squares.','rect'],
+  ['Parallelogram: base × height','Slide the slanted end over and it becomes a rectangle. Use the height (straight up, the dashed line), not the slanted side.','para'],
+  ['Triangle: half of base × height','Two copies of a triangle make a parallelogram, so a triangle is half: A = ½ × b × h.','tri'],
+  ['Trapezoid: add the bases, then half','A = ½ × (b₁ + b₂) × h. Two copies, one flipped, make a parallelogram with base b₁ + b₂.','trap']
+ ],
+ o:[
+  ['The order of operations','1. Parentheses  2. Exponents  3. Multiply and divide, left to right  4. Add and subtract, left to right. 3 + 4 × 2 = 3 + 8 = 11, not 14.',null],
+  ['Exponents are repeated multiplying','3² = 3 × 3 = 9, not 3 × 2. 2³ = 2 × 2 × 2 = 8. 10² = 100.',null],
+  ['Plug in a variable','3x means 3 × x. If x = 5, then 3x = 15 (not 35!). Put the number in, then follow the order.',null],
+  ['Equivalent expressions','3(x + 4) = 3x + 12: the 3 multiplies everything inside. 2x + 5x = 7x: combine like terms. Equivalent means equal for every x.',null]
+ ]
+};
+
+/* ---- choices: the answer plus mistakes kids really make ---- */
+function opts(ans,wrong,fmt=String,neg){
+ const A=fmt(ans),out=[A];
+ for(const w of wrong){if(w===undefined||w===null||(typeof w==='number'&&(!isFinite(w)||(w<0&&!neg&&ans>=0))))continue;const s=fmt(w);if(!out.includes(s))out.push(s);if(out.length===4)break}
+ if(typeof ans==='number')for(let k=1;out.length<4&&k<60;k++)for(const d of[k,-k]){const v=ans+d;if(out.length<4&&(v>=0||neg||ans<0)){const s=fmt(v);if(!out.includes(s))out.push(s)}}
+ return{c:shuffle(out),a:A}
+}
+function sopts(ans,wrong){const out=[ans];for(const w of wrong)if(!out.includes(w))out.push(w);return{c:shuffle(out.slice(0,4)),a:ans}}
+let QN=0;
+function mk(room,lvl,skill,t,o,why,ex={}){return Object.assign({id:room+lvl+'-'+(++QN)+'-'+Date.now().toString(36),room,lvl,skill,t,c:o.c,a:o.a,why},ex)}
+
+/* ---------- Balance Room ---------- */
+const INEQ_FLIP={'>':'<','<':'>','≥':'≤','≤':'≥'},INEQ_STRICT={'>':'≥','<':'≤','≥':'>','≤':'<'};
+const holds=(v,op,c)=>op==='>'?v>c:op==='<'?v<c:op==='≥'?v>=c:v<=c;
+const GB={1:[
+ ()=>{const x=R(2,25),a=R(3,19),b=x+a;return mk('b',1,'add-eq',`Solve: ${E(`x + ${a} = ${b}`)}`,opts(x,[b+a,b,a]),
+  [`x and ${a} on one side balance ${b} on the other.`,`Take ${a} off <b>both</b> sides: x = ${b} − ${a}.`,`x = ${x}. Check: ${x} + ${a} = ${b} ✓`],{m:{k:'add',a,b},tool:{t:'add',a,b}})},
+ ()=>{const a=R(2,15),b=R(3,20),x=b+a;return mk('b',1,'add-eq',`Solve: ${E(`x − ${a} = ${b}`)}`,opts(x,[b-a,b,a]),
+  [`Something minus ${a} leaves ${b}.`,`Undo subtracting by <b>adding</b> ${a} to both sides: x = ${b} + ${a}.`,`x = ${x}. Check: ${x} − ${a} = ${b} ✓`],{m:{k:'sub',a,b}})},
+ ()=>{const a=R(3,14),x=R(4,20),b=x+a,it=pick(['buttons','spools of thread','sequins','ribbons']);
+  if(Math.random()<.5)return mk('b',1,'write-eq',`Pebble had some ${it}. She got ${a} more and now has ${b}. Which equation finds how many she started with, x?`,
+   sopts(`x + ${a} = ${b}`,[`x − ${a} = ${b}`,`${a}x = ${b}`,`x + ${b} = ${a}`]),[`"Got ${a} more" means add ${a}.`,`Start (x) plus ${a} equals ${b}: x + ${a} = ${b}.`,`(And x = ${x}.)`],{m:{k:'eqs'}});
+  return mk('b',1,'write-eq',`Pebble had some ${it}. She used ${a} and has ${b} left. Which equation finds how many she started with, x?`,
+   sopts(`x − ${a} = ${b}`,[`x + ${a} = ${b}`,`${a} − x = ${b}`,`x ÷ ${a} = ${b}`]),[`"Used ${a}" means subtract ${a} from the start.`,`x − ${a} = ${b}.`,`(And x = ${b+a}.)`],{m:{k:'eqs'}})}
+],2:[
+ ()=>{const a=R(2,9),x=R(2,12),b=a*x;return mk('b',2,'mul-eq',`Solve: ${E(`${a}x = ${b}`)}`,opts(x,[b-a,b*a,b+a]),
+  [`${a}x means ${a} times x.`,`Undo multiplying by <b>dividing</b> both sides by ${a}: x = ${b} ÷ ${a}.`,`x = ${x}. Check: ${a} × ${x} = ${b} ✓`],{m:{k:'mul',a,b},tool:{t:'mul',a,b}})},
+ ()=>{const a=R(2,8),b=R(2,12),x=a*b;return mk('b',2,'mul-eq',`Solve: ${E(`x ÷ ${a} = ${b}`)}`,opts(x,[b%a?undefined:b/a,b+a,b-a]),
+  [`Something divided by ${a} is ${b}.`,`Undo dividing by <b>multiplying</b> both sides by ${a}: x = ${b} × ${a}.`,`x = ${x}. Check: ${x} ÷ ${a} = ${b} ✓`],{m:{k:'div',a,b}})},
+ ()=>{const a=R(3,8),x=R(4,12),b=a*x;
+  if(Math.random()<.5)return mk('b',2,'write-eq',`${a} equal pieces of lace use ${b} inches in all. Which equation finds the length of one piece, x?`,
+   sopts(`${a}x = ${b}`,[`x ÷ ${a} = ${b}`,`x + ${a} = ${b}`,`${b}x = ${a}`]),[`${a} pieces, each x long: ${a} times x.`,`${a}x = ${b}.`,`(Each piece is ${x} inches.)`],{m:{k:'eqs'}});
+  return mk('b',2,'write-eq',`Pebble cut a ribbon into ${a} equal pieces. Each piece is ${x} inches. Which equation finds the whole ribbon, x?`,
+   sopts(`x ÷ ${a} = ${x}`,[`${a}x = ${x}`,`x − ${a} = ${x}`,`${x} ÷ x = ${a}`]),[`The whole ribbon split into ${a} pieces: x ÷ ${a}.`,`Each piece is ${x}: x ÷ ${a} = ${x}.`,`(The ribbon was ${b} inches.)`],{m:{k:'eqs'}})},
+ ()=>{const a=R(3,9),x=R(3,12),b=a*x,it=pick(['capes','hats','scarves','vests']);return mk('b',2,'solve-story',`${a} matching ${it} cost $${b} in all. What does one cost?`,opts(x,[b-a,b+a,b*a],money),
+  [`Equation: ${a}x = ${b}.`,`Divide both sides by ${a}: x = ${b} ÷ ${a}.`,`One costs ${money(x)}.`],{m:{k:'mul',a,b}})}
+],3:[
+ ()=>{const op=pick(['>','<','≥','≤']);
+  if(Math.random()<.55){const a=R(2,15),c=R(3,20),b=c+a;return mk('b',3,'ineq',`Solve: ${E(`x + ${a} ${op} ${b}`)}`,
+   sopts(`x ${op} ${c}`,[`x ${INEQ_FLIP[op]} ${c}`,`x ${op} ${b+a}`,`x ${INEQ_STRICT[op]} ${c}`]),[`Solve it like an equation: take ${a} off both sides.`,`${b} − ${a} = ${c}, and the sign stays the same.`,`x ${op} ${c}`],{m:{k:'ineq',op,c}})}
+  const a=R(2,8),c=R(2,10),b=a*c;return mk('b',3,'ineq',`Solve: ${E(`${a}x ${op} ${b}`)}`,
+   sopts(`x ${op} ${c}`,[`x ${INEQ_FLIP[op]} ${c}`,`x ${op} ${b-a}`,`x ${INEQ_STRICT[op]} ${c}`]),[`Divide both sides by ${a}, a positive number.`,`${b} ÷ ${a} = ${c}, and the sign stays the same.`,`x ${op} ${c}`],{m:{k:'ineq',op,c}})},
+ ()=>{const op=pick(['>','<','≥','≤']),a=R(2,12),c=R(8,20),b=c+a;let tv,fs;
+  if(op==='<'){tv=c-R(1,3);fs=[c,c+R(1,3),c+R(4,8)]}else if(op==='>'){tv=c+R(1,3);fs=[c,c-R(1,3),c-R(4,7)]}
+  else if(op==='≤'){tv=c;fs=[c+1,c+R(2,4),c+R(5,9)]}else{tv=c;fs=[c-1,c-R(2,4),c-R(5,7)]}
+  return mk('b',3,'ineq-val',`Which value of x makes ${E(`x + ${a} ${op} ${b}`)} true?`,sopts(String(tv),fs.map(String)),
+   [`First solve: x ${op} ${c}.`,op.length&&(op==='≥'||op==='≤')?`${op} includes ${c} itself.`:`${op} does <b>not</b> include ${c} itself.`,`Only ${tv} works: ${tv} + ${a} = ${tv+a}, and ${tv+a} ${op} ${b} ✓`],{m:{k:'ival',op,a,b,tv}})},
+ ()=>{const C=[['A ride needs riders to be at least 48 inches tall. Which shows the height h?','h ≥ 48'],['Each actor can carry at most 6 costumes. Which shows the costumes c?','c ≤ 6'],
+  ['The show needs more than 20 tickets sold. Which shows the tickets t?','t > 20'],['The dressing room has fewer than 15 seats. Which shows the seats s?','s < 15'],
+  ['Pebble can spend no more than $30 on velvet. Which shows the money m?','m ≤ 30'],['A costume needs a minimum of 3 yards of satin. Which shows the yards y?','y ≥ 3'],
+  ['The play lasts longer than 90 minutes. Which shows the minutes p?','p > 90'],['Fewer than 12 dancers fit on the stage. Which shows the dancers d?','d < 12']];
+  const [t,ans]=pick(C),[v,op,n]=ans.split(' ');const w=['>','<','≥','≤'].filter(o=>o!==op).map(o=>`${v} ${o} ${n}`);
+  return mk('b',3,'ineq-write',t,sopts(ans,w),[`At least / minimum → ≥. At most / no more than → ≤.`,`More than / longer than → >. Fewer than / less than → <.`,`So: ${ans}`],{m:{k:'eqs'}})}
+]};
+
+/* ---------- Number Line Runway ---------- */
+function nl(lo,hi,marks,arrow){ // number line svg; marks:[{v,label,c}], arrow:{from,to}
+ const W=340,pad=18,x=v=>pad+(v-lo)*(W-2*pad)/(hi-lo);let s=`<svg viewBox="0 0 ${W} 86" width="${W}" role="img" aria-label="number line"><line x1="${pad-8}" y1="56" x2="${W-pad+8}" y2="56" stroke="#33263F" stroke-width="3"/>`;
+ for(let v=lo;v<=hi;v++){const big=v%5===0;if(!big&&hi-lo>40)continue;s+=`<line x1="${x(v)}" y1="${big?48:51}" x2="${x(v)}" y2="${big?64:61}" stroke="#33263F" stroke-width="${big?2.5:1.5}"/>`;if(big)s+=`<text x="${x(v)}" y="80" font-size="12" text-anchor="middle" font-weight="800" fill="#33263F">${nf(v)}</text>`}
+ if(arrow){const a=x(arrow.from),b=x(arrow.to),mid=(a+b)/2,h=Math.min(40,10+Math.abs(b-a)/3);s+=`<path d="M${a} 50 Q${mid} ${50-h} ${b} 50" fill="none" stroke="#F07155" stroke-width="3.5"/><path d="M${b} 50 l${b>a?-9:9} -7 l0 9 z" fill="#F07155"/>`}
+ for(const m of marks||[])s+=`<circle cx="${x(m.v)}" cy="56" r="7" fill="${m.c||'#D6457A'}" stroke="#33263F" stroke-width="2"/>${m.label?`<text x="${x(m.v)}" y="${arrow?18:36}" font-size="13" text-anchor="middle" font-weight="900" fill="#33263F">${m.label}</text>`:''}`;
+ return s+'</svg>'}
+function nlr(vals,marks,arrow){const lo=Math.floor((Math.min(0,...vals)-3)/5)*5,hi=Math.ceil((Math.max(0,...vals)+3)/5)*5;return nl(lo,hi,marks,arrow)}
+const GI={1:[
+ ()=>{let ns;do{ns=[R(-15,8),R(-15,8),R(-12,12),R(-9,15)]}while(new Set(ns).size<4||ns.filter(n=>n<0).length<2);const big=Math.random()<.5,ans=big?Math.max(...ns):Math.min(...ns);
+  const ctx=pick(['temperature','number']);return mk('i',1,'int-cmp',ctx==='temperature'?`Which temperature is the ${big?'warmest':'coldest'}?`:`Which number is the ${big?'greatest':'least'}?`,
+   {c:shuffle(ns.map(n=>ctx==='temperature'?nf(n)+'°F':nf(n))),a:ctx==='temperature'?nf(ans)+'°F':nf(ans)},[`Picture a number line: ${big?'greater numbers are farther right':'smaller numbers are farther left'}.`,`Negatives with bigger digits are farther left, so −12 is less than −3.`,`${big?'Greatest':'Least'}: ${nf(ans)}`],{whyVis:nl(-15,15,ns.map(n=>({v:n,label:nf(n),c:n===ans?'#2E9E5B':'#fff'}))),m:{k:big?'max':'min',ns}})},
+ ()=>{const a=pick([-1,1,-1])*R(2,20);return mk('i',1,'abs',`What is ${E(`|${nf(a)}|`)}?`,opts(Math.abs(a),[-Math.abs(a),0,a*2],nf,true),
+  [`Absolute value means distance from zero.`,`${nf(a)} is ${Math.abs(a)} steps from zero.`,`|${nf(a)}| = ${Math.abs(a)}`],{whyVis:nl(-20,20,[{v:a,label:nf(a)},{v:0,label:'0',c:'#fff'}],{from:0,to:a}),m:{k:'abs',a}})},
+ ()=>{let ns;do{ns=[R(-12,6),R(-12,6),R(-6,12),R(-9,9)]}while(new Set(ns.map(n=>Math.abs(n))).size<4||ns.filter(n=>n<0).length<2);
+  const asc=ns.slice().sort((x,y)=>x-y),byAbs=ns.slice().sort((x,y)=>Math.abs(x)-Math.abs(y)),desc=asc.slice().reverse(),negFlip=ns.slice().sort((x,y)=>(x<0&&y<0)?y-x:x-y);
+  const J=a=>a.map(nf).join(', ');const w=[...new Set([J(byAbs),J(desc),J(negFlip),J(shuffle(ns)),J(shuffle(ns))])].filter(s=>s!==J(asc));
+  if(w.length<3)return GI[1][2]();
+  return mk('i',1,'int-cmp',`Put these in order from <b>least to greatest</b>: ${ns.map(nf).join(', ')}`,sopts(J(asc),w),[`Least means farthest left on the number line.`,`The negative with the biggest digits comes first.`,`${J(asc)}`],{whyVis:nl(-12,12,ns.map(n=>({v:n,label:nf(n)}))),m:{k:'asc',ns}})},
+ ()=>{const n=R(3,40),C=[[`A diver is ${n} feet below sea level. Which integer shows her position?`,-n],[`Pebble owes her friend $${n}. Which integer shows her money?`,-n],
+  [`It is ${n} degrees below zero. Which integer shows the temperature?`,-n],[`A kite flies ${n} feet above the ground. Which integer shows its height?`,n],[`Pebble deposits $${n}. Which integer shows the change in her account?`,n],[`The team lost ${n} yards on a play. Which integer shows the change?`,-n]];
+  const [t,v]=pick(C);return mk('i',1,'int-ctx',t,opts(v,[-v,0,v>0?v+10:v-10],nf,true),[`Below, owe, lost, drop → negative.`,`Above, deposit, gain, rise → positive.`,`So ${nf(v)}.`],{m:{k:'val',v}})}
+],2:[
+ ()=>{let a,b;do{a=R(-12,12);b=R(-12,12)}while(!a||!b||(a>0&&b>0));const sub=Math.random()<.5,ans=sub?a-b:a+b;
+  return mk('i',2,'int-add',`${E(`${nf(a)} ${sub?'−':'+'} ${pn(b)}`)} = ?`,opts(ans,[-ans,sub?a+b:a-b,Math.abs(a)+Math.abs(b)],nf,true),
+   sub?[`Subtracting is adding the opposite: ${nf(a)} − ${pn(b)} = ${nf(a)} + ${pn(-b)}.`,`Start at ${nf(a)} and move ${-b>0?'right':'left'} ${Math.abs(b)}.`,`You land on ${nf(ans)}.`]
+      :[`Start at ${nf(a)} on the number line.`,`Adding ${pn(b)} moves ${b>0?'right':'left'} ${Math.abs(b)}.`,`You land on ${nf(ans)}.`],{whyVis:nlr([a,ans],[{v:a,label:nf(a),c:'#fff'},{v:ans,label:nf(ans)}],{from:a,to:ans}),m:{k:sub?'sub':'add',a,b}})},
+ ()=>{const C=pick(['temp','dive','bank']);let a,b,t;
+  if(C==='temp'){a=R(-12,4);b=pick([-1,1])*R(3,12);t=`At 6 AM it was ${nf(a)}°F. By noon the temperature ${b>0?'rose':'dropped'} ${Math.abs(b)} degrees. What was it at noon?`}
+  else if(C==='dive'){a=-R(10,30);b=pick([-1,1])*R(4,12);t=`A penguin dives to ${nf(a)} feet. Then it swims ${b>0?'up':'down'} ${Math.abs(b)} feet. Where is it now?`}
+  else{a=R(-15,10);b=pick([-1,1])*R(5,20);t=`Pebble's account is at ${a<0?'−$'+(-a):'$'+a}. She ${b>0?'deposits':'spends'} $${Math.abs(b)}. What is it now?`}
+  const ans=a+b;return mk('i',2,'int-add',t,opts(ans,[a-b,-ans,Math.abs(a)+Math.abs(b)],C==='bank'?(v=>v<0?'−$'+(-v):'$'+v):C==='temp'?(v=>nf(v)+'°F'):(v=>nf(v)+' ft'),true),
+   [`Start at ${nf(a)}.`,`${b>0?'Up, rise, deposit → add':'Down, drop, spend → subtract'} ${Math.abs(b)}: ${nf(a)} ${b>0?'+':'−'} ${Math.abs(b)}.`,`= ${nf(ans)}`],{whyVis:nlr([a,ans],[{v:a,c:'#fff',label:nf(a)},{v:ans,label:nf(ans)}],{from:a,to:ans}),m:{k:'add',a,b}})}
+],3:[
+ ()=>{let a,b;do{a=pick([-1,1])*R(2,9);b=pick([-1,1])*R(2,9)}while(a>0&&b>0);const ans=a*b;
+  return mk('i',3,'int-mul',`${E(`${nf(a)} × ${pn(b)}`)} = ?`,opts(ans,[-ans,a+b,-(a+b)],nf,true),
+   [`${Math.abs(a)} × ${Math.abs(b)} = ${Math.abs(ans)}.`,(a<0)===(b<0)?`Same signs → positive.`:`Different signs → negative.`,`${nf(a)} × ${pn(b)} = ${nf(ans)}`],{m:{k:'mul',a,b}})},
+ ()=>{let q,b;do{q=pick([-1,1])*R(2,9);b=pick([-1,1])*R(2,9)}while(q>0&&b>0);const a=q*b;
+  return mk('i',3,'int-mul',`${E(`${nf(a)} ÷ ${pn(b)}`)} = ?`,opts(q,[-q,a-b,a+b],nf,true),
+   [`${Math.abs(a)} ÷ ${Math.abs(b)} = ${Math.abs(q)}.`,(a<0)===(b<0)?`Same signs → positive.`:`Different signs → negative.`,`${nf(a)} ÷ ${pn(b)} = ${nf(q)}`],{m:{k:'div',a,b}})},
+ ()=>{const n=R(3,8),d=R(2,9),C=pick([[`The temperature dropped ${d} degrees every hour for ${n} hours. What was the total change?`,-d],[`Pebble spends $${d} on thread every day for ${n} days. What is the change in her money?`,-d],[`A submarine goes down ${d} feet each minute for ${n} minutes. What is its change in depth?`,-d],[`A balloon rises ${d} feet each second for ${n} seconds. What is its change in height?`,d]]);
+  const ans=C[1]*n;return mk('i',3,'int-mul',C[0],opts(ans,[-ans,C[1]+n,C[1]-n],nf,true),[`Each step is ${nf(C[1])}.`,`${n} steps: ${n} × ${pn(C[1])}.`,`= ${nf(ans)}`],{m:{k:'mul',a:n,b:C[1]}})}
+]};
+
+/* ---------- Pattern Table ---------- */
+function rtab(rows,cols,miss,hl){ // rows:[[label,v1,v2...]]
+ return `<div class="scroll"><table class="rtab">${rows.map((r,ri)=>`<tr><th>${r[0]}</th>${r.slice(1).map((v,ci)=>`<td class="${miss&&miss[0]===ri&&miss[1]===ci?'q':hl===ci?'hl':''}">${v}</td>`).join('')}</tr>`).join('')}</table></div>`}
+function tape(a,b,la,lb,ca,cb){const u=Math.min(28,260/Math.max(a,b));let s=`<svg viewBox="0 0 330 86" width="330" role="img" aria-label="tape diagram">`;
+ const row=(n,y,c,l)=>{let t=`<text x="0" y="${y+18}" font-size="13" font-weight="900" fill="#33263F">${l}</text>`;for(let k=0;k<n;k++)t+=`<rect x="${64+k*u}" y="${y}" width="${u-2}" height="26" rx="5" fill="${c}" stroke="#33263F" stroke-width="2"/>`;return t};
+ return s+row(a,6,ca||'#FF8FB1',la)+row(b,48,cb||'#FFD36B',lb)+'</svg>'}
+function pbar(p){let s=`<svg viewBox="0 0 330 50" width="330" role="img" aria-label="percent bar">`;for(let k=0;k<10;k++)s+=`<rect x="${10+k*31}" y="8" width="29" height="28" rx="4" fill="${(k+1)*10<=p?'#E3A21A':(k*10<p?'#F6D48A':'#fff')}" stroke="#33263F" stroke-width="2"/>`;return s+`<text x="165" y="48" font-size="11" text-anchor="middle" fill="#33263F" font-weight="800">each box is 10%</text></svg>`}
+const PAIRS=[['Red sequins','Gold sequins'],['Yards of satin','Yards of lace'],['Cups of blue dye','Cups of water'],['Buttons','Bows'],['Penguin hats','Pom-poms']];
+const GR={1:[
+ ()=>{let a,b;do{a=R(2,6);b=R(2,9)}while(a===b);const k1=R(2,4),k2=R(5,9),[la,lb]=pick(PAIRS),ans=b*k2;
+  return mk('r',1,'ratio-tab',`The ratio stays the same in this table. What goes in the pink box?<div class="vis">${rtab([[la,a,a*k1,a*k2],[lb,b,b*k1,'?']],0,[1,2])}</div>`,opts(ans,[b+(a*k2-a),a*k2+b,b*k1+b]),
+   [`${la}: ${a} → ${a*k2}. That's × ${k2}.`,`Do the same to the other row: ${b} × ${k2}.`,`= ${ans}. (Multiply, don't add!)`],{m:{k:'tab',a,b,x:k2}})},
+ ()=>{let a,b;do{a=R(2,7);b=R(2,9)}while(a===b||gcd(a,b)>1);const k=R(2,5);
+  return mk('r',1,'ratio-eq',`Which ratio is equivalent to ${E(`${a}:${b}`)}?`,sopts(`${a*k}:${b*k}`,[`${a+k}:${b+k}`,`${b}:${a}`,`${a*k}:${b+k}`]),
+   [`Equivalent ratios multiply both parts by the same number.`,`${a} × ${k} = ${a*k} and ${b} × ${k} = ${b*k}.`,`${a}:${b} = ${a*k}:${b*k}`],{whyVis:tape(a,b,'A','B'),m:{k:'eqr',a,b}})},
+ ()=>{let a,b;do{a=R(2,5);b=R(2,7)}while(a===b);const k=R(3,8),[la,lb]=pick([['yards of satin','yards of lace'],['red beads','white beads'],['cups of flour','cups of sugar']]);
+  return mk('r',1,'ratio-tab',`A recipe at the costume party uses ${a} ${la} for every ${b} ${lb}. How many ${lb} go with ${a*k} ${la}?`,opts(b*k,[b+a*k-a,a*k+b,b*(k+1)]),
+   [`${a} → ${a*k} is × ${k}.`,`${b} × ${k} = ${b*k}.`,`${b*k} ${lb}.`],{whyVis:rtab([[la,a,a*k],[lb,b,b*k]],0,null,1),m:{k:'tab',a,b,x:k}})}
+],2:[
+ ()=>{const n=R(2,8),u=pick([2,3,4,5,6,7,8,9,1.5,2.5,3.5]),p=Math.round(n*u*100)/100,it=pick(['yards of velvet','spools of ribbon','packs of sequins','feet of trim']);
+  return mk('r',2,'rate',`${n} ${it} cost ${money(p)}. What is the price for 1?`,opts(u,[p-n,n/p>0?Math.round(n/p*100)/100:undefined,p*n],money),
+   [`Unit rate means "for 1".`,`Divide the cost by how many: ${money(p)} ÷ ${n}.`,`= ${money(u)} each.`],{m:{k:'rate',n,p}})},
+ ()=>{let n1,n2,u1,u2;do{n1=R(2,6);n2=R(3,9);u1=R(2,9);u2=R(2,9)}while(n1===n2||u1===u2);const p1=n1*u1,p2=n2*u2,it=pick(['spools of thread','pairs of gloves','bags of feathers','yards of tulle']);
+  const best=u1<u2?'Shop A':'Shop B';
+  return mk('r',2,'buy',`Shop A sells ${n1} ${it} for $${p1}. Shop B sells ${n2} for $${p2}. Which is the better buy?`,{c:['Shop A','Shop B','They cost the same for 1'],a:best},
+   [`Find the price for 1 at each shop.`,`A: $${p1} ÷ ${n1} = $${u1}. B: $${p2} ÷ ${n2} = $${u2}.`,`${best} costs less for 1.`],{m:{k:'buy',u1,u2}})},
+ ()=>{const r=R(3,9),t=R(2,6),T=R(t+1,12),d=r*t;
+  return mk('r',2,'rate',`Pebble slides on the ice ${d} meters in ${t} seconds at a steady speed. How far does she slide in ${T} seconds?`,opts(r*T,[d+T-t,d*T,r+T]),
+   [`Find the unit rate: ${d} ÷ ${t} = ${r} meters each second.`,`${T} seconds × ${r} meters.`,`= ${r*T} meters.`],{m:{k:'speed',d,t,T}})}
+],3:[
+ ()=>{const p=pick([10,20,25,50,75,30,40,60,5]),step=100/gcd(p,100),n=step*R(1,Math.max(1,Math.floor(200/step)));const ans=p*n/100;
+  return mk('r',3,'pct',`What is ${p}% of ${n}?`,opts(ans,[n-p,n/p*10,p],v=>nf(v)),
+   [`${p}% means ${p} out of 100${p===50?' (half)':p===25?' (one fourth)':p===10?' (one tenth)':''}.`,p%10===0?`10% of ${n} is ${n/10}. ${p}% is ${p/10} of those: ${p/10} × ${n/10}.`:`${n} × ${p} ÷ 100.`,`= ${nf(ans)}`],{whyVis:pbar(p),m:{k:'pct',p,n}})},
+ ()=>{const [n,d,p]=pick([[1,2,50],[1,4,25],[3,4,75],[1,5,20],[2,5,40],[3,5,60],[4,5,80],[1,10,10],[3,10,30],[7,10,70],[9,10,90]]);
+  return mk('r',3,'pct-conv',`Write ${E(`${n}/${d}`)} as a percent.`,sopts(p+'%',[`${n}${d}%`,`${n/d}%`,`${d}${n}%`,`${n*10}%`]),
+   [`Percent means out of 100.`,`${d} × ${100/d} = 100, so ${n}/${d} = ${n*100/d}/100.`,`= ${p}%`],{whyVis:pbar(p),m:{k:'conv',n,d}})},
+ ()=>{const p=pick([10,20,25,50,75]),step=100/gcd(p,100),w=step*R(2,Math.max(2,Math.floor(120/step))),part=p*w/100;
+  if(Math.random()<.5)return mk('r',3,'pct-find',`${part} of the ${w} costumes are blue. What percent are blue?`,sopts(p+'%',[part+'%',`${Math.round(w/part)}%`,`${100-p}%`,`${p/5}%`,`${p+15}%`]),
+   [`Percent = part ÷ whole × 100.`,`${part} ÷ ${w} = ${part/w}.`,`${part/w} × 100 = ${p}%`],{whyVis:pbar(p),m:{k:'find',part,w}});
+  return mk('r',3,'pct-find',`${p}% of the tickets are ${part} tickets. How many tickets are there in all?`,opts(w,[part+p,part*p,Math.round(part*p/100*100)/100]),
+   [`${p}% is ${part}.`,`100% is ${100/p} times as much: ${part} × ${100/p}.`,`= ${w} tickets.`],{whyVis:pbar(p),m:{k:'whole',part,p}})}
+]};
+
+/* ---------- Fabric Cutting Table ---------- */
+const U=16;
+function shape(kind,d){ // returns svg string; d holds dims (units)
+ let w=0,h=0,body='';const lab=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" font-size="14" font-weight="900" text-anchor="${a}" fill="#33263F">${t}</text>`;
+ const fill='#E7DBFF',st='stroke="#33263F" stroke-width="3"';const ra=(x,y)=>`<path d="M${x} ${y} h10 v-10" fill="none" stroke="#33263F" stroke-width="2"/>`;
+ if(kind==='rect'){w=d.l*U;h=d.w*U;body=`<rect x="30" y="20" width="${w}" height="${h}" fill="${fill}" ${st}/>`+lab(30+w/2,14,d.l+' in')+lab(30+w+6,20+h/2+5,d.w+' in','start');w+=90;h+=40}
+ else if(kind==='para'){const o=d.o*U,b=d.b*U,H=d.h*U;body=`<polygon points="30,${20+H} ${30+b},${20+H} ${30+b+o},20 ${30+o},20" fill="${fill}" ${st}/><line x1="${30+o}" y1="20" x2="${30+o}" y2="${20+H}" stroke="#33263F" stroke-width="2" stroke-dasharray="5 4"/>`+ra(30+o,20+H)+
+  lab(30+b/2,20+H+18,d.b+' in')+lab(30+o+6,20+H/2+5,d.h+' in','start')+lab(30+b+o/2+10,20+H/2,d.s+' in','start');w=b+o+90;h=H+44}
+ else if(kind==='tri'){const o=d.o*U,b=d.b*U,H=d.h*U;body=`<polygon points="30,${20+H} ${30+b},${20+H} ${30+o},20" fill="${fill}" ${st}/>`+(d.o>0&&d.o<d.b?`<line x1="${30+o}" y1="20" x2="${30+o}" y2="${20+H}" stroke="#33263F" stroke-width="2" stroke-dasharray="5 4"/>`:'')+ra(30+o,20+H)+
+  lab(30+b/2,20+H+18,d.b+' in')+lab(30+o+6,20+H/2+5,d.h+' in','start')+(d.s?lab(30+(o+b)/2+12,20+H/2-6,d.s+' in','start'):'');w=b+90;h=H+44}
+ else if(kind==='trap'){const b1=d.b1*U,b2=d.b2*U,H=d.h*U,o=d.o*U;body=`<polygon points="30,${20+H} ${30+b2},${20+H} ${30+o+b1},20 ${30+o},20" fill="${fill}" ${st}/><line x1="${30+o}" y1="20" x2="${30+o}" y2="${20+H}" stroke="#33263F" stroke-width="2" stroke-dasharray="5 4"/>`+ra(30+o,20+H)+
+  lab(30+o+b1/2,14,d.b1+' in')+lab(30+b2/2,20+H+18,d.b2+' in')+lab(30+o+6,20+H/2+5,d.h+' in','start');w=b2+70;h=H+44}
+ return `<svg viewBox="0 0 ${w} ${h}" width="${Math.min(w,340)}" role="img" aria-label="${kind} shape">${body}</svg>`}
+const GA={1:[
+ ()=>{const l=R(3,14),w=R(2,8);return mk('a',1,'area-rect',`How much fabric covers this rectangle?<div class="vis">${shape('rect',{l,w})}</div>`,opts(l*w,[2*(l+w),l+w,l*w*2],sq),
+  [`Rectangle: area = length × width.`,`${l} × ${w}.`,`= ${l*w} square inches.`],{m:{k:'rect',l,w}})},
+ ()=>{const b=R(4,12),h=R(3,7),o=R(2,3),s=Math.round(Math.sqrt(h*h+o*o));const ss=s===h?h+1:s;
+  return mk('a',1,'area-para',`What is the area of this parallelogram?<div class="vis">${shape('para',{b,h,o,s:ss})}</div>`,opts(b*h,[b*ss,2*(b+ss),b*h/2],sq),
+   [`Parallelogram: area = base × height.`,`Use the dashed height (${h} in), not the slanted side (${ss} in).`,`${b} × ${h} = ${b*h} square inches.`],{m:{k:'para',b,h,s:ss}})}
+],2:[
+ ()=>{let b,h;do{b=R(3,12);h=R(3,8)}while((b*h)%2);const o=R(1,b-1);
+  return mk('a',2,'area-tri',`What is the area of this triangle?<div class="vis">${shape('tri',{b,h,o})}</div>`,opts(b*h/2,[b*h,b+h,(b+h)*2],sq),
+   [`Triangle: area = ½ × base × height.`,`${b} × ${h} = ${b*h}.`,`Half of ${b*h} = ${b*h/2} square inches.`],{m:{k:'tri',b,h}})},
+ ()=>{let b,h;do{b=R(3,10);h=R(3,8)}while((b*h)%2);const s=Math.round(Math.sqrt(b*b+h*h));
+  return mk('a',2,'area-tri',`A triangle of fabric has a right angle. What is its area?<div class="vis">${shape('tri',{b,h,o:0,s})}</div>`,opts(b*h/2,[b*h,b*s/2,b+h+s],sq),
+   [`The two sides at the right angle are the base and the height.`,`½ × ${b} × ${h}.`,`= ${b*h/2} square inches. (The long slanted side isn't used.)`],{m:{k:'tri',b,h}})}
+],3:[
+ ()=>{let b1,b2,h;do{b1=R(2,8);b2=b1+R(2,6);h=R(2,7)}while(((b1+b2)*h)%2);const o=Math.max(1,Math.floor((b2-b1)/2));
+  return mk('a',3,'area-trap',`What is the area of this trapezoid?<div class="vis">${shape('trap',{b1,b2,h,o})}</div>`,opts((b1+b2)*h/2,[(b1+b2)*h,b2*h,b1*b2*h/2],sq),
+   [`Trapezoid: area = ½ × (b₁ + b₂) × h.`,`${b1} + ${b2} = ${b1+b2}, and ${b1+b2} × ${h} = ${(b1+b2)*h}.`,`Half: ${(b1+b2)*h/2} square inches.`],{m:{k:'trap',b1,b2,h}})},
+ ()=>{const K=pick(['rect','para','tri']);
+  if(K==='tri'){let b,h;do{b=R(3,12);h=R(2,10)}while((b*h)%2);const A=b*h/2;return mk('a',3,'area-miss',`A triangle has an area of ${A} square inches and a base of ${b} inches. What is its height?`,opts(h,[A/b,A-b,A*2],v=>nf(v)+' in'),
+   [`½ × ${b} × h = ${A}.`,`So ${b} × h = ${2*A} (double the area).`,`h = ${2*A} ÷ ${b} = ${h} inches.`],{m:{k:'mtri',A,b}})}
+  const b=R(3,12),h=R(2,10),A=b*h;return mk('a',3,'area-miss',`A ${K==='rect'?'rectangle':'parallelogram'} has an area of ${A} square inches and a base of ${b} inches. What is its height?`,opts(h,[A-b,A/2,A*b],v=>nf(v)+' in'),
+   [`Area = base × height, so ${b} × h = ${A}.`,`Undo × ${b} by dividing: h = ${A} ÷ ${b}.`,`= ${h} inches.`],{m:{k:'mrect',A,b}})}
+]};
+
+/* ---------- Order Board: a tiny expression parser (shared with the tool) ---------- */
+function lex(s){return s.match(/\d+(?:\.\d+)?|[-+*/^()]/g)}
+function parse(s,flat){const t=lex(s);let i=0;const peek=()=>t[i],next=()=>t[i++];
+ function atom(){const x=next();if(x==='('){const e=expr();next();e.p=true;return e}return{n:+x}}
+ function pw(){let l=atom();if(peek()==='^'){next();l={op:'^',l,r:atom()}}return l}
+ function term(){let l=pw();while(!flat&&(peek()==='*'||peek()==='/')){const op=next();l={op,l,r:pw()}}return l}
+ function expr(){let l=term();while(peek()==='+'||peek()==='-'||(flat&&(peek()==='*'||peek()==='/'))){const op=next();l={op,l,r:term()}}return l}
+ return expr()}
+function ev(nd,o={}){if('n' in nd)return nd.n;const a=ev(nd.l,o),b=ev(nd.r,o);
+ switch(nd.op){case'+':return a+b;case'-':return a-b;case'*':return a*b;case'/':if(b===0||(a/b)%1)throw 0;return a/b;case'^':return o.expMul?a*b:Math.pow(a,b)}}
+const OPS={'+':'+','-':'−','*':'×','/':'÷'};
+function show(nd,click,path=''){ // pretty html of an AST; click -> operators become buttons
+ if('n' in nd)return nf(nd.n);let s;
+ if(nd.op==='^'){const sup=`<sup>${show(nd.r,false)}</sup>`;s=show(nd.l,click,path+'l')+(click?`<button class="op" data-p="${path}" aria-label="power">${sup}</button>`:sup)}
+ else s=`${show(nd.l,click,path+'l')} ${click?`<button class="op" data-p="${path}">${OPS[nd.op]}</button>`:OPS[nd.op]} ${show(nd.r,click,path+'r')}`;
+ return nd.p?`(${s})`:s}
+const fill=(tpl,v)=>tpl.replace(/[a-d]/g,k=>v[k]);
+function mkExpr(tpls,rng,cond){for(let tries=0;tries<200;tries++){const tpl=pick(tpls),v={a:R(...rng.a),b:R(...rng.b),c:R(...rng.c),d:R(...rng.d)},s=fill(tpl,v);
+ try{const nd=parse(s),ans=ev(nd);if(ans<0||ans%1||(cond&&!cond(nd,ans,v)))continue;return{s,nd,ans,v}}catch(e){}}return null}
+function opsSteps(nd){const st=[];let cur=JSON.parse(JSON.stringify(nd));
+ const ready=n=>!('n' in n)&&('n' in n.l)&&('n' in n.r);
+ function first(n){if('n' in n)return null;if(ready(n))return n;return first(n.l)||first(n.r)}
+ for(let g=0;g<8;g++){const r=first(cur);if(!r)break;const was=show(r,false).replace(/^\(|\)$/g,''),v=ev(r);delete r.op;delete r.l;delete r.r;delete r.p;r.n=v;st.push(`${was} = ${nf(v)} → ${show(cur,false)}`)}
+ return st}
+const GO={1:[
+ ()=>{const e=mkExpr(['a + b * c','a * b - c','(a + b) * c','a - b / c','a * b + c * d','a + b / c * d','(a - b) * c + d'],{a:[2,12],b:[2,9],c:[2,9],d:[2,6]});
+  let l2r;try{l2r=ev(parse(e.s,true))}catch(x){}const html=show(e.nd,false);
+  return mk('o',1,'ops',`Pebble's order says: ${E(html)} = ?`,opts(e.ans,[l2r,l2r===undefined?e.ans+R(2,6):undefined]),
+   [`Parentheses first, then × and ÷ left to right, then + and − left to right.`,...opsSteps(e.nd)],{m:{k:'expr',s:e.s}})}
+],2:[
+ ()=>{const e=mkExpr(['a^2 + b * c','(a + b)^2 - c','c * b^2','d + (a - b)^2','b^3 - a','2^3 * (a - b)','a^2 - b^2','(a + 1)^2 / b'],{a:[3,9],b:[2,4],c:[2,6],d:[2,9]},(nd,ans)=>ans<500);
+  if(!e)return GO[2][0]();let em,l2r;try{em=ev(e.nd,{expMul:true})}catch(x){}try{l2r=ev(parse(e.s,true))}catch(x){}
+  return mk('o',2,'exp',`Pebble's order says: ${E(show(e.nd,false))} = ?`,opts(e.ans,[em,l2r]),
+   [`An exponent means multiply the number by itself: 3² = 3 × 3, not 3 × 2.`,`Parentheses, then exponents, then × ÷, then + −.`,...opsSteps(e.nd)],{m:{k:'expr',s:e.s}})}
+],3:[
+ ()=>{const a=R(2,9),b=R(2,9),x=R(2,9);const T=pick([
+  {d:`${a}x + ${b}`,v:a*x+b,w:[Number(''+a+x)+b,a+x+b,a*(x+b)],s:[`${a}x means ${a} × x = ${a} × ${x} = ${a*x}.`,`${a*x} + ${b} = ${a*x+b}`]},
+  {d:`${a}(x + ${b})`,v:a*(x+b),w:[a*x+b,a+x+b,Number(''+a+x)+b],s:[`Parentheses first: ${x} + ${b} = ${x+b}.`,`${a} × ${x+b} = ${a*(x+b)}`]},
+  {d:`x² + ${b}`,v:x*x+b,w:[2*x+b,x+b,x*x*b],s:[`x² = ${x} × ${x} = ${x*x}.`,`${x*x} + ${b} = ${x*x+b}`]},
+  {d:`${a}x − ${b}`,v:a*x-b,w:[Number(''+a+x)-b,a*(x-b),a+x-b],s:[`${a}x = ${a} × ${x} = ${a*x}.`,`${a*x} − ${b} = ${a*x-b}`]}]);
+  return mk('o',3,'var',`What is ${E(T.d)} when ${E(`x = ${x}`)}?`,opts(T.v,T.w),[`Put ${x} in for x.`,...T.s],{m:{k:'var',v:T.v}})},
+ ()=>{const a=R(2,9),b=R(2,9),c=R(2,9);const T=pick([
+  {q:`${a}(x + ${b})`,ans:`${a}x + ${a*b}`,w:[`${a}x + ${b}`,`x + ${a*b}`,`${a+b}x`],s:[`The ${a} multiplies <b>both</b> x and ${b}.`,`${a} × x = ${a}x and ${a} × ${b} = ${a*b}.`,`${a}x + ${a*b}`]},
+  {q:`${a}x + ${b}x`,ans:`${a+b}x`,w:[`${a*b}x`,`${a+b}x²`,`${a+b}`],s:[`${a}x and ${b}x are like terms (same variable).`,`Add the numbers in front: ${a} + ${b} = ${a+b}.`,`${a+b}x`]},
+  {q:`${a}x + ${c} + ${b}x`,ans:`${a+b}x + ${c}`,w:[`${a+b+c}x`,`${a*b}x + ${c}`,`${a}x + ${b+c}`],s:[`Group like terms: ${a}x + ${b}x, and the number ${c}.`,`${a}x + ${b}x = ${a+b}x.`,`${a+b}x + ${c}`]},
+  {q:`${a*b}x + ${a*c}`,ans:`${a}(${b}x + ${c})`,w:[`${a}(${b}x + ${a*c})`,`${a*b}(x + ${c})`,`${a}(${b}x + ${c}x)`],s:[`Both parts can be divided by ${a}.`,`${a*b}x = ${a} × ${b}x and ${a*c} = ${a} × ${c}.`,`${a}(${b}x + ${c})`]}]);
+  if(new Set([T.ans,...T.w]).size<4)return GO[3][1]();
+  return mk('o',3,'equiv',`Which expression is equivalent to ${E(T.q)}?`,sopts(T.ans,T.w),T.s,{m:{k:'eqs'}})}
+]};
+const GEN={b:GB,i:GI,r:GR,a:GA,o:GO};
+function gen(room,lvl){return pick(GEN[room][lvl])()}
+function buildSet(room,lvl,n=8){const fs=GEN[room][lvl],out=[],seen=new Set();let order=shuffle(fs);
+ for(let i=0;out.length<n&&i<n*6;i++){if(i%fs.length===0&&i)order=shuffle(fs);const q=order[i%fs.length]();if(seen.has(q.t))continue;seen.add(q.t);out.push(q)}return out}
+const TOOL_EXPR=['3 + 4 * 2','(3 + 4) * 2','18 - 6 / 3 * 2','2^3 + 4 * (5 - 3)','(6 - 2)^2 / 8 + 1','20 / (2 + 3) * 4 - 1','5 * 2^2 - 3 * 4','10 - 2 * 3 + 4','(9 - 3) / 2 + 3^2'];
+</script>
+<script>
+/* ===================== Pebble's Atelier: screens ===================== */
+const KEY='pebble-atelier-v1';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let MEM=null;
+function store(){try{const k='__pa';localStorage.setItem(k,'1');localStorage.removeItem(k);return localStorage}catch(e){return null}}
+function lvBlank(){return{plays:0,best:0,star:false}}
+function defState(){const rooms={};for(const r of ROOMS)rooms[r.id]={1:lvBlank(),2:lvBlank(),3:lvBlank()};
+ return{v:1,rooms,fin:lvBlank(),missed:{},skills:{},hist:[],seen:{},vol:.8,rate:.92,made:Date.now()}}
+function norm(x){const d=defState();if(!x||typeof x!=='object')return d;
+ for(const k of Object.keys(d))if(x[k]===undefined)x[k]=d[k];
+ for(const r of ROOMS){x.rooms[r.id]=x.rooms[r.id]||{};for(const l of[1,2,3])x.rooms[r.id][l]=Object.assign(lvBlank(),x.rooms[r.id][l]||{})}
+ x.fin=Object.assign(lvBlank(),x.fin||{});return x}
+function load(){const st=store();if(!st)return norm(MEM);try{return norm(JSON.parse(st.getItem(KEY)))}catch(e){return defState()}}
+let S=load();
+function save(){MEM=S;const st=store();if(st)try{st.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- drawings ---------- */
+function pebble(sz=84,cls='peb'){return`<svg class="${cls}" viewBox="0 0 100 100" width="${sz}" height="${sz}" role="img" aria-label="Pebble the penguin">
+ <ellipse cx="50" cy="94" rx="26" ry="5" fill="#33263F" opacity=".15"/>
+ <ellipse cx="50" cy="58" rx="30" ry="36" fill="#2E2A44"/><ellipse cx="50" cy="64" rx="20" ry="27" fill="#fff"/>
+ <ellipse cx="24" cy="60" rx="8" ry="20" fill="#2E2A44" transform="rotate(18 24 60)"/><ellipse cx="76" cy="60" rx="8" ry="20" fill="#2E2A44" transform="rotate(-18 76 60)"/>
+ <circle cx="41" cy="40" r="5" fill="#fff"/><circle cx="59" cy="40" r="5" fill="#fff"/><circle cx="42" cy="41" r="2.6" fill="#33263F"/><circle cx="58" cy="41" r="2.6" fill="#33263F"/>
+ <path d="M44 48 L56 48 L50 56 Z" fill="#F2A33A"/><circle cx="34" cy="49" r="3.5" fill="#FF9CB8" opacity=".8"/><circle cx="66" cy="49" r="3.5" fill="#FF9CB8" opacity=".8"/>
+ <path d="M28 30 Q50 18 72 30 L70 26 Q50 12 30 26 Z" fill="#D6457A"/>
+ <path d="M30 66 Q50 74 70 66 L70 71 Q50 79 30 71 Z" fill="#F2B632" stroke="#33263F" stroke-width="1.5"/><g stroke="#33263F" stroke-width="1.2">${[36,42,48,54,60,66].map(x=>`<line x1="${x}" y1="${68+(x-50)*(x-50)/80}" x2="${x}" y2="${71+(x-50)*(x-50)/80}"/>`).join('')}</g>
+ <ellipse cx="40" cy="92" rx="8" ry="3.5" fill="#F2A33A"/><ellipse cx="60" cy="92" rx="8" ry="3.5" fill="#F2A33A"/></svg>`}
+function star(on){return`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="${on?'#F2B632':'#fff'}" stroke="#33263F" stroke-width="1.8" stroke-linejoin="round"/></svg>`}
+function garment(room,lvl,locked){const col=room==='fin'?'#D6457A':RBY[room].hex,dk='#33263F';
+ const hanger=`<path d="M50 6 q7 0 7 6 q0 5 -7 7 v5" fill="none" stroke="${dk}" stroke-width="2.5"/><path d="M26 30 L50 22 L74 30" fill="none" stroke="${dk}" stroke-width="3"/>`;
+ if(locked)return`<svg viewBox="0 0 100 124" role="img" aria-label="locked outfit">${hanger}<path d="M36 28 Q50 34 64 28 L66 54 L80 106 Q50 114 20 106 L34 54 Z" fill="none" stroke="#B8A9C4" stroke-width="3" stroke-dasharray="6 5"/><text x="50" y="80" font-size="26" text-anchor="middle" fill="#B8A9C4" font-weight="900">?</text></svg>`;
+ const sp=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" fill="#FFF6B0" stroke="${dk}" stroke-width=".8"/>`;
+ let g=hanger;
+ if(lvl===1)g+=`<path d="M30 32 L44 26 Q50 32 56 26 L70 32 L84 48 L74 55 L68 48 L68 84 L32 84 L32 48 L26 55 L16 48 Z" fill="${col}" stroke="${dk}" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 40 q6 6 12 0 q-6 -6 -12 0 z" fill="#fff" stroke="${dk}" stroke-width="1.5"/>${sp(50,64)}`;
+ else if(lvl===2)g+=`<path d="M37 28 Q50 34 63 28 L66 54 L34 54 Z" fill="${col}" stroke="${dk}" stroke-width="2.5"/><path d="M34 54 L66 54 L82 104 Q50 112 18 104 Z" fill="${col}" stroke="${dk}" stroke-width="2.5"/><rect x="33" y="50" width="34" height="7" rx="3" fill="#FFF" stroke="${dk}" stroke-width="1.5"/>${sp(40,78)}${sp(60,88)}${sp(52,70,.7)}`;
+ else g+=`<path d="M34 28 L66 28 L92 118 L8 118 Z" fill="${col}" opacity=".35" stroke="${dk}" stroke-width="2"/><path d="M37 28 Q50 34 63 28 L65 52 L35 52 Z" fill="${col}" stroke="${dk}" stroke-width="2.5"/><path d="M35 52 L65 52 L88 116 Q50 124 12 116 Z" fill="${col}" stroke="${dk}" stroke-width="2.5"/>${sp(30,96)}${sp(50,84)}${sp(70,100)}${sp(42,108,.7)}${sp(60,70,.7)}${sp(50,40,.8)}`;
+ if(room==='fin')g+=`<path d="M12 116 Q50 124 88 116" fill="none" stroke="#F2B632" stroke-width="4"/><path d="M40 20 L44 12 L50 18 L56 12 L60 20 Z" fill="#F2B632" stroke="${dk}" stroke-width="1.5"/>`;
+ return`<svg viewBox="0 0 100 124" role="img" aria-label="outfit">${g}</svg>`}
+
+/* ---------- little helpers ---------- */
+let tT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)}
+function confetti(){const c=['#D6457A','#2BA99A','#F2B632','#8E63F0','#F07155'];for(let k=0;k<40;k++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[k%5];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+const starsOf=r=>[1,2,3].filter(l=>S.rooms[r][l].star).length;
+const totalStars=()=>ROOMS.reduce((n,r)=>n+starsOf(r.id),0)+(S.fin.star?1:0);
+const lvOpen=(r,l)=>l===1||S.rooms[r][l-1].star||S.rooms[r][l-1].plays>=2;
+const activeMissed=()=>Object.values(S.missed).filter(m=>m.active);
+
+/* ---------- read-aloud: one player with pause, stop and volume ---------- */
+let SAY={on:false,paused:false,text:''};
+function say(text){try{if(!('speechSynthesis' in window)){toast('Read-aloud isn\'t available on this device');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=S.rate;u.volume=S.vol;u.pitch=1.05;
+ u.onend=()=>{SAY.on=false;$('#sayBar').classList.remove('on')};speechSynthesis.speak(u);SAY={on:true,paused:false,text};$('#sayBar').classList.add('on');$('#sayPause').textContent='❚❚'}catch(e){}}
+function hush(){try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}SAY.on=false;$('#sayBar').classList.remove('on')}
+$('#sayPause').onclick=()=>{try{if(SAY.paused){speechSynthesis.resume();SAY.paused=false;$('#sayPause').textContent='❚❚'}else{speechSynthesis.pause();SAY.paused=true;$('#sayPause').textContent='▶'}}catch(e){}};
+$('#sayStop').onclick=hush;
+$('#sayQuiet').onclick=()=>{S.vol=Math.max(.2,Math.round((S.vol-.2)*10)/10);save();toast('Volume '+Math.round(S.vol*100)+'%');if(SAY.on)say(SAY.text)};
+$('#sayLoud').onclick=()=>{S.vol=Math.min(1,Math.round((S.vol+.2)*10)/10);save();toast('Volume '+Math.round(S.vol*100)+'%');if(SAY.on)say(SAY.text)};
+
+/* ---------- router ---------- */
+let view='home',arg={};
+function go(v,a={}){hush();view=v;arg=a;render();window.scrollTo(0,0)}
+function render(){const A=$('#app');
+ if(view==='home')A.innerHTML=homeV();else if(view==='room')A.innerHTML=roomV(arg.r);else if(view==='cards')A.innerHTML=cardsV(arg.r);
+ else if(view==='tool')A.innerHTML=toolShell(arg.r);else if(view==='quiz')A.innerHTML=quizV();else if(view==='done')A.innerHTML=doneV();
+ else if(view==='runway')A.innerHTML=runwayV();else if(view==='parent')A.innerHTML=parentV();else if(view==='news')A.innerHTML=newsV();
+ if(view==='tool')toolMount(arg.r)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const [v,r]=b.dataset.go.split(':');go(v,{r})});
+
+/* ---------- home ---------- */
+function homeV(){const fx=activeMissed().length,ts=totalStars();
+ return`<div class="hero">${pebble()}<div class="ttl"><h1>Pebble's Atelier</h1><p>A costume workshop where every order is a math puzzle. Earn stars, sew outfits, put on a Runway Show.</p></div></div>
+ <div class="bubble">${ts?`You have ${ts} star${ts>1?'s':''} and ${ts} outfit${ts>1?'s':''} on the rack. ${ts<16?'Which room today?':'The whole collection is done!'}`:'Hi, I\'m Pebble! Pick a workshop room. Each one has learn cards, a hands-on tool, and customer orders.'}</div>
+ <div class="rooms">${ROOMS.map(r=>`<button class="room" data-go="room:${r.id}"><div class="band" style="background:${r.color}"></div><b>${r.nm}</b><span class="sk">${r.sk} · TEKS ${r.code}</span><span class="stars">${[1,2,3].map(l=>star(S.rooms[r.id][l].star)).join('')}</span></button>`).join('')}
+  <button class="room" data-go="runway"><div class="band" style="background:linear-gradient(90deg,var(--b),var(--i),var(--r),var(--a),var(--o))"></div><b>The Runway</b><span class="sk">Your outfit rack and the Runway Show: orders from every room</span><span class="stars">${star(S.fin.star)}</span></button></div>
+ ${fx?`<div class="panel"><div class="row" style="justify-content:space-between"><div><h3>Fix-it basket</h3><p class="muted">${fx} order${fx>1?'s':''} to fix from earlier. Each one you get right leaves the basket.</p></div><button class="btn sun" id="fixGo">Fix them</button></div></div>`:''}
+ <div class="foot"><button class="btn sm" data-go="parent">Parent corner</button><button class="btn sm" data-go="news">What's new</button></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('#fixGo'))startSession('fix')});
+
+/* ---------- a room ---------- */
+function roomV(r){const R0=RBY[r];
+ return`<div class="row"><button class="btn sm" data-go="home">◀ Atelier</button></div>
+ <div class="panel" style="border-color:${R0.color}"><div class="band" style="height:10px;border-radius:8px;background:${R0.color};margin-bottom:8px"></div><h2>${R0.nm}</h2><p>${R0.blurb}</p><p class="muted">TEKS ${R0.code}: ${R0.sk}</p>
+  <div class="row" style="margin-top:10px"><button class="btn mint" data-go="cards:${r}">Learn cards (${CARDS[r].length})</button><button class="btn mint" data-go="tool:${r}">Try the tool</button></div></div>
+ <div class="panel"><h3>Customer orders</h3><p class="muted">8 orders a set. Get 6 right on the first try for a star and a new outfit. ${LVNAME[2]} opens after a star or 2 tries.</p>
+ ${[1,2,3].map(l=>{const st=S.rooms[r][l],op=lvOpen(r,l);return`<div class="lv"><div><span class="nm">Level ${l}: ${LVNAME[l]}</span><br><span class="muted">${R0.lv[l-1]}${st.plays?` · best ${st.best}/8`:''}</span></div>
+  <div class="row">${star(st.star).replace('<svg','<svg width="28" height="28"')}<button class="btn ${op?'pri':''}" data-lv="${l}" ${op?'':'disabled'}>${op?(st.plays?'Play again':'Start'):'Locked'}</button></div></div>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b&&view==='room')startSession('room',arg.r,+b.dataset.lv)});
+
+/* ---------- learn cards ---------- */
+function cardVis(k){switch(k){
+ case'scale':return balanceSVG(1,3,8,0);case'scale2':return balanceSVG(4,0,12,0);
+ case'line':return nl(-10,10,[{v:-8,label:'−8'},{v:-3,label:'−3',c:'#2E9E5B'}]);case'line2':return nl(-10,10,[{v:5,label:'5',c:'#fff'},{v:8,label:'8'}],{from:5,to:8});
+ case'tape':return tape(3,2,'Red','Gold');case'rtab':return rtab([['Red',3,6,9],['Gold',2,4,6]]);case'pct':return pbar(25);
+ case'rect':return shape('rect',{l:6,w:4});case'para':return shape('para',{b:8,h:4,o:2,s:5});case'tri':return shape('tri',{b:8,h:4,o:3});case'trap':return shape('trap',{b1:4,b2:8,h:4,o:2})}return''}
+function cardsV(r){S.seen[r]=true;save();return`<div class="row"><button class="btn sm" data-go="room:${r}">◀ ${RBY[r].nm}</button></div><h2>Learn cards</h2>
+ <div class="cards">${CARDS[r].map((c,i)=>`<div class="lcard"><h3><span class="tag">${i+1}</span>${esc(c[0])}</h3><p>${esc(c[1])}</p>${c[2]?`<div class="vis">${cardVis(c[2])}</div>`:''}<button class="btn sm" data-say="${i}">🔈 Read to me</button></div>`).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="btn mint" data-go="tool:${r}">Try the tool</button><button class="btn pri" data-go="room:${r}">Take orders</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;if(view==='cards'){const c=CARDS[arg.r][+b.dataset.say];say(c[0]+'. '+strip(c[1]))}else if(view==='quiz')readQ()});
+
+/* ---------- tools ---------- */
+function balanceSVG(bags,ones,right,tilt){const W=340,cx=170,piv=78,L=120,dy=Math.sin(tilt)*L;
+ const pan=(x,y)=>`<line x1="${x-46}" y1="${y}" x2="${x}" y2="${y-44}" stroke="#33263F" stroke-width="1.5"/><line x1="${x+46}" y1="${y}" x2="${x}" y2="${y-44}" stroke="#33263F" stroke-width="1.5"/><path d="M${x-54} ${y} Q${x} ${y+18} ${x+54} ${y} Z" fill="#F2B632" stroke="#33263F" stroke-width="2.5"/>`;
+ const blocks=(n,x0,y,per)=>{let s='';for(let k=0;k<n;k++){const c=k%per,rw=Math.floor(k/per);s+=`<rect x="${x0+c*12}" y="${y-13-rw*12}" width="11" height="11" rx="2" fill="#2BA99A" stroke="#33263F" stroke-width="1.5"/>`}return s};
+ const sacks=(n,x,y)=>{let s='';for(let k=0;k<n;k++){const sx=x-50+k*24;s+=`<path d="M${sx} ${y} q0 -20 8 -24 l-3 -4 h12 l-3 4 q8 4 8 24 z" fill="#B08CFF" stroke="#33263F" stroke-width="1.8"/><text x="${sx+11}" y="${y-6}" font-size="13" text-anchor="middle" font-weight="900" fill="#33263F">x</text>`}return s};
+ const ly=piv+44+dy,ry=piv+44-dy;
+ return`<svg viewBox="0 0 ${W} 200" width="${W}" role="img" aria-label="balance scale"><polygon points="${cx},${piv} ${cx-22},186 ${cx+22},186" fill="#C9B6E8" stroke="#33263F" stroke-width="2.5"/>
+ <line x1="${cx-L}" y1="${piv+dy}" x2="${cx+L}" y2="${piv-dy}" stroke="#33263F" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${piv}" r="6" fill="#D6457A" stroke="#33263F" stroke-width="2"/>
+ ${pan(cx-L,ly)}${pan(cx+L,ry)}${sacks(bags,cx-L,ly)}${blocks(ones,cx-L-50+bags*24+4,ly,bags?Math.max(2,Math.floor((96-bags*24)/12)):7)}${blocks(right,cx+L-42,ry,7)}</svg>`}
+let BT=null;
+function btNew(){const mul=Math.random()<.45;if(mul){const b=R(2,3),x=R(2,6);BT={bags:b,ones:0,right:b*x,x}}else{const a=R(1,6),x=R(2,8);BT={bags:1,ones:a,right:x+a,x}}BT.msg='Get x alone on the left side. Whatever you do, do it to both sides.'}
+const btEq=()=>`${BT.bags>1?BT.bags:''}x${BT.ones?' + '+BT.ones:''} = ${BT.right}`;
+function btDraw(t=0){$('#tArea').innerHTML=`<div class="vis">${balanceSVG(BT.bags,BT.ones,BT.right,t)}</div><div class="expr">${E(btEq())}</div><div class="toolmsg" id="tMsg">${BT.msg}</div>
+ <div class="row" style="justify-content:center"><button class="btn sm" id="b1" ${BT.ones?'':'disabled'}>Take 1 block off both sides</button><button class="btn sm" id="bAll" ${BT.ones?'':'disabled'}>Take ${BT.ones||''} off both sides</button>
+ ${BT.bags>1?`<button class="btn sm" id="bSplit" ${BT.ones?'disabled':''}>Split both sides into ${BT.bags} equal groups</button>`:''}<button class="btn sm" id="bBad" ${BT.ones?'':'disabled'}>Take 1 off the left only</button><button class="btn sm pri" id="bNew">New puzzle</button></div>`;
+ const fin=()=>{if(BT.bags===1&&!BT.ones){BT.msg=`x = ${BT.right}! Check it in the first scale: it balances. 🎉`;btDraw();toast('Solved!')}};
+ $('#b1').onclick=()=>{BT.ones--;BT.right--;BT.msg='Both sides lost 1. Still balanced!';btDraw();fin()};
+ $('#bAll').onclick=()=>{BT.right-=BT.ones;BT.ones=0;BT.msg='Both sides lost the same amount. Still balanced!';btDraw();fin()};
+ if($('#bSplit'))$('#bSplit').onclick=()=>{BT.right=BT.right/BT.bags;BT.bags=1;BT.msg='Each group is 1 bag on the left and an equal share on the right.';btDraw();fin()};
+ $('#bBad').onclick=()=>{btDraw(-.2);$('#tMsg').textContent='Uh-oh, it tipped! Taking from only one side breaks the balance. Do it to both sides.';setTimeout(()=>{if(view==='tool'&&$('#tMsg'))btDraw()},1800)};
+ $('#bNew').onclick=()=>{btNew();btDraw()}}
+let NL={s:-4,m:-5,op:'+'};
+function nlDraw(){const e=NL.op==='+'?NL.s+NL.m:NL.s-NL.m;const ok=Math.abs(e)<=15;
+ $('#tArea').innerHTML=`<div class="vis">${nl(-15,15,ok?[{v:NL.s,label:'start',c:'#fff'},{v:e,label:nf(e)}]:[{v:NL.s,label:'start',c:'#fff'}],ok?{from:NL.s,to:e}:null)}</div>
+ <div class="expr">${E(`${nf(NL.s)} ${NL.op==='+'?'+':'−'} ${pn(NL.m)} = ${ok?nf(e):'?'}`)}</div>
+ <div class="toolmsg">${!ok?'That walks off the runway! Pick smaller numbers.':NL.op==='+'?(NL.m<0?`Adding a negative moves <b>left</b> ${-NL.m}.`:`Adding a positive moves <b>right</b> ${NL.m}.`):(NL.m<0?`Subtracting a negative is adding the opposite: move <b>right</b> ${-NL.m}.`:`Subtracting a positive moves <b>left</b> ${NL.m}.`)}</div>
+ <div class="row" style="justify-content:center"><span class="stepper">Start <button class="btn sm" data-n="s-1">−</button>${nf(NL.s)}<button class="btn sm" data-n="s+1">+</button></span>
+ <button class="btn sm" id="nOp">${NL.op==='+'?'Add':'Subtract'} (tap to switch)</button>
+ <span class="stepper">Number <button class="btn sm" data-n="m-1">−</button>${nf(NL.m)}<button class="btn sm" data-n="m+1">+</button></span></div>`;
+ $$('[data-n]').forEach(b=>b.onclick=()=>{const k=b.dataset.n[0],d=+b.dataset.n.slice(1);NL[k]=Math.max(-12,Math.min(12,NL[k]+d));nlDraw()});$('#nOp').onclick=()=>{NL.op=NL.op==='+'?'-':'+';nlDraw()}}
+let RT={a:3,b:2,hl:-1};
+function rtDraw(){const cols=[1,2,3,4,5,6];
+ $('#tArea').innerHTML=`<div class="vis">${tape(RT.a,RT.b,'Satin','Lace')}</div>${rtab([['Yards of satin',...cols.map(k=>RT.a*k)],['Yards of lace',...cols.map(k=>RT.b*k)],['Times',...cols.map(k=>'×'+k)]],0,null,RT.hl)}
+ <div class="toolmsg">${RT.hl>=0?`× ${RT.hl+1} on both rows: ${RT.a*(RT.hl+1)}:${RT.b*(RT.hl+1)} is the same ratio as ${RT.a}:${RT.b}.`:'Tap a column. Every column is the same ratio.'}<br>Unit rate: ${nf(RT.b/RT.a)} yard${RT.b/RT.a===1?'':'s'} of lace for 1 yard of satin.</div>
+ <div class="row" style="justify-content:center"><span class="stepper">Satin <button class="btn sm" data-q="a-1">−</button>${RT.a}<button class="btn sm" data-q="a+1">+</button></span><span class="stepper">Lace <button class="btn sm" data-q="b-1">−</button>${RT.b}<button class="btn sm" data-q="b+1">+</button></span></div>`;
+ $$('.rtab td').forEach((td,i)=>{td.style.cursor='pointer';td.onclick=()=>{RT.hl=i%6;rtDraw()}});
+ $$('[data-q]').forEach(b=>b.onclick=()=>{const k=b.dataset.q[0],d=+b.dataset.q.slice(1);RT[k]=Math.max(1,Math.min(9,RT[k]+d));RT.hl=-1;rtDraw()})}
+let AT={mode:'para',t:0};
+function atPaint(){const u=22,x0=20,y0=20;let body='',msg='';const P=pts=>pts.map(p=>p.join(',')).join(' ');
+ if(AT.mode==='para'){const b=8,H=5,o=3;const tri=[[x0,y0+H*u],[x0+o*u,y0+H*u],[x0+o*u,y0]].map(([x,y])=>[x+AT.t*b*u,y]);
+  body=`<polygon points="${P([[x0+o*u,y0+H*u],[x0+b*u,y0+H*u],[x0+(b+o)*u,y0],[x0+o*u,y0]])}" fill="#E7DBFF" stroke="#33263F" stroke-width="3"/><polygon points="${P(tri)}" fill="#FFD3E0" stroke="#33263F" stroke-width="3"/>`;
+  msg=AT.t>.97?'It\'s a rectangle now: 8 × 5 = 40 square units. Same cloth, same area. Parallelogram area = base × height.':'Slide the pink triangle across.'}
+ else if(AT.mode==='tri'){const b=8,H=5,o=3,cp=[[x0+(b+o)*u,y0],[x0+o*u,y0],[x0+b*u,y0+H*u]];
+  body=`<polygon points="${P(cp)}" fill="#FFD3E0" stroke="#33263F" stroke-width="3" opacity="${AT.t}"/><polygon points="${P([[x0,y0+H*u],[x0+b*u,y0+H*u],[x0+o*u,y0]])}" fill="#E7DBFF" stroke="#33263F" stroke-width="3"/>`;
+  msg=AT.t>.97?'Two triangles make a parallelogram: 8 × 5 = 40. One triangle is half: ½ × 8 × 5 = 20 square units.':'Slide to bring in a copy of the triangle.'}
+ else{const b1=4,b2=8,H=4,o=2,pts=[[x0,y0+H*u],[x0+b2*u,y0+H*u],[x0+(o+b1)*u,y0],[x0+o*u,y0]],M=[(pts[1][0]+pts[2][0])/2,(pts[1][1]+pts[2][1])/2],cp=pts.map(([x,y])=>[2*M[0]-x,2*M[1]-y]);
+  body=`<polygon points="${P(cp)}" fill="#FFD3E0" stroke="#33263F" stroke-width="3" opacity="${AT.t}"/><polygon points="${P(pts)}" fill="#E7DBFF" stroke="#33263F" stroke-width="3"/>`;
+  msg=AT.t>.97?'Two trapezoids make a parallelogram with base 4 + 8 = 12. One trapezoid: ½ × 12 × 4 = 24 square units.':'Slide to bring in a flipped copy.'}
+ $('#aPic').innerHTML=`<svg viewBox="0 0 324 170" width="340" role="img" aria-label="area model">${body}</svg>`;$('#aMsg').innerHTML=msg}
+function atDraw(){$('#tArea').innerHTML=`<div class="row" style="justify-content:center">${['para','tri','trap'].map(m=>`<button class="btn sm ${AT.mode===m?'pri':''}" data-am="${m}">${{para:'Parallelogram',tri:'Triangle',trap:'Trapezoid'}[m]}</button>`).join('')}</div>
+ <div class="vis" id="aPic"></div><input type="range" min="0" max="100" value="${Math.round(AT.t*100)}" id="aSl" aria-label="slide the shape"><div class="toolmsg" id="aMsg"></div>`;
+ $('#aSl').oninput=e=>{AT.t=e.target.value/100;atPaint()};$$('[data-am]').forEach(b=>b.onclick=()=>{AT={mode:b.dataset.am,t:0};atDraw()});atPaint()}
+let OT=null;
+function otNew(){const s=pick(TOOL_EXPR.filter(x=>!OT||x!==OT.s));OT={s,nd:parse(s),steps:[],msg:'Tap the operation that comes first.'}}
+function otNode(p){let n=OT.nd;for(const ch of p)n=n[ch];return n}
+function otDraw(){const done='n' in OT.nd;
+ $('#tArea').innerHTML=`<div class="expr">${done?`<b>${nf(OT.nd.n)}</b>`:show(OT.nd,true)}</div><div class="toolmsg" id="oMsg">${done?`Done! The answer is ${nf(OT.nd.n)}. 🎉`:OT.msg}</div>
+ ${OT.steps.length?`<ol>${OT.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}<div class="row" style="justify-content:center"><button class="btn sm pri" id="oNew">New expression</button></div>`;
+ $$('.op').forEach(b=>b.onclick=()=>{const n=otNode(b.dataset.p);const rd=x=>!('n' in x)&&('n' in x.l)&&('n' in x.r);
+  if(rd(n)){const v=ev(n),was=show(n,false).replace(/^\(|\)$/g,'');delete n.op;delete n.l;delete n.r;delete n.p;n.n=v;OT.steps.push(`${was} = ${nf(v)}`);OT.msg='Yes! What comes next?';otDraw()}
+  else{b.classList.add('bad');const has=(x,f)=>!('n' in x)&&(f(x)||has(x.l,f)||has(x.r,f));
+   $('#oMsg').textContent=has(n,x=>x.p)?'Parentheses come first. Look inside them.':has(n,x=>x.op==='^')?'Exponents come before × ÷ + −.':(n.op==='+'||n.op==='-')&&has(n,x=>x.op==='*'||x.op==='/')?'Multiply and divide before you add and subtract.':'Same level: go left to right.'}});
+ $('#oNew').onclick=()=>{otNew();otDraw()}}
+const TOOLS={b:['The Balance Scale',()=>{if(!BT)btNew();btDraw()}],i:['The Number Line Runway',nlDraw],r:['The Ratio Table',rtDraw],a:['Cut and Slide',atDraw],o:['Order Board',()=>{if(!OT)otNew();otDraw()}]};
+function toolShell(r){return`<div class="row"><button class="btn sm" data-go="room:${r}">◀ ${RBY[r].nm}</button></div><div class="panel"><h2>${TOOLS[r][0]}</h2><div id="tArea"></div></div>`}
+function toolMount(r){TOOLS[r][1]()}
+
+/* ---------- a set of orders ---------- */
+let sess=null;
+function startSession(mode,room,lvl){let qs,title;
+ if(mode==='room'){qs=buildSet(room,lvl,8);title=`${RBY[room].nm} · Level ${lvl}`}
+ else if(mode==='fix'){const ms=activeMissed().sort((a,b)=>(b.last||0)-(a.last||0)).slice(0,8);if(!ms.length)return go('home');qs=ms.map(m=>m.q);title='Fix-it basket'}
+ else{qs=[];const per=shuffle(ROOMS.map(r=>r.id));for(let k=0;k<12;k++){const r=per[k%5],top=[3,2,1].find(l=>lvOpen(r,l));qs.push(gen(r,R(1,top)))}qs=shuffle(qs);title='The Runway Show'}
+ sess={mode,room:room||null,lvl:lvl||0,title,queue:qs.map(q=>({q,retry:0,help:false})),idx:0,base:qs.length,first:0,res:[],start:Date.now(),cust:shuffle(CUSTOMERS)};go('quiz')}
+const cur=()=>sess&&sess.queue[sess.idx];
+function quizV(){const it=cur(),q=it.q,R0=RBY[q.room];
+ return`<div class="qhead"><button class="btn sm" id="qQuit">◀ Leave</button><div class="dots">${sess.queue.slice(0,sess.base).map((x,i)=>`<span class="dot ${sess.res[i]===true?'ok':sess.res[i]===false?'no':i===sess.idx?'cur':''}"></span>`).join('')}</div></div>
+ <div class="panel" style="border-color:${R0.color}"><div class="cust">${pebble(44,'')}<span>${it.retry?'Second look: ':''}Order ${Math.min(sess.idx+1,sess.base)}${sess.idx>=sess.base?'+':''} of ${sess.base} · ${esc(sess.cust[sess.idx%sess.cust.length])} · <span style="color:${R0.color}">${R0.nm}</span></span></div>
+  <div class="qtext" id="qText">${q.t}</div>${q.vis?`<div class="vis">${q.vis}</div>`:''}
+  <div class="choices">${q.c.map((c,i)=>`<button class="choice" data-c="${i}"><span class="k">${i+1}</span>${c}</button>`).join('')}</div>
+  <div class="row"><button class="btn sm" data-say="q">🔈 Read to me</button><button class="btn sm" id="qHint">💡 Hint</button></div><div id="qFb"></div></div>`}
+function readQ(){const q=cur().q;say(strip(q.t)+'. The choices are: '+q.c.map(strip).join('; '))}
+document.addEventListener('click',e=>{if(view!=='quiz')return;
+ if(e.target.closest('#qQuit')){go(sess.mode==='room'?'room':'home',{r:sess.room});return}
+ if(e.target.closest('#qHint')){const it=cur();it.help=true;$('#qFb').innerHTML=`<div class="fb"><b>Hint:</b> ${it.q.why[0]}</div>`;return}
+ const c=e.target.closest('.choice');if(c&&!c.disabled)answer(+c.dataset.c);
+ if(e.target.closest('#qNext'))nextQ()});
+document.addEventListener('keydown',e=>{if(view!=='quiz')return;const n=+e.key;if(n>=1&&n<=4){const b=$(`.choice[data-c="${n-1}"]`);if(b&&!b.disabled)answer(n-1)}else if(e.key==='Enter'&&$('#qNext')){e.preventDefault();nextQ()}});
+function answer(i){const it=cur(),q=it.q,pickd=q.c[i],ok=pickd===q.a;hush();
+ $$('.choice').forEach(b=>{b.disabled=true;const v=q.c[+b.dataset.c];if(v===q.a)b.classList.add('ok');else if(+b.dataset.c===i)b.classList.add('no')});
+ const firstTry=!it.retry&&sess.idx<sess.base,clean=ok&&!it.help;
+ if(firstTry){sess.res[sess.idx]=clean;if(clean)sess.first++;const sk=S.skills[q.skill]||(S.skills[q.skill]={n:0,c:0});sk.n++;if(clean)sk.c++}
+ const key=q.id;
+ if(!ok){const m=S.missed[key]||(S.missed[key]={q,wrong:0,right:0,active:true,room:q.room,skill:q.skill});m.wrong++;m.active=true;m.last=Date.now();
+  if(it.retry<1&&sess.mode!=='fix')sess.queue.push({q,retry:it.retry+1,help:false});if(sess.mode==='fix'&&it.retry<1)sess.queue.push({q,retry:1,help:false})}
+ else if(S.missed[key]&&sess.mode==='fix'){const m=S.missed[key];m.right++;m.active=false}
+ save();
+ $('#qFb').innerHTML=ok?`<div class="fb ok"><b>${pick(['Stitched!','Perfect fit!','Runway ready!','Beautiful work!'])} ✓</b> ${q.why[q.why.length-1]}</div><button class="btn pri" id="qNext">Next order ▶</button>`
+  :`<div class="fb no"><b>Not quite, and that's how we learn. Here's how:</b><ol>${q.why.map(s=>`<li>${s}</li>`).join('')}</ol>${q.whyVis?`<div class="vis">${q.whyVis}</div>`:''}<p class="muted">The answer is <b>${q.a}</b>. ${it.retry<1?'This order comes back at the end of the set for another try.':'It stays in your Fix-it basket for later.'}</p></div><button class="btn pri" id="qNext">Next order ▶</button>`;
+ const nb=$('#qNext');if(nb)nb.focus({preventScroll:true})}
+function nextQ(){sess.idx++;if(sess.idx>=sess.queue.length)finish();else go('quiz')}
+let LAST=null;
+function finish(){const s=sess,mins=Math.max(1,Math.round((Date.now()-s.start)/60000));let newStar=false,where=null;
+ if(s.mode==='room'){const L=S.rooms[s.room][s.lvl];L.plays++;L.best=Math.max(L.best,s.first);if(s.first>=NEED[8]&&!L.star){L.star=true;newStar=true}where=[s.room,s.lvl]}
+ else if(s.mode==='run'){S.fin.plays++;S.fin.best=Math.max(S.fin.best,s.first);if(s.first>=NEED[12]&&!S.fin.star){S.fin.star=true;newStar=true}where=['fin',3]}
+ S.hist.unshift({d:new Date().toISOString(),mode:s.mode,room:s.room,lvl:s.lvl,title:s.title,first:s.first,base:s.base,mins});S.hist=S.hist.slice(0,40);save();
+ let gems=0;
+ if(window.HQ){try{const cnt={};s.queue.slice(0,s.base).forEach(x=>cnt[RBY[x.q.room].teks]=(cnt[RBY[x.q.room].teks]||0)+1);
+  const tk=s.room?RBY[s.room].teks:Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  gems=HQ.earn(s.first*5+(s.mode==='fix'?20:30),tk,'atelier','finished');for(const k in cnt)HQ.tally(k,cnt[k],s.queue.slice(0,s.base).filter((x,i)=>RBY[x.q.room].teks===k&&s.res[i]).length);setTimeout(()=>HQ.pop(gems,tk),500)}catch(e){}}
+ LAST={s,newStar,where,gems};if(newStar)setTimeout(confetti,200);go('done')}
+function doneV(){const {s,newStar,where,gems}=LAST,need=s.base===12?NEED[12]:NEED[8];
+ const nm=where?(where[0]==='fin'?FINALE:OUTFITS[where[0]][where[1]-1]):'';const title=s.first===s.base?'Standing ovation!':s.first>=need?'Show-stopper!':s.first>=s.base/2?'Great rehearsal!':'Every designer practices!';
+ return`<div class="hero">${pebble()}<div class="ttl"><h1>${title}</h1><p>${esc(s.title)}</p></div></div>
+ <div class="panel"><h2>${s.first} of ${s.base} on the first try</h2>${s.mode!=='fix'?`<p class="muted">${s.first>=need?'That earns a star.':`${need} on the first try earns a star. You were ${need-s.first} away.`}</p>`:`<p class="muted">${activeMissed().length} left in the Fix-it basket.</p>`}
+ ${gems?`<p><b>+${gems} Spotlight Gems</b></p>`:''}
+ ${newStar?`<div class="garms" style="max-width:220px;margin:10px auto"><div class="garm">${garment(where[0],where[1])}New outfit: ${esc(nm)}!</div></div>`:''}</div>
+ <div class="row">${s.mode==='room'?`<button class="btn pri" id="again">Play again</button><button class="btn" data-go="room:${s.room}">Back to the room</button>`:s.mode==='run'?`<button class="btn pri" id="again">Run the show again</button>`:''}<button class="btn" data-go="runway">The Runway</button><button class="btn" data-go="home">Atelier</button></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('#again')&&LAST){const s=LAST.s;s.mode==='room'?startSession('room',s.room,s.lvl):startSession('run')}});
+
+/* ---------- the runway ---------- */
+function runwayV(){const items=[];for(const r of ROOMS)for(const l of[1,2,3])items.push({r:r.id,l,on:S.rooms[r.id][l].star,nm:OUTFITS[r.id][l-1],how:`${r.nm}, Level ${l}`});
+ items.push({r:'fin',l:3,on:S.fin.star,nm:FINALE,how:`${NEED[12]} of 12 in the Runway Show`});const n=items.filter(x=>x.on).length;
+ return`<div class="row"><button class="btn sm" data-go="home">◀ Atelier</button></div><div class="hero">${pebble()}<div class="ttl"><h1>The Runway</h1><p>${n} of ${items.length} outfits sewn</p></div></div>
+ <div class="panel"><h3>The Runway Show</h3><p>12 orders from every room, at the levels you have open. Get ${NEED[12]} on the first try to sew the ${FINALE}.</p><button class="btn pri" id="runGo">Start the show</button></div>
+ <div class="garms">${items.map(x=>`<div class="garm ${x.on?'':'lock'}">${garment(x.r,x.l,!x.on)}${x.on?esc(x.nm):'Earn a star: '+esc(x.how)}</div>`).join('')}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest('#runGo'))startSession('run')});
+
+/* ---------- parent corner ---------- */
+function parentV(){const sk=Object.entries(S.skills).filter(([k,v])=>v.n>=3).map(([k,v])=>({k,n:v.n,p:Math.round(100*v.c/v.n)})).sort((a,b)=>a.p-b.p);
+ const fx=activeMissed(),byRoom={};fx.forEach(m=>byRoom[m.room]=(byRoom[m.room]||0)+1);
+ return`<div class="row"><button class="btn sm" data-go="home">◀ Atelier</button></div><h2>Parent corner</h2>
+ <div class="panel"><h3>Progress by room</h3><div class="scroll"><table class="tbl"><tr><th>Room (TEKS)</th>${[1,2,3].map(l=>`<th>L${l}</th>`).join('')}<th>Fix-it</th></tr>
+ ${ROOMS.map(r=>`<tr><td>${r.nm} <span class="muted">(${r.code})</span></td>${[1,2,3].map(l=>{const x=S.rooms[r.id][l];return`<td>${x.star?'★':''} ${x.plays?x.best+'/8':'–'}</td>`}).join('')}<td>${byRoom[r.id]||0}</td></tr>`).join('')}
+ <tr><td>Runway Show (mixed)</td><td colspan="3">${S.fin.star?'★ ':''}${S.fin.plays?'best '+S.fin.best+'/12':'not played yet'}</td><td></td></tr></table></div></div>
+ <div class="panel"><h3>Weak spots</h3>${sk.length?`<p class="muted">First-try accuracy by skill (3 or more tries). Lowest first.</p><table class="tbl">${sk.map(x=>`<tr><td>${esc(SKILLS[x.k]||x.k)}</td><td class="n">${x.p}%</td><td class="n muted">${x.n} tries</td></tr>`).join('')}</table>`:'<p class="muted">Not enough play yet. Weak spots show up after a few sets.</p>'}</div>
+ <div class="panel"><h3>Recent sets</h3>${S.hist.length?`<table class="tbl">${S.hist.slice(0,12).map(h=>`<tr><td>${esc(new Date(h.d).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</td><td>${esc(h.title)}</td><td class="n">${h.first}/${h.base}</td><td class="n muted">${h.mins} min</td></tr>`).join('')}</table>`:'<p class="muted">No sets yet.</p>'}</div>
+ <div class="panel"><h3>How it works</h3><p>Every problem is generated fresh, so practice never runs out. Wrong answers show the worked steps, come back once at the end of the set, and go in the Fix-it basket until she gets them right. A hint is free but the order doesn't count as first try. Read-aloud has pause, stop and volume.</p></div>
+ <div class="panel"><h3>Save code</h3><p class="muted">Copy this to move progress to another device.</p><textarea id="code" readonly>${esc(exportCode())}</textarea><p>Paste a code to load it:</p><textarea id="codeIn" aria-label="Paste a save code"></textarea><div class="row"><button class="btn sm" id="codeLoad">Load code</button><span id="codeMsg" class="muted" role="status"></span></div></div>`}
+function exportCode(){try{return'PA1-'+btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},S,{missed:{}})))))}catch(e){return''}}
+function readCode(c){c=String(c||'').trim();if(!c.startsWith('PA1-'))throw new Error('not a code');const x=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!x||x.v!==1||!x.rooms)throw new Error('bad');return norm(x)}
+document.addEventListener('click',e=>{if(!e.target.closest('#codeLoad'))return;try{const x=readCode($('#codeIn').value);x.missed=S.missed;S=x;save();$('#codeMsg').textContent='Loaded!';setTimeout(()=>go('parent'),600)}catch(err){$('#codeMsg').textContent='That code didn\'t work. Check you copied all of it.'}});
+
+/* ---------- what's new ---------- */
+function newsV(){return`<div class="row"><button class="btn sm" data-go="home">◀ Atelier</button></div><h2>What's new</h2>
+ <div class="panel news" id="news-2026-12-03-open"><h3>December 3, 2026 — Pebble's Atelier opens</h3><ul>
+  <li>Five workshop rooms for 6th-grade math: the <b>Balance Room</b> (equations and inequalities), the <b>Number Line Runway</b> (integers), the <b>Pattern Table</b> (ratios, rates, percents), the <b>Fabric Cutting Table</b> (area) and the <b>Order Board</b> (order of operations and expressions).</li>
+  <li>Every room has learn cards, a hands-on tool (a balance scale, a number line, a ratio table, cut-and-slide shapes, a tap-in-order expression board) and three levels of customer orders.</li>
+  <li>Each star sews an outfit for the Runway. Get 9 of 12 in the Runway Show for the finale gown.</li>
+  <li>Miss one? You see the steps, it comes back at the end, and it waits in the Fix-it basket.</li>
+  <li>Inside Spotlight HQ, every finished set earns Spotlight Gems: 5 for each first-try order, plus 30 for finishing.</li></ul>
+  <p><b>Why:</b> Dad wanted your math wing to have a real game like Energy Detective, built around what you're learning now, especially equations.</p></div>`}
+
+window.__pa={S:()=>S,sess:()=>sess,cur,go,startSession,gen,buildSet,GEN,ROOMS,parse,ev,show,exportCode,readCode,setS:x=>{S=norm(x);save()}};
+go('home');
+</script>
+<a id="hqBtn" href="../" style="position:fixed;left:10px;bottom:10px;z-index:9998;background:#2a1030;color:#ffd166;border:2px solid #ffd166;border-radius:999px;padding:8px 14px;font:700 15px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">&#9664; Spotlight HQ</a>
+</body>
+</html>

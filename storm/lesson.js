@@ -1,0 +1,137 @@
+(function(){
+'use strict';
+const CSS=`
+.lz{max-width:860px;margin:0 auto}
+.lz-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.lz-kick{font-size:14px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--yel,#ffc83d)}
+.lz h2{font-size:clamp(26px,3.6vw,38px);margin:4px 0 0;line-height:1.15}
+.lz-dots{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.lz-dots i{width:26px;height:8px;border-radius:4px;background:var(--line,#2c4760)}.lz-dots i.on{background:var(--yel,#ffc83d)}.lz-dots i.done{background:var(--grn,#5fd17a)}
+.lz-card{background:var(--panel,#152634);border:2px solid var(--line,#2c4760);border-radius:18px;padding:18px 20px;margin-top:12px;font-size:19px;line-height:1.55}
+.lz-card h3{font-size:24px;margin:0 0 8px;color:var(--ink,#eef4fb)}
+.lz-card p{margin:0 0 10px}.lz-card ul{margin:6px 0 10px;padding-left:22px}.lz-card li{margin:4px 0}
+.lz-big{font-size:22px;font-weight:700}
+.lz-art{display:flex;justify-content:center;margin:12px 0;overflow-x:auto}.lz-art svg{max-width:100%;height:auto}
+.lz-art table{border-collapse:collapse;font-size:18px}.lz-art td,.lz-art th{border:2px solid var(--line,#2c4760);padding:6px 12px;text-align:center}
+.lz-art th{background:var(--panel2,#1b3043);color:var(--yel,#ffc83d)}
+.lz-way{display:inline-block;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:800;background:#0b141c;color:var(--dim,#a8bccf);margin-bottom:6px}
+.lz-steps{list-style:none;padding:0!important;margin:10px 0}
+.lz-steps li{border-left:4px solid var(--yel,#ffc83d);background:var(--panel2,#1b3043);border-radius:10px;padding:8px 12px;margin:8px 0!important}
+.lz-steps li b{color:var(--yel,#ffc83d)}
+.lz-why{display:grid;gap:10px}
+.lz-why div{background:var(--panel2,#1b3043);border-radius:12px;padding:10px 14px}.lz-why b{display:block;font-size:14px;color:var(--yel,#ffc83d);text-transform:uppercase;letter-spacing:.4px}
+.lz-words{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.lz-words span{background:#0b141c;border-radius:10px;padding:4px 10px;font-size:16px}.lz-words b{color:var(--yel,#ffc83d)}
+.lz-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.lz-acts .lz-skip{margin-left:auto}
+.lz-q{font-size:21px;font-weight:700;margin:0 0 12px}
+.lz-ch{display:grid;gap:10px}
+.lz-c{min-height:52px;text-align:left;border-radius:14px;border:2px solid var(--line,#2c4760);background:var(--panel2,#1b3043);padding:10px 14px;font:600 18px/1.35 inherit;color:inherit;cursor:pointer}
+.lz-c.right{background:#12301f;border-color:var(--grn,#5fd17a)}.lz-c.wrong{background:#3a1416;border-color:var(--red,#ff5a5f)}
+.lz-fb{margin-top:12px;font-size:18px}.lz-fb b{color:var(--grn,#5fd17a)}.lz-fb.bad b{color:#ff8a8d}
+.lz-door{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.lz-door button{text-align:left;border-radius:16px;border:2px solid var(--line,#2c4760);background:var(--panel2,#1b3043);padding:14px 16px;color:inherit;font:inherit;cursor:pointer;min-height:96px}
+.lz-door button:hover{border-color:var(--dim,#a8bccf)}.lz-door button.pri{border-color:var(--yel,#ffc83d);background:#2c240c}
+.lz-door b{display:block;font-size:21px}.lz-door span{color:var(--dim,#a8bccf);font-size:16px}
+.lz-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.lz-tabs button{border-radius:999px;border:2px solid var(--line,#2c4760);background:transparent;color:inherit;padding:4px 12px;font:700 15px inherit;cursor:pointer;min-height:36px}
+.lz-tabs button.sel{border-color:var(--yel,#ffc83d);background:#2c240c}
+@media(max-width:600px){.lz-card{padding:14px;font-size:18px}.lz-acts .lz-skip{margin-left:0}}
+`;
+function css(){if(document.getElementById('lzCss'))return;const s=document.createElement('style');s.id='lzCss';s.textContent=CSS;document.head.appendChild(s)}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=h=>String(h||'').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<table[\s\S]*?<\/table>/g,' ').replace(/<[^>]+>/g,' ').replace(/&times;/g,'times').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let S=null;
+function open(L,o){
+  css();o=o||{};S={L,o,i:0,mode:o.locked?'lock':'door',qi:0,right:0,qs:[],taught:false,way:0,must:!!o.mustTeach,used:(o.used||[]).slice()};render()}
+function state(x){const s=S;if(!s)return;if('mustTeach'in x)s.must=x.mustTeach;if(s.o.onState)try{s.o.onState(Object.assign({mustTeach:s.must,locked:s.mode==='lock',used:s.used.slice()},x))}catch(e){}}
+function close(){if(S&&S.o.stop)try{S.o.stop()}catch(e){}S=null}
+function say(t){if(S&&S.o.speak)try{S.o.speak(plain(t))}catch(e){}}
+function done(passed,skipped){const s=S;if(!s)return;const r={passed:!!passed,right:s.right,total:s.qs.length,taught:s.taught,skipped:!!skipped,parent:!!s.parent,used:s.used.slice()};close();if(s.o.onDone)s.o.onDone(r)}
+function steps(L){const a=[{k:'big'}];(L.ways||[]).forEach((w,i)=>a.push({k:'way',i}));if(L.example)a.push({k:'ex'});if(L.why)a.push({k:'why'});return a}
+function head(kick){const L=S.L,o=S.o;return`<div class="lz-top"><div><div class="lz-kick">${esc(kick)}</div><h2>${esc(L.title)}</h2></div></div>`}
+function skipBtn(){if(!S.o.allowSkip)return S.o.mission?'':`<button class="btn ghost lz-skip" data-lz="leave">Done for now</button>`;return S.o.mission?`<button class="btn ghost lz-skip" data-lz="skip">Skip to ${esc(S.o.mission)} ▶</button>`:`<button class="btn ghost lz-skip" data-lz="leave">Done for now</button>`}
+function readBtn(){return`<button class="btn" data-lz="read">🔊 Read it to me</button>`}
+function render(){
+  const s=S;if(!s)return;const L=s.L,root=s.o.root;let h='';
+  if(s.mode==='door'){
+    h=head(s.o.refresh?'Quick refresher':'Learn it first')+
+     `<div class="lz-card"><p class="lz-big">${L.big}</p>${s.o.refresh?'<p class="dim">This skill has been tricky lately. A two-minute look at it again makes the mission go a lot smoother.</p>':''}</div>
+     ${s.must?'<div class="lz-card"><p><b>The last quick check had some misses, so this time it\'s the full lesson.</b> Then you get a fresh quick check.</p></div>':''}
+     <div class="lz-door"><button class="pri" data-lz="teach"><b>📘 Teach me</b><span>The idea, ${(L.ways||[]).length} different ways to see it, one worked out step by step, and why it matters. About 3 minutes.</span></button>
+      ${s.must?'':`<button data-lz="check"><b>⚡ I know it: quick check</b><span>${checkN()} questions. Get them right and go straight to ${s.o.mission?esc(s.o.mission):'practice'}. Miss and the full lesson comes first.</span></button>`}</div>
+     <div class="lz-acts">${readBtn()}${skipBtn()}</div>`}
+  else if(s.mode==='teach'){
+    const st=steps(L),cur=st[s.i];s.taught=true;
+    const dots=`<div class="lz-dots" aria-hidden="true">${st.map((_,j)=>`<i class="${j<s.i?'done':j===s.i?'on':''}"></i>`).join('')}<i></i></div>`;
+    let body='';
+    if(cur.k==='big')body=`<h3>The big idea</h3><p class="lz-big">${L.big}</p>${L.words&&L.words.length?`<div class="lz-words">${L.words.map(w=>`<span><b>${esc(w[0])}</b>: ${esc(w[1])}</span>`).join('')}</div>`:''}`;
+    if(cur.k==='way'){const w=L.ways[cur.i];body=`<div class="lz-way">Way ${cur.i+1} of ${L.ways.length}</div><h3>${w.icon?w.icon+' ':''}${esc(w.name)}</h3><p>${w.text}</p>${w.art?`<div class="lz-art">${w.art}</div>`:''}`}
+    if(cur.k==='ex'){const ex=L.example,shown=s.exShown||1;body=`<h3>Watch me do one</h3><p class="lz-big">${ex.q}</p><ol class="lz-steps">${ex.steps.slice(0,shown).map((t,j)=>`<li><b>Step ${j+1}.</b> ${t}</li>`).join('')}</ol>${shown>=ex.steps.length&&ex.answer?`<p class="lz-big">✅ ${ex.answer}</p>`:''}`}
+    if(cur.k==='why'){const w=L.why;body=`<h3>Why this matters</h3><div class="lz-why">${w.now?`<div><b>In school now</b>${w.now}</div>`:''}${w.later?`<div><b>Where it leads</b>${w.later}</div>`:''}${w.life?`<div><b>In real life</b>${w.life}</div>`:''}</div>`}
+    const exMore=cur.k==='ex'&&(s.exShown||1)<L.example.steps.length;
+    h=head('Learn it first')+dots+`<div class="lz-card" id="lzCard">${body}</div>
+     <div class="lz-acts">${s.i>0?'<button class="btn" data-lz="back">◀ Back</button>':''}${exMore?'<button class="btn pri" data-lz="step">Next step ▶</button>':`<button class="btn pri" data-lz="next">${s.i<st.length-1?'Next ▶':'Quick check ▶'}</button>`}${readBtn()}${skipBtn()}</div>`}
+  else if(s.mode==='check'){
+    const q=s.qs[s.qi];
+    h=head('Quick check')+`<div class="lz-dots" aria-hidden="true">${s.qs.map((_,j)=>`<i class="${j<s.qi?'done':j===s.qi?'on':''}"></i>`).join('')}</div>
+     <div class="lz-card" id="lzCard"><p class="dim" style="margin:0 0 4px">Question ${s.qi+1} of ${s.qs.length}</p><p class="lz-q">${q.q}</p>${q.art?`<div class="lz-art">${q.art}</div>`:''}
+     <div class="lz-ch">${q.order.map((ci,j)=>`<button class="lz-c" data-lz="ans" data-j="${j}">${q.c[ci]}</button>`).join('')}</div><div class="lz-fb" id="lzFb" role="status"></div></div>
+     <div class="lz-acts" id="lzActs">${readBtn()}${skipBtn()}</div>`}
+  else if(s.mode==='lock'){
+    const has=!!(s.o.pin&&s.o.pin.has&&s.o.pin.has());
+    h=head('Time for a parent')+`<div class="lz-card" style="border-color:var(--yel,#ffc83d)"><p class="lz-big">🔒 Go find Mom or Dad.</p>
+     <p>This one needs a lesson together. That's not a bad thing: it's exactly what parents are for. Your work is saved, and this skill will wait right here.</p></div>
+     <div class="lz-card"><h3>Parents</h3><p class="dim" style="margin:0 0 8px">${has?'After the lesson together, type the parent PIN to open the skill again.':'Make a 4-digit parent PIN. You\'ll use it to open locked skills after a lesson together.'}</p>
+     <div class="lz-acts" style="margin-top:6px"><input id="lzPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Parent PIN" placeholder="PIN" style="font:700 20px inherit;width:9em;padding:8px 12px;border-radius:12px;border:2px solid var(--line,#2c4760);background:#0b141c;color:inherit">
+     <button class="btn pri" data-lz="unlock">${has?'Unlock':'Save PIN and unlock'}</button></div><p class="lz-fb bad" id="lzPinMsg" role="status"></p></div>
+     <div class="lz-acts">${readBtn()}<button class="btn ghost lz-skip" data-lz="leave">Leave for now</button></div>`}
+  else if(s.mode==='end'){
+    const pass=passed();
+    if(!pass&&!s.o.allowSkip){h=head('Let\'s learn it')+`<div class="lz-card"><p class="lz-big">${s.right} of ${s.qs.length} right. Let's go through the lesson, then try a fresh quick check.</p><p>Missing a few is how you find out what to learn. Nothing is lost.</p></div>
+     <div class="lz-acts"><button class="btn pri" data-lz="teach">📘 Teach me</button></div>`}
+    else h=head(pass?'You\'ve got it':'Let\'s look again')+`<div class="lz-card"><p class="lz-big">${pass?`${s.right} of ${s.qs.length} right. You understand it.`:`${s.right} of ${s.qs.length} right. Nothing wrong with that: it means the lesson will help.`}</p>
+     <p>${pass?(s.o.mission?'Now put it to work in the mission.':'Nice work.'):'Go through the different ways again. One of them usually makes it click.'}</p></div>
+     <div class="lz-acts">${pass?(s.o.mission?`<button class="btn pri" data-lz="go">Start ${esc(s.o.mission)} ▶</button>`:'<button class="btn pri" data-lz="leave">Done</button>'):`<button class="btn pri" data-lz="again">📘 Teach me again</button>${s.o.mission?`<button class="btn" data-lz="goanyway">Start the mission anyway</button>`:'<button class="btn" data-lz="leave">Done for now</button>'}`}</div>`}
+  root.innerHTML=`<div class="lz">${h}</div>`;
+  const f=root.querySelector('.btn.pri,.lz-door .pri');if(f&&s.mode!=='door')try{f.focus({preventScroll:true})}catch(e){}
+}
+function passed(){const s=S;const n=s.qs.length;return n<=2?s.right===n:s.right>=n-1}
+function checkN(){const n=(S.L.check||[]).length;return Math.min(n,S.o.checkN||3)}
+function startCheck(){const s=S,all=(s.L.check||[]).map((q,i)=>i),n=checkN();
+  let fresh=shuffle(all.filter(i=>!s.used.includes(i)));if(fresh.length<n){s.used=[];fresh=shuffle(all)}
+  const pick=fresh.slice(0,n).sort((a,b)=>a-b);s.used=s.used.concat(pick);state({});
+  s.qs=pick.map(i=>Object.assign({},s.L.check[i],{order:shuffle(s.L.check[i].c.map((_,k)=>k))}));s.qi=0;s.right=0;s.mode=s.qs.length?'check':'end';render()}
+function afterCheck(){const s=S;if(s.o.allowSkip||passed()){if(passed())state({mustTeach:false});s.mode='end';return}
+  if(s.taught){s.mode='lock';state({mustTeach:false,locked:true});return}
+  s.mode='end';state({mustTeach:true})}
+function answer(j){const s=S,q=s.qs[s.qi];if(q.done)return;q.done=true;const ok=q.order[j]===0;if(ok)s.right++;
+  const root=s.o.root;root.querySelectorAll('.lz-c').forEach((b,k)=>{b.disabled=true;if(q.order[k]===0)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
+  const fb=root.querySelector('#lzFb');fb.className='lz-fb'+(ok?'':' bad');fb.innerHTML=`<b>${ok?'Right!':'Not quite.'}</b> ${q.why||''}`;
+  const acts=root.querySelector('#lzActs');acts.insertAdjacentHTML('afterbegin',`<button class="btn pri" data-lz="nextq">${s.qi<s.qs.length-1?'Next question ▶':'See how I did ▶'}</button>`);
+  acts.querySelector('.btn.pri').focus({preventScroll:true})}
+function click(e){const b=e.target.closest('[data-lz]');if(!b||!S||!S.o.root.contains(b))return;const s=S,a=b.dataset.lz;
+  if(a==='read'){const card=s.o.root.querySelector('#lzCard')||s.o.root.querySelector('.lz-card');say(card?card.innerHTML:s.L.big);return}
+  if(s.o.stop)try{s.o.stop()}catch(e){}
+  if(a==='teach'){s.mode='teach';s.i=0;s.exShown=1}
+  else if(a==='check')return startCheck();
+  else if(a==='next'){const st=steps(s.L);if(s.i<st.length-1){s.i++;s.exShown=1}else return startCheck()}
+  else if(a==='back'){s.i=Math.max(0,s.i-1);s.exShown=1}
+  else if(a==='step')s.exShown=(s.exShown||1)+1;
+  else if(a==='ans')return answer(+b.dataset.j);
+  else if(a==='nextq'){if(s.qi<s.qs.length-1)s.qi++;else afterCheck()}
+  else if(a==='unlock'){const inp=s.o.root.querySelector('#lzPin'),msg=s.o.root.querySelector('#lzPinMsg'),v=String(inp.value||'').trim(),P=s.o.pin||{};
+    if(!(P.has&&P.has())){if(!/^\d{4,8}$/.test(v)){msg.textContent='Use 4 to 8 digits.';return}if(P.set)P.set(v)}
+    else if(!(P.check&&P.check(v))){msg.textContent='That PIN is not right.';inp.value='';return}
+    s.parent=true;state({locked:false,mustTeach:false});return done(true,false)}
+  else if(a==='again'){s.mode='teach';s.i=Math.min(1,steps(s.L).length-1);s.exShown=1}
+  else if(a==='go')return done(true,false);
+  else if(a==='goanyway')return done(false,false);
+  else if(a==='skip')return done(false,true);
+  else if(a==='leave'){const p=s.mode==='end'&&passed();const r={passed:p,right:s.right,total:s.qs.length,taught:s.taught,skipped:false,leave:true,used:s.used.slice()};close();if(s.o.onLeave)s.o.onLeave(r);return}
+  render();try{s.o.root.scrollIntoView({block:'start'})}catch(e){}}
+document.addEventListener('click',click);
+window.HQ_LESSON={open,close,get state(){return S?{mode:S.mode,i:S.i,qi:S.qi,right:S.right,total:S.qs.length,steps:steps(S.L).length,must:S.must,used:S.used.slice(),qs:S.qs.map(q=>q.q)}:null},
+  pick(ok){if(!S||S.mode!=='check')return;const q=S.qs[S.qi];answer(q.order.findIndex(ci=>ok?ci===0:ci!==0))}};
+})();

@@ -1,0 +1,265 @@
+<meta charset="utf-8">
+<title>Parent HQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a parent's checklist for two kids, calm and exact
+   IDEA the kitchen-counter report card: one column per kid, each in its own game's colours
+   PICTURE each kid's column: a "Needs you" ticket, then the next steps, then a 14-day strip and subject meters
+   COLOUR warm paper #faf7f2, ink #1b1d24, Storm orange #f2791c, Spotlight pink #e2427b; night #12141a
+   TYPE Lilita One (the games' own lettering) for names + Inter
+   LAYOUT laptop: title strip, then two equal kid columns; phone: one column, Captain then Star */
+:root{color-scheme:light dark;--bg:light-dark(#faf7f2,#12141a);--card:light-dark(#ffffff,#1b1e26);--ink:light-dark(#1b1d24,#eceef3);--dim:light-dark(#5d6170,#a3a8b6);--line:light-dark(#e4dfd6,#2c303b);--soft:light-dark(#f2eee7,#232733);--bad:light-dark(#c62f2f,#ff7373);--mid:light-dark(#b7791f,#f3b54a);--good:light-dark(#23803f,#5fd17f);--storm:#f2791c;--spot:#e2427b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.name{font-family:'Lilita One',Inter,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}
+h3{font-size:16px;margin:18px 0 8px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.sub{color:var(--dim);margin:6px 0 0;max-width:62ch}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--dim)}.btn:focus-visible{outline:3px solid var(--storm);outline-offset:2px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:20px}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.kid header{padding:16px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kid.zeke header{background:linear-gradient(120deg,#14202e,#24384f)}.kid.aria header{background:linear-gradient(120deg,#2a1230,#4a1d4f)}
+.name{font-size:34px}.game{font-size:14px;opacity:.85}
+.coinpill{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-weight:700;white-space:nowrap}
+.body{padding:4px 18px 18px}
+.fresh{font-size:14px;color:var(--dim);margin:12px 0 0}
+.fresh b{color:var(--ink)}
+.ticket{margin-top:14px;border:2px dashed var(--bad);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--bad) 7%,var(--card))}
+.ticket.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}
+.ticket h3{margin:0 0 6px;color:var(--bad)}.ticket.ok h3{color:var(--good)}
+.lockrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.lockrow:first-of-type{border-top:0}
+.next{list-style:none;margin:0;padding:0;counter-reset:n}
+.next li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);counter-increment:n}
+.next li::before{content:counter(n);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:var(--accent)}
+.kid.zeke{--accent:var(--storm)}.kid.aria{--accent:var(--spot)}
+.next b{display:block}.why{color:var(--dim);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);margin-right:4px;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.4em,1fr));gap:8px;margin-top:6px}
+.fig{background:var(--soft);border-radius:12px;padding:8px 10px}
+.fig .n{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.fig .l{font-size:13px;color:var(--dim)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;align-items:end;height:64px;margin-top:6px}
+.days i{display:block;background:var(--accent);border-radius:3px 3px 0 0;min-height:3px}
+.days i.none{background:var(--line)}
+.dlab{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.meter{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.track{height:12px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.track .school{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);border-radius:2px}
+.pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.empty{padding:18px 0;color:var(--dim)}
+.asks{margin-top:14px;border:1.5px solid var(--accent);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--accent) 6%,var(--card))}
+.asks h3{margin:0 0 6px}
+.ask{padding:10px 0;border-top:1px solid var(--line)}.ask:first-of-type{border-top:0}
+.ask q{display:block;font-weight:600;quotes:none}.ask .ans{margin-top:4px;font-size:14px}
+.ask textarea{min-height:60px;font:16px/1.4 Inter,sans-serif;margin-top:6px}
+.note{padding:6px 0;border-top:1px solid var(--line);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.load{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:20px}
+textarea{width:100%;min-height:84px;font:14px ui-monospace,monospace;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+input[type=text],input[type=password]{font:16px Inter,sans-serif;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.msg{font-size:14px;color:var(--dim)}.msg.err{color:var(--bad)}
+details summary{cursor:pointer;font-weight:600;margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+dialog{max-width:min(760px,94vw);width:100%;border:0;border-radius:18px;padding:0;background:#141c26;color:#eef4fb}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.lz{padding:20px 22px 24px;max-height:86vh;overflow:auto}
+.lz h2{font-size:30px;margin-bottom:6px}.lz .big{font-size:18px;background:#0b141c;border-radius:12px;padding:12px 14px}
+.lz .way{background:#1c2733;border-radius:12px;padding:10px 14px;margin-top:8px}
+.lz .art{overflow-x:auto;margin-top:8px}.lz table{border-collapse:collapse}.lz td,.lz th{border:1px solid #3a4a5c;padding:4px 8px}
+.lz .script{background:#2c2410;border:1px solid #6b5520;border-radius:12px;padding:10px 14px;margin-top:14px}
+.lz .x{float:right;background:#1c2733;color:#eef4fb;border-color:#3a4a5c}
+@media(max-width:600px){.name{font-size:28px}.meter{grid-template-columns:6em 1fr 3em}}
+@media(prefers-reduced-motion:no-preference){.days i{transition:height .4s}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Parent HQ</h1>
+      <p class="sub" id="lead">Both kids' HQs in one place: what's locked for you, what each kid should do next, and how much they played.</p></div>
+    <div class="row" style="margin:0"><button class="btn pri" id="openLoad">Paste save codes</button></div>
+  </div>
+  <div class="kids" id="kids"></div>
+
+  <div class="load" id="load">
+    <h2 style="font-size:26px">Update from a save code</h2>
+    <p class="sub">In a kid's game, tap <b>Save code</b>, copy the code and paste it here. You can paste both kids' codes at once. A kid at their mom's house can text you the code. Codes stay on this device only.</p>
+    <textarea id="codeIn" aria-label="Save codes" placeholder="HQ1-…  or  AHQ1-…"></textarea>
+    <div class="row"><button class="btn pri" id="codeGo">Load codes</button><span class="msg" id="codeMsg" role="status"></span></div>
+    <details id="syncBox"><summary>Automatic sync (after kid logins are set up)</summary>
+      <p class="sub">When the kids' games save to the family sync, put its address and your parent key here and this page pulls the newest saves itself. Unlocking a skill from here only works with sync.</p>
+      <div class="grid2"><label>Sync address<input type="text" id="syncUrl" placeholder="https://…" autocomplete="off"></label>
+        <label>Parent key<input type="password" id="syncKey" autocomplete="off"></label></div>
+      <div class="row"><button class="btn" id="syncGo">Save and pull now</button><button class="btn" id="syncOff">Turn off</button><span class="msg" id="syncMsg" role="status"></span></div>
+    </details>
+  </div>
+</div></section>
+
+<dialog id="lz" aria-label="Lesson to teach"><div class="lz" id="lzBody"></div></dialog>
+
+<script src="kids.js"></script>
+<script src="sync-config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIDS=window.KIDS||{},ORDER=['zeke','aria'];
+const SUBNAME={zeke:{math:'Math',read:'Reading',sci:'Science',ss:'Texas'},aria:{math:'Math',read:'English',ss:'Social Studies',sci:'Science'}};
+const LS='parent-hq-v1',DAY=864e5;
+function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
+function store(s){try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}}
+let S=load();S.saves=S.saves||{};S.sync=S.sync||{};S.visits=S.visits||{};
+if(!S.sync.url&&typeof window.FA_SYNC_URL==='string'&&/^https:\/\//.test(window.FA_SYNC_URL))S.sync.url=window.FA_SYNC_URL;
+
+/* ---------- reading saves ---------- */
+function b64d(s){return decodeURIComponent(escape(atob(s)))}
+function kidFor(code){const c=String(code).trim();return c.startsWith('AHQ1-')?'aria':c.startsWith('HQ1-')?'zeke':null}
+function decode(code){const k=kidFor(code);if(!k)return null;const o=JSON.parse(b64d(code.trim().slice(KIDS[k].prefix.length)));
+  if(!o||typeof o!=='object'||!o.hq||typeof o.hq!=='object')throw new Error('bad');return{k,o}}
+function wallet(k){const s=S.saves[k];if(!s||!s.o||!s.o.hq)return null;const w=s.o.hq;
+  for(const f of['missions','teks','days','lessons'])if(!w[f]||typeof w[f]!=='object')w[f]={};if(!Array.isArray(w.log))w.log=[];if(!Array.isArray(w.prizes))w.prizes=[];if(!Array.isArray(w.asks))w.asks=[];if(!w.notes||typeof w.notes!=='object'||Array.isArray(w.notes))w.notes={};return w}
+
+/* ---------- the numbers ---------- */
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const back=n=>{const d=new Date();d.setHours(12,0,0,0);d.setTime(d.getTime()-n*DAY);return d};
+function schoolMonth(d){return(d.getMonth()+5)%12}
+function timing(K,id){const t=K.TEKS.find(x=>x.id===id);if(!t||t.g3)return'review';const m=schoolMonth(new Date());if(m>9)return'review';
+  if(m<t.when[0])return'ahead';if(m>t.when[1])return'review';return'now'}
+function dayAnswers(w,s){const d=w.days[s];let n=0,c=0;if(d)for(const id in d){n+=+d[id][0]||0;c+=+d[id][1]||0}return{n,c}}
+function active(w,s){return dayAnswers(w,s).n>0||w.log.some(e=>key(new Date(e.d))===s)}
+function lastSeen(w){let t=0;w.log.forEach(e=>{if(+e.d>t)t=+e.d});for(const id in w.teks)t=Math.max(t,+w.teks[id].last||0);for(const id in w.lessons)t=Math.max(t,+w.lessons[id].last||0,+w.lessons[id].locked||0);return t}
+function missionFor(K,id){return K.MISSIONS.find(m=>m.teks===id&&m.kind!=='soon'&&!m.hide)}
+function skill(K,id){const t=K.TEKS.find(x=>x.id===id);return t?t.name:(K.LESSONS[id]&&K.LESSONS[id].title)||id}
+const ago=t=>{if(!t)return'never';const d=Math.floor((Date.now()-t)/DAY);return d<=0?'today':d===1?'yesterday':d+' days ago'};
+const when=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+
+function plan(K,w){
+  const out=[],he=K.pro,his=he==='he'?'his':'her',cap=s=>s[0].toUpperCase()+s.slice(1);
+  const open=(w.asks||[]).filter(x=>x&&!x.a);if(open.length)out.push({p:0,t:`Answer ${open.length} question${open.length>1?'s':''} from ${his} lessons`,why:`Newest: “${String(open[open.length-1].q||'').slice(0,90)}”`,tags:['Question']});
+  w.prizes.filter(p=>p.st==='asked').forEach(p=>out.push({p:1,t:`Answer ${his} Prize Booth request`,why:`${p.nm} (${p.price} ${K.coin}). Give it or say not now in ${his} Parent corner; not now refunds the ${K.coin}.`,tags:['Prize']}));
+  const acc=id=>{const s=w.teks[id];return s&&s.n?{n:s.n,p:Math.round(100*s.c/s.n)}:null};
+  const seen=new Set();
+  K.TEKS.forEach(t=>{const a=acc(t.id),tm=timing(K,t.id);if(a&&a.n>=3&&a.p<70){const m=missionFor(K,t.id);seen.add(t.id);
+    out.push({p:tm==='now'?2:3,t:`Practice ${t.name}`,why:`${a.p}% right over ${a.n} answers${tm==='now'?`, and ${his} class is on it now`:''}.${m?` Play “${m.name}”.`:''}`,tags:[tm==='now'?'In class now':tm==='ahead'?'Ahead':'Review',a.p+'%'],id:t.id})}});
+  K.FOCUS.forEach(mid=>{const m=K.MISSIONS.find(x=>x.id===mid);if(!m||seen.has(m.teks))return;const a=acc(m.teks);if(a&&a.n>=3)return;seen.add(m.teks);
+    out.push({p:4,t:`Start “${m.name}”`,why:`${cap(his)} school grades point here (${skill(K,m.teks)}), and ${he} hasn't practiced it yet.`,tags:['From grades'],id:m.teks})});
+  K.TEKS.forEach(t=>{if(seen.has(t.id)||timing(K,t.id)!=='now')return;const a=acc(t.id);if(a&&a.n>=3)return;const m=missionFor(K,t.id);if(!m)return;
+    out.push({p:5,t:`Try “${m.name}”`,why:`${t.name} is in class now and ${he} hasn't practiced it here yet. Pays ×${K.MULT.now||1.5}.`,tags:['In class now'],id:t.id})});
+  return out.sort((a,b)=>a.p-b.p).slice(0,5)}
+
+/* ---------- drawing ---------- */
+function kidCard(k){
+  const K=KIDS[k];if(!K)return'';const w=wallet(k),s=S.saves[k];
+  const head=`<header><div><div class="name">${esc(K.name)}</div><div class="game">${esc(K.game)}</div></div>${w?`<span class="coinpill">${(+w.coins||0).toLocaleString()} ${K.coin}</span>`:''}</header>`;
+  if(!w)return`<article class="kid ${k}">${head}<div class="body"><p class="empty">No save loaded yet. Open ${esc(K.game)}, tap <b>Save code</b>, and paste the code below.</p></div></article>`;
+  const last=lastSeen(w),locked=Object.keys(w.lessons).filter(t=>w.lessons[t].locked);
+  const his=K.pro==='he'?'his':'her',him=K.pro==='he'?'him':'her';
+  const ticket=locked.length?`<div class="ticket"><h3>🔒 Needs you: ${locked.length} locked skill${locked.length>1?'s':''}</h3>
+    ${locked.map(t=>`<div class="lockrow"><span><b>${esc(skill(K,t))}</b><br><span class="why">Locked ${esc(ago(+w.lessons[t].locked))} · ${+w.lessons[t].locks||1} time${(+w.lessons[t].locks||1)>1?'s':''} in all</span></span>
+      <span class="row" style="margin:0">${K.LESSONS[t]?`<button class="btn" data-teach="${k}|${esc(t)}">Teach it together</button>`:''}${S.sync.url?`<button class="btn" data-unlock="${k}|${esc(t)}">Unlock</button>`:''}</span></div>`).join('')}
+    <p class="why" style="margin:6px 0 0">Do the lesson with ${him}, then type your parent PIN on the locked screen in ${his} game.</p></div>`
+    :`<div class="ticket ok"><h3>Nothing locked</h3><span class="why">No skill is waiting on you right now.</span></div>`;
+  const P=plan(K,w);
+  const nx=P.length?`<ol class="next">${P.map(x=>`<li><div><b>${esc(x.t)}</b><span class="why">${esc(x.why)}</span><div>${x.tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}${x.id&&K.LESSONS[x.id]?`<button class="btn" style="min-height:34px;padding:4px 10px;font-size:13px;margin-top:4px" data-teach="${k}|${esc(x.id)}">See the lesson</button>`:''}</div></div></li>`).join('')}</ol>`:'<p class="empty">Nothing urgent. Let today\'s plan in the game pick.</p>';
+  // last 7 days vs before
+  let n7=0,c7=0,d7=0;for(let i=0;i<7;i++){const s2=key(back(i)),a=dayAnswers(w,s2);n7+=a.n;c7+=a.c;if(active(w,s2))d7++}
+  const coins7=w.log.filter(e=>Date.now()-e.d<7*DAY).reduce((a,e)=>a+(+e.got||0),0);
+  const L=Object.values(w.lessons),passed=L.filter(x=>x.passed).length;
+  const figs=`<div class="figs"><div class="fig"><div class="n">${d7}<small style="font-size:14px"> of 7</small></div><div class="l">days played this week</div></div>
+    <div class="fig"><div class="n">${n7}</div><div class="l">questions this week</div></div>
+    <div class="fig"><div class="n">${n7?Math.round(100*c7/n7)+'%':'—'}</div><div class="l">right this week</div></div>
+    <div class="fig"><div class="n">${passed}<small style="font-size:14px"> of ${Object.keys(K.LESSONS).length}</small></div><div class="l">lessons passed</div></div>
+    <div class="fig"><div class="n">${coins7.toLocaleString()}</div><div class="l">${K.coin} earned this week</div></div></div>`;
+  const ds=[];let mx=1;for(let i=13;i>=0;i--){const s2=key(back(i)),a=dayAnswers(w,s2);ds.push({s:s2,n:a.n,on:active(w,s2)});mx=Math.max(mx,a.n)}
+  const strip=`<div class="days" aria-label="Questions answered each day, last 14 days">${ds.map(d=>`<i class="${d.on?'':'none'}" style="height:${d.on?Math.max(10,Math.round(100*d.n/mx)):5}%" title="${esc(d.s)}: ${d.n} answers"></i>`).join('')}</div>
+    <div class="dlab"><span>${esc(back(13).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span><span>today</span></div>`;
+  const school=K.SCHOOL&&K.SCHOOL.points&&K.SCHOOL.points.length?K.SCHOOL.points[K.SCHOOL.points.length-1]:null;
+  const meters=Object.keys(SUBNAME[k]).map(sub=>{let n=0,c=0;K.TEKS.filter(t=>t.sub===sub).forEach(t=>{const x=w.teks[t.id];if(x){n+=+x.n||0;c+=+x.c||0}});
+    const p=n?Math.round(100*c/n):null,col=p==null?'var(--line)':p<70?'var(--bad)':p<85?'var(--mid)':'var(--good)',sg=school&&school[sub];
+    return`<div class="meter"><span>${esc(SUBNAME[k][sub])}</span><span class="track" title="${n} answers"><i style="width:${p||0}%;background:${col}"></i>${sg?`<span class="school" style="left:calc(${sg}% - 1px)" title="School grade ${sg}"></span>`:''}</span><span class="pct">${p==null?'—':p+'%'}</span></div>`}).join('');
+  return`<article class="kid ${k}">${head}<div class="body">
+    <p class="fresh">Last played <b>${esc(ago(last))}</b>${last?` (${esc(when(last))})`:''} · save from ${esc(s.from||'a save code')}, loaded ${esc(when(s.at))}</p>
+    ${visitLine(k)}${ticket}${asksBox(k,w)}<h3>Next up</h3>${nx}<h3>This week</h3>${figs}<h3>Last 14 days</h3>${strip}
+    <h3>Right answers by subject${school?` <span class="why" style="font-weight:400">· black mark = school grade (${esc(school.label)})</span>`:''}</h3>${meters}</div></article>`}
+function asksBox(k,w){const K=KIDS[k],his=K.pro==='he'?'his':'her',open=w.asks.filter(x=>x&&!x.a).reverse(),done=w.asks.filter(x=>x&&x.a).reverse().slice(0,5);
+  const ns=Object.keys(w.notes).filter(t=>w.notes[t]&&w.notes[t].t).sort((a,b)=>(+w.notes[b].d||0)-(+w.notes[a].d||0));
+  if(!open.length&&!done.length&&!ns.length)return'';
+  const sent=S.answered&&S.answered[k]||{},canSend=!!S.sync.url&&!!(S.saves[k]&&S.saves[k].code);
+  const meta=x=>`<span class="why">${esc(x.d?when(+x.d):'')}${x.teks?' · '+esc(skill(K,x.teks)):''}${x.where?' · '+esc(x.where):''}</span>`;
+  const one=x=>{const s=sent[x.id];return`<div class="ask"><q>${esc(x.q)}</q>${meta(x)}${s?`<div class="ans"><b>You answered:</b> ${esc(s.a)} <span class="why">(${s.ok?'sent, '+his+' game shows it on its next sync':'saved here'})</span></div>`:''}
+    ${canSend?`<textarea data-ansbox="${k}|${esc(x.id)}" aria-label="Answer">${s?esc(s.a):''}</textarea><div class="row" style="margin-top:6px"><button class="btn pri" data-ans="${k}|${esc(x.id)}">${s?'Update answer':'Send answer'}</button><button class="btn" data-talk="${k}|${esc(x.id)}">We talked it through</button></div>`:''}</div>`};
+  return`<div class="asks"><h3>❓ ${open.length?open.length+' question'+(open.length>1?'s':'')+' waiting':'Questions'}</h3>
+    ${open.map(one).join('')}
+    ${open.length&&!canSend?`<p class="why" style="margin:6px 0 0">Answer in ${his} Parent corner on ${his} device. With sync on, you can answer from here.</p>`:''}
+    ${done.length?`<details><summary>Answered (${done.length})</summary>${done.map(x=>`<div class="ask"><q>${esc(x.q)}</q>${meta(x)}<div class="ans"><b>Answer:</b> ${esc(x.a)} <span class="why">(${x.seen?'seen':'not seen yet'})</span></div></div>`).join('')}</details>`:''}
+    ${ns.length?`<details><summary>📝 ${esc(K.name)}'s lesson notes (${ns.length})</summary>${ns.map(t=>`<div class="note"><b>${esc(skill(K,t))}</b> <span class="why">${esc(when(+w.notes[t].d||0))}</span><br>${esc(w.notes[t].t)}</div>`).join('')}</details>`:''}</div>`}
+async function sendAnswer(k,id,a,btn){const s=S.saves[k];S.answered=S.answered||{};(S.answered[k]=S.answered[k]||{})[id]={a,ok:false,at:Date.now()};
+  if(btn){btn.disabled=true;btn.textContent='Sending…'}
+  try{const r=await fetch(S.sync.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'answer',action:'answer',parent:S.sync.key,code:s&&s.code,game:KIDS[k].folder,id,answer:a})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw 0;S.answered[k][id].ok=true}catch(e){}
+  store(S);render()}
+function visitLine(k){const v=S.visits[k];if(!v||!v.length)return'';
+  return`<p class="fresh">Recent visits: ${v.slice(0,4).map(x=>`<b>${esc(new Date(x.at).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}</b>${x.house?' at '+esc(x.house):''}${x.earned?' (+'+x.earned+')':''}`).join(' · ')}</p>`}
+function render(){$('#lead').textContent=ORDER.map(k=>KIDS[k]?KIDS[k].name+"'s "+KIDS[k].game:'').filter(Boolean).join(' and ')+" in one place: what's locked for you, what each kid should do next, and how much they played.";$('#kids').innerHTML=ORDER.map(kidCard).join('');$('#syncUrl').value=S.sync.url||'';$('#syncKey').value=S.sync.key||''}
+
+/* ---------- lesson script ---------- */
+function teach(k,id){const K=KIDS[k],L=K&&K.LESSONS[id];if(!L)return;const him=K.pro==='he'?'him':'her',his=K.pro==='he'?'his':'her';
+  /* lesson text comes from the game's own data files, so it is rendered as written there */
+  $('#lzBody').innerHTML=`<button class="btn x" id="lzX">Close</button><h2>${L.title}</h2><p style="opacity:.8;margin-top:0">${esc(K.name)} · ${esc(K.game)} · teach it together</p>
+    <div class="big">${L.big||''}</div>
+    ${L.words&&L.words.length?`<h3>Words to use</h3><p>${L.words.map(x=>`<b>${x[0]}</b>: ${x[1]}`).join(' · ')}</p>`:''}
+    <h3>Ways to see it</h3>${(L.ways||[]).map(x=>`<div class="way"><b>${x.icon||''} ${x.name}</b><div>${x.text}</div>${x.art?`<div class="art">${x.art}</div>`:''}</div>`).join('')}
+    ${L.trap?`<h3>The common trap</h3><div class="way">${L.trap.text||L.trap}</div>`:''}
+    ${L.example?`<h3>Work one together</h3><div class="way"><b>${L.example.q}</b><ol>${(L.example.steps||[]).map(s=>`<li>${s}</li>`).join('')}</ol><b>${L.example.answer||''}</b></div>`:''}
+    ${L.why?`<h3>Why it matters</h3><p>${[L.why.now,L.why.later,L.why.life].filter(Boolean).join(' ')}</p>`:''}
+    <div class="script"><b>Then:</b> ask ${him} to explain it back in ${his} own words and do one problem out loud. When it clicks, open the locked skill in ${his} game and type your parent PIN. The check after that uses questions ${K.pro} hasn't seen.</div>`;
+  const d=$('#lz');try{d.showModal()}catch(e){d.setAttribute('open','')}$('#lzX').onclick=()=>d.close()}
+
+/* ---------- loading ---------- */
+function takeCodes(text,from){const parts=String(text||'').split(/\s+/).filter(Boolean);let got=[];
+  parts.forEach(p=>{try{const r=decode(p);if(r){S.saves[r.k]={o:r.o,at:Date.now(),from};got.push(KIDS[r.k].name)}}catch(e){}});
+  return got}
+$('#codeGo').onclick=()=>{const got=takeCodes($('#codeIn').value,'a save code');const m=$('#codeMsg');
+  if(got.length){store(S);render();$('#codeIn').value='';m.className='msg';m.textContent='Loaded '+got.join(' and ')+'.'}
+  else{m.className='msg err';m.textContent='That doesn\'t look like a save code. It starts with '+ORDER.map(k=>KIDS[k].prefix+' ('+KIDS[k].name+')').join(' or ')+'.'}};
+$('#openLoad').onclick=()=>{$('#load').scrollIntoView({behavior:'smooth'});$('#codeIn').focus()};
+
+/* sync adapter: GET ?action=all&parent=KEY returns rows {game, payload (save object or code), updated, house} */
+const GAME2KID={stormhq:'zeke',spotlight:'aria'};
+async function pull(){const u=S.sync.url,m=$('#syncMsg');if(!u)return;m.className='msg';m.textContent='Pulling…';
+  try{const r=await fetch(u+(u.includes('?')?'&':'?')+'action=all&parent='+encodeURIComponent(S.sync.key||''));const j=await r.json();
+    const rows=Array.isArray(j)?j:(j.rows||j.kids||[]);let n=0;
+    rows.forEach(row=>{let k=GAME2KID[row.game]||null,o=row.payload||row.data;
+      try{if(typeof o==='string'){const d=decode(o);k=d.k;o=d.o}if(k&&o&&o.hq){const t=Date.parse(row.updated)||Date.now();const cur=S.saves[k];
+        if(!cur||!cur.t||t>=cur.t){S.saves[k]={o,at:Date.now(),t,code:row.code||'',from:'sync'+(row.house?' ('+row.house+')':'')};n++}}}catch(e){}});
+    const V={};(Array.isArray(j.visits)?j.visits:[]).forEach(v=>{const k=GAME2KID[v.game];if(!k)return;(V[k]=V[k]||[]).push({at:Date.parse(v.at)||0,house:String(v.house||''),earned:+v.earned||0})});
+    for(const k in S.answered||{}){const w=wallet(k);if(w)for(const id in S.answered[k])if(w.asks.some(x=>x.id===id&&x.a))delete S.answered[k][id]}
+    for(const k in V)S.visits[k]=V[k].sort((a,b)=>b.at-a.at).slice(0,20);
+    store(S);render();m.textContent=n?'Pulled '+n+' save'+(n>1?'s':'')+'.':'Sync answered, but no saves came back yet.'}
+  catch(e){m.className='msg err';m.textContent='Could not reach the sync address. Check it, or keep using save codes.'}}
+$('#syncGo').onclick=()=>{S.sync={url:$('#syncUrl').value.trim(),key:$('#syncKey').value};store(S);render();pull()};
+$('#syncOff').onclick=()=>{S.sync={};store(S);render();$('#syncMsg').textContent='Sync is off. Save codes still work.'};
+async function unlock(k,id,btn){const s=S.saves[k];btn.disabled=true;btn.textContent='Unlocking…';
+  try{const r=await fetch(S.sync.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'unlock',parent:S.sync.key,code:s&&s.code,game:KIDS[k].folder,teks:id})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw 0;btn.textContent='Unlocked on next sync';setTimeout(pull,1500)}
+  catch(e){btn.disabled=false;btn.textContent='Unlock failed, try the PIN'}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-teach]');if(t){const[k,id]=t.dataset.teach.split('|');teach(k,id);return}
+  const an=e.target.closest('[data-ans]');if(an){const[k,id]=an.dataset.ans.split('|');const box=document.querySelector(`[data-ansbox="${an.dataset.ans}"]`);
+    if(!box||!box.value.trim()){box&&box.focus();return}sendAnswer(k,id,box.value.trim().slice(0,1200),an);return}
+  const tk=e.target.closest('[data-talk]');if(tk){const[k,id]=tk.dataset.talk.split('|');sendAnswer(k,id,'We talked it through together.',tk);return}
+  const u=e.target.closest('[data-unlock]');if(u){const[k,id]=u.dataset.unlock.split('|');unlock(k,id,u)}});
+$('#lz').addEventListener('click',e=>{if(e.target.id==='lz')e.target.close()});
+
+render();if(S.sync.url)pull();
+window.__parent={takeCodes,plan,state:()=>S,render};
+}
+</script>
