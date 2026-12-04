@@ -3,15 +3,16 @@
 const URL_=String(window.FA_SYNC_URL||'').trim();
 const ME=document.currentScript;const MAIN=!!(ME&&ME.dataset&&ME.dataset.main);
 const GAMES={
-  stormhq:{main:'zhq-v1',keys:['zhq-v1','stormfacts-v1','sc-save','zhq-voice'],prefixes:[],name:'Storm HQ',coin:'Storm Coins',color:'#ffc83d',bg:'#14202e'},
-  spotlight:{main:'ahq-v1',keys:['ahq-v1','energy-detective-v1','pebble-atelier-v1','script-doctor-v1','world-tour-v1'],prefixes:['du-'],name:'Spotlight HQ',coin:'Spotlight Gems',color:'#ffd166',bg:'#2a1030'}};
+  stormhq:{main:'zhq-v1',keys:['zhq-v1','stormfacts-v1','sc-save','zhq-voice'],prefixes:[],word:'STORM',name:'Storm HQ',coin:'Storm Coins',color:'#ffc83d',bg:'#14202e'},
+  spotlight:{main:'ahq-v1',keys:['ahq-v1','energy-detective-v1','pebble-atelier-v1','script-doctor-v1','world-tour-v1'],prefixes:['du-'],word:'STAR',name:'Spotlight HQ',coin:'Spotlight Gems',color:'#ffd166',bg:'#2a1030'}};
 const HQKEY=(window.HQ&&HQ.KEY)||'';
 const GAME=Object.keys(GAMES).find(g=>GAMES[g].main===HQKEY)||'';
 const G=GAMES[GAME];
-const META='fa-sync',BACKUP='fa-sync-backup',HOUSES=["Dad's house","Mom's house",'School','Somewhere else'];
+const META='fa-sync-'+GAME,BACKUP='fa-sync-backup-'+GAME,HOUSES=["Dad's house","Mom's house",'School','Somewhere else'];
 
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lset(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+(function(){if(!G||ls(META)!=null)return;try{const o=JSON.parse(ls('fa-sync')||'null');if(o&&o.code&&String(o.code).toUpperCase().startsWith(G.word+'-'))lset(META,JSON.stringify(o))}catch(e){}})();
 function meta(){try{const m=JSON.parse(ls(META));return m&&typeof m==='object'?m:{}}catch(e){return{}}}
 function setMeta(p){const m=Object.assign(meta(),p);lset(META,JSON.stringify(m));return m}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)+'.'+s.length}
