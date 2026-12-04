@@ -36,9 +36,9 @@ function renderTop(){
 const VIEWS=['home','wing','mission','results','info','lesson'];
 function show(v){stopSpeak();if(v!=='lesson'&&window.HQ_LESSON)HQ_LESSON.close();VIEWS.forEach(x=>$('#'+x).classList.toggle('hidden',x!==v));window.scrollTo(0,0);renderTop()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;const v=b.dataset.view;
-  if(v==='home')goHome();else if(['teks','parent','news','save','prizes'].includes(v))showInfo(v)});
+  if(v==='home')goHome();else if(['teks','parent','news','save','prizes','notebook'].includes(v))showInfo(v)});
 $('#logoBtn').addEventListener('click',goHome);
-function goHome(){renderPlan();renderWings();show('home')}
+function goHome(){renderPlan();renderWings();show('home');if(window.HQ_NOTEBOOK)HQ_NOTEBOOK.badge()}
 
 function drawScene(){
   const bulbs=Array.from({length:22},(_,i)=>`<circle class="bulb" style="animation-delay:${(i%4)*.25}s" cx="${170+i*21}" cy="66" r="5" fill="#ffd166"/>`).join('');
@@ -62,20 +62,27 @@ function drawScene(){
   </svg>`;
 }
 
-function planIds(){
-  const r=seeded(today()+'aria');const out=[];
-  // math and English every day; the third ticket takes turns between science and social studies
-  const third=new Date().getDay()%2?'sci':'ss';
-  for(const sub of['math','read',third]){
+function onBreak(d){d=d||new Date();const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  return(window.HQ_BREAKS||[]).find(b=>k>=b.from&&k<=b.to)||null}
+function monthsUntil(teks,d){const t=HQ.TEKS[teks];if(!t)return 99;const m=((d||new Date()).getMonth()+5)%12;return t.when[0]-m}
+function planIds(d){
+  d=d||new Date();const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const r=seeded(k+'aria');const out=[];const brk=onBreak(d);
+  // math and English every day; the third ticket takes turns between science and social studies.
+  // On a school break: one ticket from every wing, aimed at what class starts next (Dad, Dec 4, 2026).
+  const subs=brk?['math','read','sci','ss']:['math','read',d.getDay()%2?'sci':'ss'];
+  for(const sub of subs){
     const list=M.filter(m=>m.sub===sub&&m.kind!=='soon');
-    // favour what his class is on now or soon, and what he has played least
-    const weighted=[];list.forEach(m=>{const t=HQ.timing(m.teks);const w=(t==='now'?4:t==='ahead'?3:1)+Math.max(0,3-rec(m.id).clears);for(let i=0;i<w;i++)weighted.push(m.id)});
+    // favour what her class is on now or soon, and what she has played least
+    const weighted=[];list.forEach(m=>{const t=HQ.timing(m.teks,d),soon=t==='ahead'&&monthsUntil(m.teks,d)<=2;
+      const w=brk?((soon?12:t==='now'?5:t==='ahead'?2:1)+(t==='review'?0:Math.max(0,3-rec(m.id).clears))):((t==='now'?4:t==='ahead'?3:1)+Math.max(0,3-rec(m.id).clears));for(let i=0;i<w;i++)weighted.push(m.id)});
     out.push(weighted[Math.floor(r()*weighted.length)])}
   return out}
 function renderPlan(){
   {const lk=lockedSkills(),el=$('#lockNote');if(el){el.classList.toggle('hidden',!lk.length);el.innerHTML=lk.length?`<b>🔒 Waiting for Dad or Mama Net:</b> ${lk.map(t=>`<button class="lzchip tricky" data-lesson="${esc(t)}">${esc(LESSONS[t].title)}</button>`).join(' ')}<br><span class="dim">These need a lesson together. A parent opens them with the parent PIN.</span>`:''}}
   const ids=planIds();
-  $('#planList').innerHTML=ids.map(id=>{const m=BY[id],done=clearedToday(id),s=SUB[m.sub];
+  const brk=onBreak();
+  $('#planList').innerHTML=(brk?`<p class="dim" id="breakNote">❄️ <b>${esc(brk.name)} head start:</b> a ticket from every wing, aimed at what class starts next. Walk back in already knowing it.</p>`:'')+ids.map(id=>{const m=BY[id],done=clearedToday(id),s=SUB[m.sub];
     return`<button class="ticket${done?' done':''}" data-start="${esc(id)}"><span class="ic" style="background:${s.col}">${s.ic}</span>
     <span><b>${esc(m.name)}</b><small>${s.name} · ${esc(HQ.TEKS[m.teks].code)} ${done?'· Cleared today ✓':''}</small></span>
     <span class="pay">${HQ.LABEL[HQ.timing(m.teks)]}${HQ.mult(m.teks)>1?'<br>×'+HQ.mult(m.teks)+' gems':''}</span></button>`}).join('');
@@ -84,7 +91,7 @@ function renderPlan(){
   if(all&&w.plan.d!==today()){HQ.grant(100,'plan','Spotlight Day bonus');w=HQ.wallet();w.plan={d:today(),ids,done:ids,bonus:true};HQ.saveWallet(w);HQ.pop(100,'','Spotlight Day bonus!')}
   const got=w.plan.d===today()&&w.plan.bonus;
   $('#bonusBox').className='bonus'+(got?' got':'');
-  $('#bonusBox').innerHTML=got?'<span>Spotlight Day bonus earned today ✓</span><span>+100 gems</span>':`<span>Spotlight Day bonus: clear all three</span><span>${ids.filter(clearedToday).length} of 3 · +100 gems</span>`;
+  $('#bonusBox').innerHTML=got?'<span>Spotlight Day bonus earned today ✓</span><span>+100 gems</span>':`<span>Spotlight Day bonus: clear all ${ids.length===4?'four':'three'}</span><span>${ids.filter(clearedToday).length} of ${ids.length} · +100 gems</span>`;
   renderTop()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b)launch(b.dataset.start)});
 
@@ -130,7 +137,7 @@ function openLesson(teks,missionId,refresh){const L=LESSONS[teks];if(!L||!window
   const m=missionId?BY[missionId]:null;LZ={teks,missionId,sub:m?m.sub:(HQ.TEKS[teks]||{}).sub};show('lesson');
   const r0=lessonRec(teks)||{};
   HQ_LESSON.open(L,{root:$('#lessonBody'),speak,stop:stopSpeak,refresh:!!refresh&&!r0.mustTeach,mission:m?m.name:'',
-    locked:!!r0.locked,mustTeach:!!r0.mustTeach,used:r0.used||[],pin:PIN,onState:st=>lessonState(teks,st),
+    locked:!!r0.locked,mustTeach:!!r0.mustTeach,used:r0.used||[],pin:PIN,onState:st=>lessonState(teks,st),...(window.HQ_NOTEBOOK?HQ_NOTEBOOK.forLesson(teks):{}),
     onDone:r=>{lessonResult(teks,r);LZ=null;if(m)launch(m.id,true);else leaveLesson()},
     onLeave:r=>{lessonResult(teks,r);leaveLesson()}})}
 function lessonBox(w,teks){w.lessons=w.lessons||{};return w.lessons[teks]||(w.lessons[teks]={seen:0,taught:0,checks:0,passed:'',skip:'',last:0})}
@@ -319,7 +326,20 @@ document.addEventListener('keydown',e=>{
 
 function teksRows(sub){const w=HQ.wallet();return window.HQ_TEKS.filter(t=>t.sub===sub).map(t=>{const ms=M.filter(m=>m.teks===t.id||(m.kind==='read'&&window.HQ_PASSAGES[m.passage].q.some(q=>q.teks===t.id)));const s=w.teks[t.id];
   return`<tr><td>${esc(t.code)}</td><td>${esc(t.name)}</td><td>${tag(t.id)}</td><td>${ms.length?ms.filter(m=>m.kind!=='soon').map(m=>esc(m.name)).join(', ')||'Lab coming':'<span class="dim">Coming</span>'}</td><td class="n">${s&&s.n?Math.round(100*s.c/s.n)+'% of '+s.n:'—'}</td><td class="n">${s?fmt(s.coins):0}</td></tr>`}).join('')}
-const NEWS=`<div class="news"><h3>December 4, 2026 — Your player code</h3><ul>
+const NEWS=`<div class="news"><h3>December 4, 2026 — The whole school year, and a winter break head start</h3><ul>
+ <li><b>Social Studies now follows your teacher's real calendar.</b> 10 new stops: Culture and religion, Human geography, then every spring region in class order: Europe (starts Jan 5), Russia, East Asia, Southeast Asia, South Asia, Southwest Asia and North Africa, Africa south of the Sahara, and Australia and the Pacific.</li>
+ <li><b>New in Math:</b> Ticket Price Patterns (independent and dependent, y = kx) and Box Office Money Smarts (debit, credit, paying for college).</li>
+ <li><b>New in English:</b> Poems and Plays (line breaks, stage directions) and Author's Craft (purpose, point of view, figurative language, tone).</li>
+ <li>Every new skill has a Learn it first lesson with pictures, and the same rules: no skip, and a parent unlock if a check is missed after the lesson.</li>
+ <li><b>❄️ Winter break (Dec 19 – Jan 4):</b> Today's show grows to 4 tickets, one from every wing, aimed at what class starts next. Spring break works the same way.</li></ul>
+ <p><b>Why:</b> Dad wants you a step ahead of class, so when a new unit starts you already know it. Break is the best time to get there.</p></div>
+<div class="news"><h3>December 4, 2026 — Pictures in every lesson, My notebook and Ask a question</h3><ul>
+ <li>Every Learn it first lesson now has pictures: the big idea, every way to see it, and the worked example. Under each picture, a <b>👀 What you're seeing</b> line tells you what to look at.</li>
+ <li><b>📝 My notes</b> in every lesson: write it in your own words. Notes save as you type and live in <b>📒 My notebook</b> on the home screen.</li>
+ <li><b>❓ Ask a question</b> in every lesson (and in your notebook): it goes to Dad or Mama Net with the screen you were on. Their answer shows up in the lesson and in your notebook.</li>
+ <li>The no-skip rule is the same. Notes hide during the quick check, and come right back after.</li></ul>
+ <p><b>Why:</b> Dad and Mama Net saw that reading the lesson is hard without seeing it, so now you can see it. And when something doesn't click, you can ask right there.</p></div>
+<div class="news"><h3>December 4, 2026 — Your player code</h3><ul>
  <li>On the family website, type your <b>player code</b> once on each computer or tablet. Your Spotlight Gems, missions, lessons and games follow you to every house.</li>
  <li>The ☁ button in the corner shows when your progress is saved. Tap it to change where you are playing.</li>
  <li>If you play somewhere with no internet, it saves on that device and catches up next time. Nothing gets lost.</li></ul>
@@ -368,12 +388,13 @@ const NEWS=`<div class="news"><h3>December 4, 2026 — Your player code</h3><ul>
  <p><b>Why:</b> Dad wanted you to have the same kind of HQ your brother has, with all your subjects in one place and practice that feels like a game.</p></div>`;
 function showInfo(v){
   const B=$('#infoBody');const w=HQ.wallet();
+  if(v==='notebook'&&window.HQ_NOTEBOOK){B.innerHTML=HQ_NOTEBOOK.kidHtml();HQ_NOTEBOOK.wireKid(B,()=>showInfo('notebook'));show('info');return}
   if(v==='teks')B.innerHTML=`<h2>My TEKS map</h2><p class="dim">Everything 6th grade covers this year. Science timing follows the class pacing calendar. Other subjects are our best guess until those teachers share their plans.</p>`+
     WINGS.map(s=>`<div class="panel"><h3 style="color:${SUB[s].col}">${SUB[s].name}</h3><div class="scroll"><table class="stack"><thead><tr><th>TEKS</th><th>Skill</th><th>In class</th><th>Missions</th><th>Right</th><th>Gems</th></tr></thead><tbody>${teksRows(s)}</tbody></table></div></div>`).join('');
   if(v==='news')B.innerHTML=`<h2>What's new</h2><div class="panel">${NEWS}</div>`;
   if(v==='parent'){const played=Object.values(w.missions).reduce((a,r)=>a+r.plays,0),clears=Object.values(w.missions).reduce((a,r)=>a+r.clears,0),lost=Object.values(w.missions).reduce((a,r)=>a+(r.lost||0),0);
     const pf=w.proof&&w.proof.n?Math.round(100*w.proof.first/w.proof.n)+'% ('+w.proof.first+' of '+w.proof.n+')':'—';
-    B.innerHTML=`<h2>Parent corner</h2>
+    B.innerHTML=`<h2>Parent corner</h2>${window.HQ_NOTEBOOK?HQ_NOTEBOOK.parentHtml():''}
     <div class="panel"><h3>At a glance</h3><div class="scroll"><table><tbody>
      <tr><td>Spotlight Gems now</td><td class="n">${fmt(w.coins)}</td></tr><tr><td>Earned in all / spent</td><td class="n">${fmt(w.earned)} / ${fmt(w.spent)}</td></tr>
      <tr><td>HQ missions played / cleared / curtain came down</td><td class="n">${played} / ${clears} / ${lost}</td></tr>
@@ -414,12 +435,14 @@ function showInfo(v){
       $('#codeMsg').textContent=found.apply()?'Done! Your progress is here now.':'This browser would not save it. Try again.';$('#useBtn').classList.add('hidden');renderTop()}}
   document.querySelectorAll('[data-give]').forEach(b=>b.onclick=()=>{HQ.settlePrize(b.dataset.give,true);showInfo('parent')});
   document.querySelectorAll('[data-decline]').forEach(b=>b.onclick=()=>{HQ.settlePrize(b.dataset.decline,false);showInfo('parent')});
+  if(v==='parent'&&window.HQ_NOTEBOOK)HQ_NOTEBOOK.wireParent(B,()=>{const y=window.scrollY;showInfo('parent');const n=document.getElementById('nbParent');window.scrollTo(0,n?n.offsetTop-10:y)});
   show('info')}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t&&t.rows[0]&&t.rows[0].cells[i]?t.rows[0].cells[i].textContent:''}}).observe(document.body,{childList:true,subtree:true});
 
 drawScene();
+if(window.HQ_NOTEBOOK)HQ_NOTEBOOK.init({wallet:()=>HQ.wallet(),save:w=>HQ.saveWallet(w),lessons:LESSONS,kid:'Star',he:'she',open:t=>openLesson(t,null,false)});
 const start=(location.hash||'').slice(1);
-if(['teks','parent','news','save','prizes'].includes(start))showInfo(start);else goHome();
-window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(['teks','parent','news','save','prizes'].includes(h))showInfo(h);else if(!h)goHome()});
-window.__hq={PIN,lockedSkills,needLesson,openLesson,lessonRec,LESSONS,launch,openWing,GEN,build,startMission,answer:i=>answer(i),proof:(s)=>{const b=$(`#passage [data-s="${s}"]`);proof(s,b)},get R(){return R},planIds,clearedToday,finish:(c)=>finish(c)};
+if(['teks','parent','news','save','prizes','notebook'].includes(start))showInfo(start);else goHome();
+window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(['teks','parent','news','save','prizes','notebook'].includes(h))showInfo(h);else if(!h)goHome()});
+window.__hq={mission:id=>BY[id],onBreak,monthsUntil,PIN,lockedSkills,needLesson,openLesson,lessonRec,LESSONS,launch,openWing,GEN,build,startMission,answer:i=>answer(i),proof:(s)=>{const b=$(`#passage [data-s="${s}"]`);proof(s,b)},get R(){return R},planIds,clearedToday,finish:(c)=>finish(c)};
 }

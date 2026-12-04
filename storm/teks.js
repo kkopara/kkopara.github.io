@@ -34,7 +34,19 @@ window.HQ_TEKS = [
   // ---------- Social Studies: Texas (added Dec 3, 2026 from his Geographic Factors grade) ----------
   {id:'ss4.6', sub:'ss', code:'4.6A–B',  name:'The four regions of Texas', when:[3,4]},
   {id:'ss4.7', sub:'ss', code:'4.7A–B',  name:'Geographic factors: where and why people settle', when:[3,4]},
-  {id:'ss4.map',sub:'ss',code:'4.20A',name:'Map skills: directions, legend, scale, grid', when:[0,9]}
+  {id:'ss4.map',sub:'ss',code:'4.20A',name:'Map skills: directions, legend, scale, grid', when:[0,9]},
+  // ---------- Social Studies: Texas history (added Dec 4, 2026; TEKS order until his teacher sends her calendar) ----------
+  {id:'ss4.1', sub:'ss', code:'4.1A–C',  name:'The first Texans: American Indian groups', when:[4,5]},
+  {id:'ss4.2', sub:'ss', code:'4.2A–C',  name:'Explorers and Spanish missions', when:[5,5]},
+  {id:'ss4.3', sub:'ss', code:'4.3A–B',  name:'The Texas Revolution', when:[6,6]},
+  {id:'ss4.3c',sub:'ss', code:'4.3C–E',  name:'The Republic of Texas and statehood', when:[6,7]},
+  {id:'ss4.4', sub:'ss', code:'4.4A–C',  name:'Civil War, cattle drives and railroads', when:[7,8]},
+  {id:'ss4.5', sub:'ss', code:'4.5A–B',  name:'Oil and 1900s Texas', when:[8,8]},
+  {id:'ss4.13',sub:'ss', code:'4.13–4.16',name:'Texas government, symbols and citizenship', when:[9,9]}
 ];
 window.HQ_MULT = {review:1, now:1.5, ahead:2};
 window.HQ_SUBJECTS = {math:'Math', read:'Reading', sci:'Science', ss:'Texas'};
+window.HQ_BREAKS = [
+  {from:'2026-12-19', to:'2027-01-04', name:'Winter break'},
+  {from:'2027-03-06', to:'2027-03-14', name:'Spring break'}
+];
