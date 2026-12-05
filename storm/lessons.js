@@ -272,7 +272,7 @@ window.HQ_LESSONS={
     {name:'Storm ingredients',icon:'⛈️',text:'A thunderstorm needs: <b>moisture</b> (water vapor), <b>unstable air</b> (warm air that keeps rising), and <b>lift</b> (like a cold front pushing warm air up). Add strong wind shear and you can get a rotating supercell.'},
     {name:'Weather tools',icon:'🌡️',text:'Thermometer: temperature. Rain gauge: rain. Barometer: air pressure (falling pressure often means a storm). Anemometer: wind speed. Wind vane: wind direction.',art:T([['Thermometer','temperature'],['Rain gauge','rainfall'],['Barometer','air pressure'],['Anemometer','wind speed']],['Tool','Measures'])},
     {name:'The water cycle drives it',icon:'💧',text:'The Sun heats water so it evaporates, the vapor rises and cools and condenses into clouds, then falls as precipitation. Storms are the water cycle turned up to full power.'}],
-  example:{q:'Warm, humid Gulf air meets a cold front over Katy. What could happen, and why?',steps:['Humid air = moisture. Warm air = unstable.','The cold front pushes the warm air up = lift.','All three ingredients are there.'],answer:'Thunderstorms are likely.'},
+  example:{q:'Warm, humid Gulf air meets a cold front over Houston. What could happen, and why?',steps:['Humid air = moisture. Warm air = unstable.','The cold front pushes the warm air up = lift.','All three ingredients are there.'],answer:'Thunderstorms are likely.'},
   why:{now:'Try it in the Storm Builder lab.',later:'Earth science in middle school covers fronts, air masses and climate change.',life:'Knowing when to take a tornado or hurricane warning seriously, and reading the forecast like a storm chaser.'},
   check:[
     {q:'Which is climate, not weather?',c:['Texas summers are usually hot','It is raining right now','Today\'s high is 80°F','A storm is coming tonight'],why:'Climate is the usual pattern over many years.'},
@@ -314,13 +314,13 @@ window.HQ_LESSONS={
   words:[['region','an area with shared features'],['landform','a natural shape of the land'],['resource','something useful from nature']],
   ways:[
     {name:'Go east to west',icon:'🧭',text:'Start at the Gulf and travel west: the land gets <b>higher and drier</b>.',art:arrows(['Coastal Plains (wet, low)','North Central Plains','Great Plains','Mountains and Basins (dry, high)'])},
-    {name:'One fact for each',icon:'🗺️',text:'<b>Coastal Plains</b>: flat, rainy, Houston and Katy, oil and rice. <b>North Central Plains</b>: rolling prairies, Dallas–Fort Worth, cattle. <b>Great Plains</b>: high flat land, Panhandle, wheat and Palo Duro Canyon. <b>Mountains and Basins</b>: desert and mountains, El Paso, Big Bend.'},
+    {name:'One fact for each',icon:'🗺️',text:'<b>Coastal Plains</b>: flat, rainy, Houston, oil and rice. <b>North Central Plains</b>: rolling prairies, Dallas–Fort Worth, cattle. <b>Great Plains</b>: high flat land, Panhandle, wheat and Palo Duro Canyon. <b>Mountains and Basins</b>: desert and mountains, El Paso, Big Bend.'},
     {name:'Rain decides a lot',icon:'🌧️',text:'East Texas can get over 50 inches of rain a year; far West Texas gets under 10. That one difference explains the forests in the east and the deserts in the west.'},
-    {name:'Where you live',icon:'📍',text:'Katy is in the Coastal Plains: flat land, humid air from the Gulf, and the hurricanes and floods that come with it.'}],
+    {name:'Where you live',icon:'📍',text:'Houston is in the Coastal Plains: flat land, humid air from the Gulf, and the hurricanes and floods that come with it.'}],
   example:{q:'A region has mountains, little rain and the city of El Paso. Which region is it?',steps:['Mountains and desert point far west.','El Paso is at the far western tip of Texas.'],answer:'Mountains and Basins.'},
   why:{now:'Your Geographic Factors grade says this is a focus skill.',later:'7th grade is a full year of Texas history, and geography explains most of it.',life:'Road trips, knowing why Houston floods and Amarillo gets snow, and where Texas food comes from.'},
   check:[
-    {q:'Which region is Katy in?',c:['Coastal Plains','Great Plains','Mountains and Basins','North Central Plains'],why:'Katy is near the Gulf on flat, low land.'},
+    {q:'Which region is Houston in?',c:['Coastal Plains','Great Plains','Mountains and Basins','North Central Plains'],why:'Houston is near the Gulf on flat, low land.'},
     {q:'As you travel west across Texas, the land usually gets:',c:['Higher and drier','Lower and wetter','Colder and wetter','Flatter and greener'],why:'Rain drops off and the land rises toward the west.'},
     {q:'Which region has the Panhandle and lots of wheat?',c:['Great Plains','Coastal Plains','Mountains and Basins','North Central Plains'],why:'The Great Plains are high, flat farmland.'}]},
 

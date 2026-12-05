@@ -82,7 +82,7 @@ function todayPlan(){const w=HQ.wallet(),t=today();
   if(w.plan.d===t&&w.plan.ids.length&&w.plan.ids.every(id=>BY[id]&&!BY[id].hide))return w.plan.ids.slice();
   const ids=planIds();w.plan={d:t,ids,done:[],bonus:false};HQ.saveWallet(w);return ids}
 function renderPlan(){
-  {const lk=lockedSkills(),el=$('#lockNote');if(el){el.classList.toggle('hidden',!lk.length);el.innerHTML=lk.length?`<b>🔒 Waiting for Dad or Mama Net:</b> ${lk.map(t=>`<button class="lzchip tricky" data-lesson="${esc(t)}">${esc(LESSONS[t].title)}</button>`).join(' ')}<br><span class="dim">These need a lesson together. A parent opens them with the parent PIN.</span>`:''}}
+  {const lk=lockedSkills(),el=$('#lockNote');if(el){el.classList.toggle('hidden',!lk.length);el.innerHTML=lk.length?`<b>🔒 Waiting for Dad or Mom:</b> ${lk.map(t=>`<button class="lzchip tricky" data-lesson="${esc(t)}">${esc(LESSONS[t].title)}</button>`).join(' ')}<br><span class="dim">These need a lesson together. A parent opens them with the parent PIN.</span>`:''}}
   const ids=todayPlan();
   const brk=onBreak();
   $('#planList').innerHTML=(brk?`<p class="dim" id="breakNote">❄️ <b>${esc(brk.name)} head start:</b> a ticket from every wing, aimed at what class starts next. Walk back in already knowing it.</p>`:'')+ids.map(id=>{const m=BY[id],done=clearedToday(id),s=SUB[m.sub];
@@ -348,7 +348,7 @@ const NEWS=`<div class="news"><h3>December 5, 2026 — Fixes</h3><ul>
 <div class="news"><h3>December 4, 2026 — Curtain Call: your review of the day</h3><ul>
  <li>New on the home screen: <b>🕯️ Curtain Call</b>. At the end of the day, write one thing you learned, what you turned in, what you still owe, and your one thing for tomorrow.</li>
  <li>Finish it for <b>+30 gems</b> once a day. Every night in a row lights another candle.</li>
- <li>Dad and Mama Net can read it in the Parent corner.</li></ul>
+ <li>Dad and Mom can read it in the Parent corner.</li></ul>
  <p><b>Why:</b> Dad wants you to look back at each day so nothing slips, like late work you forgot about, and to catch what you learned while it's fresh.</p></div>
 <div class="news"><h3>December 4, 2026 — Step-by-step pictures: see where every number comes from</h3><ul>
   <li>In every <b>Watch me do one</b>, each step now has its own picture. Press <b>Next step</b> and the picture changes to show that step, with arrows from the pieces to what they make.</li>
@@ -366,9 +366,9 @@ const NEWS=`<div class="news"><h3>December 5, 2026 — Fixes</h3><ul>
 <div class="news"><h3>December 4, 2026 — Pictures in every lesson, My notebook and Ask a question</h3><ul>
  <li>Every Learn it first lesson now has pictures: the big idea, every way to see it, and the worked example. Under each picture, a <b>👀 What you're seeing</b> line tells you what to look at.</li>
  <li><b>📝 My notes</b> in every lesson: write it in your own words. Notes save as you type and live in <b>📒 My notebook</b> on the home screen.</li>
- <li><b>❓ Ask a question</b> in every lesson (and in your notebook): it goes to Dad or Mama Net with the screen you were on. Their answer shows up in the lesson and in your notebook.</li>
+ <li><b>❓ Ask a question</b> in every lesson (and in your notebook): it goes to Dad or Mom with the screen you were on. Their answer shows up in the lesson and in your notebook.</li>
  <li>The no-skip rule is the same. Notes hide during the quick check, and come right back after.</li></ul>
- <p><b>Why:</b> Dad and Mama Net saw that reading the lesson is hard without seeing it, so now you can see it. And when something doesn't click, you can ask right there.</p></div>
+ <p><b>Why:</b> Dad and Mom saw that reading the lesson is hard without seeing it, so now you can see it. And when something doesn't click, you can ask right there.</p></div>
 <div class="news"><h3>December 4, 2026 — Your player code</h3><ul>
  <li>On the family website, type your <b>player code</b> once on each computer or tablet. Your Spotlight Gems, missions, lessons and games follow you to every house.</li>
  <li>The ☁ button in the corner shows when your progress is saved. Tap it to change where you are playing.</li>
@@ -379,7 +379,7 @@ const NEWS=`<div class="news"><h3>December 5, 2026 — Fixes</h3><ul>
  <li>Every lesson has the big idea, key words, three different ways to see it (like area as cut-and-slide AND as half a box), the trap most people fall into, one problem worked out step by step, and why it matters now, later in school and in real life.</li>
  <li>All 27 of your skills have a lesson. Every wing has a <b>📘 Learn it first</b> row so you can open any lesson any time, and your first pass on each one pays 10 gems.</li>
  <li>Missed two or more in a mission? <b>Review the lesson</b> is right on the results screen.</li>
- <li>No skipping: miss the quick check and the full lesson comes first. Miss it again after the lesson and that skill waits for a lesson with Dad or Mama Net.</li></ul>
+ <li>No skipping: miss the quick check and the full lesson comes first. Miss it again after the lesson and that skill waits for a lesson with Dad or Mom.</li></ul>
  <p><b>Why:</b> Dad wanted the lesson ready before the practice, so home time goes to doing the work instead of re-teaching the class.</p></div>
 <div class="news"><h3>December 3, 2026 — Science follows the real class calendar</h3><ul>
  <li>Science gem bonuses now match the official 6th-grade pacing calendar. Energy and waves (Unit 5) stay in class now for ×1.5 through December. Matter and forces are review.</li>
@@ -404,7 +404,7 @@ const NEWS=`<div class="news"><h3>December 5, 2026 — Fixes</h3><ul>
  <p><b>Why:</b> Dad wants every wing to have a real game like Energy Detective. Math is first because equations are what you're learning now.</p></div>
 <div class="news"><h3>December 3, 2026 — Spend your gems</h3><ul>
  <li><b>The Spotlight Collection:</b> 8 new looks in Starstitch Studio that only exist here: a star tiara, a stage top hat, a masquerade mask, a velvet curtain cape and more. Tap a locked look, then tap again to buy it.</li>
- <li><b>Prize Booth:</b> trade gems for real rewards, like picking movie night or a manga from your wishlist. Ask, and Dad or Mama Net gives it to you.</li>
+ <li><b>Prize Booth:</b> trade gems for real rewards, like picking movie night or a manga from your wishlist. Ask, and Dad or Mom gives it to you.</li>
  <li>Backstage is now just Starstitch Studio. Energy Detective lives in the Science wing as its featured game.</li></ul>
  <p><b>Why:</b> Dad wanted your gems to buy things you care about, in the game and in real life.</p></div>
 <div class="news"><h3>December 3, 2026 — Spotlight HQ opens</h3><ul>
@@ -447,11 +447,11 @@ function showInfo(v){
     if(PIN.has()&&!PIN.check(a)){$('#pinMsg').textContent='Current PIN is not right.';return}
     if(!/^\d{4,8}$/.test(b)){$('#pinMsg').textContent='Use 4 to 8 digits.';return}PIN.set(b);$('#pinMsg').textContent='Saved.';$('#pinOld').value='';if(nw)nw.value=''}}
   if(v==='prizes'){const P=window.HQ_PRIZES||[],mine=w.prizes.slice().reverse();
-    B.innerHTML=`<h2>Prize Booth</h2><p class="dim">Trade gems for real rewards. Ask for one and the gems are set aside until Dad or Mama Net gives it to you. If they say not right now, you get the gems back.</p>
+    B.innerHTML=`<h2>Prize Booth</h2><p class="dim">Trade gems for real rewards. Ask for one and the gems are set aside until Dad or Mom gives it to you. If they say not right now, you get the gems back.</p>
     <div class="panel"><h3>You have ${fmt(w.coins)} gems</h3>${P.map(p=>`<div class="prize"><span><b>${esc(p.nm)}</b><br><span class="dim">${fmt(p.price)} gems</span></span><button class="btn${w.coins>=p.price?' pri':''}" data-ask="${esc(p.id)}" ${w.coins>=p.price?'':'disabled'}>${w.coins>=p.price?'Ask for it':'Need '+fmt(p.price-w.coins)+' more'}</button></div>`).join('')}<p id="askMsg" role="status"></p></div>
     <div class="panel"><h3>My requests</h3>${mine.length?mine.map(r=>`<div class="prize"><span><b>${esc(r.nm)}</b><br><span class="dim">${esc(new Date(r.asked).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span></span><span class="${r.st==='asked'?'pend':'dim'}">${r.st==='asked'?'Waiting for a parent':r.st==='given'?'Given ✓':'Gems returned'}</span></div>`).join(''):'<p class="dim">Nothing yet.</p>'}</div>`;
     let armed='';document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{const id=b.dataset.ask;if(armed!==id){armed=id;b.textContent='Tap again to ask';return}
-      if(HQ.askPrize(id)){showInfo('prizes');$('#askMsg').textContent='Asked! Show Dad or Mama Net.'}})}
+      if(HQ.askPrize(id)){showInfo('prizes');$('#askMsg').textContent='Asked! Show Dad or Mom.'}})}
   if(v==='save'){B.innerHTML=`<h2>Save code</h2>
     <div class="panel"><h3>Take everything to another computer</h3><p>This code holds your Spotlight Gems, HQ missions, Energy Detective progress and your Starstitch Studio closet.</p>
      <textarea id="codeOut" readonly aria-label="Your save code"></textarea><div class="tools"><button class="btn pri" id="copyBtn">Copy</button><span class="dim" id="copyMsg"></span></div></div>

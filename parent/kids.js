@@ -594,7 +594,7 @@ window.HQ_LESSONS={
     {name:'Storm ingredients',icon:'⛈️',text:'A thunderstorm needs: <b>moisture</b> (water vapor), <b>unstable air</b> (warm air that keeps rising), and <b>lift</b> (like a cold front pushing warm air up). Add strong wind shear and you can get a rotating supercell.'},
     {name:'Weather tools',icon:'🌡️',text:'Thermometer: temperature. Rain gauge: rain. Barometer: air pressure (falling pressure often means a storm). Anemometer: wind speed. Wind vane: wind direction.',art:T([['Thermometer','temperature'],['Rain gauge','rainfall'],['Barometer','air pressure'],['Anemometer','wind speed']],['Tool','Measures'])},
     {name:'The water cycle drives it',icon:'💧',text:'The Sun heats water so it evaporates, the vapor rises and cools and condenses into clouds, then falls as precipitation. Storms are the water cycle turned up to full power.'}],
-  example:{q:'Warm, humid Gulf air meets a cold front over Katy. What could happen, and why?',steps:['Humid air = moisture. Warm air = unstable.','The cold front pushes the warm air up = lift.','All three ingredients are there.'],answer:'Thunderstorms are likely.'},
+  example:{q:'Warm, humid Gulf air meets a cold front over Houston. What could happen, and why?',steps:['Humid air = moisture. Warm air = unstable.','The cold front pushes the warm air up = lift.','All three ingredients are there.'],answer:'Thunderstorms are likely.'},
   why:{now:'Try it in the Storm Builder lab.',later:'Earth science in middle school covers fronts, air masses and climate change.',life:'Knowing when to take a tornado or hurricane warning seriously, and reading the forecast like a storm chaser.'},
   check:[
     {q:'Which is climate, not weather?',c:['Texas summers are usually hot','It is raining right now','Today\'s high is 80°F','A storm is coming tonight'],why:'Climate is the usual pattern over many years.'},
@@ -636,13 +636,13 @@ window.HQ_LESSONS={
   words:[['region','an area with shared features'],['landform','a natural shape of the land'],['resource','something useful from nature']],
   ways:[
     {name:'Go east to west',icon:'🧭',text:'Start at the Gulf and travel west: the land gets <b>higher and drier</b>.',art:arrows(['Coastal Plains (wet, low)','North Central Plains','Great Plains','Mountains and Basins (dry, high)'])},
-    {name:'One fact for each',icon:'🗺️',text:'<b>Coastal Plains</b>: flat, rainy, Houston and Katy, oil and rice. <b>North Central Plains</b>: rolling prairies, Dallas–Fort Worth, cattle. <b>Great Plains</b>: high flat land, Panhandle, wheat and Palo Duro Canyon. <b>Mountains and Basins</b>: desert and mountains, El Paso, Big Bend.'},
+    {name:'One fact for each',icon:'🗺️',text:'<b>Coastal Plains</b>: flat, rainy, Houston, oil and rice. <b>North Central Plains</b>: rolling prairies, Dallas–Fort Worth, cattle. <b>Great Plains</b>: high flat land, Panhandle, wheat and Palo Duro Canyon. <b>Mountains and Basins</b>: desert and mountains, El Paso, Big Bend.'},
     {name:'Rain decides a lot',icon:'🌧️',text:'East Texas can get over 50 inches of rain a year; far West Texas gets under 10. That one difference explains the forests in the east and the deserts in the west.'},
-    {name:'Where you live',icon:'📍',text:'Katy is in the Coastal Plains: flat land, humid air from the Gulf, and the hurricanes and floods that come with it.'}],
+    {name:'Where you live',icon:'📍',text:'Houston is in the Coastal Plains: flat land, humid air from the Gulf, and the hurricanes and floods that come with it.'}],
   example:{q:'A region has mountains, little rain and the city of El Paso. Which region is it?',steps:['Mountains and desert point far west.','El Paso is at the far western tip of Texas.'],answer:'Mountains and Basins.'},
   why:{now:'Your Geographic Factors grade says this is a focus skill.',later:'7th grade is a full year of Texas history, and geography explains most of it.',life:'Road trips, knowing why Houston floods and Amarillo gets snow, and where Texas food comes from.'},
   check:[
-    {q:'Which region is Katy in?',c:['Coastal Plains','Great Plains','Mountains and Basins','North Central Plains'],why:'Katy is near the Gulf on flat, low land.'},
+    {q:'Which region is Houston in?',c:['Coastal Plains','Great Plains','Mountains and Basins','North Central Plains'],why:'Houston is near the Gulf on flat, low land.'},
     {q:'As you travel west across Texas, the land usually gets:',c:['Higher and drier','Lower and wetter','Colder and wetter','Flatter and greener'],why:'Rain drops off and the land rises toward the west.'},
     {q:'Which region has the Panhandle and lots of wheat?',c:['Great Plains','Coastal Plains','Mountains and Basins','North Central Plains'],why:'The Great Plains are high, flat farmland.'}]},
 
@@ -956,7 +956,7 @@ Object.assign(window.HQ_LESSONS, {
   why:{now:"Government and citizenship close out the year.",later:"5th grade: the U.S. Constitution and its three branches.",life:"Turn 18, register, vote. Until then, volunteer."},
   check:[{q:"Which branch makes laws?",c:["Legislative","Executive","Judicial","None"],why:"The Texas Legislature."},
    {q:"The governor leads the...",c:["Executive branch","Judicial branch","Legislative branch","Army"],why:"Carries out laws."},
-   {q:"The capital of Texas is...",c:["Austin","Houston","Dallas","Katy"],why:"The Capitol."},
+   {q:"The capital of Texas is...",c:["Austin","Houston","Dallas","San Antonio"],why:"The Capitol."},
    {q:"The state flower is the...",c:["Bluebonnet","Rose","Tulip","Daisy"],why:"Spring roadsides."},
    {q:"You can vote when you are...",c:["18","10","13","30"],why:"Volunteer before then."},
    {q:"How many flags have flown over Texas?",c:["Six","Two","Ten","One"],why:"Spain, France, Mexico, Republic, Confederacy, U.S."}]}
@@ -4575,8 +4575,8 @@ Object.assign(window.HQ_LESSONS, {
    {name:"Culture travels",icon:"✈️",text:"Pizza from Italy, K-pop from South Korea, tacos from Mexico: they spread by migration, trade and technology."},
    {name:"Five world religions",icon:"🕊️",text:"Judaism, Christianity and Islam began in Southwest Asia and worship one God. Hinduism and Buddhism began in South Asia."},
    {name:"Watch out for this trap",icon:"⚠️",text:"Calling another culture \"weird\" because it is different from yours. Geographers study a culture on its own terms."}],
-  example:{q:"Sushi restaurants are now common in Katy. What is this an example of?",steps:["Food is a culture trait.","Sushi came from Japan through migration and trade.","A trait spreading to a new place is diffusion."],answer:"Cultural diffusion."},
-  why:{now:"Unit 1 is on the KLA and the finals review.",later:"Every region unit this spring starts with its culture and religions.",life:"Katy is full of cultures: your classmates' foods, holidays and languages."},
+  example:{q:"Sushi restaurants are now common in Houston. What is this an example of?",steps:["Food is a culture trait.","Sushi came from Japan through migration and trade.","A trait spreading to a new place is diffusion."],answer:"Cultural diffusion."},
+  why:{now:"Unit 1 is on the KLA and the finals review.",later:"Every region unit this spring starts with its culture and religions.",life:"Houston is full of cultures: your classmates' foods, holidays and languages."},
   check:[{q:"Which is a culture trait?",c:["The language a group speaks","A mountain's height","Yearly rainfall","A river's length"],why:"Traits are learned and shared by people."},
    {q:"K-pop fans in Texas show...",c:["Cultural diffusion","Ethnocentrism","Urbanization","A command economy"],why:"Culture spreading."},
    {q:"Judaism, Christianity and Islam began in...",c:["Southwest Asia","South Asia","Europe","East Asia"],why:"All trace back to Abraham."},
@@ -4591,7 +4591,7 @@ Object.assign(window.HQ_LESSONS, {
    {name:"Follow the water",icon:"💧",text:"Most big cities sit on rivers or coasts: water to drink, farm and trade."},
    {name:"Watch out for this trap",icon:"⚠️",text:"Mixing up total population and density. Canada is huge with few people, so its density is LOW."}],
   example:{q:"Town A has 5,000 people on 50 square miles. Town B has 3,000 on 10 square miles. Which is denser?",steps:["A: 5,000 ÷ 50 = 100 per square mile.","B: 3,000 ÷ 10 = 300 per square mile."],answer:"Town B is denser, even though it has fewer people."},
-  why:{now:"Unit 3 is on the KLA and finals review.",later:"Every region this spring asks where people live and why.",life:"Katy grew fast because of pull factors: jobs, schools and space."},
+  why:{now:"Unit 3 is on the KLA and finals review.",later:"Every region this spring asks where people live and why.",life:"Houston grew fast because of pull factors: jobs, schools and space."},
   check:[{q:"Density means...",c:["People per area of land","Total people","Speed of moving","Average age"],why:"People ÷ area."},
    {q:"2,000 people on 20 square miles is...",c:["100 per square mile","40,000 per square mile","2,020 per square mile","10 per square mile"],why:"2,000 ÷ 20 = 100."},
    {q:"A drought that ruins farms is a...",c:["Push factor","Pull factor","Culture trait","Landform"],why:"It drives people away."},
@@ -4759,7 +4759,7 @@ const ART={
     1:P(V.flow([['🇮🇹','pizza'],['🇰🇷','K-pop'],['🇲🇽','tacos'],['🤠','all in Texas']]),'Cultural diffusion: traits travel by migration, trade and technology.'),
     2:P(V.cols([{icon:'🕍',h:'Southwest Asia',col:Y,lines:['Judaism','Christianity','Islam','one God']},{icon:'🪷',h:'South Asia',col:O,lines:['Hinduism','Buddhism']}]),'Where the five major world religions began.'),
     3:P(V.cols([{icon:'❌',h:'Ethnocentrism',col:no,lines:['"their way is weird"']},{icon:'✅',h:'Geographer',col:ok,lines:['"why do they do it that way?"']}]),'Study a culture on its own terms.')},
-  ex:P(V.flow([['🍣','sushi (from Japan)'],['🚚','migration and trade'],['🏙️','restaurants in Katy']]),'A culture trait moved to a new place: diffusion.')},
+  ex:P(V.flow([['🍣','sushi (from Japan)'],['🚚','migration and trade'],['🏙️','restaurants in Houston']]),'A culture trait moved to a new place: diffusion.')},
 'ss.hum':{
   big:P(V.tiles([['💧','water'],['🌾','flat land'],['🌤️','mild climate'],['💼','jobs']]),'What pulls people to a place.'),
   ways:{0:P(V.cols([{icon:'⬅️',h:'Push (leave)',col:no,lines:['war','drought','no jobs']},{icon:'➡️',h:'Pull (come)',col:ok,lines:['jobs','safety','family','schools']}]),'Reasons to leave on one side, reasons to come on the other.'),

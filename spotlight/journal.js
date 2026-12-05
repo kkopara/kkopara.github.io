@@ -48,7 +48,7 @@ function kidHtml(){const e=entry()||{},done=complete(e),n=streak();
    ${CC_DATA.prompts.map(p=>`<label for="cc-${p.k}">${esc(p.label)}${p.need?'':' <span class="dim">(if any)</span>'}<span class="hint">${esc(p.hint)}</span></label><textarea id="cc-${p.k}" data-cc="${p.k}">${esc(e[p.k]||'')}</textarea>`).join('')}
    <label>How did today feel?</label><div class="moods" role="group" aria-label="How did today feel?">${CC_DATA.moods.map(m=>`<button class="mood" data-mood="${m.id}" aria-pressed="${e.mood===m.id}">${m.ic} ${esc(m.nm)}</button>`).join('')}</div>
    <div class="tools" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn pri" id="ccSave">${done?'Update journal':'Close the curtain'}</button><span id="ccMsg" role="status" class="dim"></span></div>
-   <p class="dim" style="margin-top:14px">Dad and Mama Net can read this. If something's bothering you, you can also ask them in 📒 My notebook.</p></div>
+   <p class="dim" style="margin-top:14px">Dad and Mom can read this. If something's bothering you, you can also ask them in 📒 My notebook.</p></div>
    ${pastHtml(false)}`}
 function pastHtml(parent){const j=W().journal,ks=Object.keys(j).sort().reverse().filter(k=>k!==(parent?'':key())).slice(0,parent?7:5);
   if(!ks.length)return parent?'<p class="dim">No journal entries yet.</p>':'';

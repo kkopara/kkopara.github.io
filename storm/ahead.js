@@ -179,7 +179,7 @@ Object.assign(window.HQ_LESSONS, {
   why:{now:"Government and citizenship close out the year.",later:"5th grade: the U.S. Constitution and its three branches.",life:"Turn 18, register, vote. Until then, volunteer."},
   check:[{q:"Which branch makes laws?",c:["Legislative","Executive","Judicial","None"],why:"The Texas Legislature."},
    {q:"The governor leads the...",c:["Executive branch","Judicial branch","Legislative branch","Army"],why:"Carries out laws."},
-   {q:"The capital of Texas is...",c:["Austin","Houston","Dallas","Katy"],why:"The Capitol."},
+   {q:"The capital of Texas is...",c:["Austin","Houston","Dallas","San Antonio"],why:"The Capitol."},
    {q:"The state flower is the...",c:["Bluebonnet","Rose","Tulip","Daisy"],why:"Spring roadsides."},
    {q:"You can vote when you are...",c:["18","10","13","30"],why:"Volunteer before then."},
    {q:"How many flags have flown over Texas?",c:["Six","Two","Ten","One"],why:"Spain, France, Mexico, Republic, Confederacy, U.S."}]}
