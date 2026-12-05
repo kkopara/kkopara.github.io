@@ -82,7 +82,9 @@ function readCode(code){
       const rp=Math.max(0,Math.round(+s.rp||0));
       return{ok:true,what:`Storm Scouts truck, missions and ${rp} RP (they become Storm Coins)`,
         apply(){try{let cur=null;try{cur=JSON.parse(localStorage.getItem(GAME_KEYS.chase))}catch(e){}
-          s.hqMoved=false;
+          // each move code pays its RP once: pasting the same code again used to pay it again (review Dec 5, 2026)
+          let hh=0;for(let i=0;i<code.length;i++)hh=(hh*31+code.charCodeAt(i))|0;const tag=code.length+':'+hh;W=read();if(!Array.isArray(W.scUsed))W.scUsed=[];
+          s.hqMoved=W.scUsed.includes(tag);if(!s.hqMoved){W.scUsed.push(tag);if(W.scUsed.length>50)W.scUsed=W.scUsed.slice(-50);save()}
           // keep any coins already earned here; the code's RP is added on top when Storm Scouts opens
           localStorage.setItem(GAME_KEYS.chase,JSON.stringify(s));return true}catch(e){return false}}}}
   }catch(e){}

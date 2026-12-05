@@ -305,6 +305,11 @@ h3 .ic{width:18px;height:18px}
  </header>
  <div class="scroll">
   <div class="newsitem">
+   <h4>December 5, 2026 — Controller fix, part 2</h4>
+   <ul><li>On computers where a Switch Pro controller shows up twice, the hidden copy can no longer take over, so the D-pad keeps working.</li></ul>
+   <p><b>Why:</b> the December 5 code review found the doubled controller could grab control on the first press.</p>
+  </div>
+  <div class="newsitem">
    <h4>December 1, 2026 — Controller fix</h4>
    <ul><li>A controller now joins only when you press one of its buttons. The first press wakes it up and highlights a button; after that, A picks like before.</li><li>A controller with a drifting stick, or a "ghost" controller Windows sometimes adds, can't move the highlight around by itself anymore.</li></ul>
    <p><b>Why:</b> A code check of all the games found Dress-up was the one game reading controllers before anyone pressed a button.</p>
@@ -1169,9 +1174,10 @@ document.addEventListener('pointerdown',()=>document.body.classList.remove('gp')
 const gpHeld={},gpRep={};let gpRun=false,gpPrevB=[],gpKey='';
 /* Ghost-pad rule (Dec 1): a pad counts only after one of its buttons is pressed. Stuck sticks or phantom pads never move focus. */
 const GHOSTOK=new Set();
+function padVid(id){const m=/Vendor:\s*([0-9a-f]{4}).*Product:\s*([0-9a-f]{4})/i.exec(id||'')||/^([0-9a-f]{4})-([0-9a-f]{4})-/i.exec(id||'');return m?(m[1]+':'+m[2]).toLowerCase():''} // a mirrored non-standard twin of a standard pad is skipped
 function padPressing(q){const bs=q.buttons||[];for(let j=0;j<bs.length;j++){const b=bs[j];if(b&&(b.pressed||b.value>.5))return true}return false}
 function gpLoop(t){const pads=navigator.getGamepads?navigator.getGamepads():[];let p=null,any=false;
- for(const q of pads){if(!q||!q.connected)continue;any=true;const key=q.index+'|'+q.id;if(!GHOSTOK.has(key)){if(!padPressing(q))continue;GHOSTOK.add(key)}if(!p)p=q}
+ for(const q of pads){if(!q||!q.connected)continue;any=true;const key=q.index+'|'+q.id;if(!GHOSTOK.has(key)){if(!padPressing(q))continue;if(q.mapping!=='standard'){const v=padVid(q.id);if(v&&Array.from(pads).some(o=>o&&o!==q&&o.mapping==='standard'&&padVid(o.id)===v&&padPressing(o)))continue}GHOSTOK.add(key)}if(!p)p=q}
  if(!any){gpRun=false;return}
  if(!p){requestAnimationFrame(gpLoop);return}
  const pk=p.index+'|'+p.id;if(pk!==gpKey){gpKey=pk;gpPrevB=p.buttons.map(b=>b.pressed);$('#gpHint').hidden=false;document.body.classList.add('gp');const a=document.activeElement;if(!a||a===document.body)navMove(0,1);requestAnimationFrame(gpLoop);return}

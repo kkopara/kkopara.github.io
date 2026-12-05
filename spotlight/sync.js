@@ -77,7 +77,7 @@ async function pull(){
     let useRemote=remoteChanged&&!localChanged;
     if(remoteChanged&&localChanged){useRemote=earned(r.payload)>=earned(local);
       lset(BACKUP,JSON.stringify({at:Date.now(),kept:useRemote?'sheet':'device',payload:useRemote?local:r.payload}))}
-    if(useRemote){if(applyPayload(r.payload)){setMeta({hash:hash(body(collect())),upd:r.upd});reload=true}}
+    if(useRemote){if(applyPayload(r.payload)){setMeta({hash:r.hash,upd:r.upd});reload=true}} // remember the Sheet's hash: keys only this device has go up next visit (storing the merged hash made pages reload forever)
     else setMeta({hash:r.hash,upd:r.upd}); // seen the Sheet copy; this device's save goes up next
   }else if(r.hash===lh)setMeta({hash:lh,upd:r.upd});
   if(r.unlocks&&r.unlocks.length){const done=applyUnlocks(r.unlocks);if(done.length){setMeta({acks:(meta().acks||[]).concat(done)});reload=true}}

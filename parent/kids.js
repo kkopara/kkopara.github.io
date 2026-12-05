@@ -363,12 +363,12 @@ window.HQ_LESSONS={
   big:'Break the numbers apart by <b>place value</b>, multiply the pieces, then add the pieces back together.',
   words:[['partial products','the pieces you add up'],['area model','a rectangle split into parts']],
   ways:[
-    {name:'Area model',icon:'🟧',text:'Draw a rectangle. Split 34 into 30 + 4 and 26 into 20 + 6. Fill each box, then add all four boxes.',
+    {name:'Area model',icon:'🟧',text:'An <b>area model is a rectangle</b>. A rectangle 34 wide and 26 tall holds 34 × 26 squares, so its area IS the answer. Splitting the rectangle into smaller boxes makes it easy to count. Watch it step by step.',
      art:T([['<b>20</b>','600','80'],['<b>6</b>','180','24']],['×','30','4'])},
     {name:'Partial products',icon:'📝',text:'The same pieces, written in a list:<br>30 × 20 = 600<br>4 × 20 = 80<br>30 × 6 = 180<br>4 × 6 = 24<br>600 + 80 + 180 + 24 = <b>884</b>'},
     {name:'Tens patterns',icon:'🔟',text:'Multiplying by a tens number? Do the fact, then put on the zero.<br><b>34 × 20</b> = 34 × 2 × 10 = 68 × 10 = <b>680</b>. And 40 × 30 = 4 × 3 = 12, plus two zeros = <b>1,200</b>.'},
     {name:'Standard way',icon:'✏️',text:'The stacked method is the area model squeezed onto two lines: first multiply by the ones (34 × 6 = 204), then by the tens (34 × 20 = 680), then add: <b>884</b>. If you get lost, go back to the area model to check.'}],
-  example:{q:'A storm kit has 23 supplies. How many supplies are in 14 kits? (23 × 14)',steps:['Split: 23 = 20 + 3 and 14 = 10 + 4.','20 × 10 = 200 and 3 × 10 = 30.','20 × 4 = 80 and 3 × 4 = 12.','Add: 200 + 30 + 80 + 12.'],answer:'23 × 14 = 322 supplies.'},
+  example:{q:'A storm kit has 23 supplies. How many supplies are in 14 kits? (23 × 14)',steps:['23 × 14 is 14 groups of 23. Draw it as a rectangle 23 wide and 14 tall. The answer is how much fits inside (its area).','Split each number by place value: 23 = 20 + 3 and 14 = 10 + 4. Cut the rectangle on those lines: now there are 4 boxes.','<b>Every piece of 23 multiplies every piece of 14.</b> Start with the 20. It hops to the 10: 20 × 10 = 200.','The 20 hops to the 4: 20 × 4 = 80. The 20 is done.','Now the 3 takes its turn. It hops to the 10: 3 × 10 = 30.','The 3 hops to the 4: 3 × 4 = 12. Every piece has met every piece.','Four hops made four boxes. Add them: 200 + 80 + 30 + 12 = 322.'],answer:'23 × 14 = 322 supplies. Check: 20 × 15 = 300, so 322 makes sense.'},
   why:{now:'Your class does 2-digit × 2-digit and 4-digit × 1-digit this year.',later:'In 5th grade you multiply decimals with the same area model. In algebra, (x + 3)(x + 2) is the exact same rectangle.',life:'26 kids at $34 each, how many miles in 12 days of driving, how many seats in 18 rows.'},
   check:[
     {q:'23 × 4 = ?',c:['92','82','812','27'],why:'20 × 4 = 80 and 3 × 4 = 12. 80 + 12 = 92.'},
@@ -1017,6 +1017,25 @@ const ART={
     3:P(V.cols([{icon:'❌',h:'Trap',col:no,lines:['the governor makes laws']},{icon:'✅',h:'Truth',col:ok,lines:['the Legislature makes laws','the governor carries them out']}]),'Who makes vs who does.')},
   ex:P(V.flow([['📜','Legislature passes it'],['🏛️','governor carries it out'],['⚖️','courts settle arguments']]),'One law, three branches.')}
 };
+const CS=(items,end,caps,o)=>V.chainSteps(items,Object.assign({end,caps},o||{}));
+const STEPS={
+'ss4.1':CS([['🏖️','Gulf Coast home'],['🐟','food moves with the seasons'],['🛶','so they move too']],['🔁','nomads who followed their food'],
+  ['Where they lived decides what they ate: the coast meant fish and shellfish.','Fish and shellfish are in different places in different seasons.','To keep eating, the Karankawa moved camp to follow the food.']),
+'ss4.2':CS([['🇫🇷','La Salle\'s French fort'],['😟','Spain is worried'],['⛪','missions and presidios']],['🗺️','keep France out of Texas'],
+  ['The cause: France built a fort on land Spain claimed.','Spain feared losing Texas to France.','Spain answered by putting its own people on the land.']),
+'ss4.3':CS([['🏚️','Alamo falls, March 6'],['😠','Texans are angry'],['📣','the battle cry at San Jacinto']],['⭐','fired up to win, April 21'],
+  ['Every defender of the Alamo died. That loss is the cause.','The loss made Texans angry and determined.','They shouted "Remember the Alamo!" as they charged, and won Texas its freedom.']),
+'ss4.3c':CS([['🗺️','land set aside'],['💵','money from the land pays for schools']],['🏫','"Father of Texas Education"'],
+  ['Lamar set aside public land.','The money that land earned was meant for public schools. That plan earned him the nickname.']),
+'ss4.4':CS([['🚂','trains bring people and goods'],['🐄','farmers and ranchers ship out'],['🏪','stores and jobs follow']],['🏘️','towns grow along the tracks'],
+  ['A train stop brings new people and supplies.','Now farms and ranches can sell far away.','People with money and jobs need stores, so the town grows.']),
+'ss4.5':CS([['🛢️','huge gusher: lots of oil'],['🏗️','companies rush to drill'],['💼','jobs, towns and money']],['🚀','the Texas oil boom'],
+  ['Spindletop proved there was a lot of oil underground.','Oil companies hurried in to drill their own wells.','Workers came for jobs, and towns and money grew fast.']),
+'ss4.13':CS([['🏛️','governor carries it out'],['⚖️','courts decide what it means']],['✅','executive does it, judicial judges it'],
+  ['The Legislature already made the law. Carrying it out is the executive branch\'s job: the governor.','When people argue about what a law means, the judicial branch, the courts, decides.'],
+  {top:k=>V.cols([{icon:'📜',h:'Legislative',col:'#7c8fa3',lines:['made the law']},{icon:'🏛️',h:'Executive',col:k===0?'#ffc83d':'#7c8fa3',lines:['carries it out']},{icon:'⚖️',h:'Judicial',col:k===1?'#ffc83d':'#7c8fa3',lines:['settles arguments']}])})
+};
+for(const k in STEPS){if(ART[k])ART[k].ex=Object.assign({},ART[k].ex,{steps:STEPS[k]})}
 function C2(cap){return{art:V.table([['Oct 2, 1835','Gonzales'],['Mar 2, 1836','Declaration'],['Mar 6, 1836','Alamo falls'],['Apr 21, 1836','San Jacinto']],['Date','Event']),cap}}
 V.merge(window.HQ_LESSONS,ART);
 if(window.HQ_LESSON_ART)Object.assign(window.HQ_LESSON_ART,ART);
@@ -4805,7 +4824,29 @@ const ART={
     3:P(V.cols([{icon:'❌',h:'Trap',col:no,lines:['Sydney']},{icon:'✅',h:'Capital',col:ok,lines:['Canberra']}]),'The biggest city is not the capital.')},
   ex:P(V.cols([{icon:'🤠',h:'Texas in December',col:B,lines:['tilted away','winter']},{icon:'🦘',h:'Australia in December',col:O,lines:['tilted toward','summer']}]),'Opposite hemispheres, opposite seasons.')}
 };
-V.merge(window.HQ_LESSONS,ART);
+const CS=(items,end,caps,o)=>V.chainSteps(items,Object.assign({end,caps},o||{}));
+const STEPS={
+'ss.cult':CS([['🍣','food is a culture trait'],['✈️','came from Japan by migration and trade'],['📍','spread to a new place']],['🌐','cultural diffusion'],
+  ['Food, language and music are all traits of a culture.','People and trade carried sushi from Japan.','A trait showing up somewhere new is diffusion.']),
+'ss.eur':CS([['⛏️','coal and iron'],['🚢','rivers and ports'],['💰','money from trade']],['🏭','factories started there first'],
+  ['Resources to power and build machines.','Ways to ship goods.','Money to build factories. All three came together in Britain.'],{syms:['+','+']}),
+'ss.rus':CS([['🥶','extremely cold'],['🧊','permafrost'],['🛤️','huge distances']],['🏙️','people live in the west'],
+  ['Siberia has some of the coldest winters on Earth.','Frozen ground makes farming and building hard.','Far from everything, so travel and trade cost a lot.'],{syms:['+','+']}),
+'ss.eas':CS([['⛰️','Japan: mostly mountains'],['🏖️','flat land: on the coasts'],['🏙️','farms, ports, cities there']],['📍','people packed on the coasts'],
+  ['Most of Japan is too steep to build on.','The flat land is mostly by the sea.','People need flat land for farms and cities, and the sea for ports.']),
+'ss.sea':CS([['🌾','rice needs lots of water'],['🌧️','summer monsoon: heavy rain'],['💧','rain floods the paddies']],['✅','the monsoon waters the rice'],
+  ['Rice grows standing in water.','The monsoon brings months of rain.','That rain fills the paddies, so farmers depend on it.']),
+'ss.sas':CS([['🕉️','most of India: Hindu'],['☪️','northwest and east: many Muslims'],['✂️','divided mostly by religion']],['🗺️','India and Pakistan'],
+  ['The biggest group was Hindu.','Large Muslim areas were in the northwest and east.','Leaders drew borders mostly along those lines.']),
+'ss.swa':CS([['🏜️','most of Egypt: desert'],['🌊','the Nile: water and rich soil'],['🏘️','farms and cities need both']],['📍','people live by the Nile'],
+  ['Very little rain falls in most of Egypt.','The river brings water and leaves rich soil along its banks.','So almost everyone lives in that green strip.']),
+'ss.ssa':CS([['☀️','droughts come often'],['🐐','overgrazing and cutting trees'],['💨','bare soil blows away']],['🏜️','desertification'],
+  ['Dry years hit the Sahel again and again.','Too many animals and too few trees leave the ground bare.','Wind carries the soil away, and the land turns to desert.']),
+'ss.aus':CS([['🌏','Southern Hemisphere'],['☀️','in December it tilts toward the Sun'],['🏖️','December = summer there']],['🔄','opposite seasons'],
+  ['Australia is below the Equator.','In December the southern half leans toward the Sun.','So while Texas has winter, Australia has summer.'],{top:k=>k===1?V.tilt():''})
+};
+for(const k in STEPS){if(ART[k])ART[k].ex=Object.assign({},ART[k].ex,{steps:STEPS[k]})}
+V.merge(window.HQ_LESSONS,ART);if(window.HQ_LESSON_STEPS)V.merge(window.HQ_LESSONS,window.HQ_LESSON_STEPS);
 if(window.HQ_LESSON_ART)Object.assign(window.HQ_LESSON_ART,ART);
 })();
 

@@ -335,7 +335,7 @@ function hemi(){const T=pick(HEMI_OK),ans=`${T[1]>0?'Northern':'Southern'} and $
   why:`The equator splits north and south; ${T[0]} is ${T[1]>0?'above':'below'} it. The prime meridian splits east and west; ${T[0]} is to its ${T[2]<0?'left (west)':'right (east)'}.`}}
 const sorter=(rows,buckets,sk)=>shuffle(rows).map(([t,a,why])=>({type:'sort',t,a,buckets,why,sk:sk||'Sort: '+a}));
 const mcs=(rows,sk)=>rows.map(x=>({type:'mc',q:x.q,c:shuffle(x.c),a:x.c[0],why:x.why,sk}));
-const taps=(M,sk)=>shuffle(M.pts).slice(0,8).map(([nm,lat,lon,why])=>({type:'tap',q:`Tap <b>${nm}</b>.`,lat,lon,name:nm.replace(/^the /,'The '),bounds:M.bounds,tol:/Brazil|Shield|Caribbean|Alaska|Hudson|Amazon|Andes|Patagonia/.test(nm)?11:8,why,sk}));
+const taps=(M,sk)=>shuffle(M.pts).slice(0,8).map(([nm,lat,lon,why])=>({type:'tap',q:`Tap <b>${nm}</b>.`,lat,lon,name:nm.replace(/^the /,'The '),bounds:M.bounds,tol:/Brazil|Shield|Caribbean|Alaska|Hudson|Amazon|Andes|Patagonia/.test(nm)?11:8,near:M.pts.filter(q=>q[0]!==nm).map(q=>[q[1],q[2]]),why,sk}));
 const SCRIPTS=[
  {id:'nav-coords',room:'nav',title:'Coordinates Challenge',make:()=>shuffle([navCity(),navCity(),navCity(),navTap(),navTap(),navTap(),navRead(),navRead()])},
  {id:'nav-hemi',room:'nav',title:'Hemispheres and Grid Lines',make:()=>shuffle([hemi(),hemi(),hemi(),hemi(),...mcs(shuffle(NAV_FACTS).slice(0,4),'Latitude and longitude facts')])},
@@ -433,7 +433,7 @@ function answer(v,btn){const it=cur(),st=it.st,ok=v===st.a;hush();if(it.done)ret
  $$('.choice').forEach(b=>{b.disabled=true;const x=b.dataset.c!==undefined?st.c[+b.dataset.c]:st.buckets[+b.dataset.b];if(x===st.a)b.classList.add('ok')});if(!ok)btn.classList.add('no');
  markFirst(ok);if(!ok&&!it.retry)sess.queue.push({st,retry:1});
  fb(ok,(ok?`<b>${pick(['Stamped!','Bravo!','Right on course!','Spot on!'])} ✓</b> `:`<b>Not quite. The answer is ${esc(st.a)}.</b> `)+st.why+(st.whyVis&&!ok?`<div class="vis">${st.whyVis}</div>`:'')+(!ok&&!it.retry?'<p class="muted">This one comes back at the end for another try.</p>':''))}
-function tapAt(lat,lon){const it=cur(),st=it.st;it.done=true;const d=Math.hypot(lat-st.lat,lon-st.lon),ok=d<=st.tol;
+function tapAt(lat,lon){const it=cur(),st=it.st;it.done=true;const d=Math.hypot(lat-st.lat,lon-st.lon),ok=d<=st.tol&&(st.tol>8||!(st.near||[]).some(q=>Math.hypot(lat-q[0],lon-q[1])<d)); // a place, not a big region: a tap nearer another listed place (Washington, D.C. for Ottawa) doesn't count
  const [w,e,n]=st.bounds||WORLD,k=720/(e-w),X=l=>(l-w)*k,Y=l=>(n-l)*k;
  $('#tapMapMarks').innerHTML=`<circle cx="${X(lon)}" cy="${Y(lat)}" r="9" fill="${ok?'#2E9E5B':'#C9503A'}" stroke="#fff" stroke-width="3"/>`+(ok?'':`<circle cx="${X(st.lon)}" cy="${Y(st.lat)}" r="${st.tol*k}" fill="#2E9E5B" opacity=".25"/><circle cx="${X(st.lon)}" cy="${Y(st.lat)}" r="9" fill="#2E9E5B" stroke="#33263F" stroke-width="3"/>`)+
   `<text x="${X(st.lon)>480?X(st.lon)-12:X(st.lon)+12}" text-anchor="${X(st.lon)>480?'end':'start'}" y="${Y(st.lat)-12}" font-size="22" font-weight="900" fill="#33263F" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(st.name)}</text>`;
@@ -464,6 +464,7 @@ function readCode(c){c=String(c||'').trim();if(!c.startsWith('WT1-'))throw 0;con
 document.addEventListener('click',e=>{if(!e.target.closest('#codeLoad'))return;try{S=readCode($('#codeIn').value);save();$('#codeMsg').textContent='Loaded!';setTimeout(()=>go('parent'),600)}catch(err){$('#codeMsg').textContent='That code didn\'t work. Check you copied all of it.'}});
 document.addEventListener('keydown',e=>{if(view!=='play')return;const n=+e.key;if(n>=1&&n<=4){const b=$(`.choice[data-c="${n-1}"]:not([disabled])`)||$(`.choice[data-b="${n-1}"]:not([disabled])`);if(b)b.click()}});
 function newsV(){return`<div class="row"><button class="btn sm" data-go="home">◀ World Tour</button></div><h2>What's new</h2>
+ <div class="panel news" id="news-2026-12-05-taps"><h3>December 5, 2026 — Map taps are fairer</h3><ul><li>Tapping a place now has to be closer to that place than to any other place on the map. Washington, D.C. no longer counts for Ottawa, and Quebec doesn't either.</li></ul><p><b>Why:</b> the December 5 code review found taps on a nearby city were marked right, which would teach the wrong spot.</p></div>
  <div class="panel news" id="news-2026-12-03-open"><h3>December 3, 2026 — World Tour opens</h3><ul>
   <li><b>Navigator's Deck:</b> find cities from latitude and longitude, tap the map at a coordinate, read a star's coordinates, and name hemispheres.</li>
   <li><b>Northern Tour:</b> sort facts into U.S., Canada or both, and find places on the map. <b>Market Day</b> and the <b>Throne Room</b> sort economies and governments.</li>

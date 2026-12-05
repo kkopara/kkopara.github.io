@@ -101,9 +101,12 @@ function planIds(d){
       const w=brk?((soon?12:t==='now'?5:t==='ahead'?2:1)+(t==='review'?0:Math.max(0,3-rec(m.id).clears))):((t==='now'?4:t==='ahead'?3:1)+Math.max(0,3-rec(m.id).clears))+(isFocus(m)?6:0);for(let i=0;i<w;i++)weighted.push(m.id)});
     out.push(weighted[Math.floor(r()*weighted.length)])}
   return out}
+function todayPlan(){const w=HQ.wallet(),t=today();
+  if(w.plan.d===t&&w.plan.ids.length&&w.plan.ids.every(id=>BY[id]&&!BY[id].hide))return w.plan.ids.slice();
+  const ids=planIds();w.plan={d:t,ids,done:[],bonus:false};HQ.saveWallet(w);return ids}
 function renderPlan(){
   {const lk=lockedSkills(),el=$('#lockNote');if(el){el.classList.toggle('hidden',!lk.length);el.innerHTML=lk.length?`<b>🔒 Waiting for Mom or Dad:</b> ${lk.map(t=>`<button class="lzchip tricky" data-lesson="${esc(t)}">${esc(LESSONS[t].title)}</button>`).join(' ')}<br><span class="dim">These need a lesson together. A parent opens them with the parent PIN.</span>`:''}}
-  const ids=planIds();
+  const ids=todayPlan();
   const brk=onBreak();
   $('#planList').innerHTML=(brk?`<p class="dim" id="breakNote">❄️ <b>${esc(brk.name)} head start:</b> one mission from every wing, aimed at what class starts next. Walk back in already knowing it.</p>`:'')+ids.map(id=>{const m=BY[id],done=clearedToday(id),s=SUB[m.sub];
     return`<button class="ticket${done?' done':''}" data-start="${esc(id)}"><span class="ic" style="background:${s.col}">${s.ic}</span>
@@ -111,7 +114,7 @@ function renderPlan(){
     <span class="pay">${HQ.LABEL[HQ.timing(m.teks)]}${HQ.mult(m.teks)>1?'<br>×'+HQ.mult(m.teks)+' coins':''}</span></button>`}).join('');
   const all=ids.every(clearedToday);
   let w=HQ.wallet();
-  if(all&&w.plan.d!==today()){HQ.grant(100,'plan','Storm Day bonus');w=HQ.wallet();w.plan={d:today(),ids,done:ids,bonus:true};HQ.saveWallet(w);HQ.pop(100,'','Storm Day bonus!')}
+  if(all&&!(w.plan.d===today()&&w.plan.bonus)){HQ.grant(100,'plan','Storm Day bonus');w=HQ.wallet();w.plan={d:today(),ids,done:ids,bonus:true};HQ.saveWallet(w);HQ.pop(100,'','Storm Day bonus!')}
   const got=w.plan.d===today()&&w.plan.bonus;
   $('#bonusBox').className='bonus'+(got?' got':'');
   $('#bonusBox').innerHTML=got?'<span>Storm Day bonus earned today ✓</span><span>+100 coins</span>':`<span>Storm Day bonus: clear all ${ids.length===4?'four':'three'}</span><span>${ids.filter(clearedToday).length} of ${ids.length} · +100 coins</span>`;
@@ -355,12 +358,18 @@ function finish(cleared,quit){
   $('#againBtn').onclick=()=>startMission(id);$('#homeBtn2').onclick=goHome;$('#againBtn').focus()}
 document.addEventListener('keydown',e=>{
   if($('#mission').classList.contains('hidden')||!R)return;
+  if(e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return; // typing a code or a note
   if(/^[1-4]$/.test(e.key)){const b=$(`#choices [data-c="${+e.key-1}"]`);if(b&&!b.disabled){e.preventDefault();b.click()}}
   else if(e.key==='Enter'&&!$('#nextBtn').classList.contains('hidden')&&document.activeElement!==$('#nextBtn')){e.preventDefault();$('#nextBtn').click()}});
 
 function teksRows(sub){const w=HQ.wallet();return window.HQ_TEKS.filter(t=>t.sub===sub).map(t=>{const ms=M.filter(m=>m.teks===t.id||(m.kind==='read'&&window.HQ_PASSAGES[m.passage].q.some(q=>q.teks===t.id))||(m.kind==='test'&&m.passages.some(p=>window.HQ_PASSAGES[p].q.some(q=>q.teks===t.id)))).filter(m=>!m.hide);const s=w.teks[t.id];
   return`<tr><td>${esc(t.code)}</td><td>${esc(t.name)}</td><td>${tag(t.id)}</td><td>${ms.length?ms.filter(m=>m.kind!=='soon').map(m=>esc(m.name)).join(', ')||'Lab coming':'<span class="dim">Coming</span>'}</td><td class="n">${s&&s.n?Math.round(100*s.c/s.n)+'% of '+s.n:'—'}</td><td class="n">${s?fmt(s.coins):0}</td></tr>`}).join('')}
-const NEWS=`<div class="news"><h3>December 4, 2026 — Step-by-step pictures: see where every number comes from</h3><ul>
+const NEWS=`<div class="news"><h3>December 5, 2026 — Fixes</h3><ul>
+<li>Today's plan stays the same all day. Before, clearing a ticket could swap it for a different mission, so the Storm Day bonus kept moving.</li>
+<li>Typing your player code during a mission no longer answers the question.</li>
+<li>The cloud save no longer gets stuck reloading the home page after playing at both houses.</li><li>Pasting the same Storm Scouts save code again no longer pays its points a second time.</li></ul>
+<p><b>Why:</b> the December 5 code review of every game found these.</p></div>
+<div class="news"><h3>December 4, 2026 — Step-by-step pictures: see where every number comes from</h3><ul>
   <li>In every <b>Watch me do one</b>, each step now has its own picture. Press <b>Next step</b> and the picture changes to show that step, with arrows from the pieces to what they make.</li>
   <li><b>Multiplying bigger numbers (23 × 14):</b> first the rectangle and what it means, then the split (20 + 3 and 10 + 4), then one hop at a time: 20 × 10, 20 × 4, 3 × 10, 3 × 4. Each hop lights up its box. Last, the four boxes add up to 322.</li>
   <li>The <b>Area model</b> and <b>Partial products</b> ways walk step by step too, and so do the long division, break-apart and partial quotients ways.</li>

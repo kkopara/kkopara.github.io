@@ -26,7 +26,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 let O={wallet:()=>({}),save:()=>{}};
 function pick(){const w=O.wallet()||{};return w.worldPick&&typeof w.worldPick==='object'?w.worldPick:null}
 function setPick(p){const w=O.wallet()||{};w.worldPick={first:p.first||'',second:p.second||'',wish:String(p.wish||'').slice(0,800),d:Date.now()};O.save(w)}
-function byId(id){return WORLDS.find(x=>x.id===id)}
+function byId(id){return WORLDS.find(x=>x.id===id)||{id:'',nm:'a world that changed',tag:'',pitch:''}} // a renamed or dropped world in an old save never breaks the page (Dec 5 review)
 const ART={
   hollow:`<svg viewBox="0 0 320 180" role="img" aria-label="A gothic manor on a hill under a full moon"><rect width="320" height="180" fill="#120a1c"/><circle cx="250" cy="44" r="24" fill="#efe4d0"/><circle cx="242" cy="40" r="4" fill="#d8ccb6"/>
     <path d="M0 150 Q80 120 160 128 T320 140 V180 H0Z" fill="#1d1328"/>
