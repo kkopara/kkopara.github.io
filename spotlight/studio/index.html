@@ -205,6 +205,17 @@ h3 .ic{width:18px;height:18px}
 @keyframes fin{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .stk{cursor:grab}
 @media (prefers-reduced-motion:reduce){.chr.pop,.chr.flipin,.chr.flipout,#eRand.roll .ic{animation:none}}
+/* ===== Patch & Thread look (Dec 5, 2026): title buttons are embroidered star patches on fabric, stitched in thread, a needle sparkle marks the one you're on ===== */
+.tmenu .big,.tmenu .sq,.tmenu .pill{position:relative;outline:2.5px dashed #fff8;outline-offset:-7px}
+.tmenu .big{border-radius:18px;background:radial-gradient(circle,#ffffff2a 1.5px,#0000 2px) 0 0/12px 12px,linear-gradient(#ff97c4,#ff6fae);box-shadow:0 0 0 4px #d94f92,0 0 0 6px #ffd0e6,0 6px 0 6px #a8306f}
+.tmenu .sq{border-radius:14px;background:linear-gradient(90deg,#ffffff0d 50%,#0000 50%) 0 0/14px 14px,linear-gradient(#ffffff0d 50%,#0000 50%) 0 0/14px 14px,var(--card2);box-shadow:0 0 0 3px #6b56b8,0 4px 0 3px #120b24}
+.tmenu .sq:nth-child(2){background:repeating-linear-gradient(45deg,#ffffff0c 0 3px,#0000 3px 7px),#2f4f8a;box-shadow:0 0 0 3px #4c74c0,0 4px 0 3px #120b24}
+.tmenu .sq.aria{outline-color:#3d1a0066;background:radial-gradient(circle,#ffffff55 1.5px,#0000 2px) 0 0/10px 10px,linear-gradient(160deg,#ffd166,#ff9e6b);box-shadow:0 0 0 3px #e08a3a,0 4px 0 3px #8a4a12}
+.tmenu .pill{border-radius:12px;background:linear-gradient(90deg,#ffffff0d 50%,#0000 50%) 0 0/10px 10px,var(--card2);box-shadow:0 0 0 3px #6b56b8;padding:0 20px}
+.tmenu .big:focus-visible,.tmenu .sq:focus-visible,.tmenu .pill:focus-visible,.tmenu .big:hover,.tmenu .sq:hover,.tmenu .pill:hover{outline:2.5px dashed var(--gold);outline-offset:-7px;transform:translateY(-3px) rotate(-1.5deg)}
+.tmenu .big:focus-visible::after,.tmenu .sq:focus-visible::after,.tmenu .pill:focus-visible::after,.tmenu .big:hover::after,.tmenu .sq:hover::after,.tmenu .pill:hover::after{content:'✦';position:absolute;right:-8px;top:-12px;font-size:20px;color:var(--gold);text-shadow:0 0 8px #ffd166;animation:ssTw 1s ease-in-out infinite alternate}
+.tmenu .big:focus-visible::before,.tmenu .sq:focus-visible::before,.tmenu .big:hover::before,.tmenu .sq:hover::before{content:'';position:absolute;right:4px;top:-4px;width:3px;height:26px;border-radius:2px;background:linear-gradient(#fff,#c9c3dc);transform:rotate(35deg);box-shadow:0 0 0 .5px #0004}
+@keyframes ssTw{to{transform:scale(1.3) rotate(20deg);opacity:.8}}
 </style>
 </head>
 <body>
@@ -304,6 +315,11 @@ h3 .ic{width:18px;height:18px}
   <h2>What's new</h2>
  </header>
  <div class="scroll">
+  <div class="newsitem">
+   <h4>December 5, 2026 — Patch &amp; Thread menus</h4>
+   <ul><li>New menu look made just for Starstitch: the title buttons are embroidered patches on different fabrics, stitched in thread, and a needle and sparkle show which one you are on.</li></ul>
+   <p><b>Why:</b> Dad wants every game to have its own look instead of the same buttons everywhere.</p>
+  </div>
   <div class="newsitem">
    <h4>December 5, 2026 — Controller fix, part 2</h4>
    <ul><li>On computers where a Switch Pro controller shows up twice, the hidden copy can no longer take over, so the D-pad keeps working.</li></ul>

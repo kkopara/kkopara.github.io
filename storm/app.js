@@ -364,7 +364,10 @@ document.addEventListener('keydown',e=>{
 
 function teksRows(sub){const w=HQ.wallet();return window.HQ_TEKS.filter(t=>t.sub===sub).map(t=>{const ms=M.filter(m=>m.teks===t.id||(m.kind==='read'&&window.HQ_PASSAGES[m.passage].q.some(q=>q.teks===t.id))||(m.kind==='test'&&m.passages.some(p=>window.HQ_PASSAGES[p].q.some(q=>q.teks===t.id)))).filter(m=>!m.hide);const s=w.teks[t.id];
   return`<tr><td>${esc(t.code)}</td><td>${esc(t.name)}</td><td>${tag(t.id)}</td><td>${ms.length?ms.filter(m=>m.kind!=='soon').map(m=>esc(m.name)).join(', ')||'Lab coming':'<span class="dim">Coming</span>'}</td><td class="n">${s&&s.n?Math.round(100*s.c/s.n)+'% of '+s.n:'—'}</td><td class="n">${s?fmt(s.coins):0}</td></tr>`}).join('')}
-const NEWS=`<div class="news"><h3>December 5, 2026 — Fixes</h3><ul>
+const NEWS=`<div class="news"><h3>December 5, 2026 — Storm Center look</h3><ul>
+<li>New look made just for this HQ: your subject wings are radar monitors in steel frames, and a green radar sweep runs on the one you are on. Mission cards are dispatch screens.</li></ul>
+<p><b>Why:</b> Dad wants every game to have its own look instead of the same buttons everywhere.</p></div>
+<div class="news"><h3>December 5, 2026 — Fixes</h3><ul>
 <li>Today's plan stays the same all day. Before, clearing a ticket could swap it for a different mission, so the Storm Day bonus kept moving.</li>
 <li>Typing your player code during a mission no longer answers the question.</li>
 <li>The cloud save no longer gets stuck reloading the home page after playing at both houses.</li><li>Pasting the same Storm Scouts save code again no longer pays its points a second time.</li></ul>

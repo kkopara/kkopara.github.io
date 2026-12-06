@@ -243,6 +243,20 @@ th{color:var(--dim);font-weight:700}td.n{text-align:right;font-variant-numeric:t
 .news h3{font-size:22px;color:var(--yel)}
 textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;background:#0b141c;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px;overflow-wrap:anywhere}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim)}.stack td:empty{display:none}}
+/* ===== Storm Center look (Dec 5, 2026): wings are radar monitors in steel bezels, mission cards are dispatch screens, a radar sweep runs on the one you're on ===== */
+.wing{position:relative;overflow:hidden;border-radius:10px;border-left:0;border-right:0;border-bottom:0;
+ background:repeating-linear-gradient(0deg,#ffffff06 0 2px,#0000 2px 4px),radial-gradient(circle at 85% 70%,#0000 0 30px,#5fd17a1c 30px 31px,#0000 31px 58px,#5fd17a1c 58px 59px,#0000 59px 86px,#5fd17a14 86px 87px,#0000 87px),linear-gradient(#11222f,#0d1b26);
+ box-shadow:inset 0 0 0 2px #0a121a,inset 0 0 0 5px #3a4b5c,inset 0 0 0 6px #0a121a,inset 0 0 30px #000a,0 5px 0 #070d13}
+.wing::after{content:'';position:absolute;right:calc(15% - 90px);top:calc(70% - 90px);width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:0;background:conic-gradient(from 0deg,#5fd17a55,#0000 60deg)}
+.wing:hover,.wing:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #0a121a,inset 0 0 0 5px var(--yel),inset 0 0 0 6px #0a121a,inset 0 0 30px #000a,0 0 22px #ffc83d55,0 5px 0 #070d13}
+.wing:hover::after,.wing:focus-visible::after{opacity:1;animation:shqSweep 2s linear infinite}
+@keyframes shqSweep{to{transform:rotate(360deg)}}
+.wing>*{position:relative;z-index:1}
+.mcard{border-radius:8px;border:0;background:linear-gradient(90deg,var(--yel) 0 5px,#0000 5px),repeating-linear-gradient(0deg,#ffffff05 0 2px,#0000 2px 4px),var(--panel);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 #070d13}
+.mcard:hover:not([disabled]),.mcard:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--yel),0 0 16px #ffc83d44,0 4px 0 #070d13}
+.btn{border-radius:8px;border:0;box-shadow:inset 0 0 0 2px var(--line),inset 0 2px 0 2px #ffffff10,0 3px 0 #070d13}
+.btn.pri{box-shadow:inset 0 0 0 2px #a84a00,inset 0 2px 0 2px #ffffff40,0 3px 0 #5a2600}
+.btn:hover:not([disabled]),.btn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--yel),0 0 14px #ffc83d55,0 3px 0 #070d13}
 </style>
 <main id="info" class="hidden"><div class="wrap sheet">
  <button class="btn ghost back" data-view="home">◀ HQ</button>

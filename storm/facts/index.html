@@ -248,6 +248,19 @@ table.pt{width:100%;border-collapse:collapse;font-size:14px}
 .sc-hide{display:none!important}
 #toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#ffd23f;color:#1a1205;font-weight:900;padding:10px 16px;border-radius:14px;z-index:50;pointer-events:none;transition:opacity .3s;opacity:0;max-width:92vw;text-align:center}
 #toast.show{opacity:1}
+/* ===== Storm Alert look (Dec 5, 2026): weather-alert panels with warning chevrons, a lightning-bolt GO sign, a radar ping on the button you're on ===== */
+#goBtn{position:relative;overflow:hidden;border-radius:6px;clip-path:polygon(0 0,100% 0,100% 78%,96% 100%,4% 100%,0 78%);
+ background:repeating-linear-gradient(-55deg,#0000 0 22px,#ffffff22 22px 44px),linear-gradient(180deg,#ffd23f,#ff9f1c)}
+#goBtn::before{content:'';position:absolute;left:5%;top:50%;width:34px;height:56px;margin-top:-30px;background:#1a1205;clip-path:polygon(55% 0,10% 55%,45% 55%,30% 100%,90% 38%,55% 38%,75% 0)}
+#goBtn::after{content:'';position:absolute;right:5%;top:50%;width:34px;height:56px;margin-top:-30px;background:#1a1205;clip-path:polygon(55% 0,10% 55%,45% 55%,30% 100%,90% 38%,55% 38%,75% 0)}
+.mode,.divbtn,.btnrow button{position:relative;overflow:hidden;border-radius:6px}
+.mode{border:0;background:linear-gradient(90deg,#4d8ef7 0 5px,#0000 5px),repeating-linear-gradient(0deg,#ffffff05 0 2px,#0000 2px 4px),radial-gradient(circle at 85% 50%,#34c76f22 0 18px,#0000 19px),#16202f;box-shadow:inset 0 0 0 1px #263550}
+.divbtn{background:linear-gradient(90deg,#0000 0 calc(100% - 46px),#0000 0),repeating-linear-gradient(-55deg,#0000 0 14px,#ffffff10 14px 28px),linear-gradient(180deg,#3b5bdb,#283a8f)}
+.mode:focus-visible,.mode:hover:not(:disabled),.divbtn:focus-visible,.divbtn:hover,.btnrow button:focus-visible,.btnrow button:hover{outline:none;box-shadow:inset 0 0 0 2px #ffd23f,0 0 16px #ffd23f66}
+.mode:focus-visible::after,.mode:hover:not(:disabled)::after,.divbtn:focus-visible::after,.divbtn:hover::after,.btnrow button:focus-visible::after,.btnrow button:hover::after{content:'';position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid #34c76f;pointer-events:none;animation:sfPing 1.4s ease-out infinite}
+@keyframes sfPing{from{transform:scale(1);opacity:.6}to{transform:scale(12);opacity:0}}
+.mode>*,.divbtn>*,.btnrow button>*{position:relative;z-index:1}
+#goBtn:focus-visible,#goBtn:hover{outline:none;filter:brightness(1.08) drop-shadow(0 0 14px #ffd23f)}
 </style>
 </head>
 <body>
@@ -1873,6 +1886,9 @@ function showNews(){
    <li>Every round earns <b>Storm Coins</b>: 4 for each fact you get right, plus 30 for finishing. Divide the Storm pays 12 for each careful answer, plus 30, and division pays 1.5× while your class is learning it.</li>
    <li>Spend your coins in the Storm Scouts Garage for a faster truck and better gear.</li></ul>
    <p><b>Why:</b> Dad wanted your fact practice to power your storm chasing.</p></div>
+  <div class="news" id="news-2026-12-05-look"><h3>December 5, 2026 — Storm Alert menus</h3><ul>
+   <li>New menu look made just for Storm Facts: the GO button is a storm-warning sign with lightning bolts, the other buttons are weather-alert panels, and a green radar ping pulses on the one you are on.</li></ul>
+   <p><b>Why:</b> Dad wants every game to have its own look instead of the same buttons everywhere.</p></div>
   <div class="news" id="news-2026-12-01-clock"><h3>December 1, 2026 — Fair Sprint clock</h3><ul>
    <li>The Storm Sprint clock now stops when you leave the game (another tab, a pop-up, or the screen going to sleep) and picks up where it left off when you come back.</li>
    <li>Time away no longer counts toward your average time per fact either.</li></ul>

@@ -335,7 +335,10 @@ document.addEventListener('keydown',e=>{
 
 function teksRows(sub){const w=HQ.wallet();return window.HQ_TEKS.filter(t=>t.sub===sub).map(t=>{const ms=M.filter(m=>m.teks===t.id||(m.kind==='read'&&window.HQ_PASSAGES[m.passage].q.some(q=>q.teks===t.id)));const s=w.teks[t.id];
   return`<tr><td>${esc(t.code)}</td><td>${esc(t.name)}</td><td>${tag(t.id)}</td><td>${ms.length?ms.filter(m=>m.kind!=='soon').map(m=>esc(m.name)).join(', ')||'Lab coming':'<span class="dim">Coming</span>'}</td><td class="n">${s&&s.n?Math.round(100*s.c/s.n)+'% of '+s.n:'—'}</td><td class="n">${s?fmt(s.coins):0}</td></tr>`}).join('')}
-const NEWS=`<div class="news"><h3>December 5, 2026 — Fixes</h3><ul>
+const NEWS=`<div class="news"><h3>December 5, 2026 — Marquee look</h3><ul>
+<li>New look made just for this HQ: your subject wings are theater marquee signs ringed with light bulbs that chase when you point at one. Mission cards are admit-one tickets.</li></ul>
+<p><b>Why:</b> Dad wants every game to have its own look instead of the same buttons everywhere.</p></div>
+<div class="news"><h3>December 5, 2026 — Fixes</h3><ul>
 <li>Today's plan stays the same all day. Before, clearing a ticket could swap it for a different mission, so the Spotlight Day bonus kept moving.</li>
 <li>Typing your player code during a mission no longer answers the question.</li>
 <li>The cloud save no longer gets stuck reloading the home page after playing at both houses.</li>

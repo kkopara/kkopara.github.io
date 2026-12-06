@@ -135,6 +135,15 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 @media (max-width:520px){.slot{grid-template-columns:1fr}}
 @media (max-width:520px){h1{font-size:25px}.qtext{font-size:20px}.hero svg.peb{width:64px;height:64px}.expr{font-size:23px}.op{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
+/* ===== Script Page look (Dec 5, 2026): rooms are typed script pages with hole punches and brass brads, a spotlight glows on the one you're on ===== */
+.room{border:0;border-radius:2px;padding:14px 14px 14px 34px;box-shadow:0 4px 0 #c9bfd6,0 8px 14px #33263f22;
+ background:radial-gradient(circle at 15px 22%,#c9a43a 0 4px,#7a5c12 4.5px,#0000 5.5px),radial-gradient(circle at 15px 78%,#c9a43a 0 4px,#7a5c12 4.5px,#0000 5.5px),
+  linear-gradient(90deg,#0000 0 27px,#e8a0b0 27px 28px,#0000 28px),repeating-linear-gradient(#0000 0 21px,#cfe0f0 21px 22px),#fffef8}
+.room b{font-family:'Courier New',Courier,monospace;font-weight:700;letter-spacing:-.01em}
+.room .band{border-radius:0;height:6px}
+.room:hover,.room:focus-visible{outline:none!important;transform:translateY(-3px);box-shadow:0 0 0 3px var(--ink),0 0 0 7px #f2b632,0 0 34px 10px #ffe28a99,0 8px 18px #33263f33}
+.btn[data-go]{border:0;border-radius:3px;background:#fffef8;font-family:'Courier New',Courier,monospace;font-weight:700;box-shadow:inset 0 -3px 0 #e8e0f0,0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
+.btn[data-go]:hover,.btn[data-go]:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ink),0 0 0 7px #f2b632,0 0 24px 6px #ffe28aaa}
 </style>
 </head>
 <body>
@@ -546,6 +555,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('#codeLoad'))return;t
 document.addEventListener('keydown',e=>{if(view!=='play')return;const n=+e.key;if(n>=1&&n<=4){const b=$(`.choice[data-c="${n-1}"]:not([disabled])`)||$(`.choice[data-b="${n-1}"]:not([disabled])`);if(b&&!b.closest('.off'))b.click()}});
 
 function newsV(){return`<div class="row"><button class="btn sm" data-go="home">◀ Script Doctor</button></div><h2>What's new</h2>
+ <div class="panel news" id="news-2026-12-05-look"><h3>December 5, 2026 — Script Page menus</h3><ul>
+  <li>New menu look made just for this game: rooms are typed script pages with hole punches and brass brads, and a spotlight glows on the one you're on.</li></ul>
+  <p><b>Why:</b> Dad wants every game to have its own look instead of the same buttons everywhere.</p></div>
  <div class="panel news" id="news-2026-12-03-open"><h3>December 3, 2026 — The Script Doctor opens</h3><ul>
   <li><b>Evidence Spotlight:</b> tap the sentence that proves the answer first, then answer. Five original passages, stories and articles.</li>
   <li><b>Word Workshop:</b> build words from Greek and Latin parts, crack roots, and use context clues. New words every time.</li>

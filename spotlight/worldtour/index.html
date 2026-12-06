@@ -140,6 +140,16 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 @media (max-width:520px){.slot{grid-template-columns:1fr}}
 @media (max-width:520px){h1{font-size:25px}.qtext{font-size:20px}.hero svg.peb{width:64px;height:64px}.expr{font-size:23px}.op{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
+/* ===== Luggage Tag look (Dec 5, 2026): stops are luggage tags with a grommet and string, a passport stamp ring marks the one you're on ===== */
+.room{border:0;border-radius:6px 22px 22px 6px;padding:14px 16px 14px 40px;box-shadow:0 4px 0 #b9a27e,0 8px 14px #33263f22;
+ background:radial-gradient(circle at 20px 50%,var(--bg) 0 6px,#8a6d3b 6.5px 9px,#d9c59a 9.5px 11px,#0000 11.5px),linear-gradient(90deg,#0000 0 34px,#c7ad7c 34px 35px,#0000 35px),#f3e6c8}
+.room::before{content:'';position:absolute;left:-14px;top:50%;width:24px;height:2px;background:#8a6d3b;transform:rotate(-20deg)}
+.room .band{border-radius:0 12px 0 0;height:8px}
+.room:nth-child(odd){rotate:-.6deg}.room:nth-child(even){rotate:.6deg}
+.room:hover,.room:focus-visible{outline:none!important;rotate:0deg;transform:translateY(-3px);box-shadow:0 0 0 3px #2b7de9,0 0 0 6px #fff,0 0 0 9px #2b7de988,0 8px 18px #33263f33}
+.room:hover::after,.room:focus-visible::after{content:'✓';position:absolute;right:14px;bottom:10px;width:34px;height:34px;border-radius:50%;border:3px double #c9503a;color:#c9503a;font:900 18px/28px system-ui;text-align:center;transform:rotate(-14deg);opacity:.85}
+.btn[data-go]{border:0;border-radius:4px 14px 14px 4px;background:#f3e6c8;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
+.btn[data-go]:hover,.btn[data-go]:focus-visible{outline:none;box-shadow:0 0 0 3px #2b7de9,0 4px 0 3px var(--ink),0 0 0 7px #2b7de955}
 </style>
 </head>
 <body>
@@ -464,6 +474,9 @@ function readCode(c){c=String(c||'').trim();if(!c.startsWith('WT1-'))throw 0;con
 document.addEventListener('click',e=>{if(!e.target.closest('#codeLoad'))return;try{S=readCode($('#codeIn').value);save();$('#codeMsg').textContent='Loaded!';setTimeout(()=>go('parent'),600)}catch(err){$('#codeMsg').textContent='That code didn\'t work. Check you copied all of it.'}});
 document.addEventListener('keydown',e=>{if(view!=='play')return;const n=+e.key;if(n>=1&&n<=4){const b=$(`.choice[data-c="${n-1}"]:not([disabled])`)||$(`.choice[data-b="${n-1}"]:not([disabled])`);if(b)b.click()}});
 function newsV(){return`<div class="row"><button class="btn sm" data-go="home">◀ World Tour</button></div><h2>What's new</h2>
+ <div class="panel news" id="news-2026-12-05-look"><h3>December 5, 2026 — Luggage Tag menus</h3><ul>
+  <li>New menu look made just for this game: stops are luggage tags on a string, and a passport stamp shows on the one you're on.</li></ul>
+  <p><b>Why:</b> Dad wants every game to have its own look instead of the same buttons everywhere.</p></div>
  <div class="panel news" id="news-2026-12-05-taps"><h3>December 5, 2026 — Map taps are fairer</h3><ul><li>Tapping a place now has to be closer to that place than to any other place on the map. Washington, D.C. no longer counts for Ottawa, and Quebec doesn't either.</li></ul><p><b>Why:</b> the December 5 code review found taps on a nearby city were marked right, which would teach the wrong spot.</p></div>
  <div class="panel news" id="news-2026-12-03-open"><h3>December 3, 2026 — World Tour opens</h3><ul>
   <li><b>Navigator's Deck:</b> find cities from latitude and longitude, tap the map at a coordinate, read a star's coordinates, and name hemispheres.</li>

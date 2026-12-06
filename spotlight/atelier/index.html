@@ -100,6 +100,15 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .hide{display:none!important}
 @media (max-width:520px){h1{font-size:25px}.qtext{font-size:20px}.hero svg.peb{width:64px;height:64px}.expr{font-size:23px}.op{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.conf{display:none}}
+/* ===== Sewing Room look (Dec 5, 2026): rooms are fabric swatches with pinked edges and stitching, menu buttons are sewn-on labels, a pin marks the one you're on ===== */
+.room{border:0;border-radius:4px;padding:16px 14px 14px;box-shadow:0 5px 0 #d9b9c2,0 8px 14px #33263f22;
+ background:repeating-linear-gradient(45deg,#0000 0 6px,#d6457a08 6px 12px),#fff;outline:2px dashed #d6457a66;outline-offset:-8px}
+.room::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:7px;background:linear-gradient(135deg,#fff 33%,#0000 33.5%) 0 0/10px 7px repeat-x,linear-gradient(-135deg,#fff 33%,#0000 33.5%) 0 0/10px 7px repeat-x}
+.room .band{border-radius:2px;height:12px;background-image:repeating-linear-gradient(90deg,#fff6 0 4px,#0000 4px 10px)!important}
+.room:hover,.room:focus-visible{outline:2px dashed var(--acc)!important;outline-offset:-8px!important;transform:translateY(-3px) rotate(-.5deg);box-shadow:0 0 0 4px #f2b632,0 8px 0 #d9b9c2,0 12px 20px #33263f33}
+.room:hover::before,.room:focus-visible::before{content:'';position:absolute;right:16px;top:-12px;width:4px;height:26px;background:linear-gradient(#bcc4cc,#7a8590);transform:rotate(18deg);border-radius:2px;box-shadow:-3px -5px 0 3px var(--acc)}
+.btn[data-go]{border:0;border-radius:6px;background:#fff8e6;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink);outline:2px dashed #33263f55;outline-offset:-6px}
+.btn[data-go]:hover,.btn[data-go]:focus-visible{outline:2px dashed var(--acc);outline-offset:-6px;background:#fff0f4;box-shadow:0 0 0 3px var(--acc),0 4px 0 3px var(--ink),0 0 0 7px #f2b63266}
 </style>
 </head>
 <body>
@@ -671,6 +680,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('#codeLoad'))return;t
 
 /* ---------- what's new ---------- */
 function newsV(){return`<div class="row"><button class="btn sm" data-go="home">◀ Atelier</button></div><h2>What's new</h2>
+ <div class="panel news" id="news-2026-12-05-look"><h3>December 5, 2026 — Sewing Room menus</h3><ul>
+  <li>New menu look made just for this game: rooms are fabric swatches with pinked edges and stitching, and a pin pokes into the one you're on.</li></ul>
+  <p><b>Why:</b> Dad wants every game to have its own look instead of the same buttons everywhere.</p></div>
  <div class="panel news" id="news-2026-12-03-open"><h3>December 3, 2026 — Pebble's Atelier opens</h3><ul>
   <li>Five workshop rooms for 6th-grade math: the <b>Balance Room</b> (equations and inequalities), the <b>Number Line Runway</b> (integers), the <b>Pattern Table</b> (ratios, rates, percents), the <b>Fabric Cutting Table</b> (area) and the <b>Order Board</b> (order of operations and expressions).</li>
   <li>Every room has learn cards, a hands-on tool (a balance scale, a number line, a ratio table, cut-and-slide shapes, a tap-in-order expression board) and three levels of customer orders.</li>

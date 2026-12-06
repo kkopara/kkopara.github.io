@@ -333,6 +333,13 @@ input.name{font:inherit;font-weight:800;font-size:20px;padding:10px 14px;border:
 .drip{animation:drip 2s ease-in infinite}
 @keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}}
+/* ===== Detective Board look (Dec 5, 2026): case folders pinned to a cork board with a paperclip, small buttons are evidence tags, a magnifying-glass ring marks the one you're on ===== */
+.cases{padding:22px 16px 16px;border-radius:8px;background:radial-gradient(circle at 20% 30%,#0000001a 0 1px,#0000 1.5px) 0 0/7px 7px,radial-gradient(circle at 70% 60%,#ffffff22 0 1px,#0000 1.5px) 0 0/9px 9px,linear-gradient(#c9935a,#b98249);box-shadow:inset 0 0 0 6px #7a5230,inset 0 0 0 8px #5a3a1e,inset 0 0 24px #0005}
+.folder::after{content:'';position:absolute;right:16px;top:-10px;width:10px;height:28px;border:2.5px solid #8d97a3;border-radius:6px;border-bottom-color:#8d97a3;background:#0000;box-shadow:inset 0 0 0 1px #0000}
+.folder:hover,.folder:focus-visible{outline:none!important;transform:translateY(-3px) rotate(-1deg);box-shadow:0 0 0 3px var(--ink),0 0 0 8px #fff,0 0 0 11px var(--ink),0 8px 0 3px var(--ink)}
+.folder:focus-visible::before{background:#ffe6b0}
+.btn.sm{border:0;border-radius:4px 4px 4px 4px;background:linear-gradient(#e2526b 0 7px,#0000 7px),#f4e4c4;box-shadow:0 0 0 3px var(--ink),0 4px 0 3px var(--ink)}
+.btn.sm:hover,.btn.sm:focus-visible{outline:none!important;box-shadow:0 0 0 3px var(--ink),0 0 0 7px #fff,0 0 0 10px var(--ink),0 4px 0 6px var(--ink)}
 </style>
 </head>
 <body>
@@ -1280,6 +1287,9 @@ function renderSave(arg){arg=arg||{};const from=arg.from||'home';
  SC.ui($('#save'),{tag:'ED1',mergeTip:'Keeps every sticker and the most stars from both, and adds up the practice.',state:()=>S,summary:edSummary,payload:edPayload,validate:edValidate,storageOk:()=>store.ok,toast,
   merge:I=>{S=edMerge(S,I);save()},replace:I=>{S=edReplace(I);save()},back:()=>go(from)},arg.tab||'get')}
 function renderNews(){app.innerHTML=`<div class="wrap" id="newsv"><div class="qtop"><button class="btn icon" data-act="home" aria-label="Back">&#10005;</button><div class="qtitle"><b>What's new</b><span>Updates to Energy Detective</span></div></div>
+ <div class="panel news" id="news-2026-12-05-look"><h3>December 5, 2026 — Detective Board menus</h3><ul>
+  <li>New menu look made just for Energy Detective: your case folders are pinned to a cork board with a paperclip, the small buttons are evidence tags, and a magnifying-glass ring circles the one you are on.</li></ul>
+  <p><b>Why:</b> Dad wants every game to have its own look instead of the same buttons everywhere.</p></div>
  <div class="panel news" id="news-2026-12-03-hq"><h3>December 3, 2026 — Inside Spotlight HQ</h3><ul>
   <li>Energy Detective now lives in the Science wing of Spotlight HQ. Tap <b>Spotlight HQ</b> (bottom left) to go back.</li>
   <li>Every case you finish earns <b>Spotlight Gems</b>: 6 for each clue you crack on the first try, plus 30 for finishing.</li></ul>

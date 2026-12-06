@@ -168,6 +168,19 @@ canvas.prev{width:100%;max-width:520px;height:auto;border-radius:14px;border:2px
 .tipbox h2{font-size:30px;color:var(--amber)}
 .newbox{background:#2a2410;border:2px solid #c9902b;border-radius:14px;padding:8px 12px;color:#FFE3A3}
 @media (max-height:500px){.tipbox svg{max-width:200px}.tipbox h2{font-size:24px}#lcount b{font-size:26px}.hcard svg{max-height:110px}}
+/* ===== Chase Truck look (Dec 5, 2026): diamond-plate steel buttons with bolts, topo-map mission cards, a flashing amber light bar on the button you're on ===== */
+.menu .btn,.btn.small{position:relative;border:0;border-radius:6px;color:#f3f6fa;
+ background:radial-gradient(circle at 9px 9px,#c9d3df 0 2.5px,#0000 3px),radial-gradient(circle at calc(100% - 9px) 9px,#c9d3df 0 2.5px,#0000 3px),
+  repeating-linear-gradient(45deg,#0000 0 6px,#ffffff10 6px 8px,#0000 8px 14px),repeating-linear-gradient(-45deg,#0000 0 6px,#ffffff10 6px 8px,#0000 8px 14px),linear-gradient(#3b4b61,#2a374a);
+ box-shadow:inset 0 0 0 2px #0d1520,inset 0 2px 0 2px #ffffff18,0 4px 0 #0a1018}
+.menu .btn.primary{color:#2a1a00;background:repeating-linear-gradient(-50deg,#0000 0 16px,#0000001a 16px 32px),linear-gradient(#ffc94d,#ffb627 55%,#e8960c);box-shadow:inset 0 0 0 2px #7a4a00,inset 0 2px 0 2px #fff4,0 4px 0 #6a3e00}
+.menu .btn.teal{background:radial-gradient(circle at 9px 9px,#c9d3df 0 2.5px,#0000 3px),radial-gradient(circle at calc(100% - 9px) 9px,#c9d3df 0 2.5px,#0000 3px),repeating-linear-gradient(45deg,#0000 0 6px,#ffffff10 6px 8px,#0000 8px 14px),linear-gradient(#1d6a62,#15524c)}
+.menu .btn:hover,.menu .btn:focus-visible,.btn.small:hover,.btn.small:focus-visible{outline:none;transform:translateY(-2px);box-shadow:inset 0 0 0 2px #ffb627,0 0 0 2px #0d1520,0 0 18px #ffb62788,0 4px 0 2px #0a1018}
+.menu .btn:hover::before,.menu .btn:focus-visible::before,.btn.small:focus-visible::before{content:'';position:absolute;left:50%;top:-9px;width:46px;height:8px;margin-left:-23px;border-radius:4px 4px 1px 1px;
+ background:linear-gradient(90deg,#ff7a1a 0 33%,#1a2230 33% 67%,#ff7a1a 67%);box-shadow:0 0 10px 2px #ff7a1a;animation:scBar .5s steps(2) infinite}
+@keyframes scBar{50%{background:linear-gradient(90deg,#1a2230 0 33%,#ffb627 33% 67%,#1a2230 67%);box-shadow:0 0 10px 2px #ffb627}}
+.mcard{border:0;border-radius:6px;background:repeating-radial-gradient(ellipse at 80% 20%,#0000 0 14px,#5bd17a14 14px 15.5px),linear-gradient(#22324a,#1b283b);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 #0a1018}
+.mcard:hover:not([disabled]),.mcard:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #ffb627,0 0 18px #ffb62766,0 4px 0 #0a1018}
 </style>
 </head>
 <body>
@@ -331,6 +344,13 @@ canvas.prev{width:100%;max-width:520px;height:auto;border-radius:14px;border:2px
    </ul>
    <p style="margin:8px 0 14px"><b>Why:</b> Dad wanted learning your school skills to be what makes your chase truck faster.</p>
 
+   <h3 style="font-size:22px;color:var(--amber)">December 5, 2026 — Chase Truck menus</h3>
+   <ul class="list" style="margin-top:8px">
+    <li>New menu look made just for Storm Scouts: buttons are bolted diamond-plate steel like your truck, mission cards have map lines, and an orange light bar flashes on top of the button you are on.</li>
+   </ul>
+   <p style="margin-top:6px"><b>Why:</b> Dad wants every game to have its own look instead of the same buttons everywhere.</p>
+  </div>
+  <div class="panel">
    <h3 style="font-size:22px;color:var(--amber)">November 29, 2026 — Polish</h3>
    <ul class="list" style="margin-top:8px">
     <li>The country fair has a new layout: the Ferris wheel now stands in its own corner, so it no longer covers a tent or the stalls. The stage, tents, stalls, helipad and fair shelter all have their own space.</li>
