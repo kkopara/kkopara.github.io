@@ -1021,7 +1021,7 @@ function showReport(pbs,newCards,mult){
    <div class="stat"><b>${acc}%</b><span>accuracy</span></div>
   </div>`;
   for(const p of pbs)h+=`<div class="pb">NEW PERSONAL BEST! ${p}</div>`;
-  h+=`<div class="datarep" id="dataReport">STORM DATA REPORT: ZEKE'S CHASERS<br>
+  h+=`<div class="datarep" id="dataReport">STORM DATA REPORT: STORM CHASERS<br>
    Target ........ ${stormName}<br>
    Chase time .... ${timeTxt}<br>
    Lightning count ${r.bolts} strikes<br>
@@ -1772,7 +1772,7 @@ function showDivReport(done,acc,unlockedNew,newCards,ms){
   </div>`;
   if(unlockedNew)h+=`<div class="pb">NEW LEVEL UNLOCKED! ${unlockedNew.name}</div>`;
   else if(done&&acc<CFG.dvPass&&li+1<DV_LEVELS.length&&!dvUnlocked(li+1))h+=`<div class="pb" style="background:#16202f;color:#c9d6e8">Get ${Math.ceil(CFG.dvPass*100)}% careful answers to open the next level. Slow and steady!</div>`;
-  h+=`<div class="datarep" id="dataReport">STORM DATA REPORT: ZEKE'S CHASERS<br>
+  h+=`<div class="datarep" id="dataReport">STORM DATA REPORT: STORM CHASERS<br>
    Mission ....... Divide the Storm, level ${li+1}<br>
    Chase time .... ${(ms/1000).toFixed(0)}s (no timer: careful wins)<br>
    Careful answers ${r.careful} of ${n}<br>

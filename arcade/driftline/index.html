@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04060D">
+<title>Driftline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04060D;--ink:#E8EEF6;--dim:#8A97AD;--amber:#FFB347;--coral:#FF6B5B;--ice:#7FE3FF;
+  --teal:#2FFFC1;--mag:#FF3D6E;--gold:#FFE27A;--panel:rgba(8,12,24,.92);--line:#1C2840;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;background:#020309;color:var(--ink);color-scheme:dark;overflow:hidden;overscroll-behavior:none}
+body{font-family:'Chakra Petch',ui-sans-serif,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-touch-callout:none}
+button{touch-action:manipulation;font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus:not(:focus-visible){outline:none}
+button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+#game{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px #10182a,0 0 90px rgba(255,140,60,.07)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+/* HUD */
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(8px + var(--sat)) calc(12px + var(--sar)) 0 calc(12px + var(--sal));pointer-events:none;z-index:5}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#hScore{font-family:'Audiowide',sans-serif;font-size:22px;color:var(--amber);text-shadow:0 0 10px rgba(255,179,71,.55);min-width:110px;font-variant-numeric:tabular-nums}
+#hSector{font-weight:700;letter-spacing:.18em;font-size:12px;color:var(--ice);text-shadow:0 0 8px rgba(127,227,255,.5)}
+#pauseBtn{pointer-events:auto;width:42px;height:42px;border:1.5px solid rgba(127,227,255,.45);border-radius:12px;color:var(--ice);font-weight:700;font-size:15px;letter-spacing:2px;background:rgba(6,12,24,.55)}
+.hrow2{margin-top:4px;min-height:22px}
+#hShield{display:flex;gap:4px;min-width:110px}
+#hShield i{display:block;width:14px;height:8px;border-radius:2px;border:1px solid var(--teal);box-shadow:0 0 6px rgba(47,255,193,.45)}
+#hShield i.on{background:var(--teal)}
+#hCombo{font-weight:700;font-size:13px;color:var(--gold);text-align:center;min-width:80px;text-shadow:0 0 8px rgba(255,226,122,.6)}
+#hCombo .cb{display:block;height:2px;margin:2px auto 0;background:var(--gold);border-radius:2px;width:0}
+#hSalv{font-weight:700;color:var(--gold);min-width:60px;text-align:right;font-variant-numeric:tabular-nums}
+#bossBar{margin:8px auto 0;width:min(78%,360px);height:16px;border:1px solid rgba(255,61,110,.7);border-radius:4px;position:relative;overflow:hidden;background:rgba(30,4,14,.6)}
+#bossFill{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#FF3D6E,#FF8A5B);transition:width .15s}
+#bossBar span{position:absolute;inset:0;font-size:10px;letter-spacing:.22em;font-weight:700;text-align:center;line-height:14px;color:#fff;mix-blend-mode:screen}
+
+/* Banner */
+#banner{position:absolute;left:0;right:0;top:34%;text-align:center;pointer-events:none;z-index:4;padding:0 20px}
+#banner.show{animation:bIn 2.6s ease forwards}
+#bTitle{font-family:'Audiowide',sans-serif;font-size:30px;color:var(--amber);text-shadow:0 0 18px rgba(255,140,60,.8),0 0 2px #fff;letter-spacing:.06em}
+#bSub{margin-top:8px;font-size:15px;color:var(--ice);text-shadow:0 0 8px rgba(127,227,255,.6)}
+@keyframes bIn{0%{opacity:0;transform:scale(1.25)}10%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+
+/* Touch buttons (left thumb) */
+#pad{position:absolute;inset:0;pointer-events:none;z-index:6}
+.tb{pointer-events:auto;position:absolute;border-radius:50%;font-weight:700;letter-spacing:.12em;display:flex;align-items:center;justify-content:center;touch-action:none}
+#fireBtn{left:calc(16px + var(--sal));bottom:calc(22px + var(--sab));width:88px;height:88px;border:2px solid rgba(255,179,71,.85);color:var(--amber);background:radial-gradient(circle,rgba(255,140,60,.22),rgba(255,140,60,.06) 70%);box-shadow:0 0 18px rgba(255,140,60,.35),inset 0 0 14px rgba(255,140,60,.25);font-size:14px}
+#fireBtn.on{background:rgba(255,160,70,.42);transform:scale(.95)}
+#dashBtn{left:calc(116px + var(--sal));bottom:calc(74px + var(--sab));width:64px;height:64px;border:2px solid rgba(47,255,193,.8);color:var(--teal);font-size:11px;background:conic-gradient(rgba(47,255,193,.3) calc(var(--p,1)*360deg),rgba(47,255,193,.04) 0);box-shadow:0 0 14px rgba(47,255,193,.3)}
+#dashBtn.cool{opacity:.55}
+
+/* Screens */
+.screen{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;padding:calc(18px + var(--sat)) calc(18px + var(--sar)) calc(18px + var(--sab)) calc(18px + var(--sal));background:rgba(3,5,12,.74);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.screen.solid{background:rgba(3,5,12,.93)}
+.title{font-family:'Audiowide',sans-serif;font-size:clamp(40px,13vw,62px);letter-spacing:.04em;margin-top:9vh;background:linear-gradient(180deg,#FFE7B0 0%,#FFB347 45%,#FF6B5B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,120,60,.55))}
+.tag{color:var(--ice);letter-spacing:.3em;font-size:12px;margin-top:4px;text-shadow:0 0 8px rgba(127,227,255,.6)}
+.stack{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px;margin-top:auto;margin-bottom:auto}
+.btn{display:block;width:100%;padding:15px 16px;border-radius:14px;border:1.5px solid rgba(127,227,255,.5);color:var(--ice);font-weight:700;letter-spacing:.16em;font-size:15px;background:rgba(10,24,40,.6);box-shadow:0 0 14px rgba(127,227,255,.12)}
+.btn.pri{border-color:var(--amber);color:#1a0d02;background:linear-gradient(180deg,#FFC870,#FF8F4A);box-shadow:0 0 24px rgba(255,140,60,.45);font-size:17px;padding:18px}
+.btn.warn{border-color:rgba(255,61,110,.6);color:#FF8AA6;background:rgba(40,6,18,.5)}
+.btn.small{padding:10px;font-size:13px}
+.note{color:var(--dim);font-size:13px;text-align:center;line-height:1.45;max-width:340px}
+.stats{color:var(--gold);font-size:14px;text-align:center;letter-spacing:.06em;margin-top:10px}
+h2{font-family:'Audiowide',sans-serif;font-weight:400;font-size:26px;color:var(--amber);text-shadow:0 0 12px rgba(255,140,60,.55);text-align:center}
+.sub{color:var(--ice);text-align:center;font-size:13px;letter-spacing:.14em;margin-top:4px}
+.toprow{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:520px;gap:10px}
+.cur{font-weight:700;color:var(--gold);font-size:17px;text-shadow:0 0 8px rgba(255,226,122,.5)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px;margin:14px 0}
+.card{position:relative;text-align:left;padding:10px 10px 9px;border-radius:12px;border:1px solid var(--line);background:rgba(12,20,36,.85);display:flex;flex-direction:column;gap:3px;min-height:92px}
+.card b{font-size:14px;color:var(--ink);letter-spacing:.04em}
+.card small{font-size:11.5px;color:var(--dim);line-height:1.3}
+.card em{font-style:normal;font-weight:700;color:var(--gold);font-size:13px;margin-top:auto}
+.card.ok{border-color:rgba(255,179,71,.55);box-shadow:0 0 10px rgba(255,140,60,.15)}
+.card.poor em{color:#6c7488}
+.card.maxed{opacity:.6}
+.card.maxed em{color:var(--teal)}
+.card.sel{border-color:var(--teal);box-shadow:0 0 12px rgba(47,255,193,.25)}
+.card.nope{animation:nope .3s}
+@keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pips{display:flex;gap:3px;margin-top:2px}
+.pips i{width:12px;height:4px;border-radius:2px;background:#243049}
+.pips i.on{background:var(--amber);box-shadow:0 0 5px rgba(255,179,71,.6)}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;font-size:10px;color:var(--dim);align-items:center;margin:3px 0}
+.bars s{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ice) var(--v),#1e2a40 0);text-decoration:none}
+.sect{width:100%;max-width:520px;color:var(--ice);letter-spacing:.22em;font-size:12px;font-weight:700;margin-top:10px}
+.foot{position:sticky;bottom:0;width:100%;max-width:520px;padding-top:10px;margin-top:auto;background:linear-gradient(180deg,rgba(3,5,12,0),rgba(3,5,12,.95) 30%)}
+.news{max-width:420px;width:100%;margin:18px 0;border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(12,20,36,.85);line-height:1.5;font-size:14px}
+.news b{color:var(--amber)}
+.news ul{margin:8px 0 8px 18px;color:var(--ink)}
+.news p{color:var(--dim)}
+.big{font-family:'Audiowide',sans-serif;font-size:44px;color:var(--amber);text-shadow:0 0 16px rgba(255,140,60,.6);margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.rec{color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:12px;text-shadow:0 0 8px rgba(47,255,193,.6);min-height:16px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 18px;width:100%;max-width:300px;margin:14px 0;font-size:15px}
+.kv span:nth-child(odd){color:var(--dim)}
+.kv span:nth-child(even){color:var(--ink);font-weight:700;text-align:right}
+.mt{margin-top:14px}
+/* ===== Salvage Console look (Dec 5, 2026): holo readout bars with [ brackets ], a radar sweep across the button you're on ===== */
+.btn{position:relative;overflow:hidden;border-radius:2px;border:0;text-align:center;background:linear-gradient(90deg,#7fe3ff22,#0000 18%,#0000 82%,#7fe3ff22),repeating-linear-gradient(0deg,#7fe3ff08 0 1px,#0000 1px 3px),rgba(6,16,30,.75);
+ box-shadow:inset 0 1px 0 #7fe3ff55,inset 0 -1px 0 #7fe3ff55}
+.btn::before,.btn::after{position:absolute;top:50%;transform:translateY(-50%);font:400 22px 'Audiowide',sans-serif;color:var(--ice);opacity:.55;transition:all .2s}
+.btn::before{content:'[';left:12px}.btn::after{content:']';right:12px}
+.btn.pri{color:#1a0d02;border:0;border-radius:2px;background:repeating-linear-gradient(-55deg,#0000 0 10px,#ffffff1c 10px 20px),linear-gradient(180deg,#ffc870,#ff8f4a);box-shadow:0 0 24px rgba(255,140,60,.45),inset 0 0 0 1px #ffe3b0}
+.btn.pri::before,.btn.pri::after{color:#3a1a00}
+.btn.warn{box-shadow:inset 0 1px 0 #ff3d6e88,inset 0 -1px 0 #ff3d6e88}
+.btn:focus-visible,.btn:hover{outline:none;color:#e8fbff;box-shadow:inset 0 1px 0 var(--ice),inset 0 -1px 0 var(--ice),0 0 18px #7fe3ff55}
+.btn.pri:focus-visible,.btn.pri:hover{color:#1a0d02;box-shadow:0 0 30px rgba(255,160,70,.8),inset 0 0 0 2px #fff3d8}
+.btn:focus-visible::before,.btn:hover::before{left:4px;opacity:1}.btn:focus-visible::after,.btn:hover::after{right:4px;opacity:1}
+.btn:focus-visible>*,.btn:hover>*{position:relative}
+.btn:focus-visible{background-image:linear-gradient(100deg,#0000 30%,#7fe3ff33 48%,#0000 52%),linear-gradient(90deg,#7fe3ff22,#0000 18%,#0000 82%,#7fe3ff22),repeating-linear-gradient(0deg,#7fe3ff08 0 1px,#0000 1px 3px);background-size:250% 100%,100% 100%,100% 100%;animation:dlSweep 1.6s linear infinite}
+.btn.pri:focus-visible{background-image:linear-gradient(100deg,#0000 30%,#fff7 48%,#0000 52%),repeating-linear-gradient(-55deg,#0000 0 10px,#ffffff1c 10px 20px),linear-gradient(180deg,#ffc870,#ff8f4a)}
+@keyframes dlSweep{from{background-position:150% 0,0 0,0 0}to{background-position:-100% 0,0 0,0 0}}
+.card{border-radius:2px;border:0;box-shadow:inset 0 0 0 1px var(--line),inset 3px 0 0 #7fe3ff55}
+.card.ok{box-shadow:inset 0 0 0 1px rgba(255,179,71,.55),inset 3px 0 0 #ffb347,0 0 10px rgba(255,140,60,.15)}
+.card.sel{box-shadow:inset 0 0 0 1px var(--teal),inset 3px 0 0 var(--teal),0 0 12px rgba(47,255,193,.25)}
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="cv"></canvas>
+
+  <div id="hud" hidden>
+    <div class="hrow">
+      <div id="hScore">0</div>
+      <div id="hSector">SECTOR 1</div>
+      <button id="pauseBtn" aria-label="Pause">II</button>
+    </div>
+    <div class="hrow hrow2">
+      <div id="hShield"></div>
+      <div id="hCombo"></div>
+      <div id="hSalv">&#9670; 0</div>
+    </div>
+    <div id="bossBar" hidden><i id="bossFill"></i><span id="bossName">THE ANVIL</span></div>
+  </div>
+
+  <div id="banner" hidden><div id="bTitle"></div><div id="bSub"></div></div>
+
+  <div id="pad" hidden>
+    <button class="tb" id="fireBtn" aria-label="Fire">FIRE</button>
+    <button class="tb" id="dashBtn" aria-label="Dash">DASH</button>
+  </div>
+
+  <!-- Main menu -->
+  <div class="screen" id="menu">
+    <div class="title">DRIFTLINE</div>
+    <div class="tag">MOMENTUM &middot; SALVAGE &middot; SURVIVE</div>
+    <div class="stack">
+      <button class="btn pri" id="playBtn">LAUNCH</button>
+      <button class="btn" id="hangarBtn">HANGAR</button>
+      <button class="btn" id="newsBtn">WHAT'S NEW</button>
+      <button class="btn small" id="soundBtn">SOUND: OFF</button>
+      <div class="stats" id="menuStats"></div>
+      <p class="note" id="ctrlNote"></p>
+    </div>
+  </div>
+
+  <!-- Hangar -->
+  <div class="screen solid" id="hangar" hidden>
+    <div class="toprow"><h2>HANGAR</h2><div class="cur" id="hCores">0 cores</div></div>
+    <p class="note mt">Cores are earned at the end of every run: score, sectors reached and bosses broken. Unlocks are permanent.</p>
+    <div class="sect">SHIPS</div>
+    <div class="grid" id="shipList"></div>
+    <div class="sect">PERMANENT UPGRADES</div>
+    <div class="grid" id="permList"></div>
+    <div class="foot"><button class="btn" id="hangarBack">BACK</button></div>
+  </div>
+
+  <!-- What's new -->
+  <div class="screen solid" id="news" hidden>
+    <h2>WHAT'S NEW</h2>
+    <div class="news">
+      <b>December 5, 2026 &mdash; Salvage Console menus</b>
+      <ul>
+        <li>New menu look made just for Driftline: buttons are holo readout bars with brackets that close in on the one you pick, and a radar sweep runs across it.</li>
+      </ul>
+      <p>Why: Dad wants every game to have its own menu look instead of the same rounded buttons everywhere.</p>
+
+      <b>November 27, 2026 &mdash; First version</b>
+      <ul>
+        <li>Wrap-around arena with real inertia: thrust, drift, light drag, and a dash with brief invulnerability.</li>
+        <li>Rocks in three sizes that split and shatter into glowing debris.</li>
+        <li>Sector hazards: proximity mines, hunter drones, gravity wells that bend your shots, a sniper saucer, armored rocks, and The Anvil boss every 5 sectors.</li>
+        <li>Between-sector shop: fire rate, spread, shields, thrusters, magnet, piercing, rear gun, drone wingmen.</li>
+        <li>Hangar with permanent upgrades and three unlockable ships (Mule, Wisp, Corsair).</li>
+        <li>Combo multiplier, high score and best-sector record.</li>
+      </ul>
+      <p>Why: a drifting shooter that feels great with two thumbs on a phone and gives you a reason to come back for one more run.</p>
+    </div>
+    <div class="stack" style="margin-top:0"><button class="btn" id="newsBack">BACK</button></div>
+  </div>
+
+  <!-- Pause -->
+  <div class="screen" id="pause" hidden>
+    <h2 style="margin-top:14vh">PAUSED</h2>
+    <div class="sub" id="pauseInfo"></div>
+    <div class="stack">
+      <button class="btn pri" id="resumeBtn">RESUME</button>
+      <button class="btn small" id="soundBtn2">SOUND: OFF</button>
+      <button class="btn warn" id="quitBtn">ABANDON RUN</button>
+    </div>
+  </div>
+
+  <!-- Shop -->
+  <div class="screen solid" id="shop" hidden>
+    <div class="toprow"><h2 id="shopTitle">SECTOR CLEAR</h2><div class="cur" id="shopSalv">&#9670; 0</div></div>
+    <div class="sub" id="shopSub">Spend salvage on run upgrades</div>
+    <div class="grid" id="shopList"></div>
+    <div class="foot"><button class="btn pri" id="launchBtn">LAUNCH</button></div>
+  </div>
+
+  <!-- Game over -->
+  <div class="screen solid" id="over" hidden>
+    <h2 style="margin-top:8vh">SHIP LOST</h2>
+    <div class="big" id="oScore">0</div>
+    <div class="rec" id="oRec"></div>
+    <div class="kv" id="oKv"></div>
+    <div class="stack" style="margin-top:6px">
+      <button class="btn pri" id="againBtn">PLAY AGAIN</button>
+      <button class="btn" id="overHangar">HANGAR</button>
+      <button class="btn small" id="overMenu">MAIN MENU</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const gameEl = $('game');
+const TAU = Math.PI * 2;
+let W = 390, H = 800, DPR = 1;
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const nowS = () => performance.now() / 1000;
+function wd(d, s) { if (d > s / 2) d -= s; else if (d < -s / 2) d += s; return d; }
+function wrapPos(o) { if (o.x < 0) o.x += W; else if (o.x >= W) o.x -= W; if (o.y < 0) o.y += H; else if (o.y >= H) o.y -= H; }
+function angDiff(a, b) { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; }
+function dxy(a, b) { return [wd(b.x - a.x, W), wd(b.y - a.y, H)]; }
+function near(a, b, r) { const dx = wd(a.x - b.x, W), dy = wd(a.y - b.y, H); return dx * dx + dy * dy < r * r; }
+function dist(a, b) { const dx = wd(a.x - b.x, W), dy = wd(a.y - b.y, H); return Math.hypot(dx, dy); }
+
+/* ---------- storage ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('dl-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('dl-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const SHIPS = {
+  kestrel: { name: 'Kestrel', cost: 0, desc: 'Balanced courier. Forgiving drift.', thrust: 330, turn: 4.8, drag: 0.55, shield: 3, fire: 0.2, col: '#FFB347', start: {},
+    shape: [[15, 0], [-10, -10], [-5, 0], [-10, 10]] },
+  mule: { name: 'Mule', cost: 40, desc: 'Armored hauler. Heavy and steady, starts with a rear gun.', thrust: 290, turn: 3.7, drag: 0.85, shield: 5, fire: 0.22, col: '#FF8A5B', start: { rear: 1 },
+    shape: [[13, 0], [4, -11], [-11, -11], [-7, 0], [-11, 11], [4, 11]] },
+  wisp: { name: 'Wisp', cost: 60, desc: 'Needle racer. Huge thrust, slippery, fragile.', thrust: 440, turn: 6.4, drag: 0.28, shield: 2, fire: 0.16, col: '#FFE066', start: {},
+    shape: [[18, 0], [-8, -6], [-4, 0], [-8, 6]] },
+  corsair: { name: 'Corsair', cost: 90, desc: 'Raider. Twin cannons and a drone wingman.', thrust: 350, turn: 5, drag: 0.6, shield: 2, fire: 0.21, col: '#FF6F91', start: { spread: 1, drone: 1 },
+    shape: [[16, -4], [3, -4], [5, -11], [-10, -9], [-6, 0], [-10, 9], [5, 11], [3, 4], [16, 4]] }
+};
+const UPS = [
+  { id: 'rate', name: 'Fire Rate', desc: 'Faster cannon cycling', max: 5, base: 12 },
+  { id: 'spread', name: 'Spread', desc: 'Twin, then triple, then fan', max: 3, base: 22 },
+  { id: 'shield', name: 'Shield Cell', desc: '+1 max shield and full refill', max: 4, base: 18 },
+  { id: 'thrust', name: 'Thrusters', desc: 'More push, sharper turns', max: 4, base: 12 },
+  { id: 'magnet', name: 'Magnet', desc: 'Pull salvage from farther away', max: 3, base: 10 },
+  { id: 'pierce', name: 'Piercing', desc: 'Shots pass through +1 target', max: 3, base: 24 },
+  { id: 'rear', name: 'Rear Gun', desc: 'Cover your tail while drifting', max: 2, base: 20 },
+  { id: 'drone', name: 'Drone', desc: 'Orbiting wingman that auto-fires', max: 2, base: 34 }
+];
+const PERMS = [
+  { id: 'rig', name: 'Salvage Rig', desc: '+15 starting salvage', costs: [10, 20, 35] },
+  { id: 'hull', name: 'Hardened Hull', desc: '+1 starting shield', costs: [25, 50] },
+  { id: 'sense', name: 'Scrap Sense', desc: '+15% chance of bonus salvage', costs: [15, 30, 45] },
+  { id: 'drive', name: 'Quick Drive', desc: 'Dash recharges 15% faster', costs: [15, 30] }
+];
+const META_DEF = { cores: 0, perm: { rig: 0, hull: 0, sense: 0, drive: 0 }, ships: ['kestrel'], ship: 'kestrel', runs: 0 };
+let meta;
+{
+  const m = store.get('meta', null);
+  meta = Object.assign({}, META_DEF, (m && typeof m === 'object') ? m : {});
+  meta.perm = Object.assign({}, META_DEF.perm, meta.perm || {});
+  if (!Array.isArray(meta.ships)) meta.ships = ['kestrel'];
+  if (!meta.ships.includes('kestrel')) meta.ships.push('kestrel');
+  if (!SHIPS[meta.ship] || !meta.ships.includes(meta.ship)) meta.ship = 'kestrel';
+  meta.cores = Math.max(0, +meta.cores || 0);
+}
+let best = +store.get('best', 0) || 0, bestSector = +store.get('bestSector', 0) || 0;
+let soundOn = store.get('sound', false) === true;
+const saveMeta = () => store.set('meta', meta);
+
+/* ---------- audio ---------- */
+let actx = null, master = null, noiseBuf = null;
+function audio() {
+  if (!soundOn) return null;
+  try {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      actx = new AC(); master = actx.createGain(); master.gain.value = 0.55; master.connect(actx.destination);
+    }
+    if (actx.state === 'suspended') actx.resume();
+  } catch (e) { return null; }
+  return actx;
+}
+function tone(f, dur, type, vol, f2) {
+  const a = audio(); if (!a) return;
+  try {
+    const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+    g.gain.setValueAtTime(vol || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+  } catch (e) {}
+}
+function boom(dur, vol, freq) {
+  const a = audio(); if (!a) return;
+  try {
+    if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate | 0, a.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const t = a.currentTime, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.setValueAtTime(freq || 1200, t); f.frequency.exponentialRampToValueAtTime(60, t + dur);
+    g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur);
+  } catch (e) {}
+}
+const thr8 = {};
+function throttle(k, gap) { const t = nowS(); if (thr8[k] && t - thr8[k] < gap) return false; thr8[k] = t; return true; }
+const sfx = {
+  shoot() { if (throttle('s', 0.07)) tone(880, 0.06, 'square', 0.022, 420); },
+  hit() { if (throttle('h', 0.04)) tone(320, 0.05, 'triangle', 0.04, 180); },
+  brk(sz) { if (throttle('b' + sz, 0.03)) boom(0.15 + sz * 0.13, 0.12 + sz * 0.07, 500 + sz * 500); },
+  hurt() { tone(170, 0.35, 'sawtooth', 0.08, 50); boom(0.3, 0.22, 900); },
+  pick() { if (throttle('p', 0.045)) tone(1150 + Math.random() * 350, 0.05, 'sine', 0.03, 1800); },
+  dash() { tone(180, 0.25, 'sawtooth', 0.05, 900); },
+  buy() { tone(660, 0.08, 'square', 0.04); setTimeout(() => tone(990, 0.1, 'square', 0.04), 70); },
+  ui() { tone(520, 0.04, 'triangle', 0.03); },
+  ebolt() { if (throttle('e', 0.08)) tone(520, 0.12, 'triangle', 0.03, 240); },
+  combo() { tone(740, 0.06, 'square', 0.03, 1100); },
+  big() { boom(1.3, 0.35, 1600); tone(90, 0.9, 'sawtooth', 0.08, 30); },
+  mine() { boom(0.45, 0.25, 1400); }
+};
+
+/* ---------- state ---------- */
+let state = 'menu', prevState = 'play';
+let G = null, ship = null, boss = null;
+let rocks = [], bullets = [], ebullets = [], hunters = [], saucers = [], mines = [], wells = [], pickups = [], parts = [], texts = [], warnings = [], drones = [];
+const keys = {};
+let stick = null, fireHeld = false, dashReq = false;
+const isTouch = ('ontouchstart' in window) || (window.matchMedia && matchMedia('(pointer:coarse)').matches);
+
+const maxShield = () => G.shipDef.shield + meta.perm.hull + G.up.shield;
+const fireInterval = () => G.shipDef.fire * Math.pow(0.84, G.up.rate);
+const dashMax = () => 3.2 * (1 - 0.15 * meta.perm.drive);
+const upCost = (u, l) => Math.round(u.base * (1 + l * 0.75));
+
+/* ---------- particles ---------- */
+function addP(p) { if (parts.length < 750) parts.push(p); }
+function burst(x, y, n, col, spd, life, size, k) {
+  for (let i = 0; i < n; i++) { const a = rand(0, TAU), s = rand(0.25, 1) * spd; addP({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rand(0.5, 1) * life, max: life, col, size: size || 1.6, k: k || 'spark' }); }
+}
+function ring(x, y, r, col, life, w) { addP({ x, y, vx: 0, vy: 0, r0: 4, r1: r, life, max: life, col, k: 'ring', size: w || 2 }); }
+function polyShards(x, y, verts, a0, R, col, vx, vy, force) {
+  const n = verts.length;
+  for (let i = 0; i < n; i++) {
+    const [va, vr] = verts[i], [vb, vr2] = verts[(i + 1) % n];
+    const x1 = Math.cos(va + a0) * R * vr, y1 = Math.sin(va + a0) * R * vr;
+    const x2 = Math.cos(vb + a0) * R * vr2, y2 = Math.sin(vb + a0) * R * vr2;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ml = Math.hypot(mx, my) || 1;
+    const s = rand(0.5, 1.2) * force;
+    addP({ x: x + mx, y: y + my, vx: mx / ml * s + vx * 0.6 + rand(-20, 20), vy: my / ml * s + vy * 0.6 + rand(-20, 20),
+      len: Math.hypot(x2 - x1, y2 - y1), ang: Math.atan2(y2 - y1, x2 - x1), spin: rand(-6, 6), life: rand(0.6, 1.1), max: 1.1, col, k: 'shard', size: 1.6 });
+  }
+}
+function popText(x, y, txt, col, size) { if (texts.length < 40) texts.push({ x, y, txt, col: col || '#FFE27A', size: size || 13, t: 0 }); }
+function shake(v) { if (G) G.shake = Math.min(22, G.shake + v); }
+
+/* ---------- entities ---------- */
+const ROCK_R = [0, 13, 24, 42];
+function makeRock(size, x, y, vx, vy, armored) {
+  const n = size === 3 ? 12 : size === 2 ? 10 : 8, verts = [];
+  for (let i = 0; i < n; i++) verts.push([i / n * TAU + rand(-0.17, 0.17), rand(0.72, 1.08)]);
+  const sec = G ? G.sector : 1;
+  let hp = size === 3 ? 2 + Math.floor(sec / 4) : size === 2 ? 1 + Math.floor(sec / 7) : 1;
+  if (armored) hp = hp * 2 + 1;
+  return { x, y, vx, vy, r: ROCK_R[size], size, verts, a: rand(0, TAU), spin: rand(-1, 1) * (1.5 / size), hp, max: hp, armored: !!armored, hitT: 0 };
+}
+function rockSpeed(size) { const m = G ? G.speedMul : 1; return [0, rand(70, 120), rand(45, 85), rand(25, 55)][size] * m; }
+function farPoint(minD) {
+  for (let i = 0; i < 40; i++) {
+    const p = { x: rand(0, W), y: rand(0, H) };
+    if (!ship || dist(p, ship) > minD) return p;
+  }
+  return { x: (ship ? ship.x : 0) + W / 2, y: (ship ? ship.y : 0) + H / 2 };
+}
+function spawnRock(size, armored) {
+  const p = farPoint(180); wrapPos(p);
+  const a = rand(0, TAU), s = rockSpeed(size);
+  rocks.push(makeRock(size, p.x, p.y, Math.cos(a) * s, Math.sin(a) * s, armored));
+}
+
+function addKill(x, y, pts) {
+  if (G.comboT <= 0) G.combo = 0;
+  G.combo++; G.comboT = 1.9; G.kills++;
+  const m = Math.min(8, 1 + Math.floor((G.combo - 1) / 4));
+  if (m > G.mult) { popText(ship.x, ship.y - 26, 'COMBO x' + m, '#FFE27A', 15); sfx.combo(); }
+  G.mult = m;
+  const gain = pts * m; G.score += gain;
+  if (gain >= 100) popText(x, y, '+' + gain, m > 1 ? '#FFE27A' : '#FFD3A0', gain >= 1000 ? 16 : 12);
+}
+function dropSalvage(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    const a = rand(0, TAU), s = rand(40, 130);
+    let val = 1; if (Math.random() < meta.perm.sense * 0.15) val = 2;
+    pickups.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, k: 'salv', val, spin: rand(0, TAU) });
+  }
+}
+function dropShield(x, y) { pickups.push({ x, y, vx: rand(-40, 40), vy: rand(-40, 40), t: 0, k: 'shield', val: 1, spin: 0 }); }
+
+function breakRock(r, ix, iy) {
+  if (r.dead) return; r.dead = true;
+  const pts = [0, 100, 50, 20][r.size] * (r.armored ? 2 : 1);
+  addKill(r.x, r.y, pts);
+  const col = r.armored ? '#FFC857' : rockCol(r);
+  polyShards(r.x, r.y, r.verts, r.a, r.r, col, r.vx, r.vy, 60 + r.size * 30);
+  burst(r.x, r.y, 5 + r.size * 5, '#BFF3FF', 120 + r.size * 40, 0.7, 1.6);
+  burst(r.x, r.y, 3 + r.size * 3, '#FFB347', 90, 0.5, 2, 'dot');
+  ring(r.x, r.y, r.r * 1.7, col, 0.45, r.size);
+  shake([0, 1.2, 3.2, 7][r.size]);
+  sfx.brk(r.size);
+  let n = r.size === 3 ? 2 + (Math.random() < 0.5 ? 1 : 0) : r.size === 2 ? 1 + (Math.random() < 0.5 ? 1 : 0) : (Math.random() < 0.5 ? 1 : 0);
+  if (r.armored) n += 2;
+  dropSalvage(r.x, r.y, n);
+  if (r.size > 1) {
+    let base = (ix || iy) ? Math.atan2(iy, ix) : rand(0, TAU);
+    for (let k = -1; k <= 1; k += 2) {
+      const a = base + k * rand(0.5, 1.1), s = rockSpeed(r.size - 1) * 1.1;
+      const c = makeRock(r.size - 1, r.x + Math.cos(a) * r.r * 0.35, r.y + Math.sin(a) * r.r * 0.35,
+        Math.cos(a) * s + r.vx * 0.4, Math.sin(a) * s + r.vy * 0.4, r.armored && Math.random() < 0.5);
+      wrapPos(c); rocks.push(c);
+    }
+  }
+}
+function damageRock(r, dmg, ix, iy) {
+  if (r.dead) return;
+  r.hp -= dmg; r.hitT = 0.09;
+  if (r.hp <= 0) breakRock(r, ix, iy);
+  else { sfx.hit(); burst(r.x + rand(-4, 4), r.y + rand(-4, 4), 3, r.armored ? '#FFC857' : '#BFF3FF', 90, 0.3, 1.4); }
+}
+function rockCol(r) { return r.size === 3 ? '#6FC8FF' : r.size === 2 ? '#7FE3FF' : '#9FF5EA'; }
+
+function killHunter(h) {
+  if (h.dead) return; h.dead = true;
+  addKill(h.x, h.y, 250);
+  polyShards(h.x, h.y, [[0, 1], [2.4, 1], [3.14, 0.4], [3.9, 1]], h.a, 10, '#FF3D6E', h.vx, h.vy, 90);
+  burst(h.x, h.y, 14, '#FF8AA6', 160, 0.6);
+  ring(h.x, h.y, 34, '#FF3D6E', 0.35);
+  shake(3); sfx.brk(2);
+  dropSalvage(h.x, h.y, 2 + (Math.random() < 0.5 ? 1 : 0));
+  if (Math.random() < 0.08) dropShield(h.x, h.y);
+}
+function killSaucer(s) {
+  if (s.dead) return; s.dead = true;
+  addKill(s.x, s.y, 1000);
+  burst(s.x, s.y, 30, '#FF4F9A', 200, 0.8);
+  burst(s.x, s.y, 12, '#FFE27A', 120, 0.6, 2, 'dot');
+  ring(s.x, s.y, 60, '#FF4F9A', 0.5, 3);
+  shake(7); sfx.brk(3);
+  dropSalvage(s.x, s.y, 6);
+  if (Math.random() < 0.3) dropShield(s.x, s.y);
+}
+function explodeMine(m, harmless) {
+  if (m.dead) return; m.dead = true;
+  const R = 72;
+  burst(m.x, m.y, 26, '#FF7A3E', 220, 0.6);
+  burst(m.x, m.y, 10, '#FFE27A', 120, 0.5, 2, 'dot');
+  ring(m.x, m.y, R, '#FF5A36', 0.4, 3); ring(m.x, m.y, R * 0.6, '#FFE27A', 0.3, 2);
+  shake(harmless ? 2 : 6); sfx.mine();
+  dropSalvage(m.x, m.y, 1);
+  if (harmless) return;
+  if (ship.alive && near(ship, m, R)) damageShip(m.x, m.y);
+  for (const r of rocks) if (!r.dead && near(r, m, R + r.r * 0.6)) { const [dx, dy] = dxy(m, r); damageRock(r, 3, dx, dy); }
+  for (const h of hunters) if (!h.dead && near(h, m, R)) killHunter(h);
+  for (const o of mines) if (!o.dead && near(o, m, R + 40)) o.fuse = o.fuse < 0 ? 0.15 : Math.min(o.fuse, 0.15);
+}
+
+function spawnBoss(tier) {
+  const n = Math.min(3 + tier, 6), th = 8 + 4 * (tier - 1);
+  const verts = []; for (let i = 0; i < 18; i++) verts.push([i / 18 * TAU + rand(-0.08, 0.08), rand(0.9, 1.04)]);
+  const hp = 70 + 50 * (tier - 1);
+  boss = { x: W / 2, y: H * 0.24, vx: rand(-22, 22), vy: rand(8, 18), r: Math.min(86, W * 0.22), a: 0, spin: 0.22, hp, max: hp, tier, verts,
+    turrets: Array.from({ length: n }, (_, i) => ({ off: i / n * TAU, hp: th, max: th, cd: rand(1.2, 2.8), hitT: 0, dead: false })),
+    spawnCd: 4, burstCd: 3, hitT: 0 };
+}
+function turretPos(t) { const a = boss.a + t.off, rr = boss.r * 0.9; return { x: boss.x + Math.cos(a) * rr, y: boss.y + Math.sin(a) * rr }; }
+function killBoss() {
+  const b = boss; boss = null;
+  G.bossKills++;
+  addKill(b.x, b.y, 5000 * b.tier);
+  polyShards(b.x, b.y, b.verts, b.a, b.r, '#8FB8FF', 0, 0, 200);
+  polyShards(b.x, b.y, b.verts, b.a + 0.2, b.r * 0.65, '#FFC857', 0, 0, 150);
+  burst(b.x, b.y, 60, '#FFE27A', 320, 1.2, 2);
+  burst(b.x, b.y, 40, '#7FE3FF', 260, 1.0, 1.6, 'dot');
+  ring(b.x, b.y, 180, '#FFB347', 0.8, 4); ring(b.x, b.y, 120, '#7FE3FF', 0.6, 3);
+  shake(22); G.slowT = 0.7; G.flashW = 0.5; sfx.big();
+  dropSalvage(b.x, b.y, 22 + 6 * b.tier);
+  dropShield(b.x, b.y);
+  for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + 0.4, s = rockSpeed(2); const c = makeRock(2, b.x + Math.cos(a) * 30, b.y + Math.sin(a) * 30, Math.cos(a) * s, Math.sin(a) * s, false); wrapPos(c); rocks.push(c); }
+}
+
+function damageShip(fx, fy) {
+  if (!ship.alive || ship.inv > 0 || ship.dashT > 0 || state !== 'play') return false;
+  ship.shield--;
+  G.flash = 0.45; shake(11); sfx.hurt();
+  const dx = wd(ship.x - fx, W), dy = wd(ship.y - fy, H), d = Math.hypot(dx, dy) || 1;
+  ship.vx += dx / d * 220; ship.vy += dy / d * 220;
+  burst(ship.x, ship.y, 18, '#FF6B5B', 180, 0.6);
+  ring(ship.x, ship.y, 46, '#2FFFC1', 0.4, 2);
+  G.combo = 0; G.comboT = 0; G.mult = 1;
+  if (ship.shield <= 0) killShip(); else ship.inv = 1.5;
+  return true;
+}
+function killShip() {
+  ship.alive = false; ship.shield = 0;
+  polyShards(ship.x, ship.y, G.shipDef.shape.map(p => [Math.atan2(p[1], p[0]), Math.hypot(p[0], p[1]) / 12]), ship.a, 12, G.shipDef.col, ship.vx, ship.vy, 120);
+  burst(ship.x, ship.y, 50, '#FFB347', 260, 1.3, 2);
+  burst(ship.x, ship.y, 30, '#FF6B5B', 200, 1.0, 2, 'dot');
+  ring(ship.x, ship.y, 120, '#FFB347', 0.7, 3);
+  shake(24); G.slowT = 1; sfx.big();
+  state = 'dying'; G.dieT = 1.7;
+  lockOff();
+}
+
+/* ---------- sectors ---------- */
+const INTRO = {
+  1: ['SECTOR 1', 'Shatter every rock to advance'],
+  2: ['NEW: PROXIMITY MINES', 'They arm when you get close. Shoot them from range.'],
+  3: ['NEW: HUNTER DRONES', 'Magenta darts that chase you down'],
+  4: ['NEW: GRAVITY WELL', 'Bends your path and your shots'],
+  5: ['BOSS: THE ANVIL', 'Destroy its turrets to crack the armor'],
+  6: ['NEW: SNIPER SAUCER', 'Crosses the field taking aimed shots'],
+  7: ['ARMORED ROCKS', 'Gold-veined rocks take extra hits']
+};
+function plan(s) {
+  const isBoss = s % 5 === 0;
+  return {
+    boss: isBoss,
+    large: isBoss ? 0 : Math.min(2 + Math.ceil(s * 0.7), 10),
+    mines: !isBoss && s >= 2 && (s % 2 === 0 || s >= 8) ? Math.min(2 + Math.floor((s - 2) / 2), 7) : 0,
+    hunters: isBoss ? (s >= 10 ? Math.floor(s / 5) : 0) : (s >= 3 ? Math.min(1 + Math.floor((s - 3) / 2), 7) : 0),
+    wells: !isBoss && s >= 4 && s % 2 === 0 ? (s >= 10 ? 2 : 1) : 0,
+    saucer: !isBoss && s >= 6,
+    armored: s >= 7 ? Math.min(0.15 + 0.03 * (s - 7), 0.45) : 0
+  };
+}
+function newRun() {
+  const def = SHIPS[meta.ship] || SHIPS.kestrel;
+  G = { time: 0, score: 0, sector: 0, salvage: 15 * meta.perm.rig, combo: 0, comboT: 0, mult: 1, bossKills: 0, kills: 0,
+    up: { rate: 0, spread: 0, shield: 0, thrust: 0, magnet: 0, pierce: 0, rear: 0, drone: 0 }, shipDef: def, shipId: meta.ship,
+    shake: 0, flash: 0, flashW: 0, slowT: 0, speedMul: 1, camX: 0, camY: 0, hintT: 7 };
+  Object.assign(G.up, def.start);
+  ship = { x: W / 2, y: H / 2, vx: 0, vy: 0, a: -Math.PI / 2, shield: 0, inv: 2, fireCd: 0, dashCd: 0, dashT: 0, alive: true, thr: 0, ghosts: [] };
+  ship.shield = maxShield();
+  syncDrones();
+  parts = []; texts = [];
+  startSector(1);
+  lockOn();
+}
+function startSector(n) {
+  G.sector = n; G.speedMul = Math.min(1.6, 1 + 0.045 * (n - 1));
+  rocks = []; bullets = []; ebullets = []; hunters = []; saucers = []; mines = []; wells = []; pickups = []; warnings = []; boss = null;
+  ship.x = W / 2; ship.y = H / 2; ship.vx = 0; ship.vy = 0; ship.a = -Math.PI / 2; ship.inv = 2; ship.dashCd = 0;
+  const p = plan(n);
+  for (let i = 0; i < p.large; i++) spawnRock(3, Math.random() < p.armored);
+  if (n >= 3 && !p.boss) for (let i = 0; i < Math.floor(n / 3); i++) spawnRock(2, Math.random() < p.armored);
+  for (let i = 0; i < p.mines; i++) { const q = farPoint(150); mines.push({ x: q.x, y: q.y, t: rand(0, TAU), fuse: -1 }); }
+  for (let i = 0; i < p.wells; i++) {
+    let q = farPoint(170);
+    if (wells.length && dist(q, wells[0]) < 220) q = { x: (wells[0].x + W / 2) % W, y: (wells[0].y + H / 2) % H };
+    wells.push({ x: q.x, y: q.y, ph: rand(0, TAU), fade: 1, dying: false });
+  }
+  G.hunterQueue = p.hunters; G.hunterT = 3.5;
+  G.saucerOn = p.saucer; G.saucerT = p.saucer ? rand(7, 11) : 0;
+  if (p.boss) spawnBoss(n / 5);
+  const intro = INTRO[n] || (p.boss ? ['BOSS: THE ANVIL MK ' + (n / 5), 'Turrets first, then the core'] : ['SECTOR ' + n, hazardLine(p)]);
+  banner(intro[0], n === 1 ? intro[1] : (INTRO[n] ? 'Sector ' + n + ' · ' + intro[1] : intro[1]));
+  state = 'play';
+  showHud(true);
+}
+function hazardLine(p) {
+  const h = [];
+  if (p.mines) h.push(p.mines + ' mines');
+  if (p.hunters) h.push(p.hunters + ' hunters');
+  if (p.wells) h.push(p.wells > 1 ? 'twin wells' : 'gravity well');
+  if (p.saucer) h.push('saucer');
+  return h.length ? h.join(' · ') : 'Clear the field';
+}
+function sectorDone() {
+  return rocks.length === 0 && !boss && hunters.length === 0 && saucers.length === 0 && G.hunterQueue === 0 && warnings.length === 0;
+}
+function sectorClear() {
+  state = 'clear'; G.clearT = 2.3;
+  const bonus = 250 * G.sector; G.score += bonus;
+  ship.shield = Math.min(maxShield(), ship.shield + 1);
+  ship.inv = 3;
+  banner('SECTOR ' + G.sector + ' CLEAR', '+' + bonus + ' bonus · shield +1');
+  mines.forEach((m, i) => { m.harmless = true; m.fuse = 0.25 + i * 0.16; });
+  wells.forEach(w => w.dying = true);
+  for (const b of ebullets) burst(b.x, b.y, 3, '#FF4F6D', 60, 0.3);
+  ebullets = [];
+}
+function openShop() {
+  state = 'shop';
+  if (G.sector > bestSector) { bestSector = G.sector; store.set('bestSector', bestSector); }
+  renderShop();
+  showScreen('shop');
+}
+
+/* ---------- player ---------- */
+function syncDrones() {
+  while (drones.length < G.up.drone) drones.push({ cd: rand(0.2, 0.6) });
+  drones.length = G.up.drone;
+}
+function addBullet(x, y, a, sp, pierce, life, inherit) {
+  bullets.push({ x, y, vx: Math.cos(a) * sp + ship.vx * inherit, vy: Math.sin(a) * sp + ship.vy * inherit, life, pierce, cool: 0 });
+}
+function fire() {
+  const a = ship.a, c = Math.cos(a), s = Math.sin(a), sp = 560, lv = G.up.spread, pr = G.up.pierce;
+  const shots = lv === 0 ? [[0, 0]] : lv === 1 ? [[0, -5], [0, 5]] : lv === 2 ? [[-0.13, 0], [0, 0], [0.13, 0]] : [[-0.26, 0], [-0.13, 0], [0, 0], [0.13, 0], [0.26, 0]];
+  for (const [da, off] of shots) addBullet(ship.x + c * 14 - s * off, ship.y + s * 14 + c * off, a + da, sp, pr, 0.75, 0.4);
+  if (G.up.rear === 1) addBullet(ship.x - c * 10, ship.y - s * 10, a + Math.PI, 480, pr, 0.6, 0.4);
+  if (G.up.rear >= 2) { addBullet(ship.x - c * 10, ship.y - s * 10, a + Math.PI - 0.18, 480, pr, 0.6, 0.4); addBullet(ship.x - c * 10, ship.y - s * 10, a + Math.PI + 0.18, 480, pr, 0.6, 0.4); }
+  addP({ x: ship.x + c * 15, y: ship.y + s * 15, vx: c * 60 + ship.vx, vy: s * 60 + ship.vy, life: 0.08, max: 0.08, col: '#FFE7B0', size: 3, k: 'dot' });
+  sfx.shoot();
+}
+function stickVec() {
+  if (!stick) return null;
+  const dx = stick.x - stick.ox, dy = stick.y - stick.oy, m = Math.hypot(dx, dy);
+  return m > 8 ? { a: Math.atan2(dy, dx), m } : null;
+}
+function doDash() {
+  if (ship.dashCd > 0 || !ship.alive) return;
+  const sv = stickVec(); const a = sv ? sv.a : ship.a;
+  if (sv) ship.a = a;
+  ship.vx = Math.cos(a) * 580 + ship.vx * 0.25; ship.vy = Math.sin(a) * 580 + ship.vy * 0.25;
+  ship.dashT = 0.32; ship.dashCd = dashMax();
+  ring(ship.x, ship.y, 40, '#2FFFC1', 0.35, 2);
+  burst(ship.x, ship.y, 12, '#2FFFC1', 140, 0.4);
+  shake(2); sfx.dash();
+}
+function updateShip(dt) {
+  const d = G.shipDef;
+  const thrustP = d.thrust * (1 + 0.14 * G.up.thrust), turn = d.turn * (1 + 0.07 * G.up.thrust);
+  let thr = 0, firing = false;
+  if (keys.left) ship.a -= turn * dt;
+  if (keys.right) ship.a += turn * dt;
+  if (keys.up) thr = 1;
+  const sv = stickVec();
+  if (sv) {
+    const df = angDiff(ship.a, sv.a), step = turn * 1.6 * dt;
+    ship.a += clamp(df, -step, step);
+    const t = clamp((sv.m - 18) / 40, 0, 1);
+    thr = Math.max(thr, t * Math.max(0, Math.cos(df)));
+    firing = true;
+  }
+  if (keys.fire || fireHeld) firing = true;
+  ship.thr = thr;
+  const c = Math.cos(ship.a), s = Math.sin(ship.a);
+  if (thr > 0) {
+    ship.vx += c * thrustP * thr * dt; ship.vy += s * thrustP * thr * dt;
+    if (Math.random() < 0.5 + thr * 0.5) {
+      const sp = rand(-0.35, 0.35);
+      addP({ x: ship.x - c * 8, y: ship.y - s * 8, vx: -Math.cos(ship.a + sp) * rand(80, 160) * thr + ship.vx * 0.3, vy: -Math.sin(ship.a + sp) * rand(80, 160) * thr + ship.vy * 0.3,
+        life: rand(0.25, 0.5), max: 0.5, col: Math.random() < 0.5 ? '#FF6B5B' : '#FFB347', size: rand(1.5, 3), k: 'trail' });
+    }
+  }
+  let drag = d.drag; if (keys.down) drag += 2.4;
+  const f = Math.exp(-drag * dt); ship.vx *= f; ship.vy *= f;
+  const cap = 360 * (1 + 0.05 * G.up.thrust), sp = Math.hypot(ship.vx, ship.vy);
+  if (sp > cap && ship.dashT <= 0) { const k = Math.max(cap / sp, Math.exp(-3 * dt)); ship.vx *= k; ship.vy *= k; }
+  gpull(ship, 240, dt);
+  ship.x += ship.vx * dt; ship.y += ship.vy * dt; wrapPos(ship);
+  ship.inv -= dt; ship.dashCd -= dt; ship.fireCd -= dt;
+  if (ship.dashT > 0) { ship.dashT -= dt; ship.ghosts.push({ x: ship.x, y: ship.y, a: ship.a, t: 0.25 }); }
+  for (const g of ship.ghosts) g.t -= dt;
+  ship.ghosts = ship.ghosts.filter(g => g.t > 0);
+  if (dashReq) { dashReq = false; doDash(); }
+  if (firing && ship.fireCd <= 0) { fire(); ship.fireCd = fireInterval(); }
+  // drones
+  const n = drones.length;
+  for (let i = 0; i < n; i++) {
+    const dr = drones[i], a = G.time * 2.4 + i / n * TAU;
+    dr.x = ship.x + Math.cos(a) * 30; dr.y = ship.y + Math.sin(a) * 30;
+    dr.cd -= dt;
+    if (dr.cd <= 0) {
+      const t = nearestTarget(dr, 280);
+      if (t) {
+        const [dx, dy] = dxy(dr, t), aa = Math.atan2(dy, dx);
+        bullets.push({ x: dr.x, y: dr.y, vx: Math.cos(aa) * 520, vy: Math.sin(aa) * 520, life: 0.6, pierce: 0, cool: 0, drone: true });
+        dr.cd = 0.55;
+      } else dr.cd = 0.2;
+    }
+  }
+}
+function nearestTarget(o, maxD) {
+  let bt = null, bd = maxD * maxD;
+  const test = t => { const dx = wd(t.x - o.x, W), dy = wd(t.y - o.y, H), d2 = dx * dx + dy * dy; if (d2 < bd) { bd = d2; bt = t; } };
+  for (const h of hunters) if (!h.dead) test(h);
+  for (const s of saucers) if (!s.dead) test(s);
+  if (boss) for (const t of boss.turrets) if (!t.dead) test(turretPos(t));
+  if (!bt) { for (const r of rocks) if (!r.dead) test(r); for (const m of mines) if (!m.dead) test(m); }
+  if (!bt && boss) test(boss);
+  return bt;
+}
+function gpull(o, k, dt) {
+  for (const w of wells) {
+    if (w.fade <= 0.05) continue;
+    const dx = wd(w.x - o.x, W), dy = wd(w.y - o.y, H), d2 = dx * dx + dy * dy, d = Math.sqrt(d2) || 1;
+    const a = k * w.fade / (1 + d2 / 12100);
+    o.vx += dx / d * a * dt; o.vy += dy / d * a * dt;
+  }
+}
+
+/* ---------- update ---------- */
+function update(dt) {
+  G.time += dt;
+  if (ship.alive) updateShip(dt);
+
+  for (const b of bullets) {
+    gpull(b, 1500, dt);
+    b.x += b.vx * dt; b.y += b.vy * dt; wrapPos(b); b.life -= dt; b.cool -= dt;
+    if (b.life <= 0) b.dead = true;
+    for (const w of wells) if (w.fade > 0.3 && near(b, w, 14)) { b.dead = true; burst(b.x, b.y, 2, '#2FFFC1', 50, 0.25); }
+  }
+  for (const b of ebullets) {
+    gpull(b, 900, dt);
+    b.x += b.vx * dt; b.y += b.vy * dt; wrapPos(b); b.life -= dt;
+    if (b.life <= 0) b.dead = true;
+    if (ship.alive && !b.dead && near(b, ship, 11)) { if (damageShip(b.x, b.y)) b.dead = true; }
+  }
+  for (const r of rocks) {
+    gpull(r, 45, dt);
+    r.x += r.vx * dt; r.y += r.vy * dt; r.a += r.spin * dt; wrapPos(r); r.hitT -= dt;
+  }
+  // hunters
+  for (const h of hunters) {
+    h.hitT -= dt;
+    if (ship.alive) {
+      const [dx, dy] = dxy(h, ship), d = Math.hypot(dx, dy) || 1;
+      h.vx += dx / d * 260 * dt; h.vy += dy / d * 260 * dt;
+    }
+    for (const o of hunters) if (o !== h) { const [dx, dy] = dxy(o, h), d2 = dx * dx + dy * dy; if (d2 < 900 && d2 > 0.1) { h.vx += dx / Math.sqrt(d2) * 200 * dt; h.vy += dy / Math.sqrt(d2) * 200 * dt; } }
+    const cap = Math.min(210, 120 + 8 * G.sector), sp = Math.hypot(h.vx, h.vy);
+    if (sp > cap) { h.vx *= cap / sp; h.vy *= cap / sp; }
+    h.x += h.vx * dt; h.y += h.vy * dt; wrapPos(h);
+    h.a = Math.atan2(h.vy, h.vx);
+    if (Math.random() < 0.4) addP({ x: h.x - Math.cos(h.a) * 7, y: h.y - Math.sin(h.a) * 7, vx: 0, vy: 0, life: 0.3, max: 0.3, col: '#FF3D6E', size: 1.6, k: 'trail' });
+    if (ship.alive && near(h, ship, 19)) {
+      if (ship.dashT > 0) killHunter(h);
+      else if (damageShip(h.x, h.y)) killHunter(h);
+    }
+  }
+  // saucers
+  for (const s of saucers) {
+    s.t += dt; s.hitT -= dt; s.x += s.vx * dt; s.y = s.by + Math.sin(s.t * 1.6) * 40;
+    s.cd -= dt;
+    if (s.cd <= 0 && ship.alive && state === 'play' && s.x > 0 && s.x < W) {
+      const [dx, dy] = dxy(s, ship), a = Math.atan2(dy, dx) + rand(-0.12, 0.12);
+      ebullets.push({ x: s.x, y: s.y, vx: Math.cos(a) * 230, vy: Math.sin(a) * 230, life: 2.6 });
+      s.cd = Math.max(0.9, 1.55 - G.sector * 0.02); sfx.ebolt();
+    }
+    if ((s.vx > 0 && s.x > W + 50) || (s.vx < 0 && s.x < -50)) s.dead = true, s.gone = true;
+    if (ship.alive && !s.dead && near(s, ship, 22)) { if (ship.dashT > 0) killSaucer(s); else damageShip(s.x, s.y); }
+  }
+  // mines
+  for (const m of mines) {
+    m.t += dt;
+    if (m.fuse < 0) { if (ship.alive && state === 'play' && near(m, ship, 82)) m.fuse = 0.75; }
+    else { m.fuse -= dt; if (m.fuse <= 0) explodeMine(m, !!m.harmless); }
+  }
+  // wells
+  for (const w of wells) {
+    w.ph += dt; if (w.dying) w.fade -= dt * 0.8;
+    if (ship.alive && w.fade > 0.3 && near(ship, w, 22)) {
+      if (damageShip(w.x, w.y) || ship.inv > 0) {
+        const [dx, dy] = dxy(w, ship), d = Math.hypot(dx, dy) || 1; ship.vx = dx / d * 280; ship.vy = dy / d * 280;
+      }
+    }
+  }
+  // boss
+  if (boss) updateBoss(dt);
+  // warnings -> hunters
+  for (const w of warnings) {
+    w.t -= dt;
+    if (w.t <= 0) { w.dead = true; hunters.push({ x: w.x, y: w.y, vx: 0, vy: 0, a: 0, hp: 2 + Math.floor(G.sector / 8), hitT: 0 }); burst(w.x, w.y, 10, '#FF3D6E', 120, 0.4); }
+  }
+  // spawners
+  if (state === 'play') {
+    if (G.hunterQueue > 0) {
+      G.hunterT -= dt; if (rocks.length === 0) G.hunterT = Math.min(G.hunterT, 0.8);
+      if (G.hunterT <= 0) { G.hunterQueue--; G.hunterT = rand(3.5, 6); const p = farPoint(230); warnings.push({ x: p.x, y: p.y, t: 1.1 }); }
+    }
+    if (G.saucerOn && rocks.length > 0 && saucers.length === 0) {
+      G.saucerT -= dt;
+      if (G.saucerT <= 0) {
+        const L = Math.random() < 0.5, y = rand(H * 0.18, H * 0.82);
+        saucers.push({ x: L ? -30 : W + 30, by: y, y, vx: L ? 88 : -88, t: 0, hp: 5 + Math.floor(G.sector / 6), cd: 1.2, hitT: 0 });
+        G.saucerT = rand(14, 20);
+      }
+    }
+  }
+  collide();
+  // pickups
+  const magR = 44 + 50 * G.up.magnet;
+  for (const p of pickups) {
+    p.t += dt; p.spin += dt * 3;
+    const f = Math.exp(-2.2 * dt); p.vx *= f; p.vy *= f;
+    if (ship.alive) {
+      const [dx, dy] = dxy(p, ship), d = Math.hypot(dx, dy) || 1;
+      if (state === 'clear' || d < magR) { const k = state === 'clear' ? 1400 : 700; p.vx += dx / d * k * dt; p.vy += dy / d * k * dt; }
+      if (d < 18) {
+        p.dead = true;
+        if (p.k === 'salv') { G.salvage += p.val; sfx.pick(); addP({ x: ship.x, y: ship.y, vx: 0, vy: 0, r0: 6, r1: 18, life: 0.2, max: 0.2, col: '#FFE27A', k: 'ring', size: 1 }); }
+        else { ship.shield = Math.min(maxShield(), ship.shield + 1); popText(ship.x, ship.y - 22, '+SHIELD', '#2FFFC1', 14); tone(600, 0.15, 'sine', 0.05, 1200); }
+      }
+    }
+    gpull(p, 260, dt);
+    p.x += p.vx * dt; p.y += p.vy * dt; wrapPos(p);
+    if (p.t > 11 && state !== 'clear') p.dead = true;
+  }
+  // combo
+  if (G.comboT > 0) { G.comboT -= dt; if (G.comboT <= 0) { G.combo = 0; G.mult = 1; } }
+
+  // cleanup
+  const alive = o => !o.dead;
+  rocks = rocks.filter(alive); bullets = bullets.filter(alive); ebullets = ebullets.filter(alive);
+  hunters = hunters.filter(alive); saucers = saucers.filter(alive); mines = mines.filter(alive);
+  pickups = pickups.filter(alive); warnings = warnings.filter(alive); wells = wells.filter(w => w.fade > 0);
+
+  if (state === 'play' && ship.alive && sectorDone()) sectorClear();
+  else if (state === 'clear') { G.clearT -= dt; if (G.clearT <= 0 && (pickups.length === 0 || G.clearT < -1.5)) openShop(); }
+  else if (state === 'dying') { G.dieT -= dt; if (G.dieT <= 0) gameOver(); }
+}
+function updateBoss(dt) {
+  const b = boss;
+  b.x += b.vx * dt; b.y += b.vy * dt; wrapPos(b);
+  const alive = b.turrets.filter(t => !t.dead).length;
+  b.spin = alive ? 0.22 : 0.5; b.a += b.spin * dt; b.hitT -= dt;
+  for (const t of b.turrets) {
+    if (t.dead) continue;
+    t.hitT -= dt; t.cd -= dt;
+    const p = turretPos(t);
+    if (ship.alive) { const [dx, dy] = dxy(p, ship); t.aim = Math.atan2(dy, dx); }
+    if (t.cd <= 0 && ship.alive && state === 'play') {
+      const a = t.aim + rand(-0.06, 0.06);
+      ebullets.push({ x: p.x, y: p.y, vx: Math.cos(a) * 205, vy: Math.sin(a) * 205, life: 3 });
+      t.cd = Math.max(1.1, 2.1 - 0.15 * b.tier) + rand(0, 0.6); sfx.ebolt();
+    }
+  }
+  b.spawnCd -= dt;
+  if (b.spawnCd <= 0 && state === 'play') {
+    b.spawnCd = alive ? 6 : 3.5;
+    if (rocks.length < 7) {
+      const a = rand(0, TAU), s = rockSpeed(1);
+      const c = makeRock(1, b.x + Math.cos(a) * (b.r + 6), b.y + Math.sin(a) * (b.r + 6), Math.cos(a) * s, Math.sin(a) * s, false);
+      wrapPos(c); rocks.push(c); burst(c.x, c.y, 6, '#8FB8FF', 80, 0.4);
+    }
+  }
+  if (!alive) {
+    b.burstCd -= dt;
+    if (b.burstCd <= 0 && state === 'play') {
+      b.burstCd = Math.max(1.8, 3 - 0.2 * b.tier);
+      const n = 8 + 2 * b.tier;
+      for (let i = 0; i < n; i++) { const a = b.a + i / n * TAU; ebullets.push({ x: b.x + Math.cos(a) * b.r, y: b.y + Math.sin(a) * b.r, vx: Math.cos(a) * 160, vy: Math.sin(a) * 160, life: 3 }); }
+      sfx.ebolt();
+    }
+  }
+  if (ship.alive && near(ship, b, b.r * 0.9 + 10)) {
+    const [dx, dy] = dxy(b, ship), d = Math.hypot(dx, dy) || 1;
+    damageShip(b.x, b.y);
+    ship.vx = dx / d * 300 + b.vx; ship.vy = dy / d * 300 + b.vy;
+  }
+}
+function hitB(b) { if (b.pierce > 0) { b.pierce--; b.cool = 0.06; } else b.dead = true; }
+function collide() {
+  for (const b of bullets) {
+    if (b.dead || b.cool > 0) continue;
+    let hit = false;
+    for (const m of mines) if (!m.dead && near(b, m, 12)) { G.score += 150; popText(m.x, m.y, '+150', '#FFD3A0', 11); explodeMine(m, !!m.harmless); hitB(b); hit = true; break; }
+    if (hit) continue;
+    for (const h of hunters) if (!h.dead && near(b, h, 12)) { h.hp--; h.hitT = 0.08; sfx.hit(); if (h.hp <= 0) killHunter(h); hitB(b); hit = true; break; }
+    if (hit) continue;
+    for (const s of saucers) if (!s.dead && near(b, s, 19)) { s.hp--; s.hitT = 0.08; sfx.hit(); burst(b.x, b.y, 3, '#FF8AA6', 80, 0.3); if (s.hp <= 0) killSaucer(s); hitB(b); hit = true; break; }
+    if (hit) continue;
+    if (boss) {
+      for (const t of boss.turrets) {
+        if (t.dead) continue; const p = turretPos(t);
+        if (near(b, p, 13)) {
+          t.hp--; t.hitT = 0.08; sfx.hit(); burst(p.x, p.y, 3, '#FF8AA6', 90, 0.3);
+          if (t.hp <= 0) { t.dead = true; burst(p.x, p.y, 24, '#FF3D6E', 200, 0.7); ring(p.x, p.y, 50, '#FF3D6E', 0.4, 2); shake(8); sfx.brk(3); addKill(p.x, p.y, 500); dropSalvage(p.x, p.y, 3);
+            if (boss.turrets.every(q => q.dead)) { banner('ARMOR CRACKED', 'Hit the core!'); shake(10); } }
+          hitB(b); hit = true; break;
+        }
+      }
+      if (hit) continue;
+      if (near(b, boss, boss.r * 0.92)) {
+        const armored = boss.turrets.some(t => !t.dead);
+        boss.hp -= armored ? 0.2 : 1; boss.hitT = 0.06;
+        burst(b.x, b.y, armored ? 4 : 3, armored ? '#FFC857' : '#BFF3FF', 110, 0.3);
+        sfx.hit(); b.dead = true;
+        if (boss.hp <= 0) killBoss();
+        continue;
+      }
+    }
+    for (const r of rocks) if (!r.dead && near(b, r, r.r * 0.92 + 2)) { damageRock(r, 1, b.vx, b.vy); hitB(b); break; }
+  }
+  if (!ship.alive) return;
+  for (const r of rocks) {
+    if (r.dead || !near(ship, r, r.r * 0.82 + 9)) continue;
+    if (ship.dashT > 0) { const [dx, dy] = dxy(ship, r); damageRock(r, 3, dx, dy); shake(2); }
+    else if (ship.inv <= 0 && state === 'play') { const [dx, dy] = dxy(ship, r); damageShip(r.x, r.y); damageRock(r, 2, dx, dy); }
+  }
+}
+
+/* ---------- attract mode (menu background) ---------- */
+function attractInit() {
+  rocks = []; parts = []; texts = []; bullets = []; ebullets = []; hunters = []; saucers = []; mines = []; wells = []; pickups = []; warnings = []; boss = null;
+  for (let i = 0; i < 7; i++) { const sz = [3, 3, 2, 2, 1, 2, 3][i], a = rand(0, TAU), s = rockSpeed(sz) * 0.6; rocks.push(makeRock(sz, rand(0, W), rand(0, H), Math.cos(a) * s, Math.sin(a) * s, i === 6)); }
+}
+function updateAttract(dt) {
+  for (const r of rocks) { r.x += r.vx * dt; r.y += r.vy * dt; r.a += r.spin * dt; wrapPos(r); }
+  updateParts(dt);
+}
+function updateParts(dt) {
+  for (const p of parts) {
+    p.life -= dt;
+    if (p.k !== 'ring') { const f = p.k === 'trail' ? 0.96 : 0.985; p.vx *= f; p.vy *= f; p.x += p.vx * dt; p.y += p.vy * dt; }
+    if (p.k === 'shard') p.ang += p.spin * dt;
+  }
+  parts = parts.filter(p => p.life > 0);
+  for (const t of texts) { t.t += dt; t.y -= 26 * dt; }
+  texts = texts.filter(t => t.t < 0.9);
+}
+
+/* ---------- render ---------- */
+let bgCanvas = null, stars = [];
+function buildBg() {
+  bgCanvas = document.createElement('canvas');
+  bgCanvas.width = Math.max(1, Math.round(W * DPR)); bgCanvas.height = Math.max(1, Math.round(H * DPR));
+  const b = bgCanvas.getContext('2d'); b.scale(DPR, DPR);
+  b.fillStyle = '#04060D'; b.fillRect(0, 0, W, H);
+  let g = b.createRadialGradient(W * 0.1, H * 0.88, 0, W * 0.1, H * 0.88, H * 0.7);
+  g.addColorStop(0, 'rgba(140,48,14,0.30)'); g.addColorStop(0.5, 'rgba(90,24,10,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  g = b.createRadialGradient(W * 0.92, H * 0.12, 0, W * 0.92, H * 0.12, H * 0.65);
+  g.addColorStop(0, 'rgba(14,110,130,0.30)'); g.addColorStop(0.5, 'rgba(8,60,80,0.12)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  // faint grid of dust
+  for (let i = 0; i < 260; i++) { b.fillStyle = `rgba(${Math.random() < 0.5 ? '255,200,150' : '150,220,255'},${rand(0.03, 0.12)})`; b.fillRect(rand(0, W), rand(0, H), 1, 1); }
+}
+function buildStars() {
+  stars = [];
+  const L = [[70, 0.04, 1, 0.45], [36, 0.09, 1.4, 0.7], [14, 0.16, 2, 0.95]];
+  for (const [n, sp, sz, al] of L) for (let i = 0; i < n; i++) stars.push({ x: rand(0, W), y: rand(0, H), sp, sz, al, warm: Math.random() < 0.3 });
+}
+function strokeGlow(col, w, alpha) {
+  const al = alpha == null ? 1 : alpha;
+  ctx.strokeStyle = col;
+  ctx.globalAlpha = 0.2 * al; ctx.lineWidth = w * 4.5; ctx.stroke();
+  ctx.globalAlpha = al; ctx.lineWidth = w; ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+function wrapDraw(x, y, rad, fn) {
+  fn(x, y);
+  const ex = x < rad ? W : x > W - rad ? -W : 0, ey = y < rad ? H : y > H - rad ? -H : 0;
+  if (ex) fn(x + ex, y); if (ey) fn(x, y + ey); if (ex && ey) fn(x + ex, y + ey);
+}
+function polyPath(verts, a0, R, x, y) {
+  ctx.beginPath();
+  for (let i = 0; i < verts.length; i++) { const [va, vr] = verts[i], px = x + Math.cos(va + a0) * R * vr, py = y + Math.sin(va + a0) * R * vr; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.closePath();
+}
+function drawRock(r) {
+  const col = r.hitT > 0 ? '#FFFFFF' : r.armored ? '#D9F2FF' : rockCol(r);
+  wrapDraw(r.x, r.y, r.r + 4, (x, y) => {
+    polyPath(r.verts, r.a, r.r, x, y);
+    ctx.fillStyle = r.armored ? 'rgba(60,44,10,0.35)' : 'rgba(10,36,54,0.55)'; ctx.fill();
+    strokeGlow(col, r.size === 3 ? 2 : 1.6);
+    if (r.armored) { polyPath(r.verts, r.a + 0.3, r.r * 0.55, x, y); strokeGlow('#FFC857', 1.2, 0.8); }
+    else if (r.size === 3) { // a crater line for texture
+      ctx.beginPath(); ctx.arc(x + Math.cos(r.a) * r.r * 0.3, y + Math.sin(r.a) * r.r * 0.3, r.r * 0.22, 0, TAU); strokeGlow(col, 1, 0.35);
+    }
+  });
+}
+function drawShipAt(x, y, a, def, alpha, thr) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+  if (thr > 0.05) {
+    const L = 8 + thr * 16 * (0.7 + Math.random() * 0.5);
+    ctx.beginPath(); ctx.moveTo(-6, -4); ctx.lineTo(-6 - L, 0); ctx.lineTo(-6, 4);
+    strokeGlow('#FF6B5B', 1.8, alpha); ctx.beginPath(); ctx.moveTo(-6, -2); ctx.lineTo(-6 - L * 0.55, 0); ctx.lineTo(-6, 2); strokeGlow('#FFE7B0', 1.2, alpha);
+  }
+  ctx.beginPath(); def.shape.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+  ctx.globalAlpha = alpha; ctx.fillStyle = 'rgba(255,150,70,0.14)'; ctx.fill(); ctx.globalAlpha = 1;
+  strokeGlow(def.col, 1.9, alpha);
+  ctx.restore();
+}
+function render() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0, W, H); else { ctx.fillStyle = '#04060D'; ctx.fillRect(0, 0, W, H); }
+  // stars
+  const cx = G ? G.camX : nowS() * 6, cy = G ? G.camY : nowS() * 3;
+  for (const s of stars) {
+    let x = (s.x - cx * s.sp * 10) % W; if (x < 0) x += W;
+    let y = (s.y - cy * s.sp * 10) % H; if (y < 0) y += H;
+    ctx.globalAlpha = s.al; ctx.fillStyle = s.warm ? '#FFD9B0' : '#CFEFFF'; ctx.fillRect(x, y, s.sz, s.sz);
+  }
+  ctx.globalAlpha = 1;
+  ctx.save();
+  if (G && G.shake > 0.1) ctx.translate(rand(-1, 1) * G.shake, rand(-1, 1) * G.shake);
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const t = nowS();
+
+  // wells
+  for (const w of wells) {
+    wrapDraw(w.x, w.y, 70, (x, y) => {
+      for (let i = 0; i < 4; i++) {
+        const rr = 20 + i * 17 + ((w.ph * 14) % 17);
+        ctx.beginPath(); ctx.arc(x, y, rr, w.ph * (1.4 - i * 0.25), w.ph * (1.4 - i * 0.25) + TAU * 0.7);
+        strokeGlow('#2FFFC1', 1.2, (0.55 - i * 0.12) * w.fade);
+      }
+      ctx.beginPath(); ctx.arc(x, y, 13, 0, TAU); ctx.fillStyle = '#010203'; ctx.globalAlpha = w.fade; ctx.fill(); ctx.globalAlpha = 1;
+      strokeGlow('#2FFFC1', 2, w.fade);
+    });
+  }
+  // pickups
+  for (const p of pickups) {
+    const blink = p.t > 9 && Math.floor(p.t * 8) % 2 === 0; if (blink) continue;
+    if (p.k === 'salv') {
+      const s = p.val > 1 ? 6 : 4.5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.spin);
+      ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(0, s * 0.7); ctx.lineTo(-s, 0); ctx.lineTo(0, -s * 0.7); ctx.closePath();
+      ctx.fillStyle = 'rgba(255,226,122,0.35)'; ctx.fill(); strokeGlow('#FFE27A', 1.3); ctx.restore();
+    } else {
+      ctx.beginPath(); ctx.arc(p.x, p.y, 8 + Math.sin(t * 6) * 1.2, 0, TAU); strokeGlow('#2FFFC1', 1.6);
+      ctx.beginPath(); ctx.moveTo(p.x - 4, p.y); ctx.lineTo(p.x + 4, p.y); ctx.moveTo(p.x, p.y - 4); ctx.lineTo(p.x, p.y + 4); strokeGlow('#2FFFC1', 1.6);
+    }
+  }
+  for (const r of rocks) drawRock(r);
+  // boss
+  if (boss) {
+    const b = boss, armored = b.turrets.some(q => !q.dead);
+    wrapDraw(b.x, b.y, b.r + 16, (x, y) => {
+      polyPath(b.verts, b.a, b.r, x, y); ctx.fillStyle = 'rgba(14,22,44,0.85)'; ctx.fill();
+      strokeGlow(b.hitT > 0 ? '#FFFFFF' : '#8FB8FF', 2.6);
+      polyPath(b.verts, b.a + 0.15, b.r * 0.68, x, y); strokeGlow(armored ? '#FFC857' : '#FF6B5B', 1.6, armored ? 0.85 : 0.5 + 0.4 * Math.sin(t * 10));
+      // plates
+      for (let i = 0; i < 6; i++) { const a = b.a + i / 6 * TAU; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * b.r * 0.68, y + Math.sin(a) * b.r * 0.68); ctx.lineTo(x + Math.cos(a) * b.r * 0.95, y + Math.sin(a) * b.r * 0.95); strokeGlow('#8FB8FF', 1.2, 0.6); }
+      // core
+      const cr = b.r * 0.26 * (armored ? 1 : 1 + 0.08 * Math.sin(t * 12));
+      ctx.beginPath(); ctx.arc(x, y, cr, 0, TAU); ctx.fillStyle = armored ? 'rgba(255,200,87,0.15)' : 'rgba(255,107,91,0.35)'; ctx.fill(); strokeGlow(armored ? '#FFC857' : '#FF6B5B', 2);
+      for (const q of b.turrets) {
+        if (q.dead) continue;
+        const a = b.a + q.off, px = x + Math.cos(a) * b.r * 0.9, py = y + Math.sin(a) * b.r * 0.9;
+        ctx.save(); ctx.translate(px, py); ctx.rotate(a);
+        ctx.beginPath(); ctx.rect(-7, -7, 14, 14); ctx.fillStyle = 'rgba(60,8,24,0.9)'; ctx.fill(); strokeGlow(q.hitT > 0 ? '#FFFFFF' : '#FF3D6E', 1.8);
+        ctx.restore();
+        const aa = q.aim || a; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(aa) * 13, py + Math.sin(aa) * 13); strokeGlow('#FF8AA6', 2.2);
+      }
+    });
+  }
+  // mines
+  for (const m of mines) {
+    const armed = m.fuse >= 0, bl = armed ? (Math.floor(t * 18) % 2 === 0) : (Math.sin(m.t * 3) > 0.6);
+    const col = armed ? (bl ? '#FFFFFF' : '#FF5A36') : '#FF7A3E';
+    ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.t * 0.8);
+    ctx.beginPath(); ctx.arc(0, 0, 7, 0, TAU); ctx.fillStyle = 'rgba(80,20,8,0.7)'; ctx.fill(); strokeGlow(col, 1.6);
+    ctx.beginPath(); for (let i = 0; i < 4; i++) { const a = i / 4 * TAU; ctx.moveTo(Math.cos(a) * 7, Math.sin(a) * 7); ctx.lineTo(Math.cos(a) * 12, Math.sin(a) * 12); } strokeGlow(col, 1.6);
+    ctx.restore();
+    if (bl) { ctx.beginPath(); ctx.arc(m.x, m.y, 2.2, 0, TAU); ctx.fillStyle = '#FFE27A'; ctx.fill(); }
+    if (armed) { ctx.beginPath(); ctx.arc(m.x, m.y, 72, 0, TAU); strokeGlow('#FF5A36', 1, 0.25); }
+  }
+  // warnings
+  for (const w of warnings) {
+    const k = 1 - w.t / 1.1;
+    ctx.beginPath(); ctx.arc(w.x, w.y, 30 - k * 20, 0, TAU); strokeGlow('#FF3D6E', 1.5, 0.4 + 0.5 * Math.abs(Math.sin(t * 14)));
+    ctx.beginPath(); ctx.moveTo(w.x - 6, w.y); ctx.lineTo(w.x + 6, w.y); ctx.moveTo(w.x, w.y - 6); ctx.lineTo(w.x, w.y + 6); strokeGlow('#FF3D6E', 1.2, 0.8);
+  }
+  // hunters
+  for (const h of hunters) {
+    wrapDraw(h.x, h.y, 14, (x, y) => {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(h.a);
+      ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(-7, -8); ctx.lineTo(-3, 0); ctx.lineTo(-7, 8); ctx.closePath();
+      ctx.fillStyle = 'rgba(90,10,36,0.7)'; ctx.fill(); strokeGlow(h.hitT > 0 ? '#FFFFFF' : '#FF3D6E', 1.7);
+      ctx.beginPath(); ctx.arc(3, 0, 1.8, 0, TAU); ctx.fillStyle = '#FFE27A'; ctx.fill();
+      ctx.restore();
+    });
+  }
+  // saucers
+  for (const s of saucers) {
+    const col = s.hitT > 0 ? '#FFFFFF' : '#FF4F9A';
+    ctx.beginPath(); ctx.ellipse(s.x, s.y, 20, 7, 0, 0, TAU); ctx.fillStyle = 'rgba(80,10,40,0.7)'; ctx.fill(); strokeGlow(col, 1.8);
+    ctx.beginPath(); ctx.arc(s.x, s.y - 3, 9, Math.PI, 0); strokeGlow(col, 1.5);
+    for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.arc(s.x + i * 10, s.y + 1, 1.6, 0, TAU); ctx.fillStyle = (Math.floor(t * 6) + i) % 2 ? '#FFE27A' : '#FF4F9A'; ctx.fill(); }
+  }
+  // enemy bullets
+  for (const b of ebullets) {
+    ctx.beginPath(); ctx.arc(b.x, b.y, 3.6, 0, TAU); ctx.fillStyle = 'rgba(255,79,109,0.25)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(b.x, b.y, 2.2, 0, TAU); ctx.fillStyle = '#FFB0BE'; ctx.fill();
+    ctx.beginPath(); ctx.arc(b.x, b.y, 5.5, 0, TAU); strokeGlow('#FF4F6D', 1, 0.7);
+  }
+  // player bullets
+  ctx.globalCompositeOperation = 'lighter';
+  for (const b of bullets) {
+    const sp = Math.hypot(b.vx, b.vy) || 1, l = b.drone ? 6 : 9;
+    ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.vx / sp * l, b.y - b.vy / sp * l);
+    strokeGlow(b.drone ? '#2FFFC1' : (b.pierce > 0 ? '#FFF0C2' : '#FFD27A'), 2);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  // ship
+  if (ship && ship.alive && G) {
+    for (const g of ship.ghosts) drawShipAt(g.x, g.y, g.a, G.shipDef, g.t * 2, 0);
+    const blink = ship.inv > 0 && state === 'play' && Math.floor(t * 14) % 2 === 0;
+    const al = blink ? 0.35 : 1;
+    wrapDraw(ship.x, ship.y, 20, (x, y) => drawShipAt(x, y, ship.a, G.shipDef, al, ship.thr));
+    if (ship.dashT > 0) { ctx.beginPath(); ctx.arc(ship.x, ship.y, 18, 0, TAU); strokeGlow('#2FFFC1', 1.4, 0.7); }
+    for (const d of drones) {
+      if (d.x == null) continue;
+      ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(t * 3);
+      ctx.beginPath(); ctx.moveTo(5, 0); ctx.lineTo(0, 5); ctx.lineTo(-5, 0); ctx.lineTo(0, -5); ctx.closePath(); strokeGlow('#2FFFC1', 1.4);
+      ctx.restore();
+    }
+  }
+  // particles
+  ctx.globalCompositeOperation = 'lighter';
+  for (const p of parts) {
+    const a = clamp(p.life / p.max, 0, 1);
+    ctx.globalAlpha = a;
+    if (p.k === 'spark') {
+      ctx.strokeStyle = p.col; ctx.lineWidth = p.size; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 0.04, p.y - p.vy * 0.04); ctx.stroke();
+    } else if (p.k === 'dot' || p.k === 'trail') {
+      const s = p.k === 'trail' ? p.size * (0.4 + a) : p.size; ctx.fillStyle = p.col; ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+    } else if (p.k === 'shard') {
+      const c = Math.cos(p.ang) * p.len / 2, s = Math.sin(p.ang) * p.len / 2;
+      ctx.beginPath(); ctx.moveTo(p.x - c, p.y - s); ctx.lineTo(p.x + c, p.y + s);
+      ctx.strokeStyle = p.col; ctx.globalAlpha = a * 0.25; ctx.lineWidth = 5; ctx.stroke(); ctx.globalAlpha = a; ctx.lineWidth = p.size; ctx.stroke();
+    } else if (p.k === 'ring') {
+      const k = 1 - a; ctx.beginPath(); ctx.arc(p.x, p.y, p.r0 + (p.r1 - p.r0) * (1 - (1 - k) * (1 - k)), 0, TAU); ctx.strokeStyle = p.col; ctx.lineWidth = p.size; ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  // texts
+  for (const tx of texts) {
+    ctx.globalAlpha = clamp(1.4 - tx.t * 1.6, 0, 1);
+    ctx.font = `700 ${tx.size}px 'Chakra Petch', sans-serif`; ctx.textAlign = 'center';
+    ctx.fillStyle = tx.col; ctx.shadowColor = tx.col; ctx.shadowBlur = 8; ctx.fillText(tx.txt, tx.x, tx.y); ctx.shadowBlur = 0;
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  // screen-space overlays
+  if (G && G.flash > 0) { ctx.fillStyle = `rgba(255,70,70,${G.flash * 0.45})`; ctx.fillRect(0, 0, W, H); }
+  if (G && G.flashW > 0) { ctx.fillStyle = `rgba(255,240,210,${G.flashW * 0.6})`; ctx.fillRect(0, 0, W, H); }
+  if (stick && (state === 'play' || state === 'clear')) {
+    ctx.beginPath(); ctx.arc(stick.ox, stick.oy, 58, 0, TAU); ctx.strokeStyle = 'rgba(127,227,255,0.22)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(stick.ox, stick.oy, 18, 0, TAU); ctx.strokeStyle = 'rgba(127,227,255,0.12)'; ctx.stroke();
+    const dx = stick.x - stick.ox, dy = stick.y - stick.oy, m = Math.hypot(dx, dy), k = m > 58 ? 58 / m : 1;
+    ctx.beginPath(); ctx.arc(stick.ox + dx * k, stick.oy + dy * k, 22, 0, TAU); ctx.fillStyle = 'rgba(255,179,71,0.18)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,179,71,0.7)'; ctx.stroke();
+  }
+  if (G && state === 'play' && G.sector === 1 && G.hintT > 0 && isTouch && !stick) {
+    ctx.globalAlpha = Math.min(1, G.hintT) * 0.7;
+    ctx.font = "600 13px 'Chakra Petch', sans-serif"; ctx.textAlign = 'center'; ctx.fillStyle = '#7FE3FF';
+    const hx = W * 0.72, hy = H * 0.72;
+    ctx.beginPath(); ctx.arc(hx, hy, 40 + Math.sin(t * 4) * 4, 0, TAU); ctx.strokeStyle = '#7FE3FF'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillText('DRAG HERE', hx, hy - 4); ctx.fillText('TO STEER', hx, hy + 12);
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* ---------- HUD ---------- */
+const hudCache = {};
+function setText(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
+function updateHud() {
+  if (!G) return;
+  setText('hScore', G.score.toLocaleString('en-US'));
+  setText('hSector', 'SECTOR ' + G.sector);
+  setText('hSalv', '◆ ' + G.salvage);
+  const sk = ship.shield + '/' + maxShield();
+  if (hudCache.sh !== sk) { hudCache.sh = sk; let h = ''; for (let i = 0; i < maxShield(); i++) h += `<i class="${i < ship.shield ? 'on' : ''}"></i>`; $('hShield').innerHTML = h; }
+  const ck = G.combo > 1 ? ('x' + G.mult + ' · ' + G.combo + ' chain') : '';
+  if (hudCache.cb !== ck) { hudCache.cb = ck; $('hCombo').innerHTML = ck ? ck + '<span class="cb" id="cbar"></span>' : ''; }
+  if (ck) { const e = $('cbar'); if (e) e.style.width = Math.round(clamp(G.comboT / 1.9, 0, 1) * 80) + 'px'; }
+  const bb = $('bossBar');
+  if (boss) { bb.hidden = false; $('bossFill').style.width = (clamp(boss.hp / boss.max, 0, 1) * 100).toFixed(1) + '%'; setText('bossName', boss.turrets.some(q => !q.dead) ? 'THE ANVIL · ARMORED' : 'THE ANVIL · CORE EXPOSED'); }
+  else bb.hidden = true;
+  const p = ship.dashCd > 0 ? 1 - ship.dashCd / dashMax() : 1;
+  const db = $('dashBtn'); db.style.setProperty('--p', p.toFixed(2)); db.classList.toggle('cool', p < 1);
+}
+function showHud(on) {
+  $('hud').hidden = !on;
+  $('pad').hidden = !(on && isTouch);
+}
+let bannerTimer = 0;
+function banner(title, sub) {
+  const b = $('banner'); $('bTitle').textContent = title; $('bSub').textContent = sub || '';
+  b.hidden = false; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+  clearTimeout(bannerTimer); bannerTimer = setTimeout(() => { b.hidden = true; b.classList.remove('show'); }, 2700);
+}
+
+/* ---------- screens ---------- */
+const SCREENS = ['menu', 'hangar', 'news', 'pause', 'shop', 'over'];
+function showScreen(id) { for (const s of SCREENS) $(s).hidden = s !== id; if (id) { const el = $(id); el.scrollTop = 0; } }
+function renderMenu() {
+  $('menuStats').textContent = best > 0 ? `BEST ${best.toLocaleString('en-US')} · SECTOR ${bestSector} · ${meta.cores} CORES` : `${meta.cores} CORES`;
+  $('ctrlNote').textContent = isTouch
+    ? 'Drag on the right half to steer: a small drag aims and fires, a bigger drag thrusts. FIRE and DASH sit bottom-left.'
+    : 'Arrows / WASD rotate and thrust, S brakes. Space fires, Shift dashes, P pauses. You can also drag with the mouse on the right half.';
+  const sl = 'SOUND: ' + (soundOn ? 'ON' : 'OFF'); $('soundBtn').textContent = sl; $('soundBtn2').textContent = sl;
+}
+function goMenu() {
+  state = 'menu'; G = null; ship = null; showHud(false); showScreen('menu'); renderMenu(); attractInit(); lockOff();
+  $('banner').hidden = true;
+}
+function pips(l, m) { let s = '<span class="pips">'; for (let i = 0; i < m; i++) s += `<i class="${i < l ? 'on' : ''}"></i>`; return s + '</span>'; }
+function renderShop() {
+  $('shopTitle').textContent = 'SECTOR ' + G.sector + ' CLEAR';
+  $('shopSalv').textContent = '◆ ' + G.salvage;
+  const nx = G.sector + 1, np = plan(nx);
+  $('shopSub').textContent = 'Shield ' + ship.shield + '/' + maxShield() + ' · Next: ' + (np.boss ? 'BOSS SECTOR' : hazardLine(np));
+  const list = $('shopList'); list.innerHTML = '';
+  for (const u of UPS) {
+    const l = G.up[u.id], maxed = l >= u.max, c = upCost(u, l), can = !maxed && G.salvage >= c;
+    const b = document.createElement('button');
+    b.className = 'card' + (maxed ? ' maxed' : can ? ' ok' : ' poor');
+    b.innerHTML = `<b>${u.name}</b><small>${u.desc}</small>${pips(l, u.max)}<em>${maxed ? 'MAXED' : '◆ ' + c}</em>`;
+    b.addEventListener('click', () => {
+      if (maxed) return;
+      if (G.salvage < c) { nope(b); return; }
+      G.salvage -= c; G.up[u.id]++;
+      if (u.id === 'shield') ship.shield = maxShield();
+      if (u.id === 'drone') syncDrones();
+      sfx.buy(); renderShop();
+    });
+    list.appendChild(b);
+  }
+  const full = ship.shield >= maxShield(), rc = 8 + G.sector;
+  const r = document.createElement('button');
+  r.className = 'card' + (full ? ' maxed' : G.salvage >= rc ? ' ok' : ' poor');
+  r.innerHTML = `<b>Repair</b><small>Restore 1 shield now</small><em>${full ? 'FULL' : '◆ ' + rc}</em>`;
+  r.addEventListener('click', () => { if (full) return; if (G.salvage < rc) { nope(r); return; } G.salvage -= rc; ship.shield++; sfx.buy(); renderShop(); });
+  list.appendChild(r);
+  $('launchBtn').textContent = 'LAUNCH → SECTOR ' + nx;
+}
+function nope(el) { el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); tone(140, 0.12, 'square', 0.04); }
+function bar(v) { return `<s style="--v:${Math.round(v * 100)}%"></s>`; }
+function renderHangar() {
+  $('hCores').textContent = meta.cores + ' cores';
+  const sl = $('shipList'); sl.innerHTML = '';
+  for (const [id, s] of Object.entries(SHIPS)) {
+    const owned = meta.ships.includes(id), sel = meta.ship === id;
+    const b = document.createElement('button');
+    b.className = 'card' + (sel ? ' sel' : owned ? '' : meta.cores >= s.cost ? ' ok' : ' poor');
+    b.innerHTML = `<b style="color:${s.col}">${s.name}</b><small>${s.desc}</small><span class="bars"><span>THR</span>${bar(s.thrust / 440)}<span>TRN</span>${bar(s.turn / 6.4)}<span>SHD</span>${bar(s.shield / 5)}</span><em>${sel ? 'SELECTED' : owned ? 'SELECT' : 'UNLOCK · ' + s.cost + ' cores'}</em>`;
+    b.addEventListener('click', () => {
+      if (sel) return;
+      if (!owned) { if (meta.cores < s.cost) { nope(b); return; } meta.cores -= s.cost; meta.ships.push(id); sfx.buy(); }
+      else sfx.ui();
+      meta.ship = id; saveMeta(); renderHangar();
+    });
+    sl.appendChild(b);
+  }
+  const pl = $('permList'); pl.innerHTML = '';
+  for (const p of PERMS) {
+    const l = meta.perm[p.id] || 0, max = p.costs.length, maxed = l >= max, c = maxed ? 0 : p.costs[l];
+    const b = document.createElement('button');
+    b.className = 'card' + (maxed ? ' maxed' : meta.cores >= c ? ' ok' : ' poor');
+    b.innerHTML = `<b>${p.name}</b><small>${p.desc}</small>${pips(l, max)}<em>${maxed ? 'MAXED' : c + ' cores'}</em>`;
+    b.addEventListener('click', () => {
+      if (maxed) return; if (meta.cores < c) { nope(b); return; }
+      meta.cores -= c; meta.perm[p.id] = l + 1; saveMeta(); sfx.buy(); renderHangar();
+    });
+    pl.appendChild(b);
+  }
+}
+function gameOver() {
+  state = 'over'; showHud(false);
+  const earned = Math.floor(G.score / 1000) + Math.max(0, G.sector - 1) * 2 + G.bossKills * 8;
+  meta.cores += earned; meta.runs = (meta.runs || 0) + 1; saveMeta();
+  const recs = [];
+  if (G.score > best) { best = G.score; store.set('best', best); recs.push('NEW HIGH SCORE'); }
+  if (G.sector > bestSector) { bestSector = G.sector; store.set('bestSector', bestSector); recs.push('SECTOR RECORD'); }
+  $('oScore').textContent = G.score.toLocaleString('en-US');
+  $('oRec').textContent = recs.join(' · ');
+  $('oKv').innerHTML = `<span>Ship</span><span>${G.shipDef.name}</span><span>Sector reached</span><span>${G.sector}</span><span>Kills</span><span>${G.kills}</span><span>Bosses broken</span><span>${G.bossKills}</span><span>High score</span><span>${best.toLocaleString('en-US')}</span><span>Best sector</span><span>${bestSector}</span><span>Cores earned</span><span style="color:#FFE27A">+${earned} (${meta.cores})</span>`;
+  showScreen('over');
+}
+function startGame() {
+  sfx.ui(); showScreen(null); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  newRun();
+}
+function pauseGame() {
+  if (!(state === 'play' || state === 'clear' || state === 'dying')) return;
+  prevState = state; state = 'paused'; stick = null; fireHeld = false; $('fireBtn').classList.remove('on');
+  for (const k in keys) keys[k] = false;
+  $('pauseInfo').textContent = 'SECTOR ' + G.sector + ' · ' + G.score.toLocaleString('en-US') + ' PTS';
+  quitArm = false; $('quitBtn').textContent = 'ABANDON RUN';
+  renderMenu(); showScreen('pause'); lockOff();
+}
+function resumeGame() {
+  if (state !== 'paused') return;
+  state = prevState; showScreen(null); lockOn(); last = performance.now();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+}
+let quitArm = false, quitTimer = 0;
+
+/* ---------- wake lock ---------- */
+let wl = null;
+async function lockOn() { try { if ('wakeLock' in navigator && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) { wl = null; } }
+function lockOff() { try { if (wl) { wl.release(); wl = null; } } catch (e) { wl = null; } }
+
+/* ---------- input ---------- */
+const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', Space: 'fire' };
+window.addEventListener('keydown', e => {
+  const playing = state === 'play' || state === 'clear' || state === 'dying';
+  if (KEYMAP[e.code]) { if (playing) { keys[KEYMAP[e.code]] = true; e.preventDefault(); } }
+  if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && playing && !e.repeat) dashReq = true;
+  if (e.code === 'KeyP' || e.code === 'Escape') { if (playing) pauseGame(); else if (state === 'paused') resumeGame(); }
+  if (e.code === 'Enter' && state === 'menu' && !$('menu').hidden && document.activeElement === document.body) startGame();
+});
+window.addEventListener('keyup', e => { if (KEYMAP[e.code]) { keys[KEYMAP[e.code]] = false; if (state === 'play' || state === 'clear') e.preventDefault(); } });
+window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; fireHeld = false; });
+
+function localXY(e) { const r = gameEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+cv.addEventListener('pointerdown', e => {
+  if (!(state === 'play' || state === 'clear')) return;
+  const [x, y] = localXY(e);
+  if (x < W * 0.4 || stick) return;
+  stick = { id: e.pointerId, ox: x, oy: y, x, y };
+  if (G) G.hintT = 0;
+  try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  e.preventDefault();
+});
+cv.addEventListener('pointermove', e => {
+  if (!stick || e.pointerId !== stick.id) return;
+  const [x, y] = localXY(e); stick.x = x; stick.y = y;
+  const dx = x - stick.ox, dy = y - stick.oy, m = Math.hypot(dx, dy), R = 70;
+  if (m > R) { stick.ox = x - dx / m * R; stick.oy = y - dy / m * R; }
+});
+const endStick = e => { if (stick && e.pointerId === stick.id) stick = null; };
+cv.addEventListener('pointerup', endStick); cv.addEventListener('pointercancel', endStick); cv.addEventListener('lostpointercapture', endStick);
+
+const fb = $('fireBtn');
+fb.addEventListener('pointerdown', e => { e.preventDefault(); fireHeld = true; fb.classList.add('on'); try { fb.setPointerCapture(e.pointerId); } catch (er) {} });
+const fireOff = () => { fireHeld = false; fb.classList.remove('on'); };
+fb.addEventListener('pointerup', fireOff); fb.addEventListener('pointercancel', fireOff); fb.addEventListener('lostpointercapture', fireOff);
+$('dashBtn').addEventListener('pointerdown', e => { e.preventDefault(); dashReq = true; });
+for (const el of [fb, $('dashBtn')]) el.addEventListener('contextmenu', e => e.preventDefault());
+gameEl.addEventListener('contextmenu', e => e.preventDefault());
+
+$('playBtn').addEventListener('click', startGame);
+$('hangarBtn').addEventListener('click', () => { sfx.ui(); renderHangar(); showScreen('hangar'); });
+$('newsBtn').addEventListener('click', () => { sfx.ui(); showScreen('news'); });
+$('newsBack').addEventListener('click', () => { sfx.ui(); showScreen('menu'); });
+$('hangarBack').addEventListener('click', () => { sfx.ui(); if (state === 'over') showScreen('over'); else { showScreen('menu'); renderMenu(); } });
+const toggleSound = () => { soundOn = !soundOn; store.set('sound', soundOn); renderMenu(); if (soundOn) sfx.ui(); };
+$('soundBtn').addEventListener('click', toggleSound); $('soundBtn2').addEventListener('click', toggleSound);
+$('pauseBtn').addEventListener('click', pauseGame);
+$('resumeBtn').addEventListener('click', resumeGame);
+$('quitBtn').addEventListener('click', () => {
+  if (!quitArm) { quitArm = true; $('quitBtn').textContent = 'TAP AGAIN TO ABANDON'; clearTimeout(quitTimer); quitTimer = setTimeout(() => { quitArm = false; $('quitBtn').textContent = 'ABANDON RUN'; }, 2500); return; }
+  quitArm = false; showScreen(null); gameOver();
+});
+$('launchBtn').addEventListener('click', () => { sfx.ui(); showScreen(null); startSector(G.sector + 1); lockOn(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
+$('againBtn').addEventListener('click', startGame);
+$('overHangar').addEventListener('click', () => { sfx.ui(); renderHangar(); showScreen('hangar'); });
+$('overMenu').addEventListener('click', () => { sfx.ui(); goMenu(); });
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); else if (state === 'play' || state === 'clear') lockOn(); });
+
+/* ---------- loop ---------- */
+function resize() {
+  const r = gameEl.getBoundingClientRect();
+  const nw = Math.max(240, Math.round(r.width)), nh = Math.max(320, Math.round(r.height));
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(nw * DPR); cv.height = Math.round(nh * DPR);
+  W = nw; H = nh; buildBg(); buildStars();
+}
+window.addEventListener('resize', resize);
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  let dt = Math.min(0.033, Math.max(0, (now - last) / 1000)); last = now;
+  if (state === 'menu') updateAttract(dt);
+  else if (G && (state === 'play' || state === 'clear' || state === 'dying')) {
+    if (G.slowT > 0) { G.slowT -= dt; dt *= 0.35; }
+    G.shake = Math.max(0, G.shake - (G.shake * 6 + 4) * dt);
+    G.flash = Math.max(0, G.flash - dt * 1.6); G.flashW = Math.max(0, G.flashW - dt * 1.4);
+    if (G.hintT > 0) G.hintT -= dt;
+    if (ship) { G.camX += ship.vx * dt * 0.1; G.camY += ship.vy * dt * 0.1; }
+    update(dt); updateParts(dt); updateHud();
+  }
+  render();
+}
+/*TESTHOOK*/
+resize(); attractInit(); renderMenu();
+requestAnimationFrame(frame);
+}
+</script>
+<script src="../door.js" data-guard></script>
+<script src="../back.js" data-game="driftline"></script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>River Stones</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: hushed, unhurried, for playing while listening
+   IDEA: a glass jar of river stones on a night windowsill
+   PICTURE: the jar itself, filling the screen
+   COLOUR and TYPE: deep river-night, sage rim, warm stone tones; Quicksand + DM Mono
+   LAYOUT: tabs and up-next on top, jar, tier ladder, actions, quiet menu */
+:root{
+  --night:#0E1A1F; --deep:#132830; --rim:#6FA9A0; --fg:#DCEBE6; --dim:#7F9C97; --line:#2A4A4F; --warm:#E8967A;
+  --display:'Quicksand','Segoe UI',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;-webkit-touch-callout:none}
+button:focus:not(:focus-visible){outline:none}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--fg);font-family:var(--display);overflow:hidden;user-select:none;-webkit-user-select:none;
+  background-image:radial-gradient(ellipse at 50% 110%,#1C3B3F 0%,transparent 60%)}
+body.dim{--fg:#A9BDB7;--dim:#5E7672;--rim:#4F7D76;background-color:#070D10;background-image:none}
+body.dim #c{filter:brightness(.6) saturate(.8)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto;
+  padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.04em}
+.stats{display:flex;gap:16px;font-family:var(--mono);font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.stats b{color:var(--fg);font-weight:500}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tabs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.tabs button{border:0;padding:6px 11px;min-height:32px;font-size:12.5px}
+.tabs button[aria-selected="true"]{background:var(--rim);color:var(--night)}
+.tabs button:disabled{opacity:.35;cursor:default}
+.peek{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dim)}
+.peek i{display:block;border-radius:50%;box-shadow:inset -2px -3px 4px rgba(0,0,0,.3)}
+#status{font-size:12.5px;color:var(--dim);min-height:17px;line-height:1.35}
+#status b{color:var(--fg);font-weight:700}
+#wrap{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+#c{display:block;touch-action:none;cursor:pointer}
+.ladder{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;min-height:22px}
+.ladder i{display:block;border-radius:50%;opacity:.25;transition:opacity .4s}
+.ladder i.seen{opacity:1}
+.acts,.menu{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.acts{justify-content:center}
+.menu{justify-content:center;gap:4px}
+button{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.03em;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--rim)}
+button:focus-visible{outline:2px solid var(--rim);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.dots{font-style:normal;letter-spacing:3px;color:var(--rim);margin-left:5px}
+.menu button{border-color:transparent;color:var(--dim);font-size:12.5px;padding:6px 10px;min-height:34px;position:relative}
+.menu button:hover{color:var(--fg)}
+.menu button.new::after{content:"";position:absolute;top:6px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--warm)}
+#sheet{position:fixed;inset:0;z-index:5;background:rgba(5,10,12,.72);display:flex;align-items:flex-end;justify-content:center;
+  padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:18px;max-width:480px;width:100%;max-height:min(78vh,640px);display:flex;flex-direction:column;overflow:hidden}
+.card header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.card h2{margin:0;font-size:18px}
+.card .body{overflow-y:auto;padding:12px 16px 18px;font-size:14px;line-height:1.5}
+.book{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.book li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.book i{justify-self:center;border-radius:50%;box-shadow:inset -3px -4px 6px rgba(0,0,0,.35)}
+.book b{display:block;font-size:15px}
+.book span{color:var(--dim);font-size:13px}
+.book li.lock i{background:#1E3A40!important;box-shadow:none;border:1px dashed var(--line)}
+.rows{display:flex;flex-direction:column;gap:2px;margin:0 0 14px}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto 22px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rows .n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.rows i{width:14px;height:14px;border-radius:50%;justify-self:end}
+.muted{color:var(--dim);font-size:13px;margin:0}
+.news h3{margin:14px 0 4px;font-size:14px;color:var(--rim)}
+.news h3:first-child{margin-top:0}
+.news ul{margin:4px 0 6px;padding-left:18px}
+.news li{margin:3px 0}
+.news p{margin:4px 0;color:var(--dim);font-size:13px}
+@media (prefers-reduced-motion:reduce){.ladder i{transition:none}}
+/* ===== River Pebble look (Dec 5, 2026): smooth river-pebble buttons, a water ripple rings the one you're on ===== */
+button{position:relative;border:0;border-radius:46% 54% 48% 52%/58% 52% 48% 42%;color:#e6f1ee;
+ background:radial-gradient(ellipse at 32% 26%,#ffffff2e 0,#0000 45%),radial-gradient(ellipse at 70% 90%,#0004 0,#0000 55%),linear-gradient(160deg,#4f6e6b,#38514f 60%,#2c4240);
+ box-shadow:inset 0 -2px 3px #0005,inset 0 2px 2px #ffffff1a,0 3px 6px #0007}
+button:nth-of-type(3n+2){border-radius:52% 48% 44% 56%/48% 58% 42% 52%;background:radial-gradient(ellipse at 32% 26%,#ffffff2e 0,#0000 45%),radial-gradient(ellipse at 70% 90%,#0004 0,#0000 55%),linear-gradient(160deg,#6a6560,#504b47 60%,#3e3a37)}
+button:nth-of-type(3n){border-radius:50% 50% 56% 44%/54% 46% 54% 46%;background:radial-gradient(ellipse at 32% 26%,#ffffff2e 0,#0000 45%),radial-gradient(ellipse at 70% 90%,#0004 0,#0000 55%),linear-gradient(160deg,#5b6a72,#424f57 60%,#343f46)}
+button:hover:not(:disabled){filter:brightness(1.12)}
+button:focus-visible{outline:none;filter:brightness(1.15)}
+button:focus-visible::before,button:hover:not(:disabled)::before{content:'';position:absolute;inset:-3px;border-radius:inherit;border:2px solid var(--rim);pointer-events:none;animation:rsRipple 1.8s ease-out infinite}
+@keyframes rsRipple{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.6)}}
+.menu button{color:var(--fg);font-size:12.5px;padding:7px 12px}
+.menu button.new::after{z-index:1}
+.tabs{border:0;padding:0;gap:6px}
+.tabs button[aria-selected="true"]{color:var(--night);background:radial-gradient(ellipse at 32% 26%,#ffffff66 0,#0000 45%),linear-gradient(160deg,#9fd3c9,#6fa9a0 60%,#4f8a82)}
+.card{border-radius:28px 24px 30px 26px}
+.card header button{min-height:32px}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="app">
+  <div class="top">
+    <h1>River Stones</h1>
+    <div class="stats"><span>score <b id="score">0</b></span><span><span id="bestLbl">best</span> <b id="best">0</b></span></div>
+  </div>
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="Jar">
+      <button id="tMine" type="button" role="tab" aria-selected="true">Relax</button>
+      <button id="tHard" type="button" role="tab" aria-selected="false">Challenge</button>
+    </div>
+    <div class="peek" aria-label="Up next">next <span id="peek" style="display:flex;gap:5px;align-items:center"></span></div>
+  </div>
+  <div id="status"></div>
+  <div id="wrap"><canvas id="c" aria-label="Stone jar. Drag to aim, release to drop a stone."></canvas></div>
+  <div class="ladder" id="ladder" aria-hidden="true"></div>
+  <div class="acts">
+    <button id="shake" type="button" aria-label="Shake the jar">Shake<i class="dots" id="sdots"></i></button>
+    <button id="swap" type="button" aria-label="Swap your stone for the next one">Swap<i class="dots" id="wdots"></i></button>
+    <button id="clear" type="button">Empty jar</button>
+    <button id="yes" type="button" hidden>Yes, empty it</button>
+  </div>
+  <div class="menu">
+    <button id="mBook" type="button">Sky &amp; stones</button>
+    <button id="mScores" type="button">Scores</button>
+    <button id="mSound" type="button" aria-pressed="false">Sound: off</button>
+    <button id="mDim" type="button" aria-pressed="false">Dim</button>
+    <button id="mNews" type="button">What's new</button>
+  </div>
+</div>
+
+<div id="sheet" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <header><h2 id="sheetTitle"></h2><button id="sheetClose" type="button">Close</button></header>
+    <div class="body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const JW=360,JH=560,RIM=96,MAXT=10,NEWS_ID='2026-12-05',LIMIT=2.2;
+const KEY={mine:'rs-jar',hard:'rs-hard'};
+const HARD_HINT='Challenge: a stone resting above the line for about two seconds ends the jar.';
+const TIERS=[
+  {r:13,c:'#C9B79C',name:'Sand Pebble',lore:'Rolled loose from the bank last spring. Every jar starts with one.'},
+  {r:17,c:'#8FA3A8',name:'Slate Chip',lore:'Flat enough to skip. Somebody decided to keep it instead.'},
+  {r:22,c:'#7E9B74',name:'Moss Stone',lore:'Spent a summer in the shallows and came out wearing green.'},
+  {r:28,c:'#B9826A',name:'River Clay',lore:'Warm to the touch, as if it remembers the sun on the sandbar.'},
+  {r:35,c:'#6E8FB0',name:'Blue Shale',lore:'Layers of old river, pressed together like pages of a book.'},
+  {r:43,c:'#A99BC4',name:'Dusk Amethyst',lore:'Found only after sundown, when the water turns violet.'},
+  {r:52,c:'#D2A85E',name:'Amber Knot',lore:'Holds a tiny bubble of air that is older than the town.'},
+  {r:62,c:'#5FA8A0',name:'Jade Eddy',lore:'Shaped by a whirlpool that circled it for a hundred years.'},
+  {r:73,c:'#C48A9E',name:'Rose Quartz',lore:'Fishermen used to leave these on doorsteps for luck.'},
+  {r:85,c:'#9DB7C9',name:'Sky Agate',lore:'Rings inside like ripples that never stopped.'},
+  {r:98,c:'#EDE6D3',name:'Moonstone',lore:'The river’s quietest secret. Two of them together turn to light.'}
+];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const isTier=v=>Number.isInteger(v)&&v>=0&&v<=MAXT;
+const cv=$('c'),ctx=cv.getContext('2d');
+
+let dpr=1,s=1,t=0,aimX=JW/2,aiming=false,cool=0,jolt=0,nid=1;
+let mode='mine',J=null,hand=0,queue=[0,0],ripples=[],popups=[],chain=0,lastMerge=-9;
+let soloBest=+ls.get('rs-best',0)||0,hardBest=+ls.get('rs-hard-best',0)||0;
+const book=new Set((ls.get('rs-book',null)||ls.get('rs-jar',{}).seen||[0]).filter(isTier));book.add(0);
+let soundOn=!!ls.get('rs-sound',false),dim=!!ls.get('rs-dim',false);
+
+/* ---------- jar state ---------- */
+function mkStone(o){return{x:o.x,y:o.y,px:o.x,py:o.y,t:o.t,id:nid++,fade:0,hi:0,over:0}}
+function validStones(a){return(Array.isArray(a)?a:[]).slice(0,240).filter(o=>o&&isTier(o.t)&&isFinite(o.x)&&isFinite(o.y)).map(o=>mkStone({x:clamp(+o.x,0,JW),y:clamp(+o.y,-200,JH),t:o.t}))}
+function liveStones(){return J.stones.filter(o=>!o.fade).map(o=>({x:+o.x.toFixed(1),y:+o.y.toFixed(1),t:o.t}))}
+function freshJar(){return{stones:[],score:0,seen:new Set([0]),shakes:3,swaps:1,best:0}}
+function pick(){const top=Math.max(...J.seen,0);return Math.floor(Math.random()*Math.min(4,1+Math.floor(top/2)))}
+function validQueue(q){return Array.isArray(q)&&q.length===2&&q.every(v=>isTier(v)&&v<=3)}
+function loadLocal(m){
+  const sv=ls.get(KEY[m],null)||{};
+  J={stones:validStones(sv.stones),score:+sv.score||0,seen:new Set([0,...(sv.seen||[]).filter(isTier)]),shakes:sv.shakes??3,swaps:sv.swaps??1,best:m==='hard'?hardBest:soloBest,over:!!sv.over,startBest:isFinite(sv.startBest)?+sv.startBest:(m==='hard'?hardBest:soloBest)};
+  hand=isTier(sv.next)&&sv.next<=3?sv.next:0;queue=validQueue(sv.queue)?sv.queue.slice():[pick(),pick()];
+}
+function saveLocal(){
+  if(!J)return;
+  ls.set(KEY[mode],{score:Math.round(J.score),next:hand,queue,shakes:J.shakes,swaps:J.swaps,seen:[...J.seen],stones:liveStones(),over:!!J.over,startBest:J.startBest});
+  ls.set('rs-best',soloBest);ls.set('rs-hard-best',hardBest);ls.set('rs-book',[...book]);
+}
+
+let statusT=null;
+function markDirty(){}
+/* ---------- night sky: every Moonstone lights a star; two Moonstones turned to light make a bright one ---------- */
+const CONST=[
+  {name:'The Heron',pts:[[.12,.34],[.17,.20],[.24,.24],[.30,.13],[.27,.40]]},
+  {name:'The Lantern',pts:[[.70,.12],[.77,.16],[.75,.28],[.66,.28],[.64,.16]]},
+  {name:'The Ferry',pts:[[.38,.52],[.46,.46],[.55,.48],[.62,.55],[.47,.60],[.36,.60]]},
+  {name:'The Willow',pts:[[.86,.34],[.91,.46],[.84,.55],[.93,.64],[.80,.68]]},
+  {name:'The Kettle',pts:[[.07,.70],[.15,.62],[.24,.66],[.22,.80],[.10,.80],[.04,.74]]},
+  {name:'The Cradle',pts:[[.42,.80],[.50,.87],[.59,.89],[.67,.85],[.73,.78],[.57,.76]]}
+];
+const sky=(()=>{const v=ls.get('rs-sky',null);if(v&&isFinite(v.n))return{n:Math.max(0,v.n|0),b:Math.max(0,v.b|0)};return{n:book.has(MAXT)?1:0,b:0}})();
+const skyCv=$('sky'),sctx=skyCv.getContext('2d');let arrivals=[];
+function rand01(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function starPos(i){let k=i;for(const c of CONST){if(k<c.pts.length)return c.pts[k];k-=c.pts.length}return[.04+rand01(i)*.92,.03+rand01(i+999)*.92]}
+function brightPos(j){return[.06+rand01(5000+j)*.88,.05+rand01(7000+j)*.85]}
+function toPage(mx,my){const b=cv.getBoundingClientRect();return[b.left+mx*s,b.top+my*s]}
+function constOf(i){let base=0;for(let k=0;k<CONST.length;k++){const len=CONST[k].pts.length;if(i<base+len)return{k,c:CONST[k],have:i-base+1,len};base+=len}return null}
+function addStar(mx,my){
+  const i=sky.n++;arrivals.push({i,b:false,from:toPage(mx,my),t:0});ls.set('rs-sky',sky);
+  const info=constOf(i);
+  setTimeout(()=>{
+    if(!info)setStatus(`A new star. ${sky.n+sky.b} stars in your sky.`,6000);
+    else if(info.have===info.len)setStatus(`<b></b> is complete. ${info.k+1} of ${CONST.length} constellations lit.`,8000,info.c.name);
+    else setStatus(`A new star in <b></b>: ${info.have} of ${info.len}.`,6000,info.c.name);
+  },1700);
+}
+function brightStar(mx,my){const j=sky.b++;arrivals.push({i:j,b:true,from:toPage(mx,my),t:0});ls.set('rs-sky',sky);setTimeout(()=>setStatus('Two Moonstones became a bright star.',6000),1700)}
+function glow(x,y,r,a){const g=sctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,248,225,${a})`);g.addColorStop(1,'rgba(255,248,225,0)');sctx.fillStyle=g;sctx.beginPath();sctx.arc(x,y,r,0,Math.PI*2);sctx.fill()}
+function drawSky(dt){
+  const vw=innerWidth,vh=innerHeight,cw=Math.round(vw*dpr),ch=Math.round(vh*dpr);
+  if(skyCv.width!==cw||skyCv.height!==ch){skyCv.width=cw;skyCv.height=ch}
+  sctx.setTransform(dpr,0,0,dpr,0,0);sctx.clearRect(0,0,vw,vh);
+  const W=vw,H=Math.max(200,vh*.46),dk=dim?.5:1,P=f=>[f[0]*W,64+f[1]*H];
+  for(const a of arrivals)a.t+=dt;
+  const pend=new Set(arrivals.filter(a=>!a.b).map(a=>a.i)),pendB=new Set(arrivals.filter(a=>a.b).map(a=>a.i));
+  let base=0;
+  for(const c of CONST){
+    const len=c.pts.length,lit=clamp(sky.n-base,0,len);
+    if(lit===len&&!pend.has(base+len-1)){
+      sctx.strokeStyle=`rgba(220,235,230,${.22*dk})`;sctx.lineWidth=1;sctx.beginPath();
+      c.pts.forEach((p,k)=>{const[x,y]=P(p);k?sctx.lineTo(x,y):sctx.moveTo(x,y)});sctx.stroke();
+    }else if(lit<len&&sky.n>=base){
+      sctx.strokeStyle=`rgba(220,235,230,${.16*dk})`;sctx.lineWidth=1;
+      for(let k=lit;k<len;k++){const[x,y]=P(c.pts[k]);sctx.beginPath();sctx.arc(x,y,3,0,Math.PI*2);sctx.stroke()}
+    }
+    base+=len;
+  }
+  for(let i=0;i<sky.n;i++){
+    if(pend.has(i))continue;const[x,y]=P(starPos(i));const tw=.65+.35*Math.sin(t*(1.2+rand01(i)*1.6)+i*2.1);
+    glow(x,y,7,.25*tw*dk);sctx.fillStyle=`rgba(244,238,220,${tw*dk})`;sctx.beginPath();sctx.arc(x,y,1.7+rand01(i+3)*.8,0,Math.PI*2);sctx.fill();
+  }
+  for(let j=0;j<sky.b;j++){
+    if(pendB.has(j))continue;const[x,y]=P(brightPos(j));const tw=.8+.2*Math.sin(t*.9+j);
+    glow(x,y,16,.8*tw*dk);sctx.fillStyle=`rgba(255,252,240,${dk})`;sctx.beginPath();sctx.arc(x,y,2.8,0,Math.PI*2);sctx.fill();
+  }
+  for(const a of arrivals){
+    const k=Math.min(1,a.t/1.6),e=1-Math.pow(1-k,3),[tx,ty]=P(a.b?brightPos(a.i):starPos(a.i));
+    const x=a.from[0]+(tx-a.from[0])*e,y=a.from[1]+(ty-a.from[1])*e-Math.sin(k*Math.PI)*40;
+    glow(x,y,a.b?18:12,.95);
+  }
+  arrivals=arrivals.filter(a=>a.t<1.6);
+}
+function skyHtml(){
+  let base=0;
+  const rows=CONST.map(c=>{const len=c.pts.length,lit=clamp(sky.n-base,0,len);base+=len;
+    return `<div><span>${lit?c.name:'Unlit constellation'}</span><span class="n">${lit} / ${len}</span><i style="background:${lit===len?'#F4EEDC':'transparent'};border:1px solid var(--line)"></i></div>`}).join('');
+  return `<h3 style="margin:0 0 4px;font-size:14px;color:var(--rim)">Night sky</h3><p class="muted">Every Moonstone you make lights a star in the sky behind the jar. Two Moonstones turned to light make a bright one.</p><div class="rows" style="margin-top:8px">${rows}</div><p class="muted" style="margin-bottom:18px">${sky.n+sky.b} star${sky.n+sky.b===1?'':'s'} lit${sky.b?`, ${sky.b} bright`:''}.</p><h3 style="margin:0 0 10px;font-size:14px;color:var(--rim)">Stones</h3>`;
+}
+function setStatus(html,ms,text){
+  clearTimeout(statusT);const el=$('status');el.innerHTML=html;
+  if(text!=null){const b=el.querySelector('b');if(b)b.textContent=text}
+  if(ms)statusT=setTimeout(()=>setStatus(mode==='hard'?HARD_HINT:'',0),ms);
+}
+
+function switchMode(m){
+  if(m===mode)return;
+  saveLocal();
+  mode=m;ls.set('rs-mode',m);ripples=[];popups=[];chain=0;
+  loadLocal(m);setStatus(m==='hard'?HARD_HINT:'',0);
+  $('tMine').setAttribute('aria-selected',m==='mine');$('tHard').setAttribute('aria-selected',m==='hard');
+  drawLadder();updateButtons();renderPeek();hud();
+}
+$('tMine').onclick=()=>switchMode('mine');$('tHard').onclick=()=>switchMode('hard');
+
+/* ---------- sound (off by default, quiet enough to sit under an audiobook) ---------- */
+let AC=null,master=null;
+function audio(){
+  if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.4;master.connect(AC.destination)}catch(e){AC=null}}
+  if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});
+  return AC;
+}
+function tone(f,dur,vol,type,when){
+  const a=audio();if(!a)return;const t0=a.currentTime+(when||0);
+  const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+.05);
+}
+const PENTA=[1,9/8,5/4,3/2,5/3,2,9/4,5/2,3,10/3,4,9/2,5];
+function sDrop(){if(!soundOn)return;tone(170,.14,.1);tone(340,.05,.03,'triangle')}
+function sMerge(tier,ch){if(!soundOn)return;const f=294*PENTA[Math.min(PENTA.length-1,tier+ch-1)];tone(f,1.1,.09);tone(f*2.005,.5,.025)}
+function sMoon(){if(!soundOn)return;[0,.14,.28,.46].forEach((w,i)=>tone(392*PENTA[5+i*2],1.4,.07,'sine',w))}
+function sShake(){
+  if(!soundOn)return;const a=audio();if(!a)return;
+  const len=Math.floor(a.sampleRate*.45),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len)*Math.abs(Math.sin(i/len*Math.PI*6));
+  const src=a.createBufferSource(),lp=a.createBiquadFilter(),g=a.createGain();lp.type='lowpass';lp.frequency.value=320;g.gain.value=.18;
+  src.buffer=buf;src.connect(lp);lp.connect(g);g.connect(master);src.start();
+}
+
+/* ---------- layout ---------- */
+function fit(){
+  dpr=window.devicePixelRatio||1;const w=$('wrap');
+  s=Math.min(w.clientWidth/JW,w.clientHeight/JH);
+  cv.width=JW*s*dpr;cv.height=JH*s*dpr;cv.style.width=JW*s+'px';cv.style.height=JH*s+'px';
+}
+addEventListener('resize',fit);
+function drawLadder(){
+  const lad=$('ladder');lad.innerHTML='';
+  TIERS.forEach((T,i)=>{const e=document.createElement('i');const d=6+i*1.5;e.style.width=e.style.height=d+'px';e.style.background=T.c;if(J&&J.seen.has(i))e.className='seen';lad.appendChild(e)});
+}
+function renderPeek(){
+  const p=$('peek');p.innerHTML='';
+  queue.forEach((q,i)=>{const e=document.createElement('i');const d=Math.round(TIERS[q].r*.62);e.style.width=e.style.height=d+'px';e.style.background=TIERS[q].c;if(i)e.style.opacity='.6';p.appendChild(e)});
+}
+function hud(){
+  $('score').textContent=Math.round(J.score).toLocaleString();
+  $('bestLbl').textContent='best';
+  $('best').textContent=Math.round(mode==='hard'?hardBest:soloBest).toLocaleString();
+}
+function updateButtons(){
+  $('sdots').textContent='●'.repeat(J.shakes)+'○'.repeat(3-J.shakes);
+  $('wdots').textContent=J.swaps?'●':'○';
+  const locked=mode==='hard'&&J.over;
+  $('clear').textContent=mode==='hard'?(J.over?'New jar':'Restart'):'Empty jar';
+  $('shake').disabled=J.shakes<=0||locked;$('swap').disabled=J.swaps<=0||locked;$('clear').disabled=locked&&!(mode==='hard'&&J.over);
+  $('mSound').textContent='Sound: '+(soundOn?'on':'off');$('mSound').setAttribute('aria-pressed',soundOn);
+  $('mDim').setAttribute('aria-pressed',dim);$('mDim').textContent=dim?'Dim: on':'Dim';
+  $('mNews').classList.toggle('new',ls.get('rs-news','')!==NEWS_ID);
+}
+
+/* ---------- actions ---------- */
+function canAct(){return !(mode==='hard'&&J.over)}
+function drop(){
+  if(cool>0||!canAct())return;
+  const r=TIERS[hand].r,x=clamp(aimX,r+4,JW-r-4);
+  J.stones.push(mkStone({x,y:RIM-r-8,t:hand}));
+  hand=queue.shift();queue.push(pick());cool=.45;chain=0;
+  sDrop();renderPeek();
+}
+function earnShake(){if(J.shakes<3){J.shakes++;updateButtons()}}
+function pulse(dir){for(const o of J.stones){if(o.fade)continue;o.px=o.x-dir*(1.5+Math.random()*2);o.py=o.y+2.5+Math.random()*2.5}}
+function shake(){
+  if(J.shakes<=0||!J.stones.length||!canAct())return;
+  J.shakes--;updateButtons();jolt=1;sShake();pulse(1);setTimeout(()=>pulse(-1),170);setTimeout(()=>pulse(1),340);markDirty();
+}
+function swap(){
+  if(J.swaps<=0||!canAct())return;
+  J.swaps--;[hand,queue[0]]=[queue[0],hand];updateButtons();renderPeek();markDirty();
+}
+$('shake').onclick=shake;$('swap').onclick=swap;
+const clr=$('clear'),yes=$('yes');
+function arm(){if(mode==='hard'&&J.over){newChallenge();return}yes.hidden=false;yes.textContent=mode==='hard'?'Yes, restart':'Yes, empty it';clr.textContent='Cancel';clr.onclick=disarm}
+function disarm(){yes.hidden=true;clr.onclick=arm;updateButtons()}
+clr.onclick=arm;
+function newChallenge(){
+  closeSheet();J.stones.forEach(o=>{if(!o.fade)o.fade=.0001});
+  J.score=0;J.shakes=3;J.swaps=1;J.over=false;J.startBest=hardBest;J.seen=new Set([0]);
+  hand=0;queue=[pick(),pick()];ripples=[];popups=[];chain=0;
+  drawLadder();renderPeek();updateButtons();hud();setStatus(HARD_HINT,0);saveLocal();
+}
+function gameOver(){
+  J.over=true;const nb=J.score>J.startBest;
+  if(J.score>hardBest)hardBest=J.score;
+  saveLocal();updateButtons();
+  if(soundOn){tone(220,1.2,.08);tone(165,1.8,.08,'sine',.3)}
+  setTimeout(()=>{
+    if(mode!=='hard'||!J.over)return;
+    openSheet('The jar overflowed',`<p style="font-family:var(--mono);font-size:36px;margin:2px 0 4px;font-variant-numeric:tabular-nums">${Math.round(J.score).toLocaleString()}</p><p class="muted">${nb?'New challenge best!':'Challenge best: '+Math.round(hardBest).toLocaleString()}</p><div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button id="again" type="button">Start a new jar</button></div>`);
+    $('again').onclick=newChallenge;
+  },800);
+}
+yes.onclick=()=>{
+  if(mode==='hard'){disarm();newChallenge();return}
+  if(!canAct()){disarm();return}
+  J.stones.forEach(o=>{if(!o.fade)o.fade=.0001});J.score=0;J.shakes=3;J.swaps=1;hand=0;
+  disarm();updateButtons();hud();
+  saveLocal();
+};
+
+/* ---------- physics ---------- */
+function step(dt){
+  const g=1100,merges=[],S=J.stones;
+  for(const o of S){const vx=(o.x-o.px)*.992,vy=(o.y-o.py)*.992;o.px=o.x;o.py=o.y;o.x+=vx;o.y+=vy+g*dt*dt;o.c=false}
+  for(let k=0;k<4;k++){
+    for(let i=0;i<S.length;i++){const a=S[i];if(a.fade)continue;
+      for(let j=i+1;j<S.length;j++){const b=S[j];if(b.fade)continue;
+        const ra=TIERS[a.t].r,rb=TIERS[b.t].r,dx=b.x-a.x,dy=b.y-a.y;
+        if(Math.abs(dx)>ra+rb||Math.abs(dy)>ra+rb)continue;
+        const d=Math.hypot(dx,dy)||.01,ov=ra+rb-d;
+        if(ov>0){
+          if(a.t===b.t&&!a.m&&!b.m){a.m=b.m=1;merges.push([a,b]);continue}
+          const ma=ra*ra,mb=rb*rb,tot=ma+mb,nx=dx/d,ny=dy/d;
+          a.x-=nx*ov*(mb/tot);a.y-=ny*ov*(mb/tot);b.x+=nx*ov*(ma/tot);b.y+=ny*ov*(ma/tot);a.c=b.c=true;
+        }
+      }
+    }
+    for(const o of S){const r=TIERS[o.t].r;
+      if(o.x<r){o.x=r;o.c=true}if(o.x>JW-r){o.x=JW-r;o.c=true}
+      if(o.y>JH-r){o.y=JH-r;o.px+=(o.x-o.px)*.15;o.c=true}
+    }
+  }
+  /* settle: tiny jiggles on resting stones are damped away */
+  for(const o of S){if(!o.c)continue;const vx=o.x-o.px,vy=o.y-o.py;if(vx*vx+vy*vy<.03){o.px=o.x-vx*.45;o.py=o.y-vy*.45}}
+  for(const [a,b] of merges)merge(a,b);
+  if(mode==='mine'&&J.score>soloBest)soloBest=J.score;
+  if(mode==='hard'&&J.score>hardBest)hardBest=J.score;
+}
+function merge(a,b){
+  J.stones=J.stones.filter(o=>o!==a&&o!==b);
+  chain=(t-lastMerge<.9)?chain+1:1;lastMerge=t;
+  const nt=a.t+1,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ti=Math.min(nt,MAXT);
+  ripples.push({x:mx,y:my,r:TIERS[ti].r,t:0,c:TIERS[ti].c,w:1.5+Math.min(chain,5)});
+  let pts;
+  if(nt>MAXT){pts=2048*chain;earnShake();sMoon();brightStar(mx,my);popups.push({x:mx,y:my,text:'Moonlight +'+pts,t:0})}
+  else{
+    pts=Math.pow(2,nt)*chain;
+    J.seen.add(nt);book.add(nt);drawLadder();if(nt>=5)earnShake();if(nt===MAXT)addStar(mx,my);
+    J.stones.push({x:mx,y:my,px:(a.px+b.px)/2,py:(a.py+b.py)/2,t:nt,id:nid++,fade:0,hi:.6,over:0});
+    sMerge(nt,chain);
+    if(chain>=2)popups.push({x:mx,y:my-TIERS[nt].r,text:'Chain ×'+chain,t:0});
+  }
+  J.score+=pts;
+}
+/* Relax and Our jar: a stone resting above the rim is carried off by the current. Challenge: it ends the jar. */
+function tide(dt){
+  for(const o of J.stones){
+    const r=TIERS[o.t].r,slow=Math.hypot(o.x-o.px,o.y-o.py)<.6;
+    if(o.y-r<RIM&&slow&&!o.fade){o.over+=dt;if(o.over>LIMIT){if(mode==='hard'){if(!J.over)gameOver();o.over=LIMIT}else{o.fade=.0001;markDirty()}}}else if(!o.fade)o.over=0;
+    if(o.fade)o.fade+=dt;
+    if(o.hi>0)o.hi-=dt;
+  }
+  J.stones=J.stones.filter(o=>!(o.fade>1.2));
+}
+function settled(){return J.stones.every(o=>o.fade||Math.hypot(o.x-o.px,o.y-o.py)<.6)}
+
+/* ---------- drawing ---------- */
+function shade(hex,k){const n=parseInt(hex.slice(1),16);return `rgb(${Math.round((n>>16)*(1+k))},${Math.round((n>>8&255)*(1+k))},${Math.round((n&255)*(1+k))})`}
+function stone(o,alpha){
+  const T=TIERS[o.t],r=T.r;ctx.globalAlpha=alpha;
+  const gr=ctx.createRadialGradient(o.x-r*.35,o.y-r*.4,r*.1,o.x,o.y,r);
+  gr.addColorStop(0,'rgba(255,255,255,.35)');gr.addColorStop(.35,T.c);gr.addColorStop(1,shade(T.c,-.35));
+  ctx.fillStyle=gr;ctx.beginPath();ctx.arc(o.x,o.y,r,0,Math.PI*2);ctx.fill();
+  if(o.t===MAXT){ctx.strokeStyle=`rgba(255,250,235,${.4+.3*Math.sin(t*2)})`;ctx.lineWidth=3;ctx.stroke()}
+  if(o.hi>0){ctx.strokeStyle=`rgba(255,255,255,${o.hi})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(o.x,o.y,r+3,0,Math.PI*2);ctx.stroke()}
+  ctx.globalAlpha=1;
+}
+function draw(){
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  const jx=jolt>0?Math.sin(t*55)*jolt*6:0;
+  ctx.setTransform(dpr*s,0,0,dpr*s,jx*dpr*s,0);
+  ctx.fillStyle='rgba(160,210,205,.07)';ctx.beginPath();ctx.roundRect(0,RIM-30,JW,JH-RIM+30,[6,6,28,28]);ctx.fill();
+  for(let i=0;i<5;i++){const y=RIM+60+i*90+Math.sin(t*.4+i)*10;ctx.strokeStyle='rgba(160,210,205,.05)';ctx.lineWidth=14;ctx.beginPath();
+    for(let x=0;x<=JW;x+=20)x?ctx.lineTo(x,y+Math.sin(x*.02+t*.6+i)*6):ctx.moveTo(x,y);ctx.stroke()}
+  /* danger glow when resting stones reach toward the rim */
+  let minTop=1e9;for(const o of J.stones)if(!o.fade&&Math.hypot(o.x-o.px,o.y-o.py)<1)minTop=Math.min(minTop,o.y-TIERS[o.t].r);
+  const dz=clamp((RIM+60-minTop)/60,0,1);
+  if(dz>0){const gg=ctx.createLinearGradient(0,RIM-12,0,RIM+56);gg.addColorStop(0,`rgba(232,150,122,${.3*dz*(.7+.3*Math.sin(t*3))})`);gg.addColorStop(1,'rgba(232,150,122,0)');ctx.fillStyle=gg;ctx.fillRect(0,RIM-12,JW,68)}
+  ctx.setLineDash([4,8]);ctx.strokeStyle=dz>.6?'rgba(232,150,122,.6)':'rgba(111,169,160,.45)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,RIM);ctx.lineTo(JW,RIM);ctx.stroke();ctx.setLineDash([]);
+  const locked=mode==='hard'&&J.over;
+  const nr=TIERS[hand].r,ax=clamp(aimX,nr+4,JW-nr-4);
+  if(!locked){
+    ctx.strokeStyle='rgba(220,235,230,.12)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ax,RIM-nr);ctx.lineTo(ax,JH);ctx.stroke();
+    stone({x:ax,y:RIM-nr-8,t:hand,hi:0},cool>0?.35:.95);
+  }
+  if(!J.stones.length){
+    ctx.fillStyle='rgba(220,235,230,.35)';ctx.textAlign='center';ctx.font='500 16px Quicksand,system-ui,sans-serif';
+    ctx.fillText('Drag to aim, let go to drop',JW/2,JH/2);
+    if(!locked){ctx.font='500 13px Quicksand,system-ui,sans-serif';ctx.fillText(mode==='hard'?'Keep every stone below the line':'Two alike become one',JW/2,JH/2+24)}
+  }
+  for(const q of ripples){ctx.strokeStyle=q.c;ctx.globalAlpha=Math.max(0,1-q.t/.9);ctx.lineWidth=q.w;ctx.beginPath();ctx.arc(q.x,q.y,q.r+q.t*50,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
+  for(const o of J.stones){
+    let a=1;if(o.fade)a=Math.max(0,1-o.fade/1.2);else if(o.over>0)a=.6+.4*Math.cos(o.over*6);
+    if(o.fade){o.y-=.4;o.x+=Math.sin(o.fade*4)*.6}
+    stone(o,a);
+    if(mode==='hard'&&o.over>0&&!o.fade){
+      const r=TIERS[o.t].r,k=Math.min(1,o.over/LIMIT);
+      ctx.strokeStyle='rgba(232,150,122,.95)';ctx.lineWidth=3;ctx.lineCap='round';
+      ctx.beginPath();ctx.arc(o.x,o.y,r+5,-Math.PI/2,-Math.PI/2+Math.PI*2*k);ctx.stroke();
+    }
+  }
+  if(mode==='hard'&&J.over){
+    ctx.fillStyle='rgba(14,26,31,.55)';ctx.fillRect(0,RIM-30,JW,JH-RIM+30);
+    ctx.fillStyle='rgba(232,150,122,.95)';ctx.textAlign='center';ctx.font='700 22px Quicksand,system-ui,sans-serif';
+    ctx.fillText('The jar overflowed',JW/2,JH/2-8);
+    ctx.fillStyle='rgba(220,235,230,.8)';ctx.font='500 14px Quicksand,system-ui,sans-serif';ctx.fillText('Tap New jar to try again',JW/2,JH/2+18);
+  }
+  ctx.textAlign='center';ctx.font='500 15px "DM Mono",ui-monospace,monospace';
+  for(const p of popups){ctx.fillStyle=`rgba(240,232,210,${Math.max(0,1-p.t/1.1)})`;ctx.fillText(p.text,p.x,p.y-p.t*40)}
+  ctx.strokeStyle='rgba(111,169,160,.55)';ctx.lineWidth=3;ctx.beginPath();
+  ctx.moveTo(1.5,RIM-30);ctx.lineTo(1.5,JH-28);ctx.quadraticCurveTo(1.5,JH-1.5,28,JH-1.5);ctx.lineTo(JW-28,JH-1.5);ctx.quadraticCurveTo(JW-1.5,JH-1.5,JW-1.5,JH-28);ctx.lineTo(JW-1.5,RIM-30);ctx.stroke();
+}
+
+let last=performance.now(),acc=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;acc+=dt;
+  while(acc>=1/120){step(1/120);acc-=1/120}
+  tide(dt);if(cool>0)cool-=dt;if(jolt>0)jolt=Math.max(0,jolt-dt*1.6);
+  for(const q of ripples)q.t+=dt;ripples=ripples.filter(q=>q.t<.9);
+  for(const p of popups)p.t+=dt;popups=popups.filter(p=>p.t<1.1);
+  drawSky(dt);
+  hud();draw();requestAnimationFrame(frame);
+}
+
+/* ---------- input ---------- */
+function toJar(e){const b=cv.getBoundingClientRect();return(e.clientX-b.left)/s}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);aiming=true;aimX=toJar(e);wake()});
+cv.addEventListener('pointermove',e=>{if(aiming||e.pointerType==='mouse')aimX=toJar(e)});
+cv.addEventListener('pointerup',e=>{if(!aiming)return;aiming=false;aimX=toJar(e);drop()});
+cv.addEventListener('pointercancel',()=>{aiming=false});
+addEventListener('keydown',e=>{
+  if(!$('sheet').hidden){if(e.key==='Escape')closeSheet();return}
+  if(e.key==='ArrowLeft')aimX=Math.max(0,aimX-18);else if(e.key==='ArrowRight')aimX=Math.min(JW,aimX+18);
+  else if(e.code==='Space'||e.key==='ArrowDown'){e.preventDefault();drop()}
+  else if(e.key==='s'||e.key==='S')shake();else if(e.key==='w'||e.key==='W')swap();
+});
+
+/* ---------- sheets: book, scores, what's new ---------- */
+function openSheet(title,html){$('sheetTitle').textContent=title;$('sheetBody').innerHTML=html;$('sheet').hidden=false;$('sheetClose').focus()}
+function closeSheet(){$('sheet').hidden=true}
+$('sheetClose').onclick=closeSheet;$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('mBook').onclick=()=>{
+  const found=[...book].length;
+  openSheet(`Sky & stones`,skyHtml()+`<p class="muted" style="margin:-6px 0 10px">Stones found: ${found} of ${TIERS.length}</p>`+'<ul class="book">'+TIERS.map((T,i)=>{
+    const d=Math.round(14+i*2.8);
+    return book.has(i)?`<li><i style="width:${d}px;height:${d}px;background:${T.c}"></i><div><b>${T.name}</b><span>${T.lore}</span></div></li>`
+      :`<li class="lock"><i style="width:${d}px;height:${d}px"></i><div><b>Not found yet</b><span>Keep merging to discover it.</span></div></li>`}).join('')+'</ul>');
+};
+$('mScores').onclick=()=>{
+  openSheet('Best jars',`<div class="rows"><div><span>Challenge best</span><span class="n">${Math.round(hardBest).toLocaleString()}</span><i></i></div><div><span>Relax best</span><span class="n">${Math.round(soloBest).toLocaleString()}</span><i></i></div><div><span>Stars lit</span><span class="n">${(sky.n+sky.b).toLocaleString()}</span><i style="background:#F4EEDC"></i></div></div>`);
+};
+$('mSound').onclick=()=>{soundOn=!soundOn;ls.set('rs-sound',soundOn);updateButtons();if(soundOn){audio();sMerge(3,1)}};
+$('mDim').onclick=()=>{dim=!dim;ls.set('rs-dim',dim);document.body.classList.toggle('dim',dim);updateButtons()};
+$('mNews').onclick=()=>{
+  ls.set('rs-news',NEWS_ID);updateButtons();
+  openSheet('What’s new',`<div class="news">
+  <h3>December 5, 2026</h3>
+  <ul>
+    <li><b>River Pebble menus</b>: buttons are now smooth river pebbles in three stone colors, and a water ripple rings the one you're pointing at.</li>
+  </ul>
+  <p>Why: Dad wants every game to have its own menu look instead of the same rounded buttons everywhere.</p>
+
+  <h3>November 25, 2026</h3>
+  <ul>
+    <li><b>Night sky</b>: every Moonstone you make lights a star in the sky behind the jar. Stars fill six constellations, and each one draws its lines when it's complete. Two Moonstones turned to light make a bright star. Track it under <b>Sky &amp; stones</b>.</li>
+    <li><b>Removed</b>: Our jar and the shared scoreboard. Your best scores now live only on your device.</li>
+    <li><b>No tap flash</b>: buttons and the jar no longer flash gray when you tap them. Why: the phone's tap highlight was distracting during play.</li>
+  </ul>
+  <p>Why: after reaching the Moonstone there was nothing left to work toward. The shared jar wasn't being used, so it's off for now and may come back later.</p>
+  <h3>November 21, 2026</h3>
+  <ul>
+    <li><b>Challenge</b>: a new tab where a stone resting above the line for about two seconds ends the jar. A ring around the stone fills up as the time runs out. It has its own best score, and the scoreboard shows challenge bests for both of you.</li>
+    <li>The original endless jar is now called <b>Relax</b>. Nothing about it changed.</li>
+  </ul>
+  <p>Why: Relax never ends, so there was no way to really push for a high score.</p>
+  <h3>November 20, 2026</h3>
+  <ul>
+    <li><b>Up next</b>: the next two stones show at the top, so you can plan a drop.</li>
+    <li><b>Swap</b>: once per jar, trade the stone in your hand for the next one.</li>
+    <li><b>Chains</b>: merges that set off more merges multiply the points, and the ripple grows.</li>
+    <li><b>Our jar</b>: one shared jar you both drop into from your own phones.</li>
+    <li><b>Best jars</b>: a scoreboard with each of your best jars and biggest stone.</li>
+    <li><b>Sound</b>: soft clicks and chimes, off until you turn them on.</li>
+    <li><b>Dim</b>: a darker look for a dark room.</li>
+    <li><b>Stones book</b>: a name and a line of lore for every stone you discover.</li>
+    <li>Resting stones settle with less jitter, and the rim glows warm when the jar is nearly full.</li>
+  </ul>
+  <p>Why: to make the game deeper without adding pressure, and to give the two of you a jar to share.</p>
+  <h3>November 19, 2026</h3>
+  <ul><li><b>Shakes</b>: three per jar to jostle stones loose. You earn one back for every Dusk Amethyst or bigger.</li></ul>
+  <p>Why: big stones could bury a match with no way to free it.</p>
+  <h3>November 7, 2026</h3>
+  <ul><li>First version of River Stones.</li></ul>
+  </div>`);
+};
+
+/* keep the screen on while you listen, if the browser allows it */
+let lock=null;
+async function wake(){if(lock)return;try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLocal();else wake()});
+addEventListener('pagehide',saveLocal);
+setInterval(saveLocal,3000);
+
+/* ---------- start ---------- */
+document.body.classList.toggle('dim',dim);
+if(ls.get('rs-mode','mine')==='hard'){mode='hard';$('tMine').setAttribute('aria-selected','false');$('tHard').setAttribute('aria-selected','true')}
+loadLocal(mode);if(mode==='hard')setStatus(HARD_HINT,0);fit();drawLadder();renderPeek();updateButtons();hud();
+requestAnimationFrame(frame);
+}
+</script>
+<script src="../door.js" data-guard></script>
+<script src="../back.js" data-game="riverstones"></script>
+</body>
+</html>

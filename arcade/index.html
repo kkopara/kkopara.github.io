@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Arcade Hall look (Dec 6, 2026).
+   VOICE: a Saturday-night arcade hall: loud signs, warm carpet, everyone crowding round one cabinet.
+   IDEA: each game is a cabinet with its own lit marquee; the hall is the menu.
+   PICTURE: rows of cabinets (marquee, screen, coin slot) standing on patterned carpet.
+   COLOUR and TYPE: plum carpet, brass trim, each cabinet's own marquee colour; Bungee signs, Nunito text.
+   LAYOUT: marquee sign, then "Play together" cabinets first and big, then solo, big games, tools. */
+:root{color-scheme:dark;--carpet:#21102b;--carpet2:#2c1638;--brass:#ffd678;--ink:#fff3dc;--dim:#d7bfd9;--line:#5a3a66}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--carpet);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background-image:radial-gradient(circle at 12px 12px,rgba(255,214,120,.09) 2.5px,transparent 3px),radial-gradient(circle at 36px 36px,rgba(47,183,163,.10) 3px,transparent 3.5px),linear-gradient(180deg,#2a1236,#1a0b22 60%);background-size:48px 48px,48px 48px,100% 100%}
+header{padding:22px max(4vw,14px) 8px;text-align:center}
+.sign{display:inline-block;padding:12px 26px 10px;border:4px solid var(--brass);border-radius:10px;background:linear-gradient(#3b1a4a,#2a1036);box-shadow:0 0 0 4px #1a0b22,0 0 30px rgba(255,214,120,.25),inset 0 0 18px rgba(255,214,120,.18)}
+.sign h1{margin:0;font:400 clamp(30px,6vw,52px)/1.05 Bungee,system-ui,sans-serif;color:var(--brass);text-shadow:0 3px 0 #8a4b1c,0 0 18px rgba(255,214,120,.45);letter-spacing:.02em}
+.sign p{margin:4px 0 0;color:var(--dim);font-weight:800}
+.bulbs{display:flex;justify-content:space-between;margin:6px -6px 0}.bulbs i{width:9px;height:9px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px #ffd678;animation:tw 1.8s infinite}
+.bulbs i:nth-child(2n){animation-delay:.9s}
+@keyframes tw{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.bulbs i{animation:none}}
+main{max-width:1240px;margin:0 auto;padding:6px max(4vw,14px) 90px}
+h2{font:400 22px/1.1 Bungee,system-ui,sans-serif;color:var(--brass);margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h2 small{font:800 14px/1 Nunito,sans-serif;color:var(--dim)}
+.row{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.row.big{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cab{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:12px 12px 6px 6px;transition:transform .12s}
+.cab .mq{background:var(--c);color:#1a0b22;font:400 17px/1.1 Bungee,system-ui,sans-serif;padding:10px 12px 8px;border-radius:12px 12px 0 0;border:3px solid #1a0b22;border-bottom:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cab .mq b{font-weight:400}.cab .tag{font:900 11px/1 Nunito,sans-serif;background:#1a0b22;color:var(--brass);padding:4px 6px;border-radius:4px;white-space:nowrap}
+.cab .body{flex:1;background:linear-gradient(#3a2044,#2a1534);border:3px solid #1a0b22;border-top:0;border-radius:0 0 6px 6px;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;box-shadow:0 8px 0 #12060f,0 14px 18px rgba(0,0,0,.45)}
+.cab .scr{width:64px;height:56px;border-radius:8px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 45%,#0d1a22),#0b1219);border:3px solid #120812;display:grid;place-items:center;font-size:30px;box-shadow:inset 0 0 12px rgba(0,0,0,.6)}
+.cab p{margin:0;color:var(--dim);font-size:15px;line-height:1.4}
+.cab .pl{display:block;margin-top:6px;font-weight:900;color:var(--ink);font-size:13px}
+.cab:hover{transform:translateY(-3px)}
+.cab:focus-visible,.cab.sel{outline:none;transform:translateY(-4px)}
+.cab:focus-visible .body,.cab.sel .body{border-color:var(--brass);box-shadow:0 8px 0 #12060f,0 0 0 3px var(--brass),0 0 26px color-mix(in srgb,var(--c) 60%,transparent)}
+.cab:focus-visible .mq,.cab.sel .mq{border-color:var(--brass)}
+.last{position:absolute;top:-10px;right:10px;background:var(--brass);color:#1a0b22;font:900 11px/1 Nunito,sans-serif;padding:5px 7px;border-radius:4px;box-shadow:0 2px 0 #8a4b1c}
+.note{margin:22px 0 0;padding:14px 16px;border:2px dashed var(--line);border-radius:8px;color:var(--dim);max-width:70ch}
+.note b{color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(18,6,15,.94);border-top:3px solid var(--brass);padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-weight:800;color:var(--dim);font-size:14px;z-index:5}
+.bar b{color:var(--brass)}
+.pad{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5a3a66;margin-right:6px;vertical-align:middle}.pad.on{background:#7cf29b;box-shadow:0 0 8px #7cf29b}
+@media(max-width:600px){.row,.row.big{grid-template-columns:minmax(0,1fr)}.bar{font-size:13px}.bar>span:nth-child(-n+3){display:none}h2{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sign"><h1>Family Arcade</h1><p>Game night: pick a cabinet</p><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</header>
+<main id="hall"></main>
+<div class="bar" role="note"><span><span class="pad" id="padDot"></span><span id="padTxt">Press any button on a controller</span></span><span><b>D-pad</b> or arrows move</span><span><b>A</b> or Enter plays</span><span>In a game: <b>hold − / Select</b> (or Esc) to come back</span></div>
+<script src="door.js"></script>
+<script src="games.js"></script>
+<script>
+{
+const G=window.FA_NIGHT_GAMES||[],$=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('fa-night')||'{}');if(!S||typeof S!=='object'||Array.isArray(S))S={}}catch(e){S={}}
+const SECT=[['together','Play together','couch games, controllers and keyboards','big'],['link','Big games','their own app and saves','big'],['solo','On your own','one player',''],['tool','Tools','','']];
+function cab(g){
+  const pl=g.kind==='link'?'Opens in its own window':g.players?(g.players==='1'?'1 player':g.players+' players'):'';
+  return`<button class="cab" style="--c:${esc(g.col)}" data-id="${esc(g.id)}">${S.last===g.id?'<span class="last">Last played</span>':''}
+   <span class="mq"><b>${esc(g.name)}</b>${g.beta?'<span class="tag">BETA</span>':''}</span>
+   <span class="body"><span class="scr" aria-hidden="true">${esc(g.ic)}</span><span><p>${esc(g.blurb)}</p><span class="pl">${esc(pl)}</span></span></span></button>`}
+$('#hall').innerHTML=SECT.map(([k,t,sub,cls])=>{const gs=G.filter(g=>g.kind===k);if(!gs.length)return'';
+  return`<h2>${esc(t)}${sub?` <small>${esc(sub)}</small>`:''}</h2><div class="row ${cls}">${gs.map(cab).join('')}</div>`}).join('')+
+  `<details class="note"><summary><b>What's new</b></summary><p><b>December 6, 2026 — The Family Arcade opens</b></p><ul><li>Every finished game in one place: couch games first, then solo games and Controller Check.</li><li>Move with the D-pad or arrows and press A to play. In any game, hold − / Select (or Esc) to come back here, or tap ◀ Arcade.</li><li>Island Hold is in as a Beta while it's tuned.</li></ul><p><b>Why:</b> Dad didn't want to leave a game and hunt through folders to find the next one on game night.</p></details>
+  <p class="note"><b>Saves:</b> games here keep their own stars and bests in this arcade. Stars from the separate game pages don't move over by themselves, so the first night here starts fresh. Controllers: press a button once in each game so the browser sees the pad.</p>`;
+function open(id){const g=G.find(x=>x.id===id);if(!g)return;
+  try{S.last=id;localStorage.setItem('fa-night',JSON.stringify(S))}catch(e){}
+  if(g.kind==='link'){const a=document.createElement('a');a.href=g.url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
+  location.href=g.id+'/index.html'}
+document.addEventListener('click',e=>{const b=e.target.closest('.cab');if(b)open(b.dataset.id)});
+const cabs=()=>[...document.querySelectorAll('.cab')];
+function focusCab(b){if(!b)return;cabs().forEach(x=>x.classList.toggle('sel',x===b));b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function move(dx,dy){const all=cabs(),cur=document.activeElement&&document.activeElement.classList.contains('cab')?document.activeElement:null;
+  if(!cur){focusCab(all.find(b=>b.dataset.id===S.last)||all[0]);return}
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bd=1e9;
+  for(const b of all){if(b===cur)continue;const q=b.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy,along=x*dx+y*dy;if(along<=4)continue;const d=along+Math.abs(x*dy-y*dx)*2.2;if(d<bd){bd=d;best=b}}
+  if(best)focusCab(best)}
+document.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();move(k[0],k[1])}});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('cab'))cabs().forEach(x=>x.classList.toggle('sel',x===e.target))});
+/* controllers: a pad counts only after one of its buttons is pressed (ghost-pad rule); that wake press only shows the highlight */
+const OK=new Set(),prev={},rep={};let lastT=performance.now();
+const vid=id=>{const m=/Vendor:\s*([0-9a-f]{4}).*Product:\s*([0-9a-f]{4})/i.exec(id||'')||/^([0-9a-f]{4})-([0-9a-f]{4})-/i.exec(id||'');return m?(m[1]+m[2]).toLowerCase():''};
+const pressing=p=>p.buttons.some(b=>b&&(b.pressed||b.value>.5));
+function poll(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;let any=false;
+  const pads=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(p=>p&&p.connected);
+  for(const p of pads){const key=p.index+'|'+p.id,btn=p.buttons.map(b=>!!(b&&(b.pressed||b.value>.5)));
+    if(!OK.has(key)){if(!pressing(p)){prev[key]=btn;continue}
+      if(p.mapping!=='standard'){const v=vid(p.id);if(v&&pads.some(q=>q!==p&&q.mapping==='standard'&&vid(q.id)===v&&pressing(q))){prev[key]=btn;continue}}
+      OK.add(key);prev[key]=btn;if(!document.querySelector('.cab.sel'))move(0,0);continue}
+    any=true;const was=prev[key]||[],edge=i=>btn[i]&&!was[i];
+    const ax=p.axes[0]||0,ay=p.axes[1]||0;let dx=0,dy=0;
+    if(btn[14]||ax<-.5)dx=-1;else if(btn[15]||ax>.5)dx=1;if(btn[12]||ay<-.5)dy=-1;else if(btn[13]||ay>.5)dy=1;
+    if(dx&&dy){if(Math.abs(ax)>Math.abs(ay))dy=0;else dx=0}
+    const k=dx+','+dy,r=rep[key]||(rep[key]={k:'0,0',t:0});
+    if(k!=='0,0'){if(r.k!==k){move(dx,dy);r.t=.38}else{r.t-=dt;if(r.t<=0){move(dx,dy);r.t=.16}}}r.k=k;
+    if(edge(0)||edge(1)||edge(9)){const a=document.activeElement;if(a&&a.classList.contains('cab'))open(a.dataset.id);else move(0,0)}
+    prev[key]=btn}
+  $('#padDot').classList.toggle('on',any);$('#padTxt').textContent=any?'Controller ready':'Press any button on a controller';
+  requestAnimationFrame(poll)}
+requestAnimationFrame(poll);
+window.__faHall={open,move,G};
+}
+</script>
+</body>
+</html>

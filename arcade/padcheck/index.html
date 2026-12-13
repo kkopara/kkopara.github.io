@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Controller Check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+/* VOICE: plain diagnostic bench, friendly
+   IDEA: a test bench with two controller slots and a little arena to wiggle in
+   PICTURE: two live controller cards + a shared arena where each player's dot moves
+   COLOUR and TYPE: graphite ground, ember for Player 1, teal for Player 2; Chakra Petch
+   LAYOUT: verdict banner on top, two player cards side by side (stacked on phones), arena below */
+:root{--bg:#121318;--card:#1C1E26;--line:#2E3140;--fg:#EEF0F6;--dim:#9096AC;--p1:#FF7A2F;--p2:#2FC4B2;--ok:#7CF29A;--bad:#FF5C6C;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'Chakra Petch','Segoe UI',system-ui,sans-serif;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:30px;line-height:1.1}
+.verdict{border-radius:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line)}
+.verdict b{display:block;font-size:18px}
+.verdict.ok{border-color:var(--ok)}.verdict.bad{border-color:var(--bad)}
+.verdict p{margin:4px 0 0;color:var(--dim);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.pad{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.pad h2{margin:0;font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.pad .id{font-size:12px;color:var(--dim);overflow-wrap:anywhere}
+.sticks{display:flex;gap:14px}
+.stick{width:84px;height:84px;border-radius:50%;border:2px solid var(--line);position:relative}
+.stick i{position:absolute;width:18px;height:18px;border-radius:50%;left:33px;top:33px}
+.btns{display:flex;flex-wrap:wrap;gap:5px}
+.btns span{min-width:30px;padding:3px 6px;border-radius:7px;border:1px solid var(--line);font-size:12px;text-align:center;color:var(--dim)}
+.btns span.on{color:#111;font-weight:700}
+.empty{color:var(--dim);font-size:14px;margin:auto 0}
+.tag{font-size:12px;border-radius:7px;padding:2px 8px;align-self:flex-start;border:1px solid var(--line)}
+.tag.live{color:var(--ok);border-color:var(--ok)}.tag.ghost{color:#FFC857;border-color:#FFC857}
+.ghostnote{margin:0;font-size:13px;color:var(--dim);border-left:3px solid #FFC857;padding:4px 10px}
+.arena{position:relative;height:260px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.arena canvas{position:absolute;inset:0;width:100%;height:100%}
+.steps{color:var(--dim);font-size:14px;margin:0;padding-left:20px}
+button{font:700 14px 'Chakra Petch',system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:#262937;color:var(--fg);padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:focus:not(:focus-visible){outline:none}button:focus-visible{outline:2px solid var(--p1);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Controller Check</h1>
+  <p style="margin:-6px 0 0;color:var(--dim);font-size:13px">Updated November 28, 2026: now shows up to 8 controllers and how many this browser supports at once, to plan games for 4–6 players.</p>
+  <p style="margin:-6px 0 0;color:var(--dim);font-size:13px">November 29, 2026 — Controller fix: each controller now shows whether a button has been pressed on it. Why: Some PCs show a ghost copy of a controller whose stick reads stuck; the game now listens only to controllers you press a button on.</p>
+  <p class="ghostnote">A controller marked <b>Not pressed yet</b> is ignored by the couch games until you press a button on it. If one never lights up when you press buttons, it is probably a ghost copy and can be ignored.</p>
+  <div class="verdict" id="verdict"><b>Waiting for a controller…</b><p>Pair your controllers with this computer, then press any button on each one. Browsers only reveal a controller after a button press.</p></div>
+  <div class="grid" id="grid"></div>
+  <div class="arena"><canvas id="c" aria-label="Move your dot with the left stick"></canvas></div>
+  <ol class="steps">
+    <li>Turn on Bluetooth and pair both controllers with the computer (Xbox: hold the pair button; PlayStation: hold Share + PS until the light flashes).</li>
+    <li>Open this page, click once on it, then press a button on each controller.</li>
+    <li>Move the left sticks: each player's dot should move in the box above. Press A / Cross to test rumble.</li>
+  </ol>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const COL=['#FF7A2F','#2FC4B2','#FFC857','#A98BFF','#FF5C8A','#7CF29A','#5FB8FF','#F2EEFF'],NAMES=['A/✕','B/○','X/□','Y/△','LB','RB','LT','RT','Back','Start','L3','R3','↑','↓','←','→','Home'];
+const verdict=$('verdict');
+const supported='getGamepads' in navigator;
+let allowed=true;
+try{if(document.featurePolicy&&document.featurePolicy.allowsFeature)allowed=document.featurePolicy.allowsFeature('gamepad')}catch(e){}
+let blocked=false;
+function setVerdict(cls,title,msg){verdict.className='verdict '+cls;verdict.innerHTML='<b></b><p></p>';verdict.querySelector('b').textContent=title;verdict.querySelector('p').textContent=msg}
+if(!supported)setVerdict('bad','This browser has no controller support','Try Chrome or Edge on the computer.');
+else if(!allowed)setVerdict('bad','Controllers are blocked in this window','This view doesn’t allow games to read controllers. We’ll run the couch games from your home server or as an installed desktop app instead.');
+function pads(){if(!supported)return[];try{return Array.from(navigator.getGamepads()).filter(Boolean)}catch(e){if(!blocked){blocked=true;setVerdict('bad','Controllers are blocked in this window','The browser refused to share controller input here. We’ll run the couch games from your home server or as an installed desktop app instead.')}return[]}}
+addEventListener('gamepadconnected',()=>{});addEventListener('gamepaddisconnected',()=>{});
+const MAX=8;const grid=$('grid');for(let i=0;i<MAX;i++){const d=document.createElement('div');d.className='pad';d.id='pad'+i;grid.appendChild(d)}
+const cv=$('c'),ctx=cv.getContext('2d');const dots=Array.from({length:MAX},(_,i)=>({x:.12+i*.11,y:.5}));let seen=0;
+function card(i,p){
+  const el=$('pad'+i);
+  if(!p){el.hidden=i>=Math.max(2,pads().length+1);el.innerHTML=`<h2>Player ${i+1}</h2><p class="empty">Not connected yet. Press a button on controller ${i+1}.</p>`;return}
+  el.hidden=false;
+  const ax=p.axes,bt=p.buttons;
+  el.innerHTML=`<h2><span style="color:${COL[i]}">Player ${i+1}</span><span style="font-size:13px;color:var(--ok)">Connected</span></h2><span class="tag"></span><div class="id"></div>
+  <div class="sticks"><div class="stick"><i style="background:${COL[i]};transform:translate(${(ax[0]||0)*33}px,${(ax[1]||0)*33}px)"></i></div><div class="stick"><i style="background:${COL[i]};transform:translate(${(ax[2]||0)*33}px,${(ax[3]||0)*33}px)"></i></div></div>
+  <div class="btns">${bt.map((b,k)=>`<span class="${b.pressed?'on':''}" style="${b.pressed?'background:'+COL[i]:''}">${NAMES[k]||k}</span>`).join('')}</div>`;
+  {const t=padTag(p,pads()),tg=el.querySelector('.tag');tg.className='tag '+t[0];tg.textContent=t[1]}
+  el.querySelector('.id').textContent=p.id+(p.mapping==='standard'?' · standard layout':' · non-standard layout');
+}
+let lastRumble=Array(8).fill(0);
+const pressedSeen=new Set();
+function vidPid(id){const m=/vendor:?\s*([0-9a-f]{4})[^0-9a-f]+product:?\s*([0-9a-f]{4})/i.exec(String(id||''));return m?(m[1]+':'+m[2]).toLowerCase():''}
+function padTag(p,ps){const key=p.index+'|'+p.id;if(!pressedSeen.has(key)&&(p.buttons||[]).some(b=>b&&(b.pressed||b.value>.5)))pressedSeen.add(key);
+  const v=vidPid(p.id),dup=p.mapping!=='standard'&&v&&ps.some(q=>q!==p&&q.mapping==='standard'&&vidPid(q.id)===v);
+  if(dup)return['ghost','Likely ghost copy — games use the standard one'];
+  return pressedSeen.has(key)?['live','Button pressed — games listen to this one']:['ghost','Not pressed yet — games ignore it (may be a ghost)']}
+addEventListener('gamepaddisconnected',e=>{try{const p=e.gamepad;if(p)pressedSeen.delete(p.index+'|'+p.id)}catch(err){}});
+function frame(t){
+  const ps=pads();
+  if(ps.length&&ps.length!==seen){seen=ps.length;const slots=supported?navigator.getGamepads().length:0;setVerdict('ok',ps.length+' controller'+(ps.length>1?'s':'')+' working',`This browser has room for ${slots} controllers at once. Press a button on each remaining controller to see if it shows up.`)}
+  for(let i=0;i<MAX;i++){const p=ps[i];card(i,p);
+    if(p){const ax=p.axes,dz=v=>Math.abs(v)<.15?0:v;dots[i].x=Math.max(.03,Math.min(.97,dots[i].x+dz(ax[0]||0)*.012));dots[i].y=Math.max(.05,Math.min(.95,dots[i].y+dz(ax[1]||0)*.02));
+      if(p.buttons[0]&&p.buttons[0].pressed&&t-lastRumble[i]>600){lastRumble[i]=t;try{p.vibrationActuator&&p.vibrationActuator.playEffect('dual-rumble',{duration:200,strongMagnitude:.7,weakMagnitude:.4})}catch(e){}}}}
+  const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(cv.width!==Math.round(r.width*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);
+  dots.forEach((o,i)=>{if(!ps[i])return;ctx.fillStyle=COL[i];ctx.beginPath();ctx.arc(o.x*r.width,o.y*r.height,14,0,Math.PI*2);ctx.fill();ctx.fillStyle='#111';ctx.font='700 13px Chakra Petch,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,o.x*r.width,o.y*r.height)});
+  if(!ps.length){ctx.fillStyle='#9096AC';ctx.font='500 15px Chakra Petch,sans-serif';ctx.textAlign='center';ctx.fillText('Your dots appear here once a controller is detected',r.width/2,r.height/2)}
+  requestAnimationFrame(frame);
+}
+for(let i=0;i<MAX;i++)card(i,null);requestAnimationFrame(frame);
+}
+</script>
+<script src="../door.js" data-guard></script>
+<script src="../back.js" data-game="padcheck"></script>
+</body>
+</html>
