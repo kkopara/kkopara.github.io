@@ -1,7 +1,7 @@
 window.HQ_MISSIONS = [
   // ---------- Math ----------
   {id:'atelier', sub:'math', teks:'m6.9', kind:'game', page:'atelier/', name:"Pebble's Atelier", blurb:'Your math game: 5 workshop rooms with hands-on tools, 15 outfits and the Runway Show', pay:'5 gems a first-try answer + 30 for finishing'},
-  {id:'mEq',    sub:'math', teks:'m6.9',  kind:'math', gen:'eq',    name:'Script Equations', blurb:'Solve one-step equations, like the ones on her CBA'},
+  {id:'mEq',    sub:'math', teks:'m6.9',  kind:'math', gen:'eq',    name:'Script Equations', blurb:'Solve one-step equations, like the ones on your class test'},
   {id:'mIneq',  sub:'math', teks:'m6.9',  kind:'math', gen:'ineq',  name:'Ticket Line Inequalities', blurb:'Which numbers make it true? Solve and pick the graph'},
   {id:'mOps',   sub:'math', teks:'m6.7',  kind:'math', gen:'ops',   name:'Order of Operations Rehearsal', blurb:'Parentheses, exponents, then left to right'},
   {id:'mInt',   sub:'math', teks:'m6.3',  kind:'math', gen:'int',   name:'Stage Lift Integers', blurb:'Add, subtract and compare positive and negative numbers'},
@@ -173,11 +173,11 @@ window.HQ_BANKS = {
     {q:'Sound is a ___ wave.',c:['Longitudinal','Transverse','Light','Electric'],why:'Sound is compressions and rarefactions moving through a medium.'},
     {q:'A wave with a bigger amplitude has...',c:['More energy','Less energy','A different medium','No frequency'],why:'Taller wave (or louder sound) = more energy.'},
     {q:'More waves passing a point each second means a higher...',c:['Frequency','Amplitude','Medium','Mass'],why:'Frequency = waves per second (Hz).'},
-    {q:'A ball at the top of a ramp has the most...',c:['Gravitational potential energy','Kinetic energy','Sound energy','Electrical energy'],why:'Height = stored (potential) energy. It becomes kinetic as the ball rolls.'},
-    {q:'The law of conservation of energy says energy...',c:['Is not created or destroyed, only transferred or transformed','Is used up and disappears','Can be made from nothing','Only exists in batteries'],why:'Energy changes form but the total stays the same.'},
-    {q:'A toaster changes electrical energy mostly into...',c:['Thermal energy','Sound energy','Chemical energy','Nuclear energy'],why:'That\'s a transformation: electrical to thermal.'},
-    {q:'Which makes a circuit work?',c:['A closed (complete) loop','An open switch','A broken wire','A plastic gap'],why:'Electricity needs a complete path. An open switch breaks the loop.'},
-    {q:'Which is a good conductor of electricity?',c:['Copper wire','Rubber','Plastic','Wood'],why:'Metals conduct. Rubber and plastic are insulators.'},
+    {teks:'s6.8',q:'A ball at the top of a ramp has the most...',c:['Gravitational potential energy','Kinetic energy','Sound energy','Electrical energy'],why:'Height = stored (potential) energy. It becomes kinetic as the ball rolls.'},
+    {teks:'s6.8',q:'The law of conservation of energy says energy...',c:['Is not created or destroyed, only transferred or transformed','Is used up and disappears','Can be made from nothing','Only exists in batteries'],why:'Energy changes form but the total stays the same.'},
+    {teks:'s6.8',q:'A toaster changes electrical energy mostly into...',c:['Thermal energy','Sound energy','Chemical energy','Nuclear energy'],why:'That\'s a transformation: electrical to thermal.'},
+    {teks:'s6.8',q:'Which makes a circuit work?',c:['A closed (complete) loop','An open switch','A broken wire','A plastic gap'],why:'Electricity needs a complete path. An open switch breaks the loop.'},
+    {teks:'s6.8',q:'Which is a good conductor of electricity?',c:['Copper wire','Rubber','Plastic','Wood'],why:'Metals conduct. Rubber and plastic are insulators.'},
     {q:'Light can travel through space because...',c:['It does not need a medium','Space is full of air','It is a sound wave','It is longitudinal'],why:'Light is a transverse wave that can travel through a vacuum.'}],
   matter:[
     {q:'An ELEMENT is...',c:['A pure substance made of only one kind of atom','Any mixture','Two substances stirred together','A kind of energy'],why:'Examples: oxygen, gold, carbon. Each has its own spot on the periodic table.'},

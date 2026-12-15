@@ -1,13 +1,13 @@
 window.HQ_TEKS = [
   // ---------- Math (Math 6 + Math Lab) ----------
-  {id:'m6.3',  sub:'math', code:'6.2–6.3',  name:'Integers and rational numbers', when:[0,2]},
-  {id:'m6.7',  sub:'math', code:'6.7A–D',   name:'Order of operations and equivalent expressions', when:[2,3]},
-  {id:'m6.9',  sub:'math', code:'6.9–6.10', name:'One-step equations and inequalities', when:[3,4]},
-  {id:'m6.4',  sub:'math', code:'6.4–6.5',  name:'Ratios, rates and percents', when:[5,6]},
-  {id:'m6.8',  sub:'math', code:'6.8A–D',   name:'Area of triangles, parallelograms and trapezoids', when:[7,7]},
-  {id:'m6.6',  sub:'math', code:'6.6A–C',   name:'Independent and dependent quantities', when:[6,6]},
-  {id:'m6.11', sub:'math', code:'6.11–6.13',name:'Coordinate plane and data', when:[8,8]},
-  {id:'m6.14', sub:'math', code:'6.14A–H',  name:'Money smarts: banking, credit and college', when:[9,9]},
+  {id:'m6.3',  sub:'math', code:'6.2–6.3',  name:'Integers and rational numbers', when:[0,2], topic:'Fractions, decimals and integers'},
+  {id:'m6.7',  sub:'math', code:'6.7A–D',   name:'Order of operations and equivalent expressions', when:[2,3], topic:'Expressions'},
+  {id:'m6.9',  sub:'math', code:'6.9–6.10', name:'One-step equations and inequalities', when:[3,4], topic:'Equations and inequalities'},
+  {id:'m6.6',  sub:'math', code:'6.6A–C',   name:'Independent and dependent quantities', when:[4,4], topic:'Equations and inequalities'},
+  {id:'m6.4',  sub:'math', code:'6.4–6.5',  name:'Ratios, rates and percents', when:[5,6], topic:'Ratios, rates and percents'},
+  {id:'m6.11', sub:'math', code:'6.11–6.13',name:'Coordinate plane and data', when:[6,6], topic:'Data and graphs'},
+  {id:'m6.8',  sub:'math', code:'6.8A–D',   name:'Area of triangles, parallelograms and trapezoids', when:[6,7], topic:'Area and volume'},
+  {id:'m6.14', sub:'math', code:'6.14A–H',  name:'Money smarts: banking, credit and college', when:[7,7], topic:'Money smarts'},
   // ---------- English / Reading ----------
   {id:'e6.2',  sub:'read', code:'6.2A–C',   name:'Word meaning: context clues, roots and affixes', when:[0,9]},
   {id:'e6.6',  sub:'read', code:'6.5F–6.6C',name:'Inferences and text evidence', when:[0,9]},

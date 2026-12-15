@@ -27,21 +27,32 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
 <style>
 header.top{position:sticky;top:0;z-index:5;background:rgba(14,26,36,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.logo{display:flex;align-items:baseline;gap:10px;margin-right:auto;background:none;border:0;padding:4px}
-.logo h1{font-size:30px}.logo h1 b{color:var(--org);font-weight:400}.logo span{color:var(--dim);font-size:15px}
-.coins{display:flex;align-items:center;gap:8px;background:#2a2108;border:2px solid #6b5520;border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+/* Dec 14, 2026: the top bar is always ONE row. Nothing wraps; the team name and truck speed give way first. */
+header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:baseline;gap:10px;margin-right:auto;background:none;border:0;padding:4px;overflow:hidden;white-space:nowrap;flex:0 1 auto}
+.logo h1{font-size:30px;white-space:nowrap;flex:none}.logo h1 b{color:var(--org);font-weight:400}.logo span{color:var(--dim);font-size:15px;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.coins{flex:none;display:flex;align-items:center;gap:8px;background:#2a2108;border:2px solid #6b5520;border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
 .coin{width:28px;height:28px;flex:none}
-.speed{font-size:15px;color:var(--dim);white-space:nowrap}
+.speed{font-size:15px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 10 auto}
+body.mt-on .speed,body.mt-on .logo span{display:none}
 /* the back button lives in the locked top bar (Dec 3, 2026); the old in-page ones are hidden */
-#topBack{flex:none;min-height:44px;padding:6px 14px}.back,#quitBtn{display:none}
-@media(max-width:600px){.logo h1{font-size:24px}.logo span,.speed{display:none}}
+#gearBtn{flex:none;min-width:46px;min-height:46px;padding:4px 8px;font-size:22px;line-height:1}
+#topBack{flex:none;min-height:44px;padding:6px 14px;white-space:nowrap}
+/* review 3: one exit while a check, test, task or practice is running: the page's own "Leave test" button */
+body:has(#info:not(.hidden) #asRun:not([data-phase="end"])) #topBack{display:none}
+.back,#quitBtn{display:none}
+@media(max-width:900px){.speed{display:none}}
+@media(max-width:600px){header.top .wrap{gap:8px}.logo h1{font-size:24px}.logo span,.speed,.coins .dim,.tb-long{display:none}.coins{font-size:18px;padding:4px 10px 4px 6px}
+ body.inner .logo{display:none}body.inner .coins{margin-left:auto}
+ /* bigger text sizes grow the page, not the top bar */
+ html.hq-s1 header.top .wrap{zoom:.95}html.hq-s2 header.top .wrap{zoom:.9}html.hq-s3 header.top .wrap{zoom:.84}}
 </style>
 <header class="top"><div class="wrap">
  <button class="btn ghost hidden" id="topBack">◀ HQ</button>
  <button class="logo" id="logoBtn" aria-label="Storm HQ home"><h1>STORM <b>HQ</b></h1><span id="teamName">Storm Chasers</span></button>
  <span class="speed" id="speedTxt"></span>
  <div class="coins" title="Storm Coins"><svg class="coin" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#ffc83d" stroke="#b38600" stroke-width="2"/><path d="M15.5 6 9 15h5l-1.5 7L19 12.5h-5z" fill="#7a5200"/></svg><span id="coinTxt">0</span><span class="dim" style="font-size:14px;font-weight:600">coins</span></div>
+ <button class="btn ghost" id="gearBtn" data-view="settings" aria-label="Settings" title="Settings">⚙️</button><!-- Build 3 (Dec 14, 2026) -->
 </div></header>
 
 <!-- ================= HOME ================= -->
@@ -58,11 +69,23 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .ticket .pay{font-weight:800;color:var(--yel);white-space:nowrap;font-size:15px;text-align:right}
 .bonus{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#2a2108;border:2px dashed #6b5520;border-radius:14px;padding:10px 14px;font-weight:700}
 .bonus.got{border-style:solid;border-color:var(--grn);background:#12301f}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.herol{min-width:0;align-self:start}.hero .chase{margin:12px 0 0;padding:12px 16px;gap:12px}.hero .chase h3{font-size:24px}.hero .chase p{font-size:15px;margin:2px 0 0}
+@media(min-width:601px) and (max-width:900px){.herol{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:center}.hero .chase{margin:0;grid-template-columns:minmax(0,1fr)}.hero .chase .go{justify-content:flex-start}}
+/* review 3: on a small phone the ticket's pay line goes under the title, so the title is not squeezed */
+@media(max-width:480px){.ticket{grid-template-columns:52px minmax(0,1fr)}.ticket .pay{grid-column:2;text-align:left;white-space:normal}.ticket .pay br{display:none}}
+@media(max-width:600px){.hero .chase{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px;margin-top:10px}.hero .chase p{display:none}.hero .chase h3{font-size:20px}.hero .chase .go{justify-content:flex-end;flex-wrap:nowrap}.hero .chase .btn{padding-left:12px;padding-right:12px}}
 </style>
 <main id="home">
 <section class="hero"><div class="wrap">
- <div class="scene" id="scene" aria-label="The Storm HQ field lab, with the chase truck and a storm on the horizon"></div>
+ <div class="herol">
+  <div class="scene" id="scene" aria-label="The Storm HQ field lab, with the chase truck and a storm on the horizon"></div>
+ <!-- review 2: the fun comes first: this banner sits under the picture, above the fold on a TV and before the plan on a phone -->
+ <div class="chase">
+  <div><h3>Go storm chasing</h3><p id="chaseTxt">Spend Storm Coins on speed and gear, then rescue the town.</p></div>
+  <div class="go"><a class="btn pri" id="chaseBtn" href="chase/" style="text-decoration:none;display:inline-flex;align-items:center">Storm Scouts</a></div>
+ </div>
+ </div>
  <div class="plan">
   <div class="lzrow hidden" id="lockNote" style="margin:0 0 12px"></div>
   <h2>Today's chase plan</h2>
@@ -81,21 +104,24 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .chase{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin:16px 0 8px;padding:18px;border-radius:20px;background:linear-gradient(100deg,#3a1d06,#1b3043);border:2px solid var(--org)}
 .chase h3{font-size:32px}.chase p{margin:4px 0 0;color:#ffd9bd}
 .chase .go{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.foot{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 40px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0 0}.foot.grown{padding:12px 0 40px}.foot-h{flex:0 0 100%;font-size:15px;font-weight:800;color:var(--dim);letter-spacing:.3px}
+.wings{padding-top:8px}.chase{margin-top:14px}
 @media(max-width:600px){.chase{grid-template-columns:minmax(0,1fr)}.chase .go{justify-content:flex-start}}
 </style>
 <div class="wrap">
+ <!-- Dec 14, 2026: one School desk strip (school.js), then the wings (the fun banner is in the hero, under the picture) -->
+ <section id="schBoard" aria-label="School desk"></section>
  <div class="wings" id="wings"></div>
- <div class="chase">
-  <div><h3>Go storm chasing</h3><p id="chaseTxt">Spend Storm Coins on speed and gear, then rescue the town.</p></div>
-  <div class="go"><a class="btn pri" id="chaseBtn" href="chase/" style="text-decoration:none;display:inline-flex;align-items:center">Storm Scouts</a></div>
- </div>
- <div class="foot">
-  <button class="btn" data-view="teks">My TEKS map</button>
+ <div class="foot" aria-label="My stuff"><span class="foot-h">My stuff</span>
   <button class="btn" id="guideBtn">📖 Storm Field Guide</button>
   <button class="btn" data-view="notebook">📒 My notebook</button>
+  <button class="btn" data-view="mynotes">📑 My highlights</button>
+  <button class="btn" data-view="glossary">📖 Glossary</button>
+  <button class="btn" data-view="teks">My TEKS map</button>
   <button class="btn" data-view="news">What's new</button>
-  <button class="btn" data-view="save">Save code</button>
+ </div>
+ <div class="foot grown" aria-label="Grown-ups"><span class="foot-h">Grown-ups</span>
+  <button class="btn ghost" data-view="save">Save code</button>
   <button class="btn ghost" data-view="parent">Parent corner</button>
  </div>
 </div>
@@ -109,8 +135,8 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
 .mcard{display:flex;flex-direction:column;gap:6px;text-align:left;border-radius:16px;padding:14px;border:2px solid var(--line);background:var(--panel)}
 .mcard:hover:not([disabled]){border-color:var(--dim)}
-.mcard b{font-size:20px;line-height:1.2}.mcard .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:700;background:#0b141c;color:var(--dim);white-space:nowrap}
+.mcard b{font-size:20px;line-height:1.2}.mcard .topic{font-size:14px;color:var(--ink);border-left:3px solid var(--yel);padding-left:8px}.mcard .topic b{color:var(--yel);font:inherit;font-weight:700;display:inline}.mcard .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:14px;font-weight:700;background:#0b141c;color:var(--dim);white-space:normal;max-width:100%;overflow-wrap:anywhere}.mcard>.tag{align-self:flex-start}
 .tag.now{background:#14324a;color:#9fd0ff}.tag.ahead{background:#3a2a08;color:var(--yel)}.tag.review{background:#1d2a22;color:#a5dcb2}
 .shelf{margin-top:22px}.shelf h3{font-size:26px;color:var(--lib)}.shelf .mlist{margin-top:10px}.lockline{font-size:14px;color:var(--dim)}
 .tag.focus{background:#3a1420;border-color:var(--ss);color:#ffc2cf}
@@ -150,6 +176,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
  <button class="btn ghost back" data-view="home">◀ HQ</button>
  <h2 id="wingTitle"></h2><p class="dim" id="wingSub" style="margin:6px 0 0"></p>
  <div class="lzrow hidden" id="wingLessons"></div>
+ <div class="lzrow hidden" id="wingTests"></div>
  <div class="mlist" id="wingList"></div>
 </div></main>
 
@@ -177,8 +204,9 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .choices{display:grid;gap:10px}
 .choice{min-height:54px;text-align:left;border-radius:14px;border:2px solid var(--line);background:var(--panel2);padding:10px 14px;font-size:19px;font-weight:600}
 .choice:hover:not([disabled]){border-color:var(--dim)}
+.choice.picked{border-color:var(--yel);box-shadow:inset 0 0 0 2px var(--yel)}
 .choice.right{background:#12301f;border-color:var(--grn)}.choice.wrong{background:#3a1416;border-color:var(--red)}.choice.gone{opacity:.3}
-.fb{margin-top:12px;font-size:18px;min-height:28px}.fb b{color:var(--grn)}.fb.bad b{color:var(--red)}
+.fb{margin-top:12px;font-size:18px;min-height:28px}.fb b{color:var(--grn)}.fb.bad b{color:var(--red)}.fb.note b{color:var(--yel)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 </style>
 <main id="mission" class="hidden"><div class="wrap sheet">
@@ -256,6 +284,13 @@ textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;backgro
 .mcard:hover:not([disabled]),.mcard:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--yel),0 0 16px #ffc83d44,0 4px 0 #070d13}
 .btn{border-radius:8px;border:0;box-shadow:inset 0 0 0 2px var(--line),inset 0 2px 0 2px #ffffff10,0 3px 0 #070d13}
 .btn.pri{box-shadow:inset 0 0 0 2px #a84a00,inset 0 2px 0 2px #ffffff40,0 3px 0 #5a2600}
+/* Dec 14, 2026: the School desk, To do and calendar are dispatch screens too (same steel and scan lines) */
+.sch-strip,.sch-item,.sch-pl,.sch-day{border-radius:8px;border-color:#0000;background-image:repeating-linear-gradient(0deg,#ffffff05 0 2px,#0000 2px 4px);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 #070d13}
+.sch-strip{box-shadow:inset 5px 0 0 var(--org),inset 0 0 0 2px var(--line),0 4px 0 #070d13;padding-left:16px}
+.sch-item{box-shadow:inset 5px 0 0 var(--c,var(--line)),inset 0 0 0 2px var(--line),0 4px 0 #070d13}
+.sch-day.today{box-shadow:inset 0 0 0 2px var(--yel),0 4px 0 #070d13}.sch-day.sel{box-shadow:inset 0 0 0 2px var(--yel),0 0 0 3px var(--yel)}
+.sch-strip-h{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:20px;letter-spacing:.3px;color:var(--yel)}
+@media(min-width:1024px){.tag{font-size:15px}.ticket small,.wing .meta,.strikes{font-size:16px}}
 .btn:hover:not([disabled]),.btn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--yel),0 0 14px #ffc83d55,0 3px 0 #070d13}
 </style>
 <main id="info" class="hidden"><div class="wrap sheet">
@@ -265,6 +300,8 @@ textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;backgro
 
 <script src="teks.js"></script>
 <script src="hq.js"></script>
+<script src="prefs.js"></script>
+<script src="timeon.js"></script>
 <script src="missions.js"></script>
 <script src="library.js"></script>
 <script src="focus.js"></script>
@@ -275,9 +312,21 @@ textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;backgro
 <script src="lesson.js"></script>
 <script src="visuals.js"></script>
 <script src="notebook.js"></script>
+<script src="school-data.js"></script>
+<script src="assess-data.js"></script>
+<script src="prereq.js"></script>
+<script src="mathtools.js"></script>
+<script src="assess.js"></script>
+<script src="qtypes.js"></script>
+<script src="qask.js"></script>
+<script src="qitems.js"></script>
+<script src="school.js"></script>
 <script src="lessons.js"></script>
 <script src="lessons-art.js"></script>
 <script src="ahead.js"></script>
+<script src="ahead-math.js"></script>
+<script src="videos.js"></script>
+<script src="video.js"></script>
 <script src="labs/data.js"></script>
 <script src="labs/labs.js"></script>
 <script src="labs/mix.js"></script>
@@ -290,6 +339,13 @@ textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;backgro
 <script src="labs/erosion.js"></script>
 <script src="labs/moon.js"></script>
 <script src="labs/storm.js"></script>
+<script src="glossary-data.js"></script>
+<script src="glossary.js"></script>
+<script src="reader.js"></script>
+<script src="report.js"></script>
+<script src="guides.js"></script>
+<script src="parenttools.js"></script>
+<script src="padnav.js"></script>
 <script src="app.js"></script>
 <script src="sync-config.js"></script>
 <script src="sync.js" data-main="1"></script>

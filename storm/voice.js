@@ -6,7 +6,7 @@ const DEF={voice:'',vol:0.6,rate:0.95};
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return Object.assign({},DEF,s&&typeof s==='object'?s:{})}catch(e){return Object.assign({},DEF)}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
 let cfg=load();
-const PREFER=[/natural/i,/neural/i,/google us english/i,/samantha/i,/aria/i,/jenny/i,/ava/i,/allison/i,/google uk english female/i,/zira/i];
+const PREFER=[/natural/i,/neural/i,/google us english/i,/samantha/i,/ari\x61/i,/jenny/i,/ava/i,/allison/i,/google uk english female/i,/zira/i];
 function voices(){try{return syn?syn.getVoices().filter(v=>/^en(-|_|$)/i.test(v.lang)):[]}catch(e){return[]}}
 function pickVoice(){const vs=voices();if(!vs.length)return null;
   if(cfg.voice){const v=vs.find(x=>x.name===cfg.voice);if(v)return v}
@@ -47,14 +47,14 @@ function bar(){
   b=document.createElement('div');b.id='svBar';b.hidden=true;b.setAttribute('role','region');b.setAttribute('aria-label','Read aloud player');
   b.innerHTML=`<button type="button" class="pp" data-sv="pp">⏸ Pause</button><button type="button" data-sv="stop" aria-label="Stop reading">⏹ Stop</button>
    <label title="Volume">🔉<input type="range" min="0.1" max="1" step="0.1" data-sv="vol" aria-label="Volume"></label>
-   <label title="Speed">🐢<input type="range" min="0.6" max="1.3" step="0.05" data-sv="rate" aria-label="Reading speed">🐇</label>
+   <label title="Speed">🐢<input type="range" min="0.6" max="1.4" step="0.05" data-sv="rate" aria-label="Reading speed">🐇</label>
    <select data-sv="voice" aria-label="Voice"></select><span class="st" data-sv="st" aria-live="polite"></span>`;
   b.addEventListener('click',e=>e.stopPropagation());
   b.querySelector('[data-sv="pp"]').onclick=toggle;b.querySelector('[data-sv="stop"]').onclick=stop;
   const vol=b.querySelector('[data-sv="vol"]'),rate=b.querySelector('[data-sv="rate"]'),sel=b.querySelector('[data-sv="voice"]');
   vol.value=cfg.vol;rate.value=cfg.rate;
   vol.oninput=()=>{cfg.vol=+vol.value;store()};vol.onchange=()=>{if(state==='playing')speakFrom(idx)};
-  rate.oninput=()=>{cfg.rate=+rate.value;store()};rate.onchange=()=>{if(state==='playing')speakFrom(idx)};
+  rate.oninput=()=>{cfg.rate=+rate.value;store()};rate.onchange=()=>{if(window.HQ_PREFS)HQ_PREFS.set('rate',+rate.value);if(state==='playing')speakFrom(idx)}; // Build 3: the speed is one setting, saved with the progress
   sel.onchange=()=>{cfg.voice=sel.value;store();if(state==='playing')speakFrom(idx)};
   document.body.appendChild(b);fillVoices();return b}
 function fillVoices(){const b=document.getElementById('svBar');if(!b)return;const sel=b.querySelector('[data-sv="voice"]');const vs=voices(),cur=pickVoice();
@@ -66,5 +66,5 @@ function paint(){const b=document.getElementById('svBar');if(!b)return;b.hidden=
   b.querySelector('[data-sv="st"]').textContent=state==='idle'?'':(state==='paused'?'Paused · ':'')+(idx+1)+' of '+parts.length}
 document.addEventListener('keydown',e=>{if(state==='idle')return;if(e.key==='Escape'&&!document.getElementById('fgWrap')){stop()}});
 window.addEventListener('pagehide',stop);
-window.SV={say,pause,resume,stop,toggle,voices,setVoice:n=>{cfg.voice=n;store();fillVoices()},setVol:v=>{cfg.vol=+v;store()},get state(){return state},get idx(){return idx},get parts(){return parts.slice()},get cfg(){return Object.assign({},cfg)},ok:!!(syn&&Utt)};
+window.SV={say,pause,resume,stop,toggle,voices,setVoice:n=>{cfg.voice=n;store();fillVoices()},setVol:v=>{cfg.vol=+v;store()},setRate:v=>{v=+v;if(!(v>=0.6&&v<=1.4)||v===cfg.rate)return;cfg.rate=v;store();const b=document.getElementById('svBar'),r=b&&b.querySelector('[data-sv="rate"]');if(r)r.value=v},get state(){return state},get idx(){return idx},get parts(){return parts.slice()},get cfg(){return Object.assign({},cfg)},ok:!!(syn&&Utt)};
 })();

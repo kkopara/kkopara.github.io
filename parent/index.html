@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <title>Parent HQ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -9,7 +10,9 @@
    PICTURE each kid's column: a "Needs you" ticket, then the next steps, then a 14-day strip and subject meters
    COLOUR warm paper #faf7f2, ink #1b1d24, Storm orange #f2791c, Spotlight pink #e2427b; night #12141a
    TYPE Lilita One (the games' own lettering) for names + Inter
-   LAYOUT laptop: title strip, then two equal kid columns; phone: one column, Captain then Star */
+   LAYOUT laptop: title strip, a jump bar, then two equal kid columns; phone: one column, Storm HQ then Spotlight HQ.
+   Each column: this week, next up, needs you; then the long lists, folded shut (Dec 14, 2026).
+   Step 2 (Dec 14, 2026): Teach this tonight, then This week (the planner strip and the numbers), Right now, Next up, Needs you. */
 :root{color-scheme:light dark;--bg:light-dark(#faf7f2,#12141a);--card:light-dark(#ffffff,#1b1e26);--ink:light-dark(#1b1d24,#eceef3);--dim:light-dark(#5d6170,#a3a8b6);--line:light-dark(#e4dfd6,#2c303b);--soft:light-dark(#f2eee7,#232733);--bad:light-dark(#c62f2f,#ff7373);--mid:light-dark(#b7791f,#f3b54a);--good:light-dark(#23803f,#5fd17f);--storm:#f2791c;--spot:#e2427b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -27,7 +30,7 @@ h3{font-size:16px;margin:18px 0 8px}
 .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:20px}
 .kid{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .kid header{padding:16px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.kid.zeke header{background:linear-gradient(120deg,#14202e,#24384f)}.kid.aria header{background:linear-gradient(120deg,#2a1230,#4a1d4f)}
+.kid.storm header{background:linear-gradient(120deg,#14202e,#24384f)}.kid.spot header{background:linear-gradient(120deg,#2a1230,#4a1d4f)}
 .name{font-size:34px}.game{font-size:14px;opacity:.85}
 .coinpill{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-weight:700;white-space:nowrap}
 .body{padding:4px 18px 18px}
@@ -41,7 +44,7 @@ h3{font-size:16px;margin:18px 0 8px}
 .next{list-style:none;margin:0;padding:0;counter-reset:n}
 .next li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);counter-increment:n}
 .next li::before{content:counter(n);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:var(--accent)}
-.kid.zeke{--accent:var(--storm)}.kid.aria{--accent:var(--spot)}
+.kid.storm{--accent:var(--storm)}.kid.spot{--accent:var(--spot)}
 .next b{display:block}.why{color:var(--dim);font-size:14px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);margin-right:4px;white-space:nowrap}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.4em,1fr));gap:8px;margin-top:6px}
@@ -57,6 +60,8 @@ h3{font-size:16px;margin:18px 0 8px}
 .track .school{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);border-radius:2px}
 .pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .empty{padding:18px 0;color:var(--dim)}
+.schoolbox .schrow{justify-content:flex-start}.st-late{background:color-mix(in srgb,var(--mid) 22%,var(--card))}.st-done{background:color-mix(in srgb,var(--good) 22%,var(--card))}.st-mid{background:color-mix(in srgb,var(--mid) 12%,var(--card))}
+.schform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.schform select,.schform input{font:inherit;min-height:44px;max-width:100%;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}.schform select{flex:1 1 220px}.schform input[type=text]{flex:1 1 160px}
 .asks{margin-top:14px;border:1.5px solid var(--accent);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--accent) 6%,var(--card))}
 .asks h3{margin:0 0 6px}
 .ask{padding:10px 0;border-top:1px solid var(--line)}.ask:first-of-type{border-top:0}
@@ -69,6 +74,18 @@ input[type=text],input[type=password]{font:16px Inter,sans-serif;padding:9px 12p
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .msg{font-size:14px;color:var(--dim)}.msg.err{color:var(--bad)}
 details summary{cursor:pointer;font-weight:600;margin-top:14px}
+/* Dec 14, 2026: jump bar (sticks to the top on a phone) and folded sections */
+.jump{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:8px 0;position:sticky;top:0;z-index:4;background:var(--bg)}
+.jump .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700}
+.jump .btn i{font-style:normal;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}
+.jump .btn i.ok{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}
+.kid{scroll-margin-top:70px}
+details.sec{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card)}
+details.sec[open]{padding-bottom:12px}
+details.sec>summary{margin:0;min-height:48px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}
+details.sec>summary .why{font-weight:400}
+details.sec>.asks{border:0;padding:0;margin-top:0;background:none}details.sec>.asks>h3:first-child{display:none}
+h3.lead{font-family:'Lilita One',Inter,sans-serif;font-weight:400;font-size:22px;margin:16px 0 6px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
 dialog{max-width:min(760px,94vw);width:100%;border:0;border-radius:18px;padding:0;background:#141c26;color:#eef4fb}
 dialog::backdrop{background:rgba(0,0,0,.55)}
@@ -88,6 +105,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <p class="sub" id="lead">Both kids' HQs in one place: what's locked for you, what each kid should do next, and how much they played.</p></div>
     <div class="row" style="margin:0"><button class="btn pri" id="openLoad">Paste save codes</button></div>
   </div>
+  <nav class="jump" id="jump" aria-label="Jump to a kid"></nav>
   <div class="kids" id="kids"></div>
 
   <div class="load" id="load">
@@ -107,26 +125,41 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <dialog id="lz" aria-label="Lesson to teach"><div class="lz" id="lzBody"></div></dialog>
 
 <script src="kids.js"></script>
+<script src="school.js"></script>
+<script src="assess.js"></script>
+<script src="qask.js"></script>
+<script src="report.js"></script>
+<script src="parenttools.js"></script>
+<script src="video.js"></script>
 <script src="sync-config.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KIDS=window.KIDS||{},ORDER=['zeke','aria'];
-const SUBNAME={zeke:{math:'Math',read:'Reading',sci:'Science',ss:'Texas'},aria:{math:'Math',read:'English',ss:'Social Studies',sci:'Science'}};
+/* kids are keyed by their game ('storm', 'spot'), never by name: this page's source ships on the public family site */
+const KIDS=window.KIDS||{},ORDER=['storm','spot'];
+const SUBNAME={storm:{math:'Math',read:'Reading',sci:'Science',ss:'Texas'},spot:{math:'Math',read:'English',ss:'Social Studies',sci:'Science'}};
+const N=v=>{v=+v;return isFinite(v)?v:0}; // every number read from a save goes through this before it is drawn
 const LS='parent-hq-v1',DAY=864e5;
+const SCH=window.HQ_CLASS&&HQ_CLASS.pure; // games/shared/school.js: the kids' HQs use the same rules
+const ASX=window.HQ_ASSESS&&HQ_ASSESS.pure; // games/shared/assess.js (Build 2): tests, self-ratings and help, read from the save
 function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
 function store(s){try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}}
 let S=load();S.saves=S.saves||{};S.sync=S.sync||{};S.visits=S.visits||{};
+/* what this page stored before Dec 14, 2026 was keyed by the old ids: move it over once, losing nothing */
+{const OLD=[['storm',[122,101,107,101]],['spot',[97,114,105,97]]];let ch=false;OLD.forEach(([nw,cs])=>{const od=String.fromCharCode(...cs);
+  ['saves','visits','answered','sent'].forEach(f=>{const o=S[f];if(o&&typeof o==='object'&&od in o){if(!(nw in o))o[nw]=o[od];delete o[od];ch=true}})});if(ch)store(S)}
 if(!S.sync.url&&typeof window.FA_SYNC_URL==='string'&&/^https:\/\//.test(window.FA_SYNC_URL))S.sync.url=window.FA_SYNC_URL;
 
 /* ---------- reading saves ---------- */
 function b64d(s){return decodeURIComponent(escape(atob(s)))}
-function kidFor(code){const c=String(code).trim();return c.startsWith('AHQ1-')?'aria':c.startsWith('HQ1-')?'zeke':null}
+function kidFor(code){const c=String(code).trim();return c.startsWith('AHQ1-')?'spot':c.startsWith('HQ1-')?'storm':null}
 function decode(code){const k=kidFor(code);if(!k)return null;const o=JSON.parse(b64d(code.trim().slice(KIDS[k].prefix.length)));
   if(!o||typeof o!=='object'||!o.hq||typeof o.hq!=='object')throw new Error('bad');return{k,o}}
 function wallet(k){const s=S.saves[k];if(!s||!s.o||!s.o.hq)return null;const w=s.o.hq;
-  for(const f of['missions','teks','days','lessons'])if(!w[f]||typeof w[f]!=='object')w[f]={};if(!Array.isArray(w.log))w.log=[];if(!Array.isArray(w.prizes))w.prizes=[];if(!Array.isArray(w.asks))w.asks=[];if(!w.notes||typeof w.notes!=='object'||Array.isArray(w.notes))w.notes={};return w}
+  for(const f of['missions','teks','days','lessons'])if(!w[f]||typeof w[f]!=='object')w[f]={};if(!Array.isArray(w.log))w.log=[];if(!Array.isArray(w.prizes))w.prizes=[];if(!Array.isArray(w.asks))w.asks=[];if(!w.notes||typeof w.notes!=='object'||Array.isArray(w.notes))w.notes={};
+  w.school=SCH?SCH.norm(w.school):{asg:[],pl:[],cm:[],res:[],rx:[]};
+  w.assess=ASX?ASX.norm(w.assess):{ready:[],bench:[],task:[],prac:[],rate:[],help:{}};return w} // Build 2: old saves have no assess field either // School tools (Dec 14, 2026): old saves have no school field
 
 /* ---------- the numbers ---------- */
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -134,7 +167,7 @@ const back=n=>{const d=new Date();d.setHours(12,0,0,0);d.setTime(d.getTime()-n*D
 function schoolMonth(d){return(d.getMonth()+5)%12}
 function timing(K,id){const t=K.TEKS.find(x=>x.id===id);if(!t||t.g3)return'review';const m=schoolMonth(new Date());if(m>9)return'review';
   if(m<t.when[0])return'ahead';if(m>t.when[1])return'review';return'now'}
-function dayAnswers(w,s){const d=w.days[s];let n=0,c=0;if(d)for(const id in d){n+=+d[id][0]||0;c+=+d[id][1]||0}return{n,c}}
+function dayAnswers(w,s){const d=w.days[s];let n=0,c=0;if(d)for(const id in d){n+=(+d[id][0]||0)+(+d[id][2]||0);c+=(+d[id][1]||0)+(+d[id][3]||0)}return{n,c}}
 function active(w,s){return dayAnswers(w,s).n>0||w.log.some(e=>key(new Date(e.d))===s)}
 function lastSeen(w){let t=0;w.log.forEach(e=>{if(+e.d>t)t=+e.d});for(const id in w.teks)t=Math.max(t,+w.teks[id].last||0);for(const id in w.lessons)t=Math.max(t,+w.lessons[id].last||0,+w.lessons[id].locked||0);return t}
 function missionFor(K,id){return K.MISSIONS.find(m=>m.teks===id&&m.kind!=='soon'&&!m.hide)}
@@ -145,11 +178,15 @@ const when=t=>new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',ho
 function plan(K,w){
   const out=[],he=K.pro,his=he==='he'?'his':'her',cap=s=>s[0].toUpperCase()+s.slice(1);
   const open=(w.asks||[]).filter(x=>x&&!x.a);if(open.length)out.push({p:0,t:`Answer ${open.length} question${open.length>1?'s':''} from ${his} lessons`,why:`Newest: “${String(open[open.length-1].q||'').slice(0,90)}”`,tags:['Question']});
-  w.prizes.filter(p=>p.st==='asked').forEach(p=>out.push({p:1,t:`Answer ${his} Prize Booth request`,why:`${p.nm} (${p.price} ${K.coin}). Give it or say not now in ${his} Parent corner; not now refunds the ${K.coin}.`,tags:['Prize']}));
-  const acc=id=>{const s=w.teks[id];return s&&s.n?{n:s.n,p:Math.round(100*s.c/s.n)}:null};
+  if(window.HQ_FLAG){const fs=(S.fseen&&S.fseen[K.key])||[],nf=HQ_FLAG.list(w).filter(x=>!x.seen&&!fs.includes(x.id)).length;if(nf)out.push({p:0,t:`Look at ${nf} flagged question${nf>1?'s':''}`,why:`${cap(he)} put a 🚩 on ${nf>1?'them':'it'} in ${his} Learning Center. They're under Needs you.`,tags:['Flagged']})}
+  w.prizes.filter(p=>p&&p.st==='asked').forEach(p=>out.push({p:1,t:`Answer ${his} Prize Booth request`,why:`${String(p.nm||'').slice(0,80)} (${N(p.price)} ${K.coin}). Give it or say not now in ${his} Parent corner; not now refunds the ${K.coin}.`,tags:['Prize']}));
+  const acc=id=>{const s=w.teks[id];return s&&N(s.n)>0?{n:N(s.n),p:Math.round(100*N(s.c)/N(s.n))}:null};
   const seen=new Set();
   K.TEKS.forEach(t=>{const a=acc(t.id),tm=timing(K,t.id);if(a&&a.n>=3&&a.p<70){const m=missionFor(K,t.id);seen.add(t.id);
     out.push({p:tm==='now'?2:3,t:`Practice ${t.name}`,why:`${a.p}% right over ${a.n} answers${tm==='now'?`, and ${his} class is on it now`:''}.${m?` Play “${m.name}”.`:''}`,tags:[tm==='now'?'In class now':tm==='ahead'?'Ahead':'Review',a.p+'%'],id:t.id})}});
+  /* review 3: a skill that looks fine but whose right answers mostly came with hints */
+  if(window.HQ_REPORT)try{HQ_REPORT.pure.mastery({wallet:w,teks:K.TEKS,lessons:K.LESSONS,missions:K.MISSIONS}).filter(x=>x.e.lean&&!seen.has(x.t.id)).slice(0,2).forEach(x=>{seen.add(x.t.id);
+    out.push({p:3,t:`Watch one ${x.t.name} question done without hints`,why:cap(HQ_REPORT.pure.leanTxt(x.e))+'. It shows as Got it, not Mastered, until some are done alone.',tags:['Leans on help'],id:x.t.id})})}catch(e){}
   K.FOCUS.forEach(mid=>{const m=K.MISSIONS.find(x=>x.id===mid);if(!m||seen.has(m.teks))return;const a=acc(m.teks);if(a&&a.n>=3)return;seen.add(m.teks);
     out.push({p:4,t:`Start “${m.name}”`,why:`${cap(his)} school grades point here (${skill(K,m.teks)}), and ${he} hasn't practiced it yet.`,tags:['From grades'],id:m.teks})});
   K.TEKS.forEach(t=>{if(seen.has(t.id)||timing(K,t.id)!=='now')return;const a=acc(t.id);if(a&&a.n>=3)return;const m=missionFor(K,t.id);if(!m)return;
@@ -159,17 +196,19 @@ function plan(K,w){
 /* ---------- drawing ---------- */
 function kidCard(k){
   const K=KIDS[k];if(!K)return'';const w=wallet(k),s=S.saves[k];
-  const head=`<header><div><div class="name">${esc(K.name)}</div><div class="game">${esc(K.game)}</div></div>${w?`<span class="coinpill">${(+w.coins||0).toLocaleString()} ${K.coin}</span>`:''}</header>`;
-  if(!w)return`<article class="kid ${k}">${head}<div class="body"><p class="empty">No save loaded yet. Open ${esc(K.game)}, tap <b>Save code</b>, and paste the code below.</p></div></article>`;
+  const head=`<header><div><div class="name">${esc(K.name)}</div><div class="game">${esc(K.game)}</div></div>${w?`<span class="coinpill">${N(w.coins).toLocaleString()} ${esc(K.coin)}</span>`:''}</header>`;
+  if(!w)return`<article class="kid ${k}" id="kid-${k}">${head}<div class="body"><p class="empty">No save loaded yet. Open ${esc(K.game)}, tap <b>Save code</b>, and paste the code below.</p></div></article>`;
   const last=lastSeen(w),locked=Object.keys(w.lessons).filter(t=>w.lessons[t].locked);
   const his=K.pro==='he'?'his':'her',him=K.pro==='he'?'him':'her';
   const ticket=locked.length?`<div class="ticket"><h3>🔒 Needs you: ${locked.length} locked skill${locked.length>1?'s':''}</h3>
-    ${locked.map(t=>`<div class="lockrow"><span><b>${esc(skill(K,t))}</b><br><span class="why">Locked ${esc(ago(+w.lessons[t].locked))} · ${+w.lessons[t].locks||1} time${(+w.lessons[t].locks||1)>1?'s':''} in all</span></span>
+    ${locked.map(t=>`<div class="lockrow"><span><b>${esc(skill(K,t))}</b><br><span class="why">Locked ${esc(ago(N(w.lessons[t].locked)))} · ${N(w.lessons[t].locks)||1} time${(N(w.lessons[t].locks)||1)>1?'s':''} in all</span></span>
       <span class="row" style="margin:0">${K.LESSONS[t]?`<button class="btn" data-teach="${k}|${esc(t)}">Teach it together</button>`:''}${S.sync.url?`<button class="btn" data-unlock="${k}|${esc(t)}">Unlock</button>`:''}</span></div>`).join('')}
     <p class="why" style="margin:6px 0 0">Do the lesson with ${him}, then type your parent PIN on the locked screen in ${his} game.</p></div>`
-    :`<div class="ticket ok"><h3>Nothing locked</h3><span class="why">No skill is waiting on you right now.</span></div>`;
+    :'';
+  /* review 2: Needs you shows only what needs action; "Nothing locked" is one small all-clear line at the bottom */
+  const allClear=locked.length?'':`<p class="fresh" data-allclear="${k}">✓ Nothing locked: no skill is waiting on you.</p>`;
   const P=plan(K,w);
-  const nx=P.length?`<ol class="next">${P.map(x=>`<li><div><b>${esc(x.t)}</b><span class="why">${esc(x.why)}</span><div>${x.tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}${x.id&&K.LESSONS[x.id]?`<button class="btn" style="min-height:34px;padding:4px 10px;font-size:13px;margin-top:4px" data-teach="${k}|${esc(x.id)}">See the lesson</button>`:''}</div></div></li>`).join('')}</ol>`:'<p class="empty">Nothing urgent. Let today\'s plan in the game pick.</p>';
+  const nx=P.length?`<ol class="next">${P.map(x=>`<li><div><b>${esc(x.t)}</b><span class="why">${esc(x.why)}</span><div>${x.tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}${x.id&&K.LESSONS[x.id]?`<button class="btn" style="min-height:34px;padding:4px 10px;font-size:13px;margin-top:4px" data-teach="${k}|${esc(x.id)}">See the lesson</button>`:''}${PT&&x.id&&K.GUIDES&&K.GUIDES[x.id]?` <button class="btn" style="min-height:34px;padding:4px 10px;font-size:13px;margin-top:4px" data-pt="guide" data-ptk="${k}" data-id="${esc(x.id)}">📖 How to teach this</button>`:''}</div></div></li>`).join('')}</ol>`:'<p class="empty">Nothing urgent. Let today\'s plan in the game pick.</p>';
   // last 7 days vs before
   let n7=0,c7=0,d7=0;for(let i=0;i<7;i++){const s2=key(back(i)),a=dayAnswers(w,s2);n7+=a.n;c7+=a.c;if(active(w,s2))d7++}
   const coins7=w.log.filter(e=>Date.now()-e.d<7*DAY).reduce((a,e)=>a+(+e.got||0),0);
@@ -178,7 +217,7 @@ function kidCard(k){
     <div class="fig"><div class="n">${n7}</div><div class="l">questions this week</div></div>
     <div class="fig"><div class="n">${n7?Math.round(100*c7/n7)+'%':'—'}</div><div class="l">right this week</div></div>
     <div class="fig"><div class="n">${passed}<small style="font-size:14px"> of ${Object.keys(K.LESSONS).length}</small></div><div class="l">lessons passed</div></div>
-    <div class="fig"><div class="n">${coins7.toLocaleString()}</div><div class="l">${K.coin} earned this week</div></div></div>`;
+    <div class="fig"><div class="n">${N(coins7).toLocaleString()}</div><div class="l">${K.coin} earned this week</div></div></div>`;
   const ds=[];let mx=1;for(let i=13;i>=0;i--){const s2=key(back(i)),a=dayAnswers(w,s2);ds.push({s:s2,n:a.n,on:active(w,s2)});mx=Math.max(mx,a.n)}
   const strip=`<div class="days" aria-label="Questions answered each day, last 14 days">${ds.map(d=>`<i class="${d.on?'':'none'}" style="height:${d.on?Math.max(10,Math.round(100*d.n/mx)):5}%" title="${esc(d.s)}: ${d.n} answers"></i>`).join('')}</div>
     <div class="dlab"><span>${esc(back(13).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span><span>today</span></div>`;
@@ -186,10 +225,38 @@ function kidCard(k){
   const meters=Object.keys(SUBNAME[k]).map(sub=>{let n=0,c=0;K.TEKS.filter(t=>t.sub===sub).forEach(t=>{const x=w.teks[t.id];if(x){n+=+x.n||0;c+=+x.c||0}});
     const p=n?Math.round(100*c/n):null,col=p==null?'var(--line)':p<70?'var(--bad)':p<85?'var(--mid)':'var(--good)',sg=school&&school[sub];
     return`<div class="meter"><span>${esc(SUBNAME[k][sub])}</span><span class="track" title="${n} answers"><i style="width:${p||0}%;background:${col}"></i>${sg?`<span class="school" style="left:calc(${sg}% - 1px)" title="School grade ${sg}"></span>`:''}</span><span class="pct">${p==null?'—':p+'%'}</span></div>`}).join('');
-  return`<article class="kid ${k}">${head}<div class="body">
+  /* Dec 14, 2026: the order a busy parent needs. This week, Next up and Needs you first; the long lists fold shut. */
+  const sc=w.school,td=SCH?SCH.key():'',late=SCH?sc.asg.filter(a=>SCH.status(a,td)==='late').length+sc.pl.filter(p=>SCH.plStatus(p,td)==='late').length:0,openN=SCH?sc.asg.filter(a=>SCH.status(a,td)!=='done').length:0;
+  const unsent=((S.sent||{})[k]||[]).filter(x=>!sc.rx.includes(x.id)).length,fl=ASX?ASX.flags(w.assess).length:0;
+  const dueTxt=d=>{const x=new Date(String(d)+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+  const lateItems=SCH?sc.asg.filter(a=>SCH.status(a,td)==='late').map(a=>({n:a.name,d:a.due})).concat(sc.pl.filter(p=>SCH.plStatus(p,td)==='late').map(p=>({n:p.name,d:p.due}))):[];
+  const lateCard=lateItems.length?`<div class="ticket" data-latecard="${k}"><h3>⏰ ${lateItems.length} late assignment${lateItems.length>1?'s':''}</h3>${lateItems.map(x=>`<div class="lockrow"><span><b>${esc(x.n)}</b><br><span class="why">Was due ${esc(dueTxt(x.d))}</span></span></div>`).join('')}<p class="why" style="margin:6px 0 0">It stays in ${his} To do, and late work is never locked. To move the date or remove it, open the Parent corner in ${his} game.</p></div>`:'';
+  const fbox=flagBox(k,w);
+  const needs=`<h3 class="lead" id="needs-${k}">Needs you</h3>${ticket}${lateCard}${fbox}${asksBox(k,w)}${fl?`<p class="fresh" data-needline="${k}"><b>${fl}</b> marked “Need help” in Tests and help.</p>`:''}${!locked.length&&!lateCard&&!fl&&!fbox&&!asksBox(k,w)?`<p class="empty">Nothing needs you right now.</p>`:''}${allClear}`;
+  return`<article class="kid ${k}" id="kid-${k}">${head}<div class="body">
     <p class="fresh">Last played <b>${esc(ago(last))}</b>${last?` (${esc(when(last))})`:''} · save from ${esc(s.from||'a save code')}, loaded ${esc(when(s.at))}</p>
-    ${visitLine(k)}${ticket}${asksBox(k,w)}<h3>Next up</h3>${nx}<h3>This week</h3>${figs}<h3>Last 14 days</h3>${strip}
-    <h3>Right answers by subject${school?` <span class="why" style="font-weight:400">· black mark = school grade (${esc(school.label)})</span>`:''}</h3>${meters}</div></article>`}
+    ${visitLine(k)}${PT?`<h3 class="lead" id="tonight-${k}">Teach this tonight</h3>${PT.tonightHtml(k,{closed:true})}`:''}<h3 class="lead">This week</h3>${PT?PT.weekHtml(k):''}${figs}${PT?`<h3 class="lead" id="now-${k}">Right now</h3>${PT.nowHtml(w,{subs:Object.assign({hq:'HQ pages',lab:'Science Lab',lib:'Library',play:'Games'},SUBNAME[k]),he:K.pro,synced:syncedLine(k)})}`:''}<h3 class="lead">Next up</h3>${nx}${needs}
+    ${sec(k,'school',`🎒 Assignments <span class="why">${openN} open${late?' · '+late+' late':''}${unsent?' · '+unsent+' sent, waiting':''}</span>`,schoolBox(k,w),late>0||unsent>0)}
+    ${sec(k,'tests',`🧪 Tests and help${fl?` <span class="why">· ${fl} asked for help</span>`:''}`,assessBox(k,w),fl>0)}
+    ${sec(k,'reports','📊 Reports: mastery, progress and time',reportBox(k,w),false)}
+    ${sec(k,'videos',`🎬 Teaching videos <span class="why">${esc(videoSum(k,w))}</span>`,videoBox(k,w),false)}
+    ${sec(k,'days',`📅 Last 14 days and right answers by subject`,`<h3>Last 14 days</h3>${strip}<h3>Right answers by subject${school?` <span class="why" style="font-weight:400">· black mark = school grade (${esc(school.label)})</span>`:''}</h3>${meters}`,false)}</div></article>`}
+/* Flagged questions (Dec 15, 2026): the 🚩 the kids put on a question in their Learning Center (games/shared/qask.js).
+   Read from the save; "Mark as looked at" is kept on this page (S.fseen), since this page never writes a kid's save. */
+function flagBox(k,w){if(!window.HQ_FLAG)return'';const seen=(S.fseen&&S.fseen[k])||[],L=HQ_FLAG.list(w).filter(x=>!x.seen&&!seen.includes(x.id));if(!L.length)return'';
+  const P=HQ_FLAG.WHY_P;
+  return`<div class="ticket" data-flagcard="${k}"><h3>🚩 ${L.length} flagged question${L.length>1?'s':''}</h3>${L.slice(0,8).map(x=>`<div class="lockrow" data-flag="${esc(x.id)}"><span><b>${esc(P[x.why]||x.why)}</b> <span class="why">· ${esc(when(x.d))}${x.where?' · '+esc(x.where):''}</span><br>
+    <i>${esc(x.q)}</i>${x.right?`<br><span class="why">Right answer: <b>${esc(x.right)}</b>${x.pick?` · picked: <b>${esc(x.pick)}</b>`:x.ok===-1?' · flagged before answering':''}</span>`:''}
+    ${x.said?`<br><span class="why">Said the question asks: “${esc(x.said)}”</span>`:''}${x.note?`<br><span class="why">Note: “${esc(x.note)}”</span>`:''}</span>
+    <span class="row" style="margin:0"><button class="btn" data-flagseen="${k}|${esc(x.id)}">Looked at</button></span></div>`).join('')}
+    <p class="why" style="margin:6px 0 0">Go over these with ${KIDS[k].pro==='he'?'him':'her'}. If a question really has a mistake, tell Claude so it can be fixed.</p></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-flagseen]');if(!b)return;const [k,id]=b.dataset.flagseen.split('|');
+  S.fseen=S.fseen||{};const a=S.fseen[k]=S.fseen[k]||[];if(!a.includes(id))a.push(id);if(a.length>200)a.splice(0,a.length-200);store(S);
+  const row=b.closest('[data-flag]');if(row)row.remove();const card=document.querySelector(`[data-flagcard="${k}"]`);if(card&&!card.querySelector('[data-flag]'))card.remove()});
+/* a folded section. It remembers if the parent opened or shut it, so a redraw (sending an answer, a sync) does not move it. */
+const OPEN={};
+function sec(k,id,sum,body,open){if(!body)return'';const key=k+'|'+id,on=key in OPEN?OPEN[key]:!!open;return`<details class="sec" data-sec="${key}"${on?' open':''}><summary>${sum}</summary>${body}</details>`}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.sec)OPEN[d.dataset.sec]=d.open},true);
 function asksBox(k,w){const K=KIDS[k],his=K.pro==='he'?'his':'her',open=w.asks.filter(x=>x&&!x.a).reverse(),done=w.asks.filter(x=>x&&x.a).reverse().slice(0,5);
   const ns=Object.keys(w.notes).filter(t=>w.notes[t]&&w.notes[t].t).sort((a,b)=>(+w.notes[b].d||0)-(+w.notes[a].d||0));
   if(!open.length&&!done.length&&!ns.length)return'';
@@ -202,14 +269,90 @@ function asksBox(k,w){const K=KIDS[k],his=K.pro==='he'?'his':'her',open=w.asks.f
     ${open.length&&!canSend?`<p class="why" style="margin:6px 0 0">Answer in ${his} Parent corner on ${his} device. With sync on, you can answer from here.</p>`:''}
     ${done.length?`<details><summary>Answered (${done.length})</summary>${done.map(x=>`<div class="ask"><q>${esc(x.q)}</q>${meta(x)}<div class="ans"><b>Answer:</b> ${esc(x.a)} <span class="why">(${x.seen?'seen':'not seen yet'})</span></div></div>`).join('')}</details>`:''}
     ${ns.length?`<details><summary>📝 ${esc(K.name)}'s lesson notes (${ns.length})</summary>${ns.map(t=>`<div class="note"><b>${esc(skill(K,t))}</b> <span class="why">${esc(when(+w.notes[t].d||0))}</span><br>${esc(w.notes[t].t)}</div>`).join('')}</details>`:''}</div>`}
+/* School tools (Dec 14, 2026): each kid's assignments, playlists and comments, read from the save.
+   With sync on, "Assign" sends the work down the same path as a notebook answer (action 'answer', id 'sch:…',
+   the text is a small JSON message); the kid's HQ adds it on its next sync. tools/sync/Code.gs is unchanged. */
+function schoolBox(k,w){if(!SCH)return'';const K=KIDS[k],s=w.school,today=SCH.key(),his=K.pro==='he'?'his':'her';
+  const canSend=!!S.sync.url&&!!(S.saves[k]&&S.saves[k].code),LAB={new:'Assigned',prog:'In progress',done:'Done',late:'Late'};
+  const chip=st=>`<span class="tag st-${st}">${LAB[st]}</span>`;
+  /* work the kid's HQ could not add (it no longer has that mission, or the message was damaged) says so here */
+  const errs={};(Array.isArray(s.rxErr)?s.rxErr:[]).forEach(e=>{if(e&&e.id)errs[e.id]=String(e.why||'the game could not add it')});
+  const sent=((S.sent||{})[k]||[]).filter(x=>errs[x.id]||!s.rx.includes(x.id));
+  const asg=s.asg.slice().sort((a,b)=>(b.made||0)-(a.made||0)).slice(0,12).map(a=>{const st=SCH.status(a,today);
+    return`<div class="lockrow schrow"><span>${chip(st)}<b>${a.k==='l'?'Lesson: ':''}${esc(a.name)}</b>${a.redo?' <span class="why">(redo)</span>':''}${a.auto?' <span class="why">(added by the game: practice to help)</span>':''}<br><span class="why">due ${esc(SCH.nice(a.due))}${st==='done'?' · done '+esc(when(a.at))+(a.ok?' (on time)':' (after the due date)'):''}${a.note?' · “'+esc(a.note)+'”':''}</span></span></div>`}).join('');
+  const pls=s.pl.slice().reverse().slice(0,6).map(p=>{const st=SCH.plStatus(p,today),n=p.steps.filter(x=>x.st==='done').length;
+    return`<div class="lockrow schrow"><span>${chip(st)}<b>Playlist: ${esc(p.name)}</b> <span class="why">${n} of ${p.steps.length} done · due ${esc(SCH.nice(p.due))}</span><br><span class="why">${p.steps.map(x=>(x.st==='done'?'✓ ':'')+esc(x.name)).join(' → ')}</span></span></div>`}).join('');
+  const cms=s.cm.slice().reverse().slice(0,6).map(c=>`<div class="lockrow schrow"><span><b>${esc(c.name||'Note')}</b> <span class="why">${esc(when(c.d))} · ${c.read?'read':'not read yet'}${c.redo?' · sent back to redo':''}</span><br>${esc(c.text)}</span></div>`).join('');
+  const wait=sent.map(x=>errs[x.id]&&/^added \d+ of \d+/.test(errs[x.id])?`<div class="lockrow schrow" data-schpart="${esc(x.id)}"><span><span class="tag st-mid">Partly added</span><b>${esc(x.name)}</b><br><span class="why">${esc(K.game)} ${esc(errs[x.id])}.</span></span></div>`
+    :errs[x.id]?`<div class="lockrow schrow" data-scherr="${esc(x.id)}"><span><span class="tag st-late">Not added</span><b>${esc(x.name)}</b><br><span class="why">${esc(K.game)} could not add this: ${esc(errs[x.id])}. Pick it again from the list.</span></span></div>`
+    :`<div class="lockrow schrow"><span><span class="tag">${x.ok?'Sent':'Not sent'}</span><b>${esc(x.name)}</b><br><span class="why">due ${esc(SCH.nice(x.due))} · ${x.ok?'shows in '+his+' game on its next sync':'could not reach the sync; try again'}</span></span></div>`).join('');
+  const subs=SUBNAME[k],opt=Object.keys(subs).map(sub=>{const ms=K.MISSIONS.filter(m=>m.sub===sub&&m.kind!=='soon'&&!m.hide&&!m.shelf),ls=Object.keys(K.LESSONS).filter(t=>(K.TEKS.find(x=>x.id===t)||{}).sub===sub);
+    return(ms.length?`<optgroup label="${esc(subs[sub])}: missions">${ms.map(m=>`<option value="m:${esc(m.id)}">${esc(m.name)}</option>`).join('')}</optgroup>`:'')+(ls.length?`<optgroup label="${esc(subs[sub])}: lessons">${ls.map(t=>`<option value="l:${esc(t)}">Lesson: ${esc(K.LESSONS[t].title)}</option>`).join('')}</optgroup>`:'')+testOpts(K,sub,subs[sub])}).join('');
+  const form=canSend?`<div class="schform"><select data-schpick="${k}" aria-label="Pick a mission or lesson"><option value="">Pick a mission or lesson…</option>${opt}</select>
+     <label>Due <input type="date" data-schdue="${k}" min="${today}" value="${SCH.plus(today,3)}"></label><input type="text" data-schnote="${k}" maxlength="300" placeholder="Note (optional)" aria-label="Note">
+     <button class="btn pri" data-schsend="${k}">Assign</button><span class="why" data-schmsg="${k}" role="status"></span></div>`
+    :`<p class="why" style="margin:8px 0 0">To assign from here, turn on sync and pull ${his} save. Until then, assign in ${his} Parent corner on ${his} device (it asks for your parent PIN). Playlists and comments are made there too.</p>`;
+  return`<div class="asks schoolbox"><h3>🎒 Assignments${s.asg.some(a=>SCH.status(a,today)==='late')?' <span class="why">· '+s.asg.filter(a=>SCH.status(a,today)==='late').length+' late</span>':''}</h3>
+    ${wait}${asg||(wait?'':'<p class="why" style="margin:0">Nothing assigned yet.</p>')}
+    ${pls?`<h3>Playlists</h3>${pls}`:''}${cms?`<h3>Your comments</h3>${cms}`:''}${form}</div>`}
+/* Build 2 (Dec 14, 2026): tests a parent can assign from here. The kid's HQ checks each one again and drops any it does not have.
+   'r' readiness check for a unit, 'b' benchmark for a wing, 't' performance task. */
+function testOpts(K,sub,label){const P=K.PRE||{},W=K.WORDS||{},sk=P.skills||{},hasQ=id=>!!((sk[id]||{}).gen||(P.own||{})[id]||K.MISSIONS.some(m=>m.teks===id&&m.kind==='math'));
+  const out=[];if(K.MISSIONS.some(m=>m.sub===sub&&(m.kind==='math'||m.kind==='sci'||m.kind==='bank')&&!m.shelf&&!m.hide))out.push(['b:'+sub,(W.bench||'Benchmark')+': '+label]);
+  (K.TASKS||[]).filter(x=>x.sub===sub).forEach(x=>out.push(['t:'+x.id,(W.task||'Performance task')+': '+x.name]));
+  K.TEKS.filter(x=>x.sub===sub&&P.map&&P.map[x.id]&&(P.map[x.id].pre||[]).some(hasQ)).forEach(x=>out.push(['r:'+x.id,(W.ready||'Readiness check')+': '+x.name]));
+  return out.length?`<optgroup label="${esc(label)}: tests">${out.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</optgroup>`:''}
+/* Build 2: self-ratings flagged "Need help", benchmark scores by TEKS, readiness results, performance tasks and help used, read from the save */
+/* Build 3 (Dec 14, 2026): mastery per TEKS, progress over time and time on task (games/shared/report.js, the same
+   code the kids' Parent corners use). Reads the save; old saves with no time field say so. */
+function reportBox(k,w){if(!window.HQ_REPORT)return'';const K=KIDS[k];
+  return`<div class="asks reportbox"><h3>📊 Reports: mastery, progress and time</h3>${HQ_REPORT.html({wallet:w,teks:K.TEKS,subs:SUBNAME[k],lessons:K.LESSONS,missions:K.MISSIONS,coin:K.coin,ptk:PT?k:'',guides:K.GUIDES,videos:K.VIDEOS||[]})}</div>`}
+/* Step 3 (Dec 14, 2026): the teaching videos in each kid's HQ, with what this save says was watched. Parent HQ carries the
+   same player (games/shared/video.js) and scripts, so "Watch together" plays them right here; watching here is not saved
+   to the kid's save and pays nothing. */
+function videoBox(k,w){const K=KIDS[k],L=K.VIDEOS||[];if(!L.length)return'';const V=w&&w.video&&typeof w.video==='object'?w.video:{};const subs=SUBNAME[k]||{};
+  const row=v=>{const r=V[v.id]&&typeof V[v.id]==='object'?V[v.id]:null,n=r?N(r.w):0;const tk=K.TEKS.find(x=>x.id===v.teks)||{};
+    return`<div class="lockrow schrow" data-vid="${esc(v.id)}"><span><b>${esc(v.title)}</b> <span class="tag ${n?'st-done':''}">${n?'Watched'+(n>1?' ×'+n:'')+(r&&r.done?' · caught both':''):'Not watched yet'}</span><br><span class="why">${esc(subs[v.sub]||v.sub)} · ${esc(tk.code||'')} ${esc(tk.name||'')}${window.HQ_VIDEO?' · '+esc(HQ_VIDEO.lenOf(v)):''}${r&&r.last?' · last '+esc(nice(r.last)):''}</span><br>${esc(v.sum)}</span>${window.HQ_VIDEO?`<button class="btn" style="min-height:40px;padding:4px 12px;font-size:14px" data-video="${esc(v.id)}">▶ Watch together</button>`:''}</div>`};
+  return`<div class="asks"><p class="why" style="margin:0 0 6px">Short cartoons in ${esc(K.game)}, one big idea each, with a 2-question check at the end. Watching here is not saved to ${K.pro==='he'?'his':'her'} save.</p>${Object.keys(subs).map(s=>{const vs=L.filter(v=>v.sub===s);return vs.length?`<h3>${esc(subs[s])}</h3>${vs.map(row).join('')}`:''}).join('')}</div>`}
+function videoSum(k,w){const L=KIDS[k].VIDEOS||[],V=w&&w.video&&typeof w.video==='object'?w.video:{};return L.filter(v=>V[v.id]&&N(V[v.id].w)>0).length+' of '+L.length+' watched'}
+function assessBox(k,w){if(!ASX)return'';const K=KIDS[k],a=w.assess,he=K.pro==='he'?'He':'She';
+  const flags=ASX.flags(a),lb=ASX.latest(a.bench),lr=ASX.latest(a.ready),lt=ASX.latest(a.task),hp=Object.keys(a.help).sort((x,y)=>(+a.help[y].q||0)-(+a.help[x].q||0));
+  if(!flags.length&&!lb.length&&!lr.length&&!lt.length&&!hp.length&&!a.rate.length&&!(a.fast&&Object.keys(a.fast).length))return`<div class="asks assessbox"><h3>🧪 Tests and help</h3><p class="why" style="margin:0">No readiness check, benchmark or task yet, and no help used. They are in each wing under “Check yourself”.</p></div>`;
+  const bar=(r,n)=>{const p=n?Math.round(100*r/n):0;return`<span class="track" style="flex:0 0 90px"><i style="width:${p}%;background:${p<60?'var(--bad)':p<80?'var(--mid)':'var(--good)'}"></i></span>`};
+  const fl=flags.map(r=>`<div class="lockrow schrow"><span><span class="tag st-late">Need help</span><b>${esc(r.name)}</b><br><span class="why">${esc(SUBNAME[k][r.sub]||'')} · ${esc(when(r.d))} · ${he} tapped “Need help” after this.</span></span></div>`).join('');
+  const pr=x=>Array.isArray(x)?[N(x[0]),N(x[1])]:[0,0];
+  const bn=lb.map(b=>`<div class="lockrow schrow" style="display:block"><b>${esc(SUBNAME[k][b.ref]||b.ref)}: ${N(b.pct)}%</b> <span class="why">${N(b.r)} of ${N(b.n)} · ${esc(when(b.d))}${Array.isArray(b.typed)&&N(b.typed[1])?` · typed answers ${N(b.typed[0])} of ${N(b.typed[1])}`:''}${N(b.chg)?` · changed ${N(b.chg)} on the check screen`:''}</span>${Object.keys(b.per&&typeof b.per==='object'?b.per:{}).map(id=>{const x=pr(b.per[id]);return`<div class="meter" style="margin:4px 0 0"><span style="flex:1">${esc((b.nm&&b.nm[id])||skill(K,id))}</span>${bar(x[0],x[1])}<span class="pct">${x[0]}/${x[1]}</span></div>`}).join('')}</div>`).join('');
+  const rd=lr.map(r=>`<div class="lockrow schrow"><span><span class="tag ${r.ok?'st-done':'st-late'}">${r.ok?'Ready':'Warm-up suggested'}</span><b>${esc(skill(K,r.ref))}</b><br><span class="why">${N(r.r)} of ${N(r.n)} · ${esc(when(r.d))}${Array.isArray(r.rec)&&r.rec.length?' · shaky underneath: '+r.rec.map(id=>esc((r.nm&&r.nm[id])||id)).join(', '):''}</span></span></div>`).join('');
+  const tk=lt.map(x=>`<div class="lockrow schrow"><span><b>${esc(x.name)}</b> <span class="why">${N(x.pts)} of ${N(x.max)} points · ${esc(when(x.d))}</span><br><span class="why">Reflection: ${esc(x.rc||'')}${x.rt?' · “'+esc(x.rt)+'”':''}</span></span></div>`).join('');
+  const hu=hp.map(id=>`<div class="lockrow schrow"><span><b>${esc(a.help[id].nm||skill(K,id))}</b><br><span class="why">${N(a.help[id].q)} answered with help · ${N(a.help[id].s)} small hints · ${N(a.help[id].h)} Help me solve this · ${N(a.help[id].e)} examples${N(a.help[id].ownN)?` · then on ${K.pro==='he'?'his':'her'} own: ${N(a.help[id].own)} of ${N(a.help[id].ownN)} right`:N(a.help[id].q)&&N(a.help[id].nf)>=N(a.help[id].q)?' · no own try for this kind of question':' · no “on your own” try yet'}</span></span></div>`).join('');
+  /* rushing (Dec 14, 2026): very fast misses, kept apart from skill misses */
+  const fs=a.fast&&typeof a.fast==='object'?Object.keys(a.fast).filter(id=>a.fast[id]&&(N(a.fast[id].n)||N(a.fast[id].fixed))):[];
+  const fm=fs.map(id=>`<div class="lockrow schrow"><span><b>${esc(a.fast[id].nm||skill(K,id))}</b><br><span class="why">${N(a.fast[id].n)+N(a.fast[id].fixed)} very fast miss${N(a.fast[id].n)+N(a.fast[id].fixed)===1?'':'es'} · fixed on the second look: ${N(a.fast[id].fixed)}</span></span></div>`).join('');
+  return`<div class="asks assessbox"><h3>🧪 Tests and help${flags.length?` <span class="why">· ${flags.length} asked for help</span>`:''}</h3>
+    ${fl}${bn?`<h3>Benchmarks by TEKS</h3>${bn}`:''}${rd?`<h3>Readiness checks</h3>${rd}`:''}${tk?`<h3>Performance tasks</h3>${tk}`:''}${hu?`<h3>Help used, by skill</h3>${hu}`:''}${fm?`<h3 data-fast="${k}">Rushing: very fast misses</h3><p class="why" style="margin:0">These are not counted as skill gaps. ${he} gets one “read it again” look.</p>${fm}`:''}
+    ${!fl&&a.rate.length?`<p class="why" style="margin:6px 0 0">Latest self-rating: ${esc(a.rate[a.rate.length-1].name)}: ${({got:"I've got it",almost:'Almost',help:'Need help'})[a.rate[a.rate.length-1].v]||''}.</p>`:''}</div>`}
+async function sendSchool(k,btn){const K=KIDS[k],q=s=>document.querySelector(`[data-${s}="${k}"]`),v=q('schpick').value,due=q('schdue').value,note=q('schnote').value.trim().slice(0,300),msg=q('schmsg');
+  const i=v.indexOf(':');if(i<1){msg.textContent='Pick a mission or lesson first.';return}if(!/^\d{4}-\d{2}-\d{2}$/.test(due)){msg.textContent='Pick a due date.';return}
+  const kind=v.slice(0,i),ref=v.slice(i+1),name=kind==='l'?'Lesson: '+((K.LESSONS[ref]||{}).title||ref):kind!=='m'?(q('schpick').selectedOptions[0]||{}).textContent||ref:((K.MISSIONS.find(m=>m.id===ref)||{}).name||ref);
+  const id='sch:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),body=JSON.stringify({t:'asg',x:{k:kind,ref,due,note}});
+  if(body.length>1900){msg.textContent='That note is too long.';return} // the Sheet keeps 2,000 characters of an answer
+  const rec={id,name,due,at:Date.now(),ok:false};S.sent=S.sent||{};(S.sent[k]=S.sent[k]||[]).unshift(rec);S.sent[k]=S.sent[k].slice(0,20);
+  btn.disabled=true;btn.textContent='Sending…';
+  try{const r=await fetch(S.sync.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'answer',action:'answer',parent:S.sync.key,code:S.saves[k]&&S.saves[k].code,game:K.folder,id,answer:body})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw 0;rec.ok=true}catch(e){}
+  store(S);render()}
 async function sendAnswer(k,id,a,btn){const s=S.saves[k];S.answered=S.answered||{};(S.answered[k]=S.answered[k]||{})[id]={a,ok:false,at:Date.now()};
   if(btn){btn.disabled=true;btn.textContent='Sending…'}
   try{const r=await fetch(S.sync.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'answer',action:'answer',parent:S.sync.key,code:s&&s.code,game:KIDS[k].folder,id,answer:a})});
     const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw 0;S.answered[k][id].ok=true}catch(e){}
   store(S);render()}
 function visitLine(k){const v=S.visits[k];if(!v||!v.length)return'';
-  return`<p class="fresh">Recent visits: ${v.slice(0,4).map(x=>`<b>${esc(new Date(x.at).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}</b>${x.house?' at '+esc(x.house):''}${x.earned?' (+'+x.earned+')':''}`).join(' · ')}</p>`}
-function render(){$('#lead').textContent=ORDER.map(k=>KIDS[k]?KIDS[k].name+"'s "+KIDS[k].game:'').filter(Boolean).join(' and ')+" in one place: what's locked for you, what each kid should do next, and how much they played.";$('#kids').innerHTML=ORDER.map(kidCard).join('');$('#syncUrl').value=S.sync.url||'';$('#syncKey').value=S.sync.key||''}
+  return`<p class="fresh">Recent visits: ${v.slice(0,4).map(x=>`<b>${esc(new Date(x.at).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}</b>${x.house?' at '+esc(x.house):''}${N(x.earned)?' (+'+N(x.earned)+')':''}`).join(' · ')}</p>`}
+/* the jump bar: one button per kid, with how many things need a parent */
+function jumpBar(){const el=$('#jump');if(!el)return;el.innerHTML=ORDER.filter(k=>KIDS[k]).map(k=>{const K=KIDS[k],w=wallet(k);let n=0;
+  if(w){n+=Object.keys(w.lessons).filter(t=>w.lessons[t].locked).length+w.asks.filter(x=>x&&!x.a).length;if(SCH){const td=SCH.key();n+=w.school.asg.filter(a=>SCH.status(a,td)==='late').length}if(ASX)n+=ASX.flags(w.assess).length}
+  return`<a class="btn" href="#kid-${k}" data-jump="${k}">${esc(K.name)}${w?`<i class="${n?'':'ok'}">${n?n+' need'+(n===1?'s':'')+' you':'all clear'}</i>`:''}</a>`}).join('')}
+function render(){$('#lead').textContent=ORDER.map(k=>KIDS[k]?KIDS[k].name+"'s "+KIDS[k].game:'').filter(Boolean).join(' and ')+" in one place: what's locked for you, what each kid should do next, and how much they played.";$('#kids').innerHTML=ORDER.map(kidCard).join('');jumpBar();$('#syncUrl').value=S.sync.url||'';$('#syncKey').value=S.sync.key||''}
 
 /* ---------- lesson script ---------- */
 function teach(k,id){const K=KIDS[k],L=K&&K.LESSONS[id];if(!L)return;const him=K.pro==='he'?'him':'her',his=K.pro==='he'?'his':'her';
@@ -234,14 +377,14 @@ $('#codeGo').onclick=()=>{const got=takeCodes($('#codeIn').value,'a save code');
 $('#openLoad').onclick=()=>{$('#load').scrollIntoView({behavior:'smooth'});$('#codeIn').focus()};
 
 /* sync adapter: GET ?action=all&parent=KEY returns rows {game, payload (save object or code), updated, house} */
-const GAME2KID={stormhq:'zeke',spotlight:'aria'};
+const GAME2KID={stormhq:'storm',spotlight:'spot'};
 async function pull(){const u=S.sync.url,m=$('#syncMsg');if(!u)return;m.className='msg';m.textContent='Pulling…';
   try{const r=await fetch(u+(u.includes('?')?'&':'?')+'action=all&parent='+encodeURIComponent(S.sync.key||''));const j=await r.json();
     const rows=Array.isArray(j)?j:(j.rows||j.kids||[]);let n=0;
     rows.forEach(row=>{let k=GAME2KID[row.game]||null,o=row.payload||row.data;
-      try{if(typeof o==='string'){const d=decode(o);k=d.k;o=d.o}if(k&&o&&o.hq){const t=Date.parse(row.updated)||Date.now();const cur=S.saves[k];
+      try{if(typeof o==='string'){const d=decode(o);k=d.k;o=d.o}if(k&&o&&typeof o==='object'&&o.hq&&typeof o.hq==='object'){const t=Date.parse(row.updated)||Date.now();const cur=S.saves[k];
         if(!cur||!cur.t||t>=cur.t){S.saves[k]={o,at:Date.now(),t,code:row.code||'',from:'sync'+(row.house?' ('+row.house+')':'')};n++}}}catch(e){}});
-    const V={};(Array.isArray(j.visits)?j.visits:[]).forEach(v=>{const k=GAME2KID[v.game];if(!k)return;(V[k]=V[k]||[]).push({at:Date.parse(v.at)||0,house:String(v.house||''),earned:+v.earned||0})});
+    const V={};(Array.isArray(j.visits)?j.visits:[]).forEach(v=>{const k=GAME2KID[v.game];if(!k)return;(V[k]=V[k]||[]).push({at:Date.parse(v.at)||0,house:String(v.house||'').slice(0,40),earned:N(v.earned)})});
     for(const k in S.answered||{}){const w=wallet(k);if(w)for(const id in S.answered[k])if(w.asks.some(x=>x.id===id&&x.a))delete S.answered[k][id]}
     for(const k in V)S.visits[k]=V[k].sort((a,b)=>b.at-a.at).slice(0,20);
     store(S);render();m.textContent=n?'Pulled '+n+' save'+(n>1?'s':'')+'.':'Sync answered, but no saves came back yet.'}
@@ -256,8 +399,38 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-teach]');i
   const an=e.target.closest('[data-ans]');if(an){const[k,id]=an.dataset.ans.split('|');const box=document.querySelector(`[data-ansbox="${an.dataset.ans}"]`);
     if(!box||!box.value.trim()){box&&box.focus();return}sendAnswer(k,id,box.value.trim().slice(0,1200),an);return}
   const tk=e.target.closest('[data-talk]');if(tk){const[k,id]=tk.dataset.talk.split('|');sendAnswer(k,id,'We talked it through together.',tk);return}
+  const ss=e.target.closest('[data-schsend]');if(ss){sendSchool(ss.dataset.schsend,ss);return}
   const u=e.target.closest('[data-unlock]');if(u){const[k,id]=u.dataset.unlock.split('|');unlock(k,id,u)}});
 $('#lz').addEventListener('click',e=>{if(e.target.id==='lz')e.target.close()});
+
+/* ---------- Step 2 (Dec 14, 2026): parent tools (games/shared/parenttools.js) ----------
+   Teach this tonight, the week planner, How to teach this, worksheets and Right now, for each kid. A saved week goes to the
+   kid's HQ over the family sync as 'answer' messages with ids that start "sch:" (the same path as Assign), split so each
+   stays under 1,900 characters. The kid's HQ checks every item again and says if it could not add one. */
+const PT=window.HQ_PT||null;
+S.pt=S.pt&&typeof S.pt==='object'&&!Array.isArray(S.pt)?S.pt:{};
+function syncedLine(k){const s=S.saves[k];if(!s)return'';return s.t?`Last synced ${when(s.t)} (pulled ${when(s.at)}).`:`From ${s.from||'a save code'}, loaded ${when(s.at)}. Turn on sync to see it update.`}
+async function ptPost(k,id,body){try{const r=await fetch(S.sync.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'answer',action:'answer',parent:S.sync.key,code:S.saves[k]&&S.saves[k].code,game:KIDS[k].folder,id,answer:body})});
+  const j=await r.json().catch(()=>({}));return!!(r.ok&&j.ok!==false)}catch(e){return false}}
+const sid=()=>'sch:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const nice=d=>{const x=new Date(String(d)+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+function ptCtx(k){const K=KIDS[k];return{title:K.game,theme:k==='storm'?'storm':'stage',he:K.pro,teks:K.TEKS,lessons:K.LESSONS,pre:K.PRE,missions:K.MISSIONS,banks:K.BANKS,passages:K.PASSAGES,
+  qitems:K.QITEMS,gen:K.GEN,guides:K.GUIDES,breaks:K.BREAKS,tasks:K.TASKS,words:K.WORDS,subs:SUBNAME[k],report:window.HQ_REPORT,
+  videos:K.VIDEOS||[],play:window.HQ_VIDEO?id=>HQ_VIDEO.open(id):null,
+  wallet:()=>wallet(k)||{},state:()=>S.pt[k],saveState:pt=>{S.pt[k]=pt;store(S)},refresh:()=>render(),
+  canAssign:()=>!S.sync.url?`Turn on sync (at the bottom of this page) to send work from here, or use the Parent corner in ${K.pro==='he'?'his':'her'} game.`:!(S.saves[k]&&S.saves[k].code)?'Pull the save over sync first, so Parent HQ knows where to send it.':'',
+  assign:async(list,focus,wk)=>{const msgs=PT.pure.messages(list,focus,wk,1900),ids={};let sent=0,bad=0;S.sent=S.sent||{};
+    for(const m of msgs){const id=sid(),ok=await ptPost(k,id,m.body);if(!ok){bad+=m.n;continue}sent+=m.n;m.ids.forEach(d=>ids[d]={msg:id});
+      const dues=list.filter(x=>m.ids.includes(x.id)).map(x=>x.due).sort();
+      (S.sent[k]=S.sent[k]||[]).unshift({id,name:`Week plan: ${m.n} item${m.n>1?'s':''}, ${nice(dues[0])}${dues.length>1&&dues[dues.length-1]!==dues[0]?' to '+nice(dues[dues.length-1]):''}`,due:dues[dues.length-1]||'',at:Date.now(),ok:true});S.sent[k]=S.sent[k].slice(0,20)}
+    store(S);return{ok:sent>0,ids,msg:sent?`Sent ${sent} to ${K.pro==='he'?'his':'her'} To do${msgs.length>1?' in '+msgs.length+' messages':''}. It shows in ${K.game} on its next sync.${bad?' '+bad+' could not be sent; try Save week again.':''}`:'Could not reach the sync. Nothing was sent; try again.'}},
+  follow:async pl=>{const id=sid(),body=JSON.stringify({t:'pl',x:{name:pl.name,due:pl.due,note:'From Teach this tonight',steps:pl.steps.map(s=>({k:s.k,ref:s.ref}))}});
+    if(body.length>1900)return{ok:false,msg:'That follow-up is too long to send.'};const ok=await ptPost(k,id,body);
+    if(ok){S.sent=S.sent||{};(S.sent[k]=S.sent[k]||[]).unshift({id,name:'Playlist: '+pl.name,due:pl.due,at:Date.now(),ok:true});S.sent[k]=S.sent[k].slice(0,20);store(S)}
+    return ok?{ok:true,msg:`Sent: ${pl.steps.map(s=>s.name).join(' → ')}, due ${nice(pl.due)}. It shows in ${K.game} on its next sync.`}:{ok:false,msg:'Could not reach the sync. Try again.'}}}}
+if(PT)ORDER.forEach(k=>{if(KIDS[k])PT.register(k,ptCtx(k))});
+if(window.HQ_VIDEO)HQ_VIDEO.init({videos:ORDER.flatMap(k=>KIDS[k]?KIDS[k].VIDEOS||[]:[]),theme:(KIDS.storm||{}).VTHEME,track:false,
+  themeOf:v=>{const k=ORDER.find(k=>KIDS[k]&&(KIDS[k].VIDEOS||[]).includes(v));return k?KIDS[k].VTHEME:null}});
 
 render();if(S.sync.url)pull();
 window.__parent={takeCodes,plan,state:()=>S,render};

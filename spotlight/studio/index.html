@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Starstitch Studio</title>
 <script src="../teks.js"></script><script src="../hq.js"></script><script src="../sync-config.js"></script><script src="../sync.js"></script>
+<script src="../prefs.js" data-lite></script><script src="../timeon.js" data-sub="play"></script>
 <script src="../shop.js"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +50,7 @@ h3 .ic{width:18px;height:18px}
 .row3{display:flex;gap:10px}
 .sq{width:100px;height:90px;border-radius:22px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 14px Fredoka,sans-serif;box-shadow:0 4px 0 #120b24;text-align:center;line-height:1.05}
 .sq .ic{width:34px;height:34px}
-.sq.aria{background:linear-gradient(160deg,#ffd166,#ff9e6b);color:#3d1a00}
+.sq.star{background:linear-gradient(160deg,#ffd166,#ff9e6b);color:#3d1a00}
 .rowsm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
 .gphint{font-size:13px;color:var(--soft);text-align:center}
 @media (orientation:landscape) and (min-width:600px){
@@ -210,7 +211,7 @@ h3 .ic{width:18px;height:18px}
 .tmenu .big{border-radius:18px;background:radial-gradient(circle,#ffffff2a 1.5px,#0000 2px) 0 0/12px 12px,linear-gradient(#ff97c4,#ff6fae);box-shadow:0 0 0 4px #d94f92,0 0 0 6px #ffd0e6,0 6px 0 6px #a8306f}
 .tmenu .sq{border-radius:14px;background:linear-gradient(90deg,#ffffff0d 50%,#0000 50%) 0 0/14px 14px,linear-gradient(#ffffff0d 50%,#0000 50%) 0 0/14px 14px,var(--card2);box-shadow:0 0 0 3px #6b56b8,0 4px 0 3px #120b24}
 .tmenu .sq:nth-child(2){background:repeating-linear-gradient(45deg,#ffffff0c 0 3px,#0000 3px 7px),#2f4f8a;box-shadow:0 0 0 3px #4c74c0,0 4px 0 3px #120b24}
-.tmenu .sq.aria{outline-color:#3d1a0066;background:radial-gradient(circle,#ffffff55 1.5px,#0000 2px) 0 0/10px 10px,linear-gradient(160deg,#ffd166,#ff9e6b);box-shadow:0 0 0 3px #e08a3a,0 4px 0 3px #8a4a12}
+.tmenu .sq.star{outline-color:#3d1a0066;background:radial-gradient(circle,#ffffff55 1.5px,#0000 2px) 0 0/10px 10px,linear-gradient(160deg,#ffd166,#ff9e6b);box-shadow:0 0 0 3px #e08a3a,0 4px 0 3px #8a4a12}
 .tmenu .pill{border-radius:12px;background:linear-gradient(90deg,#ffffff0d 50%,#0000 50%) 0 0/10px 10px,var(--card2);box-shadow:0 0 0 3px #6b56b8;padding:0 20px}
 .tmenu .big:focus-visible,.tmenu .sq:focus-visible,.tmenu .pill:focus-visible,.tmenu .big:hover,.tmenu .sq:hover,.tmenu .pill:hover{outline:2.5px dashed var(--gold);outline-offset:-7px;transform:translateY(-3px) rotate(-1.5deg)}
 .tmenu .big:focus-visible::after,.tmenu .sq:focus-visible::after,.tmenu .pill:focus-visible::after,.tmenu .big:hover::after,.tmenu .sq:hover::after,.tmenu .pill:hover::after{content:'✦';position:absolute;right:-8px;top:-12px;font-size:20px;color:var(--gold);text-shadow:0 0 8px #ffd166;animation:ssTw 1s ease-in-out infinite alternate}
@@ -228,7 +229,7 @@ h3 .ic{width:18px;height:18px}
    <div class="row3">
     <button id="bCloset" class="sq"></button>
     <button id="bStory" class="sq"></button>
-    <button id="bIdeas" class="sq aria"></button>
+    <button id="bIdeas" class="sq star"></button>
    </div>
    <div class="rowsm">
     <button id="bNews" class="pill"></button>

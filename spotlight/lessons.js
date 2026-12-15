@@ -20,7 +20,7 @@ window.HQ_LESSONS = {
    {
     "name": "Thermometer",
     "icon": "🌡️",
-    "text": "Up is warmer, down is colder. -8° is colder than -3°, so -8 < -3."
+    "text": "Up is warmer, down is colder. −8° is colder than −3°, so −8 < −3."
    },
    {
     "name": "Money",
@@ -36,17 +36,17 @@ window.HQ_LESSONS = {
    {
     "name": "Watch out for this trap",
     "icon": "⚠️",
-    "text": "Thinking -5 is bigger than -1 because 5 is bigger than 1. On the negative side, bigger digits mean smaller numbers."
+    "text": "Thinking −5 is bigger than −1 because 5 is bigger than 1. On the negative side, bigger digits mean smaller numbers."
    }
   ],
   "example": {
-   "q": "Order from least to greatest: 2, -5, 0, -1",
+   "q": "Order from least to greatest: 2, −5, 0, −1",
    "steps": [
     "Place them on a number line.",
-    "Leftmost is smallest: -5.",
-    "Then -1, then 0, then 2."
+    "Leftmost is smallest: −5.",
+    "Then −1, then 0, then 2."
    ],
-   "answer": "Answer: -5, -1, 0, 2"
+   "answer": "Answer: −5, −1, 0, 2"
   },
   "why": {
    "now": "Integer adding, subtracting and comparing show up in every Math 6 unit this year.",
@@ -55,19 +55,19 @@ window.HQ_LESSONS = {
   },
   "check": [
    {
-    "q": "Which is greater: -7 or -2?",
+    "q": "Which is greater: −7 or −2?",
     "c": [
-     "-2",
-     "-7",
+     "−2",
+     "−7",
      "They are equal"
     ],
-    "why": "-2 is closer to zero, so it is farther right."
+    "why": "−2 is closer to zero, so it is farther right."
    },
    {
-    "q": "What is the absolute value of -9?",
+    "q": "What is the absolute value of −9?",
     "c": [
      "9",
-     "-9",
+     "−9",
      "0"
     ],
     "why": "Absolute value is distance from zero, always positive."
@@ -573,7 +573,7 @@ window.HQ_LESSONS = {
    {
     "name": "Walk then climb",
     "icon": "🚶",
-    "text": "You walk along the hallway (x) before you climb the stairs (y). (3, -2): right 3, down 2."
+    "text": "You walk along the hallway (x) before you climb the stairs (y). (3, −2): right 3, down 2."
    },
    {
     "name": "Four quadrants",

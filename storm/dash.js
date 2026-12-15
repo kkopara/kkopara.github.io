@@ -6,7 +6,7 @@ function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'
 function back(n){const d=new Date();d.setHours(12,0,0,0);d.setTime(d.getTime()-n*DAY);return d}
 const pct=(c,n)=>n?Math.round(100*c/n):null;
 function answers(w,from,to,filter){let n=0,c=0;for(let i=from;i<to;i++){const day=w.days[key(back(i))];if(!day)continue;
-  for(const id in day){if(filter&&!filter(id))continue;n+=day[id][0];c+=day[id][1]}}return{n,c}}
+  for(const id in day){if(filter&&!filter(id))continue;n+=day[id][0]+(+day[id][2]||0);c+=day[id][1]+(+day[id][3]||0)}}return{n,c}}
 function coinsIn(w,from,to){const lo=back(to-1);lo.setHours(0,0,0,0);const hi=back(from);hi.setHours(23,59,59,999);
   return w.log.filter(e=>e.d>=lo.getTime()&&e.d<=hi.getTime()).reduce((a,e)=>a+(+e.got||0),0)}
 function clearsIn(w,from,to){const lo=back(to-1);lo.setHours(0,0,0,0);const hi=back(from);hi.setHours(23,59,59,999);
@@ -22,6 +22,8 @@ function status(p,n){
   if(p<70)return{k:'bad',ic:'▼',t:'Needs work'};
   if(p<85)return{k:'mid',ic:'●',t:'Getting there'};
   return{k:'good',ic:'▲',t:'Strong'}}
+function leanLine(){try{if(!window.HQ_REPORT||!window.__hqReportCtx)return'';const L=HQ_REPORT.pure.mastery(window.__hqReportCtx()).filter(x=>x.e.lean);if(!L.length)return'';
+  return`<p id="dashLean" data-n="${L.length}" style="margin:10px 0 0"><b>Leans on help:</b> ${L.slice(0,3).map(x=>esc(x.t.name)+' <span class="dim">('+esc(HQ_REPORT.pure.leanTxt(x.e).replace(/^leans on help: /,''))+')</span>').join('; ')}${L.length>3?' and '+(L.length-3)+' more':''}. Right answers there mostly came with hints, so ${L.length>1?'they stop':'it stops'} at Got it until some are done alone.</p>`}catch(e){return''}}
 function html(ctx){
   const w=ctx.wallet,SUB=ctx.SUB,M=ctx.M,isFocus=ctx.isFocus,TEKS=HQ.TEKS;
   const subOf=id=>(TEKS[id]||{}).sub;
@@ -48,7 +50,7 @@ function html(ctx){
   const top=rows.slice(0,6);
   const focusList=top.length?`<ul class="dfocus">${top.map(r=>`<li class="${r.st.k}">
     <span class="dst ${r.st.k}"><i aria-hidden="true">${r.st.ic}</i> ${r.st.t}</span>
-    <span class="dsk"><b>${esc(TEKS[r.id].name)}</b><small>${esc(SUB[subOf(r.id)]?SUB[subOf(r.id)].name:'')} · ${esc(TEKS[r.id].code)}${r.focus?' · 🎯 from his grades':''}</small></span>
+    <span class="dsk"><b>${esc(TEKS[r.id].name)}</b><small>${esc(SUB[subOf(r.id)]?SUB[subOf(r.id)].name:'')} · ${esc(TEKS[r.id].code)}${r.focus?' · 🎯 from his grades':''}</small>${window.HQ_PT&&window.HQ_GUIDES&&HQ_GUIDES[r.id]?`<button class="btn pt-mini" data-pt="guide" data-ptk="hq" data-id="${esc(r.id)}" style="margin-top:4px">📖 How to teach this</button>`:''}</span>
     <span class="dbar" title="${r.p==null?'No answers yet':r.p+'% right of '+r.s.n}"><i style="width:${r.p||0}%"></i><em>${r.p==null?'—':r.p+'%'}</em></span>
     <span class="dtr">${r.tr||(r.s.n?`<span class="dl">${r.s.n} answers</span>`:'')}</span>
     ${r.go?`<button class="btn" data-start="${esc(r.go.id)}">Practice</button>`:'<span></span>'}</li>`).join('')}</ul>`:'<p class="dim">Play a few missions and this fills in.</p>';
@@ -68,7 +70,7 @@ function html(ctx){
        ${sc!=null?`<i class="school" style="left:${sc}%" title="School grade: ${sc} (${esc(last.label||'')})"><em>${sc}</em></i>`:''}</div></div>`}).join('');
   const legend=`<div class="dleg"><span><i class="k gbar"></i>Storm HQ right answers</span><span><i class="k school"></i>School grade (${esc(last.label||'')})</span><span><i class="k goal"></i>Goal</span><span><i class="k pass"></i>Passing (70)</span></div>`;
   const days=[];for(let i=13;i>=0;i--){const d=back(i),k=key(d);const lo=new Date(d);lo.setHours(0,0,0,0);const hi=new Date(d);hi.setHours(23,59,59,999);
-    const coins=w.log.filter(e=>e.d>=lo.getTime()&&e.d<=hi.getTime()).reduce((a,e)=>a+(+e.got||0),0),an=w.days[k]?Object.values(w.days[k]).reduce((a,x)=>a+x[0],0):0;
+    const coins=w.log.filter(e=>e.d>=lo.getTime()&&e.d<=hi.getTime()).reduce((a,e)=>a+(+e.got||0),0),an=w.days[k]?Object.values(w.days[k]).reduce((a,x)=>a+x[0]+(+x[2]||0),0):0;
     days.push({d,coins,an})}
   const mx=Math.max(1,...days.map(x=>x.coins));
   const cols=`<div class="dcols" role="img" aria-label="Coins earned each day for the last 14 days">${days.map((x,i)=>`<div class="dcol" title="${x.d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}: ${x.coins} coins${x.an?', '+x.an+' answers':''}">
@@ -81,7 +83,7 @@ function html(ctx){
      ${T.map((t,i)=>`<g><title>${new Date(t.d).toLocaleDateString('en-US',{month:'short',day:'numeric'})}: ${t.pct}% (${t.right} of ${t.n})</title><circle cx="${x(i)}" cy="${y(t.pct)}" r="6" class="pt"/>${i===T.length-1||i===0?`<text x="${x(i)}" y="${y(t.pct)-10}" text-anchor="middle" class="vl">${t.pct}%</text>`:''}</g>`).join('')}</svg>`})():'<p class="dim">No practice tests yet. Test Day is in the Reading wing.</p>';
   return`<div class="panel dash"><h3>Quick look</h3>
    <p class="dim" style="margin-top:0">This week (last 7 days) compared with the week before. Right-answer history started Dec 3, 2026, so growth arrows fill in as he plays.</p>${tiles}</div>
-   <div class="panel dash"><h3>Where to focus</h3><p class="dim" style="margin-top:0">Weakest skills first. 🎯 marks the ones his school grades point to. Practice opens the best mission for it.</p>${focusList}</div>
+   <div class="panel dash"><h3>Where to focus</h3><p class="dim" style="margin-top:0">Weakest skills first. 🎯 marks the ones his school grades point to. Practice opens the best mission for it.</p>${focusList}${leanLine()}</div>
    <div class="panel dash"><h3>Storm HQ vs school</h3><p class="dim" style="margin-top:0">Is game practice showing up in his grades? Hover or tap a mark for the number.</p>${legend}${cmp}</div>
    <div class="dgrid"><div class="panel dash"><h3>Coins each day</h3><p class="dim" style="margin-top:0">Last 14 days. Hover a bar for answers that day.</p>${cols}</div>
    <div class="panel dash"><h3>Test Day scores</h3>${tests}</div></div>

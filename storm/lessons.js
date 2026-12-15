@@ -370,14 +370,14 @@ const MORE={
 'm4.4e':[
  {q:'72 ÷ 6 = ?',c:['12','11','13','66'],why:'6 × 10 = 60 and 6 × 2 = 12 more makes 72, so 12.'},
  {q:'38 ÷ 4 = ?',c:['9 R2','9','8 R6','10 R2'],why:'4 × 9 = 36, and 38 − 36 = 2 left over.'},
- {q:'What does the remainder mean in 25 ÷ 3 = 8 R1?',c:['1 is left over after 8 equal groups of 3','There are 1 groups','Each group has 1','The answer is 81'],why:'8 groups of 3 use 24, and 1 is left.'}],
+ {q:'What does the remainder mean in 25 ÷ 3 = 8 R1?',c:['1 is left over after 8 equal groups of 3','There is only 1 group','Each group has 1','The answer is 81'],why:'8 groups of 3 use 24, and 1 is left.'}],
 'm4.4h':[
  {q:'A shelf holds 9 rows of 12 batteries. How many batteries?',c:['108','21','96','3'],why:'Rows of equal groups: 12 × 9 = 108.'},
  {q:'84 water bottles are packed 6 to a box. How many boxes?',c:['14','78','90','504'],why:'Split a total into groups of 6: 84 ÷ 6 = 14.'},
  {q:'33 chairs, 5 to a row. How many FULL rows?',c:['6','7','5','3'],why:'33 ÷ 5 = 6 R3. Only 6 rows are full.'}],
 'm4.3':[
  {q:'3/4 = ?/8',c:['6','3','4','7'],why:'4 × 2 = 8, so 3 × 2 = 6.'},
- {q:'7/10 − 4/10 = ?',c:['3/10','3/0','11/10','3/20'],why:'Same denominator: subtract the tops, keep the bottom.'},
+ {q:'7/10 − 4/10 = ?',c:['3/10','4/10','11/10','3/20'],why:'Same denominator: subtract the tops, keep the bottom.'},
  {q:'Which is larger: 2/6 or 5/6?',c:['5/6','2/6','They are equal'],why:'Same size pieces, so 5 pieces is more than 2.'}],
 'm4.5':[
  {q:'A rug is 5 feet by 4 feet. What is its area?',c:['20 square feet','18 feet','9 feet','20 feet'],why:'Inside means area: 5 × 4 = 20 square feet.'},

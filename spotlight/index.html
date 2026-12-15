@@ -28,17 +28,31 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
 <style>
 header.top{position:sticky;top:0;z-index:5;background:rgba(21,10,29,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.logo{display:flex;align-items:baseline;gap:10px;margin-right:auto;background:none;border:0;padding:4px}
-.logo h1{font-size:30px}.logo h1 b{color:var(--yel);font-weight:400}.logo span{color:var(--dim);font-size:15px}
-.coins{display:flex;align-items:center;gap:8px;background:#3a1030;border:2px solid #8a2a63;border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+/* Dec 14, 2026: the top bar is always ONE row, with the back button in it (like Storm HQ). Nothing wraps. */
+header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:baseline;gap:10px;margin-right:auto;background:none;border:0;padding:4px;overflow:hidden;white-space:nowrap;flex:0 1 auto}
+.logo h1{font-size:30px;white-space:nowrap;flex:none}.logo h1 b{color:var(--yel);font-weight:400}.logo span{color:var(--dim);font-size:15px;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+#topBack{flex:none;min-height:44px;padding:6px 14px;white-space:nowrap}
+/* review 3: one exit while a check, test, task or practice is running: the page's own "Leave test" button */
+body:has(#info:not(.hidden) #asRun:not([data-phase="end"])) #topBack{display:none}
+.back,#quitBtn{display:none}
+.coins{flex:none;display:flex;align-items:center;gap:8px;background:#3a1030;border:2px solid #8a2a63;border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
 .coin{width:28px;height:28px;flex:none}
-.speed{font-size:15px;color:var(--dim);white-space:nowrap}
+.speed{font-size:15px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 10 auto}
+body.mt-on .speed,body.mt-on .logo span{display:none}
+#gearBtn{flex:none;min-width:46px;min-height:46px;padding:4px 8px;font-size:22px;line-height:1}
+@media(max-width:900px){.speed{display:none}}
+@media(max-width:600px){header.top .wrap{gap:8px}.logo h1{font-size:22px}.logo span,.speed,.coins .dim,.tb-long{display:none}.coins{font-size:18px;padding:4px 10px 4px 6px}
+ body.inner .logo{display:none}body.inner .coins{margin-left:auto}
+ /* bigger text sizes grow the page, not the top bar */
+ html.hq-s1 header.top .wrap{zoom:.95}html.hq-s2 header.top .wrap{zoom:.9}html.hq-s3 header.top .wrap{zoom:.84}}
 </style>
 <header class="top"><div class="wrap">
+ <button class="btn ghost hidden" id="topBack">◀ HQ</button>
  <button class="logo" id="logoBtn" aria-label="Spotlight HQ home"><h1>SPOTLIGHT <b>HQ</b></h1><span id="teamName">Star's Stage</span></button>
  <span class="speed" id="speedTxt"></span>
  <div class="coins" title="Spotlight Gems"><svg class="coin" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 4h14l5 7-12 14L2 11z" fill="#ff7ab6" stroke="#9b1d5e" stroke-width="2"/><path d="M2 11h24M9 4l5 21M19 4l-5 21" stroke="#ffd1e6" stroke-width="1.2" fill="none"/></svg><span id="coinTxt">0</span><span class="dim" style="font-size:14px;font-weight:600">gems</span></div>
+ <button class="btn ghost" id="gearBtn" data-view="settings" aria-label="Settings" title="Settings">⚙️</button><!-- Build 3 (Dec 14, 2026) -->
 </div></header>
 
 <!-- ================= HOME ================= -->
@@ -56,15 +70,28 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .ticket .pay{font-weight:800;color:var(--yel);white-space:nowrap;font-size:15px;text-align:right}
 .bonus{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#3a1030;border:2px dashed #8a2a63;border-radius:14px;padding:10px 14px;font-weight:700}
 .bonus.got{border-style:solid;border-color:var(--grn);background:#12301f}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.herol{min-width:0;align-self:start}@media(min-width:901px){.hero .chase{grid-template-columns:minmax(0,1fr)}.hero .chase .go{justify-content:flex-start}}.hero .chase{margin:12px 0 0;padding:12px 16px;gap:12px}.hero .chase h3{font-size:24px}.hero .chase p{font-size:15px;margin:2px 0 0}
+@media(min-width:601px) and (max-width:900px){.herol{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:center}.hero .chase{margin:0;grid-template-columns:minmax(0,1fr)}.hero .chase .go{justify-content:flex-start}}
+/* review 3: two buttons do not fit beside the title on a phone, so the title gets its own row and the buttons wrap under it */
+@media(max-width:600px){.hero .chase{grid-template-columns:minmax(0,1fr);padding:10px 12px;margin-top:10px;gap:8px}.hero .chase p{display:none}.hero .chase h3{font-size:20px}.hero .chase .go{justify-content:flex-start;flex-wrap:wrap;gap:8px}.hero .chase .btn{padding-left:12px;padding-right:12px}}
+/* review 3: on a small phone the ticket's stub goes under the title, so the title is not squeezed to three lines */
+@media(max-width:480px){.ticket{grid-template-columns:52px minmax(0,1fr)}.ticket .pay,.ticket.sch-tk .pay{grid-column:2;text-align:left;border-left:0!important;padding-left:0!important;display:block;white-space:normal}.ticket .pay br{display:none}}
 </style>
 <main id="home">
 <section class="hero"><div class="wrap">
- <div class="scene" id="scene" aria-label="The Spotlight HQ stage, with curtains, a marquee and a spotlight"></div>
+ <div class="herol">
+  <div class="scene" id="scene" aria-label="The Spotlight HQ stage, with curtains, a marquee and a spotlight"></div>
+ <!-- review 2: the fun comes first: this banner sits under the picture, above the fold on a TV and before the plan on a phone -->
+ <div class="chase">
+  <div><h3>Backstage: Starstitch Studio</h3><p id="studioTxt">Design costumes, scenes and comics. Spend gems on the Spotlight Collection.</p></div>
+  <div class="go"><a class="btn pri" id="studioBtn" href="studio/" style="text-decoration:none;display:inline-flex;align-items:center">Open Starstitch Studio</a><button class="btn" data-view="prizes">Prize Booth</button></div>
+ </div>
+ </div>
  <div class="plan">
   <div class="lzrow hidden" id="lockNote" style="margin:0 0 12px"></div>
   <h2>Today's show</h2>
-  <p>Clear all three missions for the Spotlight Day bonus.</p>
+  <p>Clear the three in Today's plan for the Spotlight Day bonus.</p>
   <div id="planList"></div>
   <div class="bonus" id="bonusBox"></div>
   <button class="bonus" id="ccBtn" data-view="journal" style="width:100%;margin-top:10px;text-align:left;color:inherit"></button>
@@ -82,22 +109,24 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .chase .go{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .wpick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px;border-radius:20px;background:linear-gradient(100deg,#2a1840,#120a1c);border:2px solid #9b7bd1}
 @media(max-width:600px){.wpick{grid-template-columns:minmax(0,1fr)}}
-.foot{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 40px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0 0}.foot.grown{padding:12px 0 40px}.foot-h{flex:0 0 100%;font-size:15px;font-weight:800;color:var(--dim);letter-spacing:.3px}
+.wings{padding-top:14px}.chase{margin-top:14px}
 @media(max-width:600px){.chase{grid-template-columns:minmax(0,1fr)}.chase .go{justify-content:flex-start}}
 </style>
 <div class="wrap">
- <button class="wpick" id="worldsBtn" data-view="worlds" style="width:100%;text-align:left;color:inherit;font:inherit;margin-top:22px"></button>
+ <!-- Dec 14, 2026: one Call board strip (school.js), then the next world, then the wings (Backstage is in the hero, under the picture) -->
+ <section id="schBoard" aria-label="Call board"></section>
+ <button class="wpick" id="worldsBtn" data-view="worlds" style="width:100%;text-align:left;color:inherit;font:inherit;margin-top:8px"></button>
  <div class="wings" id="wings"></div>
- <div class="chase">
-  <div><h3>Backstage: Starstitch Studio</h3><p id="studioTxt">Design costumes, scenes and comics. Spend gems on the Spotlight Collection.</p></div>
-  <div class="go"><a class="btn pri" id="studioBtn" href="studio/" style="text-decoration:none;display:inline-flex;align-items:center">Open Starstitch Studio</a><button class="btn" data-view="prizes">Prize Booth</button></div>
- </div>
- <div class="foot">
-  <button class="btn" data-view="teks">My TEKS map</button>
+ <div class="foot" aria-label="My stuff"><span class="foot-h">My stuff</span>
   <button class="btn" data-view="notebook">📒 My notebook</button>
+  <button class="btn" data-view="mynotes">📑 My highlights</button>
+  <button class="btn" data-view="glossary">📖 Glossary</button>
+  <button class="btn" data-view="teks">My TEKS map</button>
   <button class="btn" data-view="news">What's new</button>
-  <button class="btn" data-view="prizes">Prize Booth</button>
-  <button class="btn" data-view="save">Save code</button>
+ </div>
+ <div class="foot grown" aria-label="Grown-ups"><span class="foot-h">Grown-ups</span>
+  <button class="btn ghost" data-view="save">Save code</button>
   <button class="btn ghost" data-view="parent">Parent corner</button>
  </div>
 </div>
@@ -105,7 +134,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 
 <!-- ================= SUBJECT WING ================= -->
 <style>
-.sheet{padding:22px 0 48px}
+.sheet{padding-top:22px;padding-bottom:48px}
 .sheet h2{font-size:clamp(30px,4vw,44px)}
 .back{margin-bottom:14px}
 .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
@@ -115,7 +144,8 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .mcard.feature{grid-column:1/-1;border-color:var(--yel);background:linear-gradient(100deg,#3a1440,#221230)}.mcard.feature b{font-size:26px;font-family:"Lilita One",system-ui;font-weight:400}
 .prize{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.prize b{font-size:18px}
 .pend{color:var(--yel);font-weight:700}.mcard .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:700;background:#120818;color:var(--dim);white-space:nowrap}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:14px;font-weight:700;background:#120818;color:var(--dim);white-space:normal;max-width:100%;overflow-wrap:anywhere}.mcard>.tag{align-self:flex-start}
+.mcard .topic{font-size:14px;color:var(--ink);border-left:3px solid var(--yel);padding-left:8px}.mcard .topic b{color:var(--yel);font:inherit;font-weight:700;display:inline}
 .tag.now{background:#14324a;color:#9fd0ff}.tag.ahead{background:#3a2a08;color:var(--yel)}.tag.review{background:#1d2a22;color:#a5dcb2}
 .stars{color:var(--yel);letter-spacing:2px}.stars i{color:#4a2c5e;font-style:normal}
 </style>
@@ -123,6 +153,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
  <button class="btn ghost back" data-view="home">◀ HQ</button>
  <h2 id="wingTitle"></h2><p class="dim" id="wingSub" style="margin:6px 0 0"></p>
  <div class="lzrow hidden" id="wingLessons"></div>
+ <div class="lzrow hidden" id="wingTests"></div>
  <div class="mlist" id="wingList"></div>
 </div></main>
 
@@ -135,7 +166,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .lzchip:hover{border-color:var(--dim)}.lzchip.ok{border-color:var(--grn)}.lzchip.tricky{border-color:var(--yel)}
 </style>
 <main id="lesson" class="hidden"><div class="wrap sheet">
- <button class="btn ghost back" id="lzBack">◀ Leave lesson</button>
+ <button class="btn ghost back" id="lzBack" hidden>◀ Leave lesson</button>
  <div id="lessonBody"></div>
 </div></main>
 
@@ -163,8 +194,9 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding
 .choices{display:grid;gap:10px}
 .choice{min-height:54px;text-align:left;border-radius:14px;border:2px solid var(--line);background:var(--panel2);padding:10px 14px;font-size:19px;font-weight:600}
 .choice:hover:not([disabled]){border-color:var(--dim)}
+.choice.picked{border-color:var(--yel);box-shadow:inset 0 0 0 2px var(--yel)}
 .choice.right{background:#12301f;border-color:var(--grn)}.choice.wrong{background:#3a1416;border-color:var(--red)}.choice.gone{opacity:.3}
-.fb{margin-top:12px;font-size:18px;min-height:28px}.fb b{color:var(--grn)}.fb.bad b{color:var(--red)}
+.fb{margin-top:12px;font-size:18px;min-height:28px}.fb b{color:var(--grn)}.fb.bad b{color:var(--red)}.fb.note b{color:var(--yel)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 </style>
 <main id="mission" class="hidden"><div class="wrap sheet">
@@ -203,11 +235,74 @@ textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;backgro
  box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 5px #a8803a,inset 0 0 0 6px #0f0612,0 5px 0 #0f0612}
 .wing:hover,.wing:focus-visible{outline:none;animation:spBulbs .5s steps(2) infinite;box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 5px #ffd166,inset 0 0 0 6px #0f0612,0 0 26px #ffd16677,0 5px 0 #0f0612}
 @keyframes spBulbs{50%{background-position:9px 2px,9px calc(100% - 2px),0 0,0 0}}
-.mcard{position:relative;border:0;border-radius:6px;background:radial-gradient(circle at 0 50%,var(--bg,#160a1a) 0 9px,#0000 9.5px),radial-gradient(circle at 100% 50%,var(--bg,#160a1a) 0 9px,#0000 9.5px),linear-gradient(90deg,#0000 0 calc(100% - 46px),#ffffff22 calc(100% - 46px) calc(100% - 45px),#0000 0),var(--panel);
+.mcard{position:relative;border:0;border-radius:6px;padding-right:58px;background:radial-gradient(circle at 0 50%,var(--bg,#160a1a) 0 9px,#0000 9.5px),radial-gradient(circle at 100% 50%,var(--bg,#160a1a) 0 9px,#0000 9.5px),linear-gradient(90deg,#0000 0 calc(100% - 46px),#ffffff22 calc(100% - 46px) calc(100% - 45px),#0000 0),var(--panel);
  box-shadow:inset 0 0 0 2px var(--line),0 4px 0 #0f0612}
 .mcard:hover:not([disabled]),.mcard:focus-visible{outline:none;transform:translateY(-2px) rotate(-.6deg);box-shadow:inset 0 0 0 2px #ffd166,0 0 18px #ffd16655,0 4px 0 #0f0612}
 .btn{border-radius:6px;border:0;box-shadow:inset 0 0 0 2px var(--line),0 3px 0 #0f0612}
 .btn:hover:not([disabled]),.btn:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #ffd166,0 0 14px #ffd16655,0 3px 0 #0f0612}
+/* ===== Dec 14, 2026: the school pages get the theater too. The Call board is a marquee sign, To do rows are admit-one
+   tickets with a tear line, every inside page hangs under a velvet valance, the calendar is a playbill, and the
+   settings, tools and test cards sit in gold frames. Same palette, fonts and motifs as the wings and mission cards. ===== */
+main#info::before,main#wing::before,main#results::before,main#mission::before,main#lesson::before{content:'';display:block;height:32px;pointer-events:none;border-top:3px solid #a8803a;
+ background:radial-gradient(circle at 50% 0,#8f1741 0 19px,#0000 20px) 0 13px/40px 20px repeat-x,repeating-linear-gradient(90deg,#7a1238 0 20px,#9a1a48 20px 40px) 0 0/100% 14px no-repeat}
+#infoBody h2,#wingTitle{text-shadow:0 2px 0 #0f0612,0 0 22px #ffd16633}
+.sch-strip{position:relative;border:0;border-radius:10px;padding:20px 18px 18px;
+ background-image:radial-gradient(circle,#ffe9a8 0 3px,#0000 3.5px),radial-gradient(circle,#ffe9a8 0 3px,#0000 3.5px),radial-gradient(ellipse at 50% 0,#ffffff14,#0000 60%),linear-gradient(#3a1640,#28102e);
+ background-size:18px 10px,18px 10px,100% 100%,100% 100%;background-position:0 2px,0 calc(100% - 2px),0 0,0 0;background-repeat:repeat-x,repeat-x,no-repeat,no-repeat;
+ box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 5px #a8803a,inset 0 0 0 6px #0f0612,0 5px 0 #0f0612}
+.sch-strip-h{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:22px;letter-spacing:.4px;color:var(--yel);text-shadow:0 0 14px #ffd16655}
+.sch-item,.ticket.sch-tk{position:relative;border:0;border-radius:6px;
+ background:radial-gradient(circle at 0 50%,var(--bg,#150a1d) 0 9px,#0000 9.5px),radial-gradient(circle at 100% 50%,var(--bg,#150a1d) 0 9px,#0000 9.5px),linear-gradient(#2d1840,#221230);
+ box-shadow:inset 0 0 0 2px var(--line),inset 0 4px 0 0 var(--c,#a8803a),0 4px 0 #0f0612;padding-left:20px;padding-right:20px}
+.sch-item.late,.ticket.sch-tk.late{box-shadow:inset 0 0 0 2px var(--yel),inset 0 4px 0 0 var(--yel),0 4px 0 #0f0612}
+.sch-item.done{box-shadow:inset 0 0 0 2px var(--line),inset 0 4px 0 0 var(--grn),0 4px 0 #0f0612}
+.sch-item .sch-go{border-left:2px dashed #ffffff3d;padding-left:14px;align-self:stretch;align-items:center}
+.ticket.sch-tk .pay{border-left:2px dashed #ffffff3d;padding-left:12px;align-self:stretch;display:grid;align-items:center}
+.sch-item b.t{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.3px;font-size:21px}
+.sch-pl{border:0;border-radius:8px;background:linear-gradient(#2d1840,#221230);box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 4px #a8803a,inset 0 0 0 5px #0f0612,0 4px 0 #0f0612;padding:18px 20px}
+.sch-pl h4{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;color:var(--yel)}
+.sch-sec>h3,.sch-sub{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;color:var(--yel);letter-spacing:.3px;border-bottom:2px solid #a8803a66;padding-bottom:4px}
+.sch-cal{padding:12px;border-radius:10px;background:linear-gradient(#2d1840,#221230);box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 4px #a8803a,inset 0 0 0 5px #0f0612}
+.sch-cal .hd{color:var(--yel);font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.5px;font-size:16px}
+.sch-day{border-radius:4px;background:#1a0b24;border-color:#3a2248}.sch-day.today{background:#3a1640}
+.sch-calnav b{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:28px;color:var(--yel);text-shadow:0 0 14px #ffd16644}
+.sch-unitcol{border-radius:6px;background:#2d1840;box-shadow:0 3px 0 #0f0612}
+.sch-cm{border-radius:6px}
+.pf-row,.mt-stage,.as-card,.gl-card,.mt-card{border:0!important;border-radius:8px!important;background:linear-gradient(#2d1840,#221230)!important;box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 4px #a8803a,inset 0 0 0 5px #0f0612,0 4px 0 #0f0612}
+.mt-card.sel,.mt-card:hover{box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 4px #ffd166,inset 0 0 0 5px #0f0612,0 0 18px #ffd16655,0 4px 0 #0f0612}
+.pf-row h3,.mt-stage h3,.gl-card .w{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.3px;color:var(--yel)}
+#mtDock{border-color:#a8803a;background:linear-gradient(#2d1840,#221230)}
+.qbox{border:0;border-radius:8px;box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 4px #a8803a,inset 0 0 0 5px #0f0612,0 4px 0 #0f0612;padding:20px}
+/* review 2: the mission, the tools, the scratch pad and the test screens are part of the theater too */
+@media(max-width:600px){main#mission::before{display:none}} /* on a phone the story or question stays as high as it was */
+#mTitle,.as-top h2,.res h2{text-shadow:0 2px 0 #0f0612,0 0 22px #ffd16633}
+.as-top h2,.as-kick{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.3px}.as-kick{color:var(--yel);font-size:17px}
+.track{border:0;border-radius:8px;box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 4px #a8803a,inset 0 0 0 5px #0f0612}
+.res{border-radius:10px;padding:26px 20px 22px;background:radial-gradient(circle,#ffe9a8 0 3px,#0000 3.5px) 0 4px/18px 10px repeat-x,radial-gradient(ellipse at 50% 0,#ffffff14,#0000 60%),linear-gradient(#3a1640,#28102e);box-shadow:inset 0 0 0 2px #0f0612,inset 0 0 0 5px #a8803a,inset 0 0 0 6px #0f0612,0 5px 0 #0f0612}
+.as-typed{border:0;border-radius:8px;background:#1a0b24;box-shadow:inset 0 0 0 2px #a8803a}.as-num{background:#0f0612;border-color:#a8803a}
+.as-k{border:0;border-radius:6px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line),0 3px 0 #0f0612}.as-k.ok{box-shadow:0 3px 0 #0f0612}
+.as-rev li,.as-scene,.as-item{border-radius:6px}.as-scene{border-left-color:#a8803a}
+.as-c,.choice{border-radius:6px}
+#mtDock{box-shadow:0 0 0 2px #0f0612,0 0 30px #000a}
+#mtDock .mt-head{border-bottom:0;padding-top:14px;background:radial-gradient(circle,#ffe9a8 0 3px,#0000 3.5px) 0 3px/18px 10px repeat-x,linear-gradient(#3a1640,#2d1840);box-shadow:inset 0 -3px 0 #a8803a}
+#mtDock .mt-head b{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.4px;color:var(--yel);font-size:20px;text-shadow:0 0 14px #ffd16655}
+#mtDock .mt-b{border:0;border-radius:6px;box-shadow:inset 0 0 0 2px var(--line),0 3px 0 #0f0612;background:var(--panel)}
+#mtDock .mt-b.sel{box-shadow:inset 0 0 0 2px #ffd166,0 3px 0 #0f0612;background:#3a2f0c}#mtDock .mt-b.x{background:transparent}
+#mtDock .mt-svg,#mtDock .mt-pad{background:#0f0612}#mtDock .mt-svg{box-shadow:inset 0 0 0 2px #a8803a66;border-radius:8px}
+#mtDock .mt-out{border-left-color:#a8803a;background:#1a0b24}
+html.hq-look-goth .res{background:radial-gradient(circle,#d21f4b 0 3px,#0000 3.5px) 0 4px/18px 10px repeat-x,linear-gradient(#1c1016,#0f0b10);box-shadow:inset 0 0 0 2px #000,inset 0 0 0 5px #5a5560,inset 0 0 0 6px #000,0 5px 0 #000}
+html.hq-look-goth #mtDock .mt-head{background:radial-gradient(circle,#d21f4b 0 3px,#0000 3.5px) 0 3px/18px 10px repeat-x,linear-gradient(#1c1016,#16121a);box-shadow:inset 0 -3px 0 #5a5560}
+@media(max-width:560px){.sch-item .sch-go{border-left:0;border-top:2px dashed #ffffff3d;padding:10px 0 0}.sch-strip{padding:18px 12px 16px}}
+@media(min-width:1024px){.tag{font-size:15px}.ticket small,.wing .meta,.strikes{font-size:16px}}
+/* Gothic look (Settings → Stage look): black and crimson, with an ornament after the big headings */
+html.hq-look-goth{--bg:#0a090c;--panel:#16121a;--panel2:#1f1822;--line:#4a2f3c;--org:#d21f4b;--yel:#ecd9b0}
+html.hq-look-goth body{background:#0a090c}html.hq-look-goth .btn.pri{color:#fff}
+html.hq-look-goth header.top{background:rgba(10,9,12,.95)}html.hq-look-goth .hero{background:linear-gradient(#1c0d14,#0a090c)}
+html.hq-look-goth .sch-strip,html.hq-look-goth .wing{background-image:radial-gradient(circle,#d21f4b 0 3px,#0000 3.5px),radial-gradient(circle,#d21f4b 0 3px,#0000 3.5px),radial-gradient(ellipse at 50% 0,#ffffff10,#0000 60%),linear-gradient(#1c1016,#0f0b10);box-shadow:inset 0 0 0 2px #000,inset 0 0 0 5px #5a5560,inset 0 0 0 6px #000,0 5px 0 #000}
+html.hq-look-goth .sch-item,html.hq-look-goth .ticket.sch-tk,html.hq-look-goth .sch-pl,html.hq-look-goth .sch-cal,html.hq-look-goth .pf-row,html.hq-look-goth .mt-stage,html.hq-look-goth .as-card,html.hq-look-goth .gl-card,html.hq-look-goth .mt-card{background:linear-gradient(#1c1420,#120e14)!important}
+html.hq-look-goth .chase{background:linear-gradient(100deg,#3a0714,#16121a)}
+html.hq-look-goth main#info::before,html.hq-look-goth main#wing::before,html.hq-look-goth main#results::before,html.hq-look-goth main#mission::before,html.hq-look-goth main#lesson::before{border-top-color:#5a5560;background:radial-gradient(circle at 50% 0,#5c0a1e 0 19px,#0000 20px) 0 13px/40px 20px repeat-x,repeating-linear-gradient(90deg,#3d0512 0 20px,#5c0a1e 20px 40px) 0 0/100% 14px no-repeat}
+html.hq-look-goth #infoBody h2::after,html.hq-look-goth #wingTitle::after,html.hq-look-goth .plan h2::after{content:' ❦';color:var(--org);font-size:.7em}
 </style>
 <main id="info" class="hidden"><div class="wrap sheet">
  <button class="btn ghost back" data-view="home">◀ HQ</button>
@@ -216,16 +311,36 @@ textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;backgro
 
 <script src="teks.js"></script>
 <script src="hq.js"></script>
+<script src="prefs.js"></script>
+<script src="timeon.js"></script>
 <script src="missions.js"></script>
 <script src="shop.js"></script>
 <script src="lesson.js"></script>
 <script src="visuals.js"></script>
 <script src="notebook.js"></script>
+<script src="school-data.js"></script>
+<script src="assess-data.js"></script>
+<script src="prereq.js"></script>
+<script src="mathtools.js"></script>
+<script src="assess.js"></script>
+<script src="qtypes.js"></script>
+<script src="qask.js"></script>
+<script src="qitems.js"></script>
+<script src="school.js"></script>
 <script src="lessons.js"></script>
 <script src="lessons-art.js"></script>
 <script src="ahead.js"></script>
+<script src="videos.js"></script>
+<script src="video.js"></script>
 <script src="journal.js"></script>
 <script src="worlds.js"></script>
+<script src="glossary-data.js"></script>
+<script src="glossary.js"></script>
+<script src="reader.js"></script>
+<script src="report.js"></script>
+<script src="guides.js"></script>
+<script src="parenttools.js"></script>
+<script src="padnav.js"></script>
 <script src="app.js"></script>
 <script src="sync-config.js"></script>
 <script src="sync.js" data-main="1"></script>

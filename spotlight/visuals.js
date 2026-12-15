@@ -48,53 +48,53 @@ function numline(o){
   if(o.ray){const r=o.ray,x=X(r.v),end=r.dir>0?W-pad+10:pad-10,rid=nid();b+=arrowHead(rid,C.teal)+`<line x1="${x}" y1="${y}" x2="${end}" y2="${y}" stroke="${C.teal}" stroke-width="6" marker-end="url(#${rid})"/>`+`<circle cx="${x}" cy="${y}" r="7" fill="${r.open?C.dark:C.teal}" stroke="${C.teal}" stroke-width="3"/>`}
   (o.jumps||[]).forEach((j,i)=>{const x1=X(j.a),x2=X(j.b),mx=(x1+x2)/2,top=y-30-(i%2)*0,jid=nid();b+=arrowHead(jid,j.col||C.yel)+`<path d="M${x1} ${y-6} Q${mx} ${top-14} ${x2} ${y-6}" fill="none" stroke="${col(j.col||C.yel)}" stroke-width="2.5" marker-end="url(#${jid})"/>`;if(j.t)b+=tx(mx,top-12,j.t,{s:13,c:j.col||C.yel,b:1})});
   (o.marks||[]).forEach(m=>{b+=`<circle cx="${X(m.v)}" cy="${y}" r="7" fill="${col(m.col||C.yel)}"/>`;if(m.t)b+=tx(X(m.v),y-14,m.t,{s:13,c:m.col||C.yel,b:1})});
-  return svg(W,H,b,o.aria||'number line')}
+  return svg(W,H,b,o.alt||'number line')}
 
 function bars(rows,o){o=o||{};const W=o.w||380,lw=o.lw||110,bh=26,gap=10,H=rows.length*(bh+gap)+8,max=o.max||Math.max(...rows.map(r=>r[1]));let b='';
   const room=Math.max(50,...rows.map(r=>String(r[3]!=null?r[3]:r[1]+(o.unit||'')).length*8+12));
   rows.forEach((r,i)=>{const y=4+i*(bh+gap),w=Math.max(2,(W-lw-room)*r[1]/max);b+=tx(lw-8,y+bh/2+5,r[0],{a:'end',s:14})+`<rect x="${lw}" y="${y}" width="${w}" height="${bh}" rx="6" fill="${col(r[2]||C.blu)}"/>`+tx(lw+w+6,y+bh/2+5,(r[3]!=null?r[3]:r[1])+(o.unit||''),{a:'start',s:14,b:1})});
-  return svg(W,H,b,o.aria||'bar graph')}
+  return svg(W,H,b,o.alt||'bar graph')}
 
 function groups(n,size,o){o=o||{};const per=Math.min(n,o.perRow||5),rows=Math.ceil(n/per),R=34,W=per*(R*2+12)+8,H=rows*(R*2+12)+(o.label?26:6);let b='';
   for(let g=0;g<n;g++){const cx=4+R+6+(g%per)*(R*2+12),cy=4+R+Math.floor(g/per)*(R*2+12);b+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0b141c" stroke="${col(o.col||C.yel)}" stroke-width="2.5"/>`;
     const k=Math.ceil(Math.sqrt(size)),sp=Math.min(14,(R*1.3)/k);for(let d=0;d<size;d++){const dx=(d%k-(k-1)/2)*sp,dy=(Math.floor(d/k)-(Math.ceil(size/k)-1)/2)*sp;b+=o.icon?`<text x="${cx+dx}" y="${cy+dy+5}" font-size="12" text-anchor="middle">${o.icon}</text>`:`<circle cx="${cx+dx}" cy="${cy+dy}" r="4.5" fill="${col(o.dot||C.ink)}"/>`}}
-  if(o.label)b+=tx(W/2,H-6,o.label,{s:15,b:1,c:C.yel});return svg(W,H,b,o.aria||`${n} groups of ${size}`)}
+  if(o.label)b+=tx(W/2,H-6,o.label,{s:15,b:1,c:C.yel});return svg(W,H,b,o.alt||`${n} groups of ${size}`)}
 
 function grid(r,c,o){o=o||{};const s=o.s||Math.min(30,Math.floor(300/c)),W=c*s+70+(o.wide||0),H=r*s+50,x0=50,y0=26;let b='';
   for(let i=0;i<r;i++)for(let j=0;j<c;j++){const part=o.split?o.split.findIndex(k=>j<k):0;let fill=o.split?[C.blu,C.org,C.grn,C.pur][part<0?o.split.length:part]:col(o.col||C.blu);if(o.fillN!=null&&i*c+j>=o.fillN)fill=C.dark;b+=`<rect x="${x0+j*s}" y="${y0+i*s}" width="${s}" height="${s}" fill="${fill}" fill-opacity="${o.fillN!=null&&i*c+j<o.fillN?.9:.55}" stroke="${C.ink}" stroke-width="1.5"/>`}
   b+=`<rect x="${x0}" y="${y0}" width="${c*s}" height="${r*s}" fill="none" stroke="${C.yel}" stroke-width="3"/>`;
   b+=tx(x0+c*s/2,y0-8,o.top||c,{s:15,b:1,c:C.yel})+tx(x0-10,y0+r*s/2+5,o.side||r,{s:15,b:1,c:C.yel,a:'end'});
-  if(o.under)b+=tx(x0+c*s/2,y0+r*s+20,o.under,{s:14});return svg(W,H,b,o.aria||`${r} by ${c} grid`)}
+  if(o.under)b+=tx(x0+c*s/2,y0+r*s+20,o.under,{s:14});return svg(W,H,b,o.alt||`${r} by ${c} grid`)}
 
 function frac(n,d,o){o=o||{};const w=o.w||280,cw=w/d,lw=o.label?60:0;let b='';for(let i=0;i<d;i++)b+=`<rect x="${lw+2+i*cw}" y="2" width="${cw}" height="34" fill="${i<n?col(o.col||C.org):C.dark}" stroke="${C.dim}" stroke-width="2"/>`;
-  if(o.label)b+=tx(lw-8,25,o.label,{a:'end',s:16,b:1});return svg(w+lw+4,38,b,o.aria||`${n} of ${d} parts`)}
+  if(o.label)b+=tx(lw-8,25,o.label,{a:'end',s:16,b:1});return svg(w+lw+4,38,b,o.alt||`${n} of ${d} parts`)}
 
 function stack(rows,o){o=o||{};const W=o.w||340,bh=o.bh||36,H=rows.length*bh+4;let b='';
   rows.forEach((r,i)=>{const y=2+i*bh;b+=`<rect x="2" y="${y}" width="${W-4}" height="${bh-3}" rx="8" fill="${col(r[1])}" fill-opacity=".85"/>`+tx(14,y+bh/2+4,r[0],{a:'start',s:15,b:1,c:C.dark})+(r[2]?tx(W-12,y+bh/2+4,r[2],{a:'end',s:13,c:C.dark}):'')});
-  return svg(W,H,b,o.aria||'layers')}
+  return svg(W,H,b,o.alt||'layers')}
 
 function rings(rows,o){o=o||{};const W=o.w||340,R=o.r||110,cx=R+6,cy=R+6,H=2*R+12;let b='';const n=rows.length;
   rows.forEach((r,i)=>{const rr=R*(1-i/(n+0.3));b+=`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${col(r[1])}" stroke="${C.dark}" stroke-width="2"/>`});
   rows.forEach((r,i)=>{const rr=R*(1-i/(n+0.3)),rn=R*(1-(i+1)/(n+0.3)),ly=cy-(i<n-1?(rr+rn)/2:0),lx=2*R+30;b+=ln(cx,ly,lx-4,ly,C.ink,1.5)+`<circle cx="${cx}" cy="${ly}" r="3" fill="${C.ink}"/>`+tx(lx,ly+5,r[0],{a:'start',s:15,b:1})});
-  return svg(Math.max(W,2*R+150),H,b,o.aria||'layers')}
+  return svg(Math.max(W,2*R+150),H,b,o.alt||'layers')}
 
 function cycle(items,o){o=o||{};const n=items.length,R=o.r||(n>4?104:92),W=2*R+300,H=2*R+120,cx=W/2,cy=H/2;let b=arrowHead('cy'+(++uid),C.yel);const id='cy'+uid;
   for(let i=0;i<n;i++){const a1=-Math.PI/2+(i+.28)*2*Math.PI/n,a2=-Math.PI/2+(i+1-.28)*2*Math.PI/n;b+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="${C.yel}" stroke-width="3" marker-end="url(#${id})"/>`}
   items.forEach((it,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);b+=`<circle cx="${x}" cy="${y}" r="26" fill="${C.dark}" stroke="${col(it[2]||C.teal)}" stroke-width="3"/><text x="${x}" y="${y+9}" font-size="24" text-anchor="middle">${it[0]}</text>`;
     const side=Math.cos(a),vert=Math.abs(side)<0.5,below=vert&&Math.sin(a)>0,above=vert&&Math.sin(a)<0;b+=tx(x+(above||below?0:side*34),y+(below?44:above?-34:5),it[1],{s:14,b:1,a:above||below?'middle':side>0?'start':'end'})});
-  if(o.center)b+=tx(cx,cy+5,o.center,{s:15,b:1,c:C.dim});return svg(W,H,b,o.aria||'cycle')}
+  if(o.center)b+=tx(cx,cy+5,o.center,{s:15,b:1,c:C.dim});return svg(W,H,b,o.alt||'cycle')}
 
 function hub(center,spokes,o){o=o||{};const n=spokes.length,W=o.w||380,H=o.h||250,cx=W/2,cy=H/2,rx=W/2-62,ry=H/2-34;let b='';
   spokes.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);b+=ln(cx,cy,x,y,C.line,2.5)});
   b+=`<ellipse cx="${cx}" cy="${cy}" rx="78" ry="34" fill="${col(o.col||C.yel)}"/><text x="${cx}" y="${cy-4}" font-size="20" text-anchor="middle">${center[0]}</text>`+tx(cx,cy+18,center[1],{s:14,b:1,c:C.dark});
   spokes.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);b+=`<rect x="${x-58}" y="${y-22}" width="116" height="44" rx="10" fill="${C.dark}" stroke="${col(s[2]||C.teal)}" stroke-width="2"/><text x="${x}" y="${y-3}" font-size="16" text-anchor="middle">${s[0]}</text>`+tx(x,y+15,s[1],{s:12})});
-  return svg(W,H,b,o.aria||'idea map')}
+  return svg(W,H,b,o.alt||'idea map')}
 
 function scale(L,R,o){o=o||{};const tip=o.tip||0,W=360,H=190,cx=180,py=50,arm=130,dy=tip*16;let b='';
   b+=`<path d="M${cx-40} ${H-8}L${cx+40} ${H-8}L${cx} ${py}z" fill="#3b5671"/>`;
   b+=ln(cx-arm,py-dy,cx+arm,py+dy,C.ink,5);b+=`<circle cx="${cx}" cy="${py}" r="7" fill="${C.yel}"/>`;
   [[-1,L],[1,R]].forEach(([s,t])=>{const x=cx+s*arm,y=py+s*dy;b+=ln(x,y,x-38,y+50,C.dim,1.5)+ln(x,y,x+38,y+50,C.dim,1.5)+`<path d="M${x-50} ${y+50}h100l-12 18h-76z" fill="${C.dark}" stroke="${C.yel}" stroke-width="2"/>`+tx(x,y+44,t,{s:17,b:1})});
-  if(o.note)b+=tx(cx,16,o.note,{s:14,c:C.yel,b:1});return svg(W,H,b,o.aria||'balance scale')}
+  if(o.note)b+=tx(cx,16,o.note,{s:14,c:C.yel,b:1});return svg(W,H,b,o.alt||'balance scale')}
 
 function plane(points,o){o=o||{};const n=o.n||5,s=o.s||24,W=2*n*s+60,H=W,c=W/2;let b='';
   for(let i=-n;i<=n;i++){b+=ln(c+i*s,c-n*s,c+i*s,c+n*s,'#2a4258',1)+ln(c-n*s,c+i*s,c+n*s,c+i*s,'#2a4258',1)}
@@ -102,14 +102,14 @@ function plane(points,o){o=o||{};const n=o.n||5,s=o.s||24,W=2*n*s+60,H=W,c=W/2;l
   b+=ln(c-n*s-10,c,c+n*s+10,c,C.ink,2.5)+ln(c,c-n*s-10,c,c+n*s+10,C.ink,2.5)+tx(c+n*s+18,c+5,'x',{s:15,b:1,c:C.yel})+tx(c,c-n*s-14,'y',{s:15,b:1,c:C.yel});
   if(o.quads)[['II  (−,+)',-1,-1],['I  (+,+)',1,-1],['III  (−,−)',-1,1],['IV  (+,−)',1,1]].forEach(q=>b+=tx(c+q[1]*n*s/2,c+q[2]*n*s/2+5,q[0],{s:14,b:1,c:C.dim}));
   (points||[]).forEach(p=>{const x=c+p.x*s,y=c-p.y*s;if(p.walk)b+=`<path d="M${c} ${c}H${x}V${y}" fill="none" stroke="${col(p.col||C.yel)}" stroke-width="3" stroke-dasharray="6 4"/>`;b+=`<circle cx="${x}" cy="${y}" r="7" fill="${col(p.col||C.yel)}"/>`+(p.t?tx(x+(p.x<0?-10:10),y-10,p.t,{s:14,b:1,c:p.col||C.yel,a:p.x<0?'end':'start'}):'')});
-  return svg(W,H,b,o.aria||'coordinate plane')}
+  return svg(W,H,b,o.alt||'coordinate plane')}
 
 function forces(list,o){o=o||{};const W=380,H=o.h||170,cx=W/2,cy=H/2;let b='';const ids={};
   b+=`<rect x="${cx-34}" y="${cy-30}" width="68" height="60" rx="8" fill="${C.brn}"/>`+(o.icon?`<text x="${cx}" y="${cy+10}" font-size="28" text-anchor="middle">${o.icon}</text>`:'');
   list.forEach(f=>{const len=Math.min(140,18+f.n*(o.k||5)),c=col(f.col||C.yel),id=nid();b+=arrowHead(id,c);let x1=cx,y1=cy,x2=cx,y2=cy,lx,ly;
     if(f.dir==='R'){x1=cx+36;x2=x1+len;lx=x2-len/2;ly=cy-12}if(f.dir==='L'){x1=cx-36;x2=x1-len;lx=x2+len/2;ly=cy-12}if(f.dir==='U'){y1=cy-32;y2=y1-Math.min(len,50);lx=cx+12;ly=(y1+y2)/2}if(f.dir==='D'){y1=cy+32;y2=y1+Math.min(len,50);lx=cx+12;ly=(y1+y2)/2}
     b+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="7" marker-end="url(#${id})"/>`;if(f.t)b+=tx(lx,ly,f.t,{s:14,b:1,c:c,a:f.dir==='U'||f.dir==='D'?'start':'middle'})});
-  if(o.note)b+=tx(cx,H-6,o.note,{s:15,b:1,c:C.yel});return svg(W,H,b,o.aria||'forces')}
+  if(o.note)b+=tx(cx,H-6,o.note,{s:15,b:1,c:C.yel});return svg(W,H,b,o.alt||'forces')}
 
 function moon(){const names=['new','waxing crescent','first quarter','waxing gibbous','full','waning gibbous','third quarter','waning crescent'];const W=8*64+8,H=118;let b='';
   names.forEach((nm,i)=>{const cx=36+i*64,cy=40,r=24,f=i/8,rx=Math.abs(r*Math.cos(2*Math.PI*f)),L='#f3ecd2';let p='';
@@ -188,12 +188,12 @@ function moonOrbit(){const W=360,H=260,cx=210,cy=130,R=90;let b=`<circle cx="24"
 function web(nodes,edges,o){o=o||{};const W=o.w||380,H=o.h||260,P={};let b='';nodes.forEach(n=>P[n[0]]=n);const id=nid();b+=arrowHead(id,C.yel);
   edges.forEach(e=>{const a=P[e[0]],z=P[e[1]];const dx=z[3]-a[3],dy=z[4]-a[4],L=Math.hypot(dx,dy),k=26/L;b+=`<line x1="${a[3]+dx*k}" y1="${a[4]+dy*k}" x2="${z[3]-dx*k}" y2="${z[4]-dy*k}" stroke="${C.yel}" stroke-width="2.5" marker-end="url(#${id})"/>`});
   nodes.forEach(n=>{b+=`<circle cx="${n[3]}" cy="${n[4]}" r="22" fill="${C.dark}" stroke="${col(n[5]||C.teal)}" stroke-width="2.5"/><text x="${n[3]}" y="${n[4]+8}" font-size="22" text-anchor="middle">${n[1]}</text>`+tx(n[3],n[4]+38,n[2],{s:12,b:1})});
-  return svg(W,H,b,o.aria||'food web')}
+  return svg(W,H,b,o.alt||'food web')}
 function profile(zones,o){o=o||{};const W=400,H=200,n=zones.length,zw=(W-20)/n;let b='';
   let d=`M10 150`;zones.forEach((z,i)=>{const y=150-z.h*90;d+=`L${10+i*zw} ${y}L${10+(i+1)*zw} ${y-(z.slope||0)}`});d+=`L${W-10} 150z`;
   zones.forEach((z,i)=>{const y=150-z.h*90;b+=`<rect x="${10+i*zw}" y="${y}" width="${zw}" height="${150-y}" fill="${col(z.col)}" fill-opacity=".85"/>`+tx(10+i*zw+zw/2,170,z.t,{s:12,b:1})+(z.t2?tx(10+i*zw+zw/2,185,z.t2,{s:12,b:1}):'')+(z.icon?`<text x="${10+i*zw+zw/2}" y="${y-8}" font-size="20" text-anchor="middle">${z.icon}</text>`:'')});
   b+=`<rect x="${W-14}" y="140" width="14" height="10" fill="${C.blu}"/>`+tx(12,16,'◀ WEST: higher, drier',{a:'start',s:13,b:1,c:C.org})+tx(W-12,16,'EAST: lower, wetter ▶',{a:'end',s:13,b:1,c:C.grn});
-  return svg(W,H+4,b,o.aria||'side view of the land')}
+  return svg(W,H+4,b,o.alt||'side view of the land')}
 function fronts(){const W=380,H=150;let b='';
   b+=`<path d="M20 40H180" stroke="${C.blu}" stroke-width="4"/>`;for(let x=30;x<180;x+=30)b+=`<path d="M${x} 40l10-16l10 16z" fill="${C.blu}"/>`;b+=tx(200,46,'cold front',{a:'start',s:15,b:1,c:C.blu});
   b+=`<path d="M20 95H180" stroke="${C.red}" stroke-width="4"/>`;for(let x=40;x<180;x+=32)b+=`<path d="M${x-10} 95a10 10 0 0 1 20 0z" fill="${C.red}"/>`;b+=tx(200,101,'warm front',{a:'start',s:15,b:1,c:C.red});
@@ -250,7 +250,7 @@ function math(rows,o){o=o||{};const s0=o.s||22,links=o.links||[];rows=rows.map(r
       if(l.t)b+=`<text x="${mx}" y="${d?yy+h+14:yy-h-4}" fill="${c}" font-size="13" font-weight="700" text-anchor="middle" stroke="#0b141c" stroke-width="4" paint-order="stroke">${l.t}</text>`}
     else{const y1=A.bot+2,y2=B.top-4,my=(y1+y2)/2;b+=`<path d="M${A.x} ${y1}C${A.x} ${my} ${B.x} ${my} ${B.x} ${y2}" fill="none" stroke="${c}" stroke-width="${wd}" marker-end="url(#${ids[k]})"${l.dash?' stroke-dasharray="5 4"':''}/>`;
       if(l.t)b+=`<text x="${(A.x+B.x)/2+(l.dx||12)}" y="${my+5}" fill="${c}" font-size="13" font-weight="700" text-anchor="${l.dx<0?'end':'start'}" stroke="#0b141c" stroke-width="4" paint-order="stroke">${l.t}</text>`}});
-  return svg(W,y+8,b,o.aria||'math steps')}
+  return svg(W,y+8,b,o.alt||'math steps')}
 
 function area(a,b,stage,o){o=o||{};const A=a.reduce((x,y)=>x+y,0),B=b.reduce((x,y)=>x+y,0),fmt=n=>n.toLocaleString('en-US');
   const RW=o.w||300,RH=o.h||170,x0=88,y0=64;const pw=a.map(v=>Math.max(RW*0.24,RW*v/A)),sw=pw.reduce((x,y)=>x+y,0);const ws=pw.map(v=>v*RW/sw);
@@ -260,7 +260,7 @@ function area(a,b,stage,o){o=o||{};const A=a.reduce((x,y)=>x+y,0),B=b.reduce((x,
   const split=stage!=='whole',n=typeof stage==='number'?stage:stage==='add'?order.length:0;const W=x0+RW+30,H=y0+RH+(stage==='add'?96:24);
   const id=nid();let s=arrowHead(id,C.yel);
   s+=`<rect x="${x0}" y="${y0}" width="${RW}" height="${RH}" fill="#16324a" stroke="${C.yel}" stroke-width="3"/>`;
-  if(!split){s+=tx(x0+RW/2,y0-16,fmt(A)+' wide',{s:18,b:1,c:C.yel})+tx(x0-12,y0+RH/2+6,fmt(B),{s:18,b:1,c:C.yel,a:'end'})+tx(x0-12,y0+RH/2+24,'tall',{s:13,c:C.dim,a:'end'})+tx(x0+RW/2,y0+RH/2-4,'area = '+fmt(A)+' × '+fmt(B),{s:17,b:1})+tx(x0+RW/2,y0+RH/2+20,'(the answer is how much is inside)',{s:13,c:C.dim});return svg(W,H,s,o.aria||'A rectangle for '+A+' times '+B)}
+  if(!split){s+=tx(x0+RW/2,y0-16,fmt(A)+' wide',{s:18,b:1,c:C.yel})+tx(x0-12,y0+RH/2+6,fmt(B),{s:18,b:1,c:C.yel,a:'end'})+tx(x0-12,y0+RH/2+24,'tall',{s:13,c:C.dim,a:'end'})+tx(x0+RW/2,y0+RH/2-4,'area = '+fmt(A)+' × '+fmt(B),{s:17,b:1})+tx(x0+RW/2,y0+RH/2+20,'(the answer is how much is inside)',{s:13,c:C.dim});return svg(W,H,s,o.alt||'A rectangle for '+A+' times '+B)}
   const cur=typeof stage==='number'?order[stage-1]:null;
   order.forEach(([i,j],k)=>{const on=k<n,now=cur&&cur[0]===i&&cur[1]===j,X=xs[i],Y=ys[j],w=ws[i],h=hs[j];
     s+=`<rect x="${X}" y="${Y}" width="${w}" height="${h}" fill="${on?pc[k%pc.length]:'#16324a'}" fill-opacity="${now?.55:on?.4:1}" stroke="${now?C.yel:C.ink}" stroke-width="${now?4:2}"/>`;
@@ -281,7 +281,7 @@ function area(a,b,stage,o){o=o||{};const A=a.reduce((x,y)=>x+y,0),B=b.reduce((x,
     const parts=order.map(([i,j])=>a[i]*b[j]),tot=parts.reduce((x,y)=>x+y,0),sy=y0+RH+58,pw2=58,gap=24,n2=parts.length,tw2=n2*pw2+(n2-1)*gap+90;let x=(W-tw2)/2;
     parts.forEach((v,k)=>{s+=`<rect x="${x}" y="${sy-20}" width="${pw2}" height="30" rx="8" fill="${pc[k%pc.length]}" fill-opacity=".45" stroke="${pc[k%pc.length]}" stroke-width="2"/>`+tx(x+pw2/2,sy+1,fmt(v),{s:17,b:1});x+=pw2;if(k<n2-1){s+=tx(x+gap/2,sy+1,'+',{s:18,b:1});x+=gap}});
     s+=tx(x+8,sy+1,'= '+fmt(tot),{s:19,b:1,c:C.grn,a:'start'});s+=tx(W/2,sy+30,'same color = same box',{s:12,c:C.dim})}
-  return svg(W,H,s,o.aria||'Area model for '+A+' times '+B)}
+  return svg(W,H,s,o.alt||'Area model for '+A+' times '+B)}
 
 function hops(a,b,n,o){o=o||{};const fmt=v=>v.toLocaleString('en-US');const t=['('];a.forEach((v,i)=>{if(i)t.push('+');t.push({t:fmt(v),c:C.blu})});t.push(')','×','(');
   const bi0=t.length;b.forEach((v,j)=>{if(j)t.push('+');t.push({t:fmt(v),c:C.org})});t.push(')');
@@ -290,7 +290,7 @@ function hops(a,b,n,o){o=o||{};const fmt=v=>v.toLocaleString('en-US');const t=['
     const lit=now&&!o.done;links.push({a:[0,ti],b:[0,tj],side:i===0?'up':'down',h:j*14,c:lit?C.yel:o.done?[C.blu,C.grn,C.pur][i%3]:'#7c8fa3',w:lit?3.5:2.5,t:lit?fmt(a[i])+' × '+fmt(b[j])+' = '+fmt(a[i]*b[j]):''});
     if(lit){t[ti]=Object.assign({},t[ti],{bx:C.yel});t[tj]=Object.assign({},t[tj],{bx:C.yel})}prods.push({t:fmt(a[i]*b[j]),c:now?C.yel:C.ink})});
   const rows=[t];if(o.list!==false&&prods.length){const r=[];prods.forEach((p,k)=>{if(k)r.push('+');r.push(p)});if(n===order.length&&o.total!==false){r.push('=');r.push({t:fmt(order.reduce((s,[i,j])=>s+a[i]*b[j],0)),c:C.grn,bx:C.grn})}rows.push({t:r,s:18})}
-  return math(rows,{links,s:24,gap:o.gap||14,aria:o.aria||'Each piece times each piece'})}
+  return math(rows,{links,s:24,gap:o.gap||14,alt:o.alt||'Each piece times each piece'})}
 
 function longdiv(n,d,stage){const t=Math.floor(n/10),o=n%10,q1=Math.floor(t/d),r1=t-q1*d,two=r1*10+o,q2=Math.floor(two/d),r2=two-q2*d;
   const W=360,H=268,cw=26,X=120,Y=60;let s='';const id=nid();s+=arrowHead(id,C.yel);
