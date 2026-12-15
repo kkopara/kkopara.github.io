@@ -260,6 +260,195 @@ body:has(#info:not(.hidden) #asRun:not([data-phase="end"])) #topBack{display:non
 </style>
 <main id="results" class="hidden"><div class="wrap sheet"><div class="res" id="resBody"></div></div></main>
 
+
+<!-- ================= STORM SIGNAL (Dec 15, 2026): the Radar Room and comic-panel stories; logic in signal.js, stories in signal-data.js ================= -->
+<style>
+/* VOICE: a storm lab radar room at night, and the stories as bold Saturday comics.
+   LOOK: (A) Radar Room home: dark lab green, glowing scope, a sweep, every story a blip.
+         (C) Comic panels: thick black ink, flat bright colour, halftone dots, caption boxes, speech bubbles, sound words. */
+#signal{background:radial-gradient(ellipse at 25% 10%,#0f3320,#04110a 65%);min-height:calc(100vh - var(--hq-top,66px))}
+#signal .sheet{padding-top:16px;max-width:1560px}
+.sg-head h2{font-size:clamp(30px,3.4vw,50px);color:#7dffb2;letter-spacing:2px;text-shadow:0 0 18px #3ddc8488}
+.sg-head h2 b{color:#ffd23f;font-weight:400;text-shadow:0 0 18px #ffd23f66}
+.sg-head p{color:#b6efcf;margin:2px 0 12px;font-size:17px}
+.sg-roomgrid{display:grid;grid-template-columns:minmax(0,min(620px,calc(100vh - 220px))) minmax(0,1fr);gap:26px;align-items:start}
+.sg-scope{position:relative;aspect-ratio:1;width:100%}
+.sg-scopesvg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 26px #3ddc8440)}
+.sg-sweep{transform-origin:200px 200px;animation:sgSweep 4.5s linear infinite}
+.sg-fsweep{transform-origin:50px 50px;animation:sgSweep 4.5s linear infinite}
+@keyframes sgSweep{to{transform:rotate(360deg)}}
+.sg-blip{position:absolute;transform:translate(-50%,-17px);background:none;border:0;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:48px;min-height:48px;color:#eafff2;font-weight:800;font-size:15px;border-radius:12px}
+.sg-blip i{width:22px;height:22px;border-radius:50%;background:#ffd23f;border:3px solid #14110f;box-shadow:0 0 0 0 #ffd23faa,0 0 18px #ffd23f;animation:sgPing 1.8s ease-out infinite;transition:transform .15s}
+.sg-blip span{background:#04140ce6;border:2px solid #3ddc8477;border-radius:8px;padding:1px 8px;white-space:nowrap;line-height:1.35}
+.sg-blip.st-done i,.sg-blip.st-today i,.sg-row.st-done i,.sg-row.st-today i{background:#3ddc84;box-shadow:0 0 0 3px #04140c,0 0 0 5px #3ddc84,0 0 16px #3ddc84;animation:none}
+.sg-blip.st-locked i{background:#2c4a3a;box-shadow:none;animation:none;border-color:#1a2f24}.sg-blip.st-locked span{color:#8fb3a0;border-color:#2c4a3a}
+.sg-blip:not([disabled]):hover i,.sg-blip:focus-visible i{transform:scale(1.3)}.sg-blip:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+@keyframes sgPing{0%{box-shadow:0 0 0 0 #ffd23faa,0 0 18px #ffd23f}80%,100%{box-shadow:0 0 0 16px #ffd23f00,0 0 18px #ffd23f}}
+.sg-log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sg-tier{background:#071d12;border:2px solid #1f5a3a;border-radius:12px;padding:10px}
+.sg-tier.shut{opacity:.78}
+.sg-tier h4{font:400 19px/1.1 "Lilita One",system-ui,sans-serif;color:#7dffb2;margin:0 0 4px;letter-spacing:.5px}.sg-tier h4 span{color:#ffd23f}
+.sg-row{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:#0b2a1b;border:2px solid #1f5a3a;border-radius:10px;padding:5px 10px;margin-top:6px;min-height:50px;color:#eafff2}
+.sg-row:not([disabled]):hover,.sg-row:focus-visible{border-color:#ffd23f;outline:none;box-shadow:0 0 12px #ffd23f55}
+.sg-row[disabled]{cursor:default}
+.sg-row i{width:14px;height:14px;border-radius:50%;background:#ffd23f;border:2px solid #14110f}.sg-row.st-locked i{background:#2c4a3a}
+.sg-row b{display:block;font-size:16px;line-height:1.2}.sg-row small{display:block;color:#a9e8c4;font-size:13px;line-height:1.3}
+.sg-gearcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin-top:12px;background:#071d12;border:2px solid #1f5a3a;border-radius:12px;padding:10px 16px}
+.sg-gearcard h4{font:400 20px "Lilita One",system-ui,sans-serif;color:#7dffb2;margin:0}.sg-gearcard h4 span{color:#ffd23f;font-size:16px;margin-left:6px}
+.sg-gearcard p{margin:2px 0 0;color:#a9e8c4;font-size:14px}
+.sg-scout{width:100%;height:auto;display:block}
+.sg-g.on{filter:drop-shadow(0 0 5px #fff8)}
+.sg-gl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:3px 12px;font-size:13px;color:#8fb3a0}
+.sg-gl li.on{color:#eafff2;font-weight:800}.sg-gl i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px;opacity:.3;vertical-align:-1px}.sg-gl li.on i{opacity:1;box-shadow:0 0 6px var(--c)}
+/* ----- a story ----- */
+.sg-bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.sg-tg{font-size:14px;font-weight:800;color:#7dffb2;letter-spacing:.6px;text-transform:uppercase}
+.sg-ttl h2{font-size:clamp(26px,3vw,42px);color:#fff;text-shadow:3px 3px 0 #000}
+.sg-meter{display:flex;align-items:center;gap:10px;background:#071d12;border:2px solid #1f5a3a;border-radius:12px;padding:8px 14px}
+.sg-meter>span{font:400 19px "Lilita One",system-ui,sans-serif;color:#7dffb2;letter-spacing:1.5px}
+.sg-segs{display:flex;gap:6px}.sg-segs i{width:46px;height:20px;border-radius:5px;background:#0e2e1e;border:2px solid #24563c}
+.sg-segs i.on{background:linear-gradient(#a8ffcb,#2fbf6e);border-color:#a8ffcb;box-shadow:0 0 14px #3ddc84}
+.sg-segs i.pop{animation:sgPop .7s}
+@keyframes sgPop{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.sg-meter.full{border-color:#a8ffcb;box-shadow:0 0 22px #3ddc8477}
+.sg-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);gap:22px;align-items:start}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.sg-dock{position:sticky;top:calc(var(--hq-top,66px) + 12px);max-height:calc(100vh - var(--hq-top,66px) - 22px);overflow:auto;overscroll-behavior:contain;padding:0 8px 8px 0}
+.sg-card .btn:not(.pri){background:#fff;color:#14110f;box-shadow:inset 0 0 0 3px #14110f,3px 3px 0 #14110f}
+.sg-chips{display:none;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.sg-chips>span{flex:0 0 100%;font-weight:900;font-size:14px}.sg-chip{opacity:.5}.sg-proving .sg-chip{opacity:1}
+.sg-chip{min-width:44px;min-height:44px;border-radius:50%;border:3px solid #14110f;background:#ffd23f;color:#14110f;font:400 18px/1 "Lilita One",system-ui,sans-serif;box-shadow:2px 2px 0 #14110f}
+.sg-pan{background:#fff;border:5px solid #14110f;box-shadow:7px 7px 0 #000;display:flex;flex-direction:column;color:#14110f;position:relative;min-width:0}
+.sg-pan.sg-wait{display:none}
+/* Round 1 (visuals review): panels slam in with an overshoot, the caption slides in, and the sound word pops a beat later with a shake */
+.sg-pan{scroll-margin-top:calc(var(--hq-top,66px) + 16px)}
+.sg-pan.sg-in{animation:sgSlam .5s cubic-bezier(.2,1.5,.4,1) both}.sg-pan.sg-in .sg-cap{animation:sgCap .4s .12s ease-out both}
+@keyframes sgSlam{0%{opacity:0;transform:scale(1.18) rotate(-3deg)}55%{opacity:1;transform:scale(.97) rotate(.6deg)}100%{opacity:1;transform:none}}@keyframes sgCap{from{opacity:0;transform:translateX(-18px)}}
+@keyframes sgIn{0%{opacity:0;transform:translateY(34px) rotate(-2.5deg) scale(.9)}100%{opacity:1;transform:none}}
+.sg-cap{flex:1 0 auto;background:#ffe066;border-bottom:4px solid #14110f;padding:8px 12px;font-size:16px;line-height:1.38;font-weight:650;display:flex;gap:9px;align-items:flex-start}
+.sg-pn{flex:none;width:28px;height:28px;border-radius:50%;background:#14110f;color:#ffe066;font:400 17px/1 "Lilita One",system-ui,sans-serif;display:grid;place-items:center;margin-top:1px}
+.sg-art{position:relative;aspect-ratio:5/3;overflow:hidden;background:#8ecae6}
+.sg-art>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sg-art>.sg-bub{position:absolute;top:8px;max-width:62%;z-index:1}.sg-art>.sg-bub.sg-l{left:8px}.sg-art>.sg-bub.sg-r{right:8px}.sg-art>.sg-bub.sg-two{max-width:47%}
+.sg-bub{background:#fff;border:3px solid #14110f;border-radius:18px;padding:5px 11px 6px;font-size:15px;line-height:1.3;font-weight:650;position:relative;box-shadow:3px 3px 0 #0005}
+.sg-bub b{display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#c1121f;line-height:1.2}
+.sg-bub::before,.sg-bub::after{content:'';position:absolute;width:0;height:0;border-style:solid}
+.sg-bub::before{bottom:-14px;left:var(--tx,20px);border-width:14px 9px 0 9px;border-color:#14110f transparent transparent transparent}
+.sg-bub::after{bottom:-9px;left:calc(var(--tx,20px) + 3px);border-width:10px 6px 0 6px;border-color:#fff transparent transparent transparent}
+.sg-bub.sg-up::before{bottom:auto;top:-14px;border-width:0 9px 14px 9px;border-color:transparent transparent #14110f transparent}
+.sg-bub.sg-up::after{bottom:auto;top:-9px;border-width:0 6px 10px 6px;border-color:transparent transparent #fff transparent}
+.sg-bub.sg-tight{font-size:13px;padding:3px 8px 4px;border-radius:14px}
+.sg-pf{display:flex;gap:8px;padding:8px;border-top:4px solid #14110f;background:#fff8e6;flex-wrap:wrap}
+.sg-pf button{min-height:44px;border-radius:10px;border:3px solid #14110f;background:#fff;color:#14110f;font-weight:800;padding:4px 12px;font-size:15px;box-shadow:2px 2px 0 #14110f}
+.sg-pf button:hover,.sg-pf button:focus-visible{background:#ffe066;outline:3px solid #14110f;outline-offset:1px}
+.sg-prove{display:none}.sg-proving .sg-prove{display:inline-block;background:#ffd23f!important}
+.sg-pan.sg-picking{cursor:pointer}.sg-pan.sg-picking:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #000}
+/* round 2 (visuals 6): the PROOF badge sits on the picture's bottom corner, never over the caption */
+.sg-pan.sg-yes{box-shadow:0 0 0 6px #3ddc84,7px 7px 0 #000}.sg-pan.sg-yes .sg-art::after{content:'PROOF ✓';position:absolute;bottom:8px;right:8px;background:#3ddc84;color:#14110f;border:3px solid #14110f;font:400 16px "Lilita One",system-ui,sans-serif;padding:1px 10px;transform:rotate(4deg);z-index:2}
+.sg-pan.sg-no{animation:sgShake .5s}
+@keyframes sgShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.sg-pan.sg-hint{box-shadow:0 0 0 6px #ffd23f,0 0 30px #ffd23f,7px 7px 0 #000}
+.sg-fx{transform-box:fill-box;transform-origin:center;animation:sgFx .4s .32s cubic-bezier(.2,1.7,.4,1) both,sgFxShake .42s .74s linear}
+@keyframes sgFxShake{20%,60%{transform:translate(-4px,2px) rotate(-4deg)}40%,80%{transform:translate(4px,-2px) rotate(4deg)}}
+.sg-drift{animation:sgDrift 2.6s linear infinite}@keyframes sgDrift{from{transform:translateX(24px)}to{transform:translateX(-30px)}}
+@keyframes sgFx{0%{transform:scale(0) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+.sg-fall{animation:sgFall 1.6s linear infinite}@keyframes sgFall{from{transform:translateY(-24px)}to{transform:translateY(24px)}}
+.sg-rain{animation:sgRain .7s linear infinite}@keyframes sgRain{from{transform:translate(4px,-18px)}to{transform:translate(-4px,18px)}}
+.sg-flow{animation:sgFlow 1.4s linear infinite}@keyframes sgFlow{from{transform:translateX(-20px)}to{transform:translateX(20px)}}
+.sg-flash{animation:sgFlash 2.4s steps(1) infinite}@keyframes sgFlash{0%,8%,16%{opacity:1}4%,12%{opacity:.2}}
+.sg-blink{animation:sgBlink 1s steps(1) infinite}@keyframes sgBlink{50%{opacity:.15}}
+.sg-spin,.sg-spin2{animation:sgSweep 12s linear infinite}.sg-spin2{animation-duration:3s}
+.sg-bob{animation:sgBob 2s ease-in-out infinite}@keyframes sgBob{50%{transform:translateY(-8px)}}
+.sg-shake{animation:sgShake2 .3s linear infinite}@keyframes sgShake2{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+.sg-twist{animation:sgTwist 1.2s ease-in-out infinite alternate}@keyframes sgTwist{to{transform:translateX(-10px) skewX(-4deg)}}
+.sg-wave{animation:sgBob 1.4s ease-in-out infinite}
+.sg-roll{animation:sgRoll 3s ease-in-out infinite alternate}@keyframes sgRoll{to{transform:translateX(-12px)}}
+.sg-surge{animation:sgRoll 2.2s ease-in-out infinite alternate-reverse}
+.sg-spin3{animation:sgBob 1.1s ease-in-out infinite}
+.sg-drip{animation:sgDrip 1.8s ease-in infinite}@keyframes sgDrip{0%{transform:translateY(0);opacity:1}80%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+.sg-tick{transform-origin:0 0;animation:sgSweep 6s steps(12) infinite}
+/* the dock: reading progress, then the question card */
+.sg-card{background:#fff8e6;color:#14110f;border:5px solid #14110f;box-shadow:7px 7px 0 #000;padding:14px 16px}
+.sg-tag{font:400 15px/1.2 "Lilita One",system-ui,sans-serif;letter-spacing:1px;color:#c1121f}
+.sg-qtag{display:flex;justify-content:space-between;gap:10px;align-items:center}.sg-qtag .sg-mm{margin-left:auto}
+.sg-sayq{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid #14110f;background:#fff;font-size:19px;box-shadow:2px 2px 0 #14110f;display:grid;place-items:center;padding:0}.sg-sayq:hover,.sg-sayq:focus-visible{background:#ffe066;outline:3px solid #c1121f;outline-offset:1px}
+.sg-graded .sg-ch:not(.right):not(.wrong){display:none}.sg-graded .sg-chips{display:none}.sg-ch.right::after{content:'✓ Right answer';grid-column:2;font-size:13px;font-weight:900;color:#1b7f3b}.sg-ch.wrong::after{content:'Your pick';grid-column:2;font-size:13px;font-weight:900;color:#c1121f}.sg-mm{display:flex;gap:4px}.sg-mm i{width:22px;height:12px;border-radius:4px;background:#e6dcc4;border:2px solid #14110f}.sg-mm i.on{background:#3ddc84}.sg-mm i.pop{animation:sgPop .7s}
+.sg-left{font-size:14px;font-weight:800;color:#28507f;margin-top:2px}
+.sg-dots{display:flex;gap:6px;margin:10px 0 4px}.sg-dots i{flex:1;height:10px;border-radius:5px;background:#e6dcc4;border:2px solid #14110f}.sg-dots i.on{background:#ffd23f}
+.sg-hint{font-size:16px;margin:8px 0 0;line-height:1.4}
+.sg-q{font-size:21px;font-weight:800;line-height:1.3;margin:6px 0 12px}
+.sg-chs{display:grid;gap:9px}
+.sg-ch{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;text-align:left;min-height:52px;border-radius:12px;border:3px solid #14110f;background:#fff;color:#14110f;padding:6px 12px;font-size:17px;font-weight:650;line-height:1.3;box-shadow:3px 3px 0 #14110f}
+.sg-ch:not([disabled]):hover{background:#fff3c4}
+/* round 2 (visuals 10): the focus ring is only a ring (no fill), so a controller's ring never looks like a picked answer */
+.sg-ch:focus-visible{outline:4px solid #3a86ff;outline-offset:3px}
+.sg-k{width:30px;height:30px;border-radius:50%;background:#14110f;color:#fff;display:grid;place-items:center;font:400 16px/1 "Lilita One",system-ui,sans-serif}
+.sg-ch.picked{background:#ffe066}.sg-ch.right{background:#b9f5c9}.sg-ch.right .sg-k{background:#1b7f3b}.sg-ch.wrong{background:#ffd0d0}.sg-ch.wrong .sg-k{background:#c1121f}
+.sg-ch[disabled]{cursor:default}
+.sg-fb{margin-top:12px;font-size:16px;min-height:24px;line-height:1.42}
+.sg-fb.good b{color:#1b7f3b}.sg-fb.miss b{color:#c1121f}.sg-fb.note b{color:#8a5a00}
+.sg-tip{display:block;margin-top:8px;padding:6px 10px;background:#fff;border-left:6px solid #ffd23f;font-weight:600}
+.sg-back{display:block;margin-top:6px;font-weight:800;color:#28507f}
+.sg-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+/* ----- lock-on ----- */
+.sg-lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,500px);gap:24px;align-items:center}
+.sg-lockart svg{width:100%;height:auto;display:block;border:5px solid #14110f;box-shadow:7px 7px 0 #000}
+.sg-lockcard{overflow:hidden;background:#071d12;border:3px solid #3ddc84;border-radius:14px;padding:16px 18px;box-shadow:0 0 30px #3ddc8433}
+.sg-lockh{font-size:clamp(42px,5vw,68px);color:#ffd23f;text-shadow:4px 4px 0 #c1121f,0 0 24px #ffd23f88;animation:sgSlamT .42s .36s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes sgSlamT{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:none}}
+.sg-lock{animation:sgPunch .32s .38s}@keyframes sgPunch{30%{transform:translate(-6px,4px)}60%{transform:translate(5px,-3px)}}
+.sg-flashw{animation:sgFlashW .55s .36s ease-out both}@keyframes sgFlashW{0%{opacity:0}14%{opacity:.85}100%{opacity:0}}
+.sg-pulse{transform-origin:200px 140px;opacity:0;animation:sgPulse .75s .36s ease-out both}@keyframes sgPulse{0%{transform:scale(.5);opacity:0}12%{opacity:1}100%{transform:scale(2.7);opacity:0}}
+.sg-zap{transform-box:fill-box;transform-origin:center;animation:sgFx .45s .36s cubic-bezier(.2,1.8,.4,1) both,sgFxShake .4s .82s linear}
+.sg-coinwhy{color:#a9e8c4;font-size:14px;margin:6px 0 0}.sg-best{color:#ffd23f;font-weight:800;margin-right:6px}.sg-best i{color:#2c4a3a;font-style:normal}
+.sg-power .sg-newtag{color:#14110f;font-size:15px}.sg-newtag{display:inline-block;background:#ffd23f;color:#14110f;font:400 15px 'Lilita One',system-ui,sans-serif;padding:1px 9px;border:2px solid #14110f;border-radius:6px;transform:rotate(-4deg);margin-bottom:3px;animation:sgFx .4s 1.7s cubic-bezier(.2,1.8,.4,1) both}
+.sg-power{background:#0b2a1b;border:2px solid #3ddc8466;border-radius:12px;padding:6px 10px}
+.sg-locksub{margin:4px 0 10px;color:#b6efcf;font-size:17px}.sg-locksub b{color:#fff}
+.sg-power{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+.sg-power b{display:block;font:400 22px "Lilita One",system-ui,sans-serif;color:#7dffb2}.sg-power span{color:#a9e8c4;font-size:14px}
+.sg-new{animation:sgFly .8s 1.05s cubic-bezier(.3,1.4,.5,1) both,sgGlow .7s 1.85s ease-in-out 4 alternate;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px #ffd23f)}
+@keyframes sgFly{0%{opacity:0;transform:translate(-150px,-130px) scale(.2) rotate(-90deg)}70%{opacity:1;transform:translate(4px,3px) scale(1.3)}100%{opacity:1;transform:none}}
+@keyframes sgGlow{from{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 6px #ffd23f)}to{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px #ffd23f)}}
+.sg-new{transform-box:fill-box;transform-origin:center}
+.sg-got{display:inline-flex;gap:8px;align-items:center;font-size:24px;font-weight:800;background:#2a2108;border:2px solid #6b5520;border-radius:999px;padding:5px 16px;color:#fff}
+.sg-stat{color:#eafff2;margin:10px 0 4px}.sg-stat{font-size:16px}.sg-stat i{color:#2c4a3a;font-style:normal}
+.sg-note{color:#a9e8c4;font-size:15px;margin:4px 0}
+.sg-smarts{margin-top:10px;background:#fff8e6;color:#14110f;border:4px solid #14110f;padding:8px 12px;font-size:16px;line-height:1.4;box-shadow:4px 4px 0 #000}
+.sg-lockcard .lzrow,.sg-lockcard .panel{color:var(--ink)}
+.sg-reticle{transform-origin:200px 140px;animation:sgLock .42s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes sgLock{0%{transform:scale(2.6) rotate(45deg);opacity:0}75%{transform:scale(.86) rotate(0);opacity:1}100%{opacity:1;transform:none}}
+.sg-sweep2{transform-origin:200px 150px;animation:sgSweep 2s linear infinite}
+.sg-ring{transform-origin:200px 150px;animation:sgRing 1.4s ease-out infinite}@keyframes sgRing{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+/* ----- the featured card in the Reading wing ----- */
+.sg-feat{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:18px;align-items:center;text-align:left;padding:14px 18px;border-radius:10px;border:0;color:#eafff2;background:repeating-linear-gradient(0deg,#ffffff05 0 2px,#0000 2px 4px),radial-gradient(circle at 8% 50%,#14502f,#04140c 72%);box-shadow:inset 0 0 0 2px #3ddc84,0 0 22px #3ddc8433,0 4px 0 #070d13}
+.sg-feat:hover,.sg-feat:focus-visible{outline:none;box-shadow:inset 0 0 0 3px #ffd23f,0 0 26px #ffd23f55,0 4px 0 #070d13}
+.sg-feat svg{width:104px;height:104px}
+.sg-ft{display:flex;flex-direction:column;gap:5px;min-width:0}.sg-ft>b{font:400 30px/1.05 "Lilita One",system-ui,sans-serif;color:#7dffb2;letter-spacing:.5px}.sg-ft .dim{color:#b6efcf}
+.sg-fk{font-size:13px;font-weight:900;letter-spacing:1px;color:#ffd23f}
+.sg-fgo{background:#ffd23f;color:#14110f;font-weight:900;border:3px solid #14110f;border-radius:10px;padding:10px 16px;white-space:nowrap;box-shadow:3px 3px 0 #000}
+/* ----- phone and small screens ----- */
+/* a short TV screen (1280 x 720): a tighter question card, so a miss still fits with no scrolling */
+@media(min-width:861px) and (max-height:820px){.sg-card{padding:10px 14px}.sg-q{font-size:19px;margin:4px 0 8px}.sg-ch{font-size:16px;min-height:46px;padding:4px 10px}.sg-chs{gap:7px}.sg-fb{font-size:15px;margin-top:8px;line-height:1.36}.sg-tip{margin-top:5px;padding:4px 8px}.sg-back{margin-top:4px}.sg-acts{margin-top:8px}.sg-ch.right::after,.sg-ch.wrong::after{font-size:12px}}
+@media(max-width:860px){.sg-roomgrid,.sg-body,.sg-lock{grid-template-columns:minmax(0,1fr)}
+ .sg-dock{position:static;max-height:none;overflow:visible;padding:0}
+ .sg-story[data-phase="q"] .sg-dock{order:-1}
+ .sg-chips{display:flex}.sg-proving .sg-chip{animation:sgPop .5s}
+ .sg-scope{max-width:min(100%,560px);margin:0 auto}}
+@media(max-width:600px){.sg-head p{font-size:15px}
+ /* Round 1 (visuals review): on a phone the scope is bigger and the story list is a compact 2 x 2, so the room scrolls less */
+ .sg-scope{max-width:none;width:calc(100% + 20px);margin:0 -10px}
+ .sg-log{gap:8px}.sg-tier{padding:7px}.sg-tier h4{font-size:16px}.sg-row{grid-template-columns:12px minmax(0,1fr);gap:7px;padding:4px 7px;min-height:48px;margin-top:5px}.sg-row b{font-size:14px;line-height:1.15}.sg-row small{display:none}.sg-row i{width:12px;height:12px}
+ .sg-gl{display:none}.sg-gearcard p{font-size:13px}
+ .sg-blip{font-size:13px;padding:4px;transform:translate(-50%,-14px)}.sg-blip i{width:18px;height:18px}.sg-blip span{padding:0 5px}
+ .sg-cap{font-size:15px;padding:7px 10px}.sg-bub{font-size:13px;padding:4px 9px 5px}.sg-bub b{font-size:12px}.sg-art>.sg-bub{max-width:70%}.sg-art>.sg-bub.sg-two{max-width:50%}.sg-bub.sg-tight{font-size:12px}
+ .sg-card{padding:10px 12px;box-shadow:4px 4px 0 #000}.sg-q{font-size:18px;margin:4px 0 8px}.sg-ch{font-size:15px;min-height:46px;padding:5px 10px}.sg-fb{font-size:15px;margin-top:8px}.sg-acts{margin-top:8px}.sg-hint{font-size:14px}
+ .sg-segs i{width:28px;height:16px}.sg-meter{padding:6px 10px}.sg-meter>span{font-size:16px}
+ .sg-gearcard{grid-template-columns:86px minmax(0,1fr);padding:10px}
+ .sg-feat{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px}.sg-feat svg{width:72px;height:72px}.sg-fgo{grid-column:1/-1;text-align:center}.sg-ft>b{font-size:24px}
+ .sg-readcard .sg-hint{display:none}}
+@media(min-width:1600px){#signal .wrap{max-width:1800px}.sg-roomgrid{align-items:stretch}.sg-side{display:flex;flex-direction:column}.sg-log{flex:1;grid-auto-rows:1fr}.sg-tier{display:flex;flex-direction:column}.sg-tier .sg-row{flex:1}.sg-gearcard{grid-template-columns:130px minmax(0,1fr)}.sg-gl{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-row{min-height:66px}.sg-roomgrid{grid-template-columns:minmax(0,min(820px,calc(100vh - 250px))) minmax(0,1fr)}.sg-blip{font-size:18px}.sg-row b{font-size:18px}.sg-row small{font-size:15px}.sg-tier h4{font-size:22px}.sg-gearcard p,.sg-gl{font-size:15px}.sg-grid{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}.sg-lockart{max-width:1040px;width:100%;justify-self:center}.sg-lock{max-width:1660px;margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(400px,560px);gap:40px;align-content:center;min-height:calc(100vh - var(--hq-top,66px) - 64px)}.sg-cap{font-size:17px}.sg-bub{font-size:16px}.sg-q{font-size:23px}.sg-ch{font-size:18px}}
+</style>
+<main id="signal" class="hidden"><div class="wrap sheet"><div id="signalBody"></div></div></main>
+
 <!-- ================= TEKS / PARENT / NEWS / SAVE ================= -->
 <style>
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -345,6 +534,8 @@ textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;backgro
 <script src="report.js"></script>
 <script src="guides.js"></script>
 <script src="parenttools.js"></script>
+<script src="signal-data.js"></script>
+<script src="signal.js"></script>
 <script src="padnav.js"></script>
 <script src="app.js"></script>
 <script src="sync-config.js"></script>

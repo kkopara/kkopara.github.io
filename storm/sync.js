@@ -83,12 +83,26 @@ function mergeWallet(win,lose){if(!isObj(win))return lose;if(!isObj(lose))return
   if(isObj(win.now)||isObj(lose.now)){const a=isObj(win.now)?win.now:null,b=isObj(lose.now)?lose.now:null;o.now=!a?b:!b?a:(+b.at||0)>(+a.at||0)?b:a}
   if(isObj(win.pt)||isObj(lose.pt))o.pt=mergePt(win.pt,lose.pt);
   if(isObj(win.video)||isObj(lose.video))o.video=mergeVideo(win.video,lose.video);
+  if(isObj(win.signal)||isObj(lose.signal))o.signal=mergeSignal(win.signal,lose.signal);
   if(win.asks||lose.asks)o.asks=union(win.asks,lose.asks,x=>x.id,(x,y)=>x.a?x:y.a?y:x).sort(byTime).slice(-200);
   return o}
 function mergeVideo(a,b){a=isObj(a)?a:{};b=isObj(b)?b:{};const o={},day=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))?s:'',W=v=>Math.max(0,Math.min(9999,Math.round(+v||0)));
   new Set(Object.keys(a).concat(Object.keys(b))).forEach(k=>{if(!/^[a-z0-9-]{1,40}$/.test(k))return;const x=isObj(a[k])?a[k]:null,y=isObj(b[k])?b[k]:null;if(!x&&!y)return;
     const p=x||{},q=y||{},nl=day(p.last)>day(q.last)?day(p.last):day(q.last),np=day(p.pd)>day(q.pd)?day(p.pd):day(q.pd);
     o[k]={w:Math.max(W(p.w),W(q.w)),last:nl,done:(p.done||q.done)?1:0,pd:np}});return o}
+function mergeSignal(a,b){a=isObj(a)?a:{};b=isObj(b)?b:{};
+  const cp=(...xs)=>{const o={};xs.forEach(x=>Object.keys(isObj(x)?x:{}).forEach(k=>{if(k!=='__proto__')o[k]=x[k]}));return o};
+  const o=cp(b,a,{v:1}),day=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))?s:'',N=v=>Math.max(0,Math.min(1e6,Math.round(+v||0)));
+  const A=isObj(a.st)?a.st:{},B=isObj(b.st)?b.st:{},st={};
+  new Set(Object.keys(A).concat(Object.keys(B))).forEach(k=>{if(!/^[a-z0-9-]{1,40}$/.test(k))return;const x=isObj(A[k])?A[k]:null,y=isObj(B[k])?B[k]:null;if(!x&&!y)return;const p=x||{},q=y||{};
+    const f1=day(p.first),f2=day(q.first);st[k]=cp(q,p,{c:Math.max(N(p.c),N(q.c)),best:Math.min(3,Math.max(N(p.best),N(q.best))),fp:Math.max(N(p.fp),N(q.fp)),
+      pd:day(p.pd)>day(q.pd)?day(p.pd):day(q.pd),first:f1&&f2?(f1<f2?f1:f2):(f1||f2)})});o.st=st;
+  const MA=isObj(a.miss)?a.miss:{},MB=isObj(b.miss)?b.miss:{},mi={};new Set(Object.keys(MA).concat(Object.keys(MB))).forEach(k=>{if(/^[a-z0-9-]{1,40}\.\d{1,2}$/.test(k))mi[k]=Math.max(N(MA[k]),N(MB[k]))});o.miss=mi;
+  o.back=[...new Set(arr(b.back).concat(arr(a.back)).filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,40}\.\d{1,2}$/.test(x)))].slice(-40);
+  const QID=x=>typeof x==='string'&&/^[a-z0-9-]{1,40}\.\d{1,2}$/.test(x),SA=isObj(a.seen)?a.seen:{},SB=isObj(b.seen)?b.seen:{},da=day(SA.d),db=day(SB.d);
+  const sq=(...xs)=>[...new Set([].concat(...xs.map(x=>arr(x.q))).filter(QID))].slice(-60);
+  o.seen=!da&&!db?{d:'',q:[]}:da===db?{d:da,q:sq(SB,SA)}:da>db?{d:da,q:sq(SA)}:{d:db,q:sq(SB)};
+  o.n=Math.max(N(a.n),N(b.n));o.ok=Math.max(N(a.ok),N(b.ok));return o}
 function mergeFlags(win,lose){if(!isObj(win))return lose;if(!isObj(lose))return win;const by={};
   arr(lose.list).concat(arr(win.list)).filter(isObj).forEach(x=>{const k=String(x.id||x.d);const y=by[k];by[k]=y?Object.assign({},x,{seen:(y.seen||x.seen)?1:0}):x});
   return Object.assign({},lose,win,{list:Object.values(by).sort((a,b)=>(+a.d||0)-(+b.d||0)).slice(-60)})}

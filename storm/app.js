@@ -13,7 +13,8 @@ function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=M
 Object.assign(window.HQ_PASSAGES,window.HQ_LIBRARY_PASSAGES||{});if(window.HQ_SPACE_BANK)window.HQ_BANKS.space=window.HQ_SPACE_BANK;
 Object.assign(window.HQ_PASSAGES,window.HQ_TEST_PASSAGES||{});Object.assign(window.HQ_BANKS,window.HQ_TX_BANKS||{});
 const LABRUN=window.HQ_LABRUN;if(LABRUN)Object.assign(window.HQ_BANKS,LABRUN.banks());
-const M=window.HQ_MISSIONS.concat(window.HQ_LIBRARY||[],window.HQ_FOCUS_MISSIONS||[],window.HQ_LAB_MISSIONS||[],LABRUN?LABRUN.quizMissions():[]),BY={};M.forEach(m=>BY[m.id]=m);
+const SIGRUN=window.HQ_SIGNAL_RUN;
+const M=window.HQ_MISSIONS.concat(window.HQ_LIBRARY||[],window.HQ_FOCUS_MISSIONS||[],window.HQ_LAB_MISSIONS||[],LABRUN?LABRUN.quizMissions():[],SIGRUN&&window.HQ_SIGNAL_MISSION?[window.HQ_SIGNAL_MISSION]:[]),BY={};M.forEach(m=>BY[m.id]=m);
 const FOCUS=new Set(M.filter(m=>m.focus).map(m=>m.id).concat(window.HQ_FOCUS_EXTRA||[]));
 const isFocus=m=>!!(m&&FOCUS.has(m.id));
 const SUB={math:{name:'Math',col:'var(--math)',ic:'+×'},read:{name:'Reading',col:'var(--read)',ic:'Aa'},sci:{name:'Science',col:'var(--sci)',ic:'⚡'},ss:{name:'Texas',col:'var(--ss)',ic:'★'},lab:{name:'Labs',col:'var(--lab)',ic:'≈'},lib:{name:'Survival Library',col:'var(--lib)',ic:'📖'}};
@@ -49,12 +50,14 @@ function topVar(){try{const h=$('header.top'),px=h&&getComputedStyle(h).position
 topVar();window.addEventListener('resize',topVar);window.addEventListener('load',topVar);
 try{if(window.ResizeObserver)new ResizeObserver(topVar).observe($('header.top'));new MutationObserver(topVar).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(topVar).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-size']})}catch(e){}
 
-const VIEWS=['home','wing','mission','results','info','lab','lesson'];
+const VIEWS=['home','wing','mission','results','info','lab','lesson','signal'];
 const INFO=['teks','parent','news','save','notebook','todo','calendar','tools','settings','glossary','mynotes']; // Build 3 added the last three
-function show(v){stopSpeak();if(window.HQ_ASSESS&&v!=='info')HQ_ASSESS.stop();if(window.HQ_TOOLS&&v!=='mission'&&!(v==='info'&&window.HQ_ASSESS&&HQ_ASSESS.run))HQ_TOOLS.close();if(v!=='lab'&&LABRUN)LABRUN.stop();if(v!=='lesson'&&window.HQ_LESSON)HQ_LESSON.close();VIEWS.forEach(x=>$('#'+x).classList.toggle('hidden',x!==v));document.body.classList.toggle('inner',v!=='home');window.scrollTo(0,0);renderTop();setTimeout(()=>ptSeen(v),0);
+function show(v){stopSpeak();if(window.HQ_ASSESS&&v!=='info')HQ_ASSESS.stop();if(window.HQ_TOOLS&&v!=='mission'&&!(v==='info'&&window.HQ_ASSESS&&HQ_ASSESS.run))HQ_TOOLS.close();if(v!=='lab'&&LABRUN)LABRUN.stop();if(v!=='lesson'&&window.HQ_LESSON)HQ_LESSON.close();if(v!=='signal'&&SIGRUN)SIGRUN.stop();VIEWS.forEach(x=>$('#'+x).classList.toggle('hidden',x!==v));document.body.classList.toggle('inner',v!=='home');window.scrollTo(0,0);renderTop();setTimeout(()=>ptSeen(v),0);
   // back button locked in the top bar: Leave mission while playing, HQ everywhere else
-  const tb=$('#topBack');if(tb){tb.classList.toggle('hidden',v==='home');const lab=v==='mission'?['Leave',' mission']:v==='lab'?['Labs','']:v==='lesson'?['Leave',' lesson']:['HQ',''];tb.innerHTML=`◀ ${lab[0]}<span class="tb-long">${lab[1]}</span>`;tb.setAttribute('aria-label',lab[0]+lab[1])}}
-$('#topBack').addEventListener('click',()=>{if(!$('#mission').classList.contains('hidden'))$('#quitBtn').click();else if(!$('#lab').classList.contains('hidden'))openWing('lab');else if(!$('#lesson').classList.contains('hidden'))leaveLesson();else goHome()});
+  const tb=$('#topBack');if(tb){tb.classList.toggle('hidden',v==='home');const lab=v==='mission'?['Leave',' mission']:v==='lab'?['Labs','']:v==='lesson'?['Leave',' lesson']:v==='signal'?sigBack():['HQ',''];tb.innerHTML=`◀ ${lab[0]}<span class="tb-long">${lab[1]}</span>`;tb.setAttribute('aria-label',lab[0]+lab[1])}}
+$('#topBack').addEventListener('click',()=>{if(!$('#mission').classList.contains('hidden'))$('#quitBtn').click();else if(!$('#lab').classList.contains('hidden'))openWing('lab');else if(!$('#lesson').classList.contains('hidden'))leaveLesson();else if(!$('#signal').classList.contains('hidden')){if(!(SIGRUN&&SIGRUN.back()))openWing('read')}else goHome()});
+function sigBack(){return SIGRUN&&SIGRUN.where()!=='room'?['Radar',' room']:['Reading','']}
+function sigTop(){const tb=$('#topBack');if(!tb||$('#signal').classList.contains('hidden'))return;const l=sigBack();tb.innerHTML=`◀ ${l[0]}<span class="tb-long">${l[1]}</span>`;tb.setAttribute('aria-label',l[0]+l[1])}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;const v=b.dataset.view;
   if(v==='home')goHome();else if(INFO.includes(v))showInfo(v)});
 $('#logoBtn').addEventListener('click',goHome);
@@ -145,6 +148,13 @@ function card(m){const r=rec(m.id),t=HQ.TEKS[m.teks];
     return`<button class="mcard" data-start="${esc(m.id)}"><b>${esc(m.name)}</b><span class="dim">${esc(m.blurb)}</span>
      <span class="row">${window.HQ_VIDEO?HQ_VIDEO.chipHtml(m.teks):''}${needLesson(m.teks)==='locked'&&LESSON_KINDS.includes(m.kind)?'<span class="tag" style="color:var(--yel)">🔒 Lesson with a parent</span>':''}${isFocus(m)?'<span class="tag focus">🎯 Focus</span>':''}${tag(m.teks)}${m.pay&&m.kind!=='game'?`<span class="tag">${m.pay} a right answer</span>`:''}${m.kind!=='game'&&r.best?`<span class="stars">${stars(r.best)}</span>`:''}</span>${topicTag(t)}
      <span class="dim" style="font-size:14px">${m.kind==='sim'&&LABRUN?`${LABRUN.done(m)} of ${LABRUN.total(m)} lab goals${LABRUN.done(m)===LABRUN.total(m)?' ✓':''}`:m.kind==='game'?esc(m.pay):r.plays?`Played ${r.plays} · cleared ${r.clears}`:'New'}</span></button>`}
+function sigCard(){const m=BY.rSignal;if(!m||!SIGRUN)return'';const D=window.HQ_SIGNAL||{stories:[]},w=HQ.wallet(),s=SIGRUN.pure.norm(w.signal),n=D.stories.filter(x=>(s.st[x.id]||{}).c>0).length,done=clearedToday(m.id);
+  const blips=D.stories.map(x=>{const a=x.blip[0]*Math.PI/180,r=x.blip[1]*40;return`<circle cx="${(50+Math.sin(a)*r).toFixed(1)}" cy="${(50-Math.cos(a)*r).toFixed(1)}" r="4" fill="${(s.st[x.id]||{}).c>0?'#3ddc84':'#ffd23f'}"/>`}).join('');
+  return`<button class="sg-feat" data-start="${esc(m.id)}" style="grid-column:1/-1"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0b3a22" stroke="#3ddc84" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#3ddc84" stroke-opacity=".4"/><circle cx="50" cy="50" r="14" fill="none" stroke="#3ddc84" stroke-opacity=".4"/><g class="sg-fsweep"><path d="M50 50 L50 4 A46 46 0 0 1 83 18 Z" fill="#3ddc84" opacity=".35"/></g>${blips}</svg>
+   <span class="sg-ft"><span class="sg-fk">NEW · RADAR ROOM</span><b>Storm Signal</b><span class="dim">${esc(m.blurb)}</span>
+   <span class="row"><span class="tag focus">🎯 Focus</span>${tag(m.teks)}<span class="tag">${n} of ${D.stories.length} storms locked on</span>${done?'<span class="tag review">Locked on today ✓</span>':''}</span></span>
+   <span class="sg-fgo">Open the radar ▶</span></button>`}
+function openSignal(){if(!SIGRUN)return;show('signal');SIGRUN.open();sigTop()}
 function openWing(sub){curWing=sub;
   const s=SUB[sub],list=wingMissions(sub);
   if(sub==='lib'){$('#wingLessons').classList.add('hidden');$('#wingTitle').textContent=s.name;$('#wingTitle').style.color=s.col;
@@ -157,7 +167,7 @@ function openWing(sub){curWing=sub;
   wingVideos(sub)
   $('#wingSub').textContent=sub==='lab'?'Real simulations: mix, build, roll and splash. Each lab has goals that pay coins and a quick lab check at the end.':sub==='ss'?'Texas regions, where people live and why, and map skills. 🎯 Focus missions are the ones your grades say to practice most.':sub==='math'?'Storm Facts cards first, then every skill in the same order as your math class topics, so you can meet the next one here first. Skills ahead of your class pay double, skills your class is on now pay 1.5×. 🎯 marks the ones to practice most.':'Skills ahead of your class pay double. Skills your class is on now pay 1.5×. 🎯 marks the ones to practice most.';
   // facts card first, then focus missions, then the rest (math: in class topic order, Dec 14, 2026)
-  $('#wingList').innerHTML=list.slice().sort((a,b)=>(a.id==='facts'?-2:isFocus(a)?-1:0)-(b.id==='facts'?-2:isFocus(b)?-1:0)||(sub==='math'?tIdx(a.teks)-tIdx(b.teks):0)).map(card).join('');
+  $('#wingList').innerHTML=(sub==='read'?sigCard():'')+list.filter(m=>m.kind!=='signal').sort((a,b)=>(a.id==='facts'?-2:isFocus(a)?-1:0)-(b.id==='facts'?-2:isFocus(b)?-1:0)||(sub==='math'?tIdx(a.teks)-tIdx(b.teks):0)).map(card).join('');
   show('wing')}
 
 function launch(id,noLesson){const m=BY[id];if(!m||m.kind==='soon'||locked(m))return;
@@ -165,6 +175,7 @@ function launch(id,noLesson){const m=BY[id];if(!m||m.kind==='soon'||locked(m))re
   if(!noLesson&&LESSON_KINDS.includes(m.kind)){const need=needLesson(m.teks);if(need){openLesson(m.teks,id,need==='refresh');return}}
   if(m.kind==='game'){location.href=m.page;return}
   if(m.kind==='sim'){openLab(id);return}
+  if(m.kind==='signal'){openSignal();return}
   startMission(id)}
 function openLab(id){const m=BY[id];if(!m||!LABRUN)return;show('lab');
   LABRUN.open(m,{root:$('#labBody'),speak,startMission,renderTop})}
@@ -474,7 +485,16 @@ function bonusPaid(id){const w=HQ.wallet();let b=w.bonusDay;if(!b||typeof b!=='o
 
 function teksRows(sub){const w=HQ.wallet();return window.HQ_TEKS.filter(t=>t.sub===sub).map(t=>{const ms=M.filter(m=>m.teks===t.id||(m.kind==='read'&&window.HQ_PASSAGES[m.passage].q.some(q=>q.teks===t.id))||(m.kind==='test'&&m.passages.some(p=>window.HQ_PASSAGES[p].q.some(q=>q.teks===t.id)))).filter(m=>!m.hide);const s=w.teks[t.id];
   return`<tr><td>${esc(t.code)}</td><td>${esc(t.name)}</td><td>${tag(t.id)}</td><td>${ms.length?ms.filter(m=>m.kind!=='soon').map(m=>esc(m.name)).join(', ')||'Lab coming':'<span class="dim">Coming</span>'}</td><td class="n">${s&&s.n?Math.round(100*s.c/s.n)+'% of '+s.n:'—'}</td><td class="n">${s?fmt(s.coins):0}</td></tr>`}).join('')}
-const NEWS=`<div class="news" id="news-2026-12-15-qcheck"><h3>December 15, 2026 — First: what is the question asking? Plus a 🚩 flag</h3><ul>
+const NEWS=`<div class="news" id="news-2026-12-15-signal"><h3>December 15, 2026 — Storm Signal reading game</h3><ul>
+<li><b>New in the Reading wing: Storm Signal.</b> Open the Radar Room and pick a blip on the radar. Each blip is a storm story told in comic panels: hail, lightning, a flash flood, a heat wave, a tornado warning, a dust storm, a hurricane and an ice storm.</li>
+<li>The panels show up one at a time. Every panel has a <b>🔊 Read aloud</b> button.</li>
+<li>Then the questions. The first one is always the <b>main idea</b>. Pick your answer, then tap the <b>panel that proves it</b>. Right answer plus right proof fills the Signal meter. Fill it and the storm <b>locks on</b>, and your Storm Scout's gear powers up (8 pieces to collect).</li>
+<li>Missed one? You see why, and the proof panel lights up. It comes back before the end, asked a new way, with a little help, so every story ends with a lock-on.</li>
+<li><b>Storm Coins:</b> every answer you get right the first time it's asked pays 15 to 22 coins (more in higher tiers). An answer you get back on a comeback pays 5 to 7, so trying again always earns something. Each story pays once a day, and the first time you lock a story on you also get a 40-coin bonus. A miss never costs coins.</li>
+<li>Once an answer has been shown to you (a miss, or the proof panel lighting up after two wrong panel taps), that question pays comeback coins for the rest of the day, even if you leave and start the story again. All 8 stories with every answer right the first time is 534 coins a day at most (more while your class is on that skill). Two stories open at a time; lock on both to open the next tier.</li>
+<li>Every story has real storm safety: "When thunder roars, go indoors," "Turn around, don't drown," what to do in a tornado warning, and more. Works with touch, a keyboard or a controller. Calm mode turns off the motion.</li></ul>
+<p><b>Why:</b> Main idea and proving an answer are the two reading skills to grow most right now. Comic panels make the story quick to see, and tapping the proof is the habit good readers use on every test.</p></div>
+<div class="news" id="news-2026-12-15-qcheck"><h3>December 15, 2026 — First: what is the question asking? Plus a 🚩 flag</h3><ul>
 <li>Before the answers show, a mission question now asks you to say what the question wants you to find or do, in your own words. Tap <b>🎤 Say it</b> to talk, or type it. The little starters help you begin.</li>
 <li>Don't know a word? Tap it. Glossary words show their meaning, and on claude.ai Claude explains any other word.</li>
 <li>On claude.ai, Claude checks your words (never the answer). If it's not quite right, you get one helpful question and another try. After two tries you see one way to say it, and the answers show.</li>
@@ -778,7 +798,7 @@ function ptSeen(v){if(!window.HQ_PT||!HQ_PT.track)return;let id='',title='';
   else if(v==='lesson'){if(LZ){id=LZ.teks;title=(LESSONS[LZ.teks]||{}).title||'Lesson'}}
   else if(v==='wing'){id=curWing;title=((SUB[curWing]||{}).name||'')+' wing'}
   else if(v==='info'){if(INFOV==='parent')return;id=INFOV;title=INFON[INFOV]||''} // a parent's own visit is not "what he is doing"
-  else if(v==='lab')title='Science Lab';else if(v==='home')title='Home';
+  else if(v==='lab')title='Science Lab';else if(v==='signal'){id='rSignal';title='Storm Signal'}else if(v==='home')title='Home';
   HQ_PT.track({view:v,id,title})}
 function ptPanels(){if(!window.HQ_PT)return'';
   return`<div class="panel pt-panel" id="ptTnP"><h3>🌙 Teach this tonight</h3><div id="ptTn">${HQ_PT.tonightHtml('hq')}</div></div>
@@ -804,10 +824,16 @@ if(window.HQ_READER)HQ_READER.init({list:()=>showInfo('mynotes'),
   open:(d,p)=>{const id=d.slice(2);if(d.slice(0,2)==='l:'){if(!LESSONS[id])return;openLesson(id,null,false);HQ_LESSON.goto(p)}else{const m=passageMission(id);if(m)launch(m.id,true)}},
   lessonNotes:()=>HQ.wallet().notes||{},openLesson:t=>openLesson(t,null,false)});
 function timeSub(){const on=id=>!$('#'+id).classList.contains('hidden');
-  if(on('mission')&&R&&R.m)return R.m.shelf?'lib':R.m.sub;if(on('lesson')&&LZ&&LZ.sub)return LZ.sub;if(on('wing')&&curWing)return curWing;if(on('lab'))return'lab';return'hq'}
+  if(on('mission')&&R&&R.m)return R.m.shelf?'lib':R.m.sub;if(on('signal'))return'read';if(on('lesson')&&LZ&&LZ.sub)return LZ.sub;if(on('wing')&&curWing)return curWing;if(on('lab'))return'lab';return'hq'}
 if(window.HQ_TIME)HQ_TIME.init({sub:timeSub});
+if(SIGRUN)SIGRUN.init({root:$('#signalBody'),wallet:()=>HQ.wallet(),save:w=>HQ.saveWallet(w),mission:'rSignal',
+  earn:(n,t,src,note)=>HQ.earn(n,t,src,note),pop:(n,t,x)=>HQ.pop(n,t,x),tally:(t,n,c)=>HQ.tally(t,n,c,true),speak:x=>speak(x),stop:()=>stopSpeak(),
+  coins:()=>HQ.coins(),showCoins:n=>{const e=$('#coinTxt');if(e)e.textContent=fmt(n)},
+  calm:()=>!!(window.HQ_PREFS&&HQ_PREFS.calm&&HQ_PREFS.calm()),onScreen:()=>{if($('#signal').classList.contains('hidden'))show('signal');sigTop();window.scrollTo(0,0)},
+  onClear:res=>{const w=HQ.wallet(),r=w.missions.rSignal||{plays:0,clears:0,best:0,lost:0,lastClear:''};r.plays++;r.clears++;r.best=Math.max(r.best||0,res.stars);r.lastClear=today();w.missions.rSignal=r;HQ.saveWallet(w);
+    if(window.HQ_CLASS)return HQ_CLASS.onMission('rSignal',{right:res.right,wrong:res.wrong,cleared:true,stars:res.stars,quit:false,pct:null,hp:0})||'';return''}});
 const start=(location.hash||'').slice(1);
-if(INFO.includes(start))showInfo(start);else if(SUB[start]){goHome();openWing(start)}else goHome();
-window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(INFO.includes(h))showInfo(h);else if(SUB[h])openWing(h);else if(!h)goHome()});
-window.__hq={wingVideos,genAgain,level,genExample,asSrc,mission:id=>BY[id],onBreak,monthsUntil,PIN,lockedSkills,needLesson,openLesson,lessonRec,LESSONS,GEN,build,txMap,speak,verbRound,isFocus,startMission,shelfOpen,locked,launch,openWing,answer:i=>answer(i),proof:(s)=>{const b=$(`#passage [data-s="${s}"]`);proof(s,b)},get R(){return R},planIds,clearedToday,finish:(c)=>finish(c)};
+if(INFO.includes(start))showInfo(start);else if(SUB[start]){goHome();openWing(start)}else if(start==='signal'&&SIGRUN){goHome();openSignal()}else goHome();
+window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(INFO.includes(h))showInfo(h);else if(SUB[h])openWing(h);else if(h==='signal'&&SIGRUN)openSignal();else if(!h)goHome()});
+window.__hq={openSignal,sigCard,wingVideos,genAgain,level,genExample,asSrc,mission:id=>BY[id],onBreak,monthsUntil,PIN,lockedSkills,needLesson,openLesson,lessonRec,LESSONS,GEN,build,txMap,speak,verbRound,isFocus,startMission,shelfOpen,locked,launch,openWing,answer:i=>answer(i),proof:(s)=>{const b=$(`#passage [data-s="${s}"]`);proof(s,b)},get R(){return R},planIds,clearedToday,finish:(c)=>finish(c)};
 }
