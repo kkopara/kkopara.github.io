@@ -258,7 +258,7 @@ function askFlag(q,R){const A=window.HQ_ASK;if(!A||!A.hasWallet())return;const r
   s.asking=true;run.dataset.phase='ask';
   A.gate({host:card,before:R.querySelector('#asQ'),hide:[R.querySelector('#asQ'),R.querySelector('#asCh'),R.querySelector('#asFb'),R.querySelector('.as-tools'),R.querySelector('#asHelpBox')],
     q:q.q,sub,kind:q.qt?'question':q.type==='num'?'type the answer':'multiple choice',
-    onDone:()=>{if(S!==s||s.i!==i0)return;s.asking=false;run.dataset.phase='q';const f=R.querySelector('#asCh .as-c:not([disabled]),#asNum,#asCh button');if(f&&!(window.HQ_PAD&&HQ_PAD.on)&&!touchy())try{f.focus({preventScroll:true})}catch(e){}}})}
+    onDone:()=>{if(S!==s||s.i!==i0)return;s.asking=false;run.dataset.phase='q';const f=R.querySelector('#asCh .as-c:not([disabled]),#asNum')||R.querySelector('#asCh .qt-first:not([disabled])')||R.querySelector('#asCh button');if(f&&!(window.HQ_PAD&&HQ_PAD.on)&&!touchy())try{f.focus({preventScroll:true})}catch(e){}}})}
 function showPick(){const R=O.root(),q=S.qs[S.i],p=S.pick[S.i];if(!p)return;
   if(q.qt){}
   else if(q.type==='num'){const inp=R.querySelector('#asNum');if(inp&&inp.value!==String(p.v))inp.value=p.v}
