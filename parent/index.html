@@ -129,6 +129,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script src="assess.js"></script>
 <script src="qask.js"></script>
 <script src="report.js"></script>
+<script src="qmiss.js"></script>
 <script src="parenttools.js"></script>
 <script src="video.js"></script>
 <script src="sync-config.js"></script>
@@ -238,6 +239,7 @@ function kidCard(k){
     ${visitLine(k)}${PT?`<h3 class="lead" id="tonight-${k}">Teach this tonight</h3>${PT.tonightHtml(k,{closed:true})}`:''}<h3 class="lead">This week</h3>${PT?PT.weekHtml(k):''}${figs}${PT?`<h3 class="lead" id="now-${k}">Right now</h3>${PT.nowHtml(w,{subs:Object.assign({hq:'HQ pages',lab:'Science Lab',lib:'Library',play:'Games'},SUBNAME[k]),he:K.pro,synced:syncedLine(k)})}`:''}<h3 class="lead">Next up</h3>${nx}${needs}
     ${sec(k,'school',`🎒 Assignments <span class="why">${openN} open${late?' · '+late+' late':''}${unsent?' · '+unsent+' sent, waiting':''}</span>`,schoolBox(k,w),late>0||unsent>0)}
     ${sec(k,'tests',`🧪 Tests and help${fl?` <span class="why">· ${fl} asked for help</span>`:''}`,assessBox(k,w),fl>0)}
+    ${window.HQ_QMISS&&HQ_QMISS.list(w).length?sec(k,'qmiss',`❓ Question by question <span class="why">· ${HQ_QMISS.list(w).filter(r=>+r.x>0).length} missed at least once</span>`,`<div class="asks"><h3>❓ Question by question</h3>${HQ_QMISS.html(w)}</div>`,true):''}
     ${sec(k,'reports','📊 Reports: mastery, progress and time',reportBox(k,w),false)}
     ${sec(k,'videos',`🎬 Teaching videos <span class="why">${esc(videoSum(k,w))}</span>`,videoBox(k,w),false)}
     ${sec(k,'days',`📅 Last 14 days and right answers by subject`,`<h3>Last 14 days</h3>${strip}<h3>Right answers by subject${school?` <span class="why" style="font-weight:400">· black mark = school grade (${esc(school.label)})</span>`:''}</h3>${meters}`,false)}</div></article>`}

@@ -2892,12 +2892,12 @@ Object.assign(window.HQ_BANKS,{
 });
 window.HQ_BANKS.ssfMix=[].concat(...['ssf1','ssf2','ssf3','ssf4','ssf5'].map(k=>window.HQ_BANKS[k]));
 (function(){const at=window.HQ_MISSIONS.findIndex(m=>m.id==='worldtour');window.HQ_MISSIONS.splice(at<0?window.HQ_MISSIONS.length:at,0,
-  {id:'ssF1', sub:'ss', teks:'ss.lat',  strikes:4, kind:'bank', bank:'ssf1', n:10, name:'Final Review 1: Latin America Land and Water', blurb:'Fall Final (Dec 16): Panama, the Amazon, deforestation, the canal, Hispaniola · all 10 questions'},
-  {id:'ssF2', sub:'ss', teks:'ss.cult', strikes:4, kind:'bank', bank:'ssf2', n:10, name:'Final Review 2: Culture and Religion', blurb:'Fall Final (Dec 16): Columbian Exchange, cultural diffusion, monotheism, holidays · all 10 questions'},
-  {id:'ssF3', sub:'ss', teks:'ss.geo',  kind:'bank', bank:'ssf3', n:8,  name:'Final Review 3: Maps and Where People Live', blurb:'Fall Final (Dec 16): latitude and longitude, straits, push and pull, urban and suburban · all 8 questions'},
-  {id:'ssF4', sub:'ss', teks:'ss.gov',  strikes:4, kind:'bank', bank:'ssf4', n:11, name:'Final Review 4: Government and Economy', blurb:'Fall Final (Dec 16): Cuba\'s economy, GDP per capita, literacy, limited and unlimited government · all 11 questions'},
-  {id:'ssF5', sub:'ss', teks:'ss.lat',  kind:'bank', bank:'ssf5', n:8,  name:'Final Review 5: Map Check', blurb:'Fall Final (Dec 16): the 5 map questions told in words, plus 3 extra · all 8 questions'},
-  {id:'ssFMix',sub:'ss', teks:'ss.lat', strikes:4, kind:'bank', bank:'ssfMix', n:12, name:'Final Review Mix', blurb:'12 questions picked from all 44 · play it again for a fresh mix'})})();
+  {id:'ssF1', track:true, sub:'ss', teks:'ss.lat',  strikes:4, kind:'bank', bank:'ssf1', n:10, name:'Final Review 1: Latin America Land and Water', blurb:'Fall Final (Dec 16): Panama, the Amazon, deforestation, the canal, Hispaniola · all 10 questions'},
+  {id:'ssF2', track:true, sub:'ss', teks:'ss.cult', strikes:4, kind:'bank', bank:'ssf2', n:10, name:'Final Review 2: Culture and Religion', blurb:'Fall Final (Dec 16): Columbian Exchange, cultural diffusion, monotheism, holidays · all 10 questions'},
+  {id:'ssF3', track:true, sub:'ss', teks:'ss.geo',  kind:'bank', bank:'ssf3', n:8,  name:'Final Review 3: Maps and Where People Live', blurb:'Fall Final (Dec 16): latitude and longitude, straits, push and pull, urban and suburban · all 8 questions'},
+  {id:'ssF4', track:true, sub:'ss', teks:'ss.gov',  strikes:4, kind:'bank', bank:'ssf4', n:11, name:'Final Review 4: Government and Economy', blurb:'Fall Final (Dec 16): Cuba\'s economy, GDP per capita, literacy, limited and unlimited government · all 11 questions'},
+  {id:'ssF5', track:true, sub:'ss', teks:'ss.lat',  kind:'bank', bank:'ssf5', n:8,  name:'Final Review 5: Map Check', blurb:'Fall Final (Dec 16): the 5 map questions told in words, plus 3 extra · all 8 questions'},
+  {id:'ssFMix', track:true,sub:'ss', teks:'ss.lat', strikes:4, kind:'bank', bank:'ssfMix', n:12, name:'Final Review Mix', blurb:'12 questions picked from all 44 · play it again for a fresh mix'})})();
 
 window.HQ_LESSONS = {
  "m6.3": {
