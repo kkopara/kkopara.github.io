@@ -308,7 +308,7 @@ let R=null;
 function level(id){const r=rec(id);return Math.min(3,1+Math.floor(Math.max(0,r.clears-(+r.hc||0))/2))}
 function build(m){
   if(m.kind==='math'){const lv=level(m.id),qs=[],seen=new Set();let g=0;while(qs.length<6&&g<60){const q=GEN[m.gen](lv);g++;if(!seen.has(q.q)){seen.add(q.q);qs.push(q)}}return qs.map(q=>shuf(q))}
-  if(m.kind==='bank')return shuffle(window.HQ_BANKS[m.bank]).slice(0,6).map(b=>shuf({q:b.q,c:b.c,a:0,teks:m.teks,why:b.why}));
+  if(m.kind==='bank')return shuffle(window.HQ_BANKS[m.bank]).slice(0,m.n||6).map(b=>shuf({q:b.q,c:b.c,a:0,teks:m.teks,why:b.why}));
   if(m.kind==='read')return window.HQ_PASSAGES[m.passage].q.map(q=>Object.assign(shuf({q:q.q,c:q.c,a:0,teks:q.teks,why:''}),{proof:q.proof}));
   return[]}
 function shuf(q){const order=shuffle(q.c.map((_,i)=>i));return Object.assign({},q,{c:order.map(i=>q.c[i]),a:order.indexOf(q.a)})}
@@ -323,7 +323,7 @@ function drawTrack(){
    <path d="M0 52 H1000" stroke="#8a5a34" stroke-width="6"/>
    <g transform="translate(${x} 18)"><path d="M0 0 l5 11 12 1 -9 8 3 12 -11 -7 -11 7 3 -12 -9 -8 12 -1z" fill="#ffd166"/></g>
    <path d="M930 0 H1000 V64 H940 Q920 32 930 0Z" fill="#c2224f"/></svg>`;
-  $('#strikes').innerHTML=`<span>Misses</span>${Array.from({length:STRIKES},(_,i)=>`<i class="${i<R.wrong?'on':''}"></i>`).join('')}<span>${R.i+1>R.qs.length?R.qs.length:R.i+1} of ${R.qs.length}</span>`}
+  $('#strikes').innerHTML=`<span>Misses</span>${Array.from({length:(R.m.strikes||STRIKES)},(_,i)=>`<i class="${i<R.wrong?'on':''}"></i>`).join('')}<span>${R.i+1>R.qs.length?R.qs.length:R.i+1} of ${R.qs.length}</span>`}
 function nextQ(){
   if(R.i>=R.qs.length){finish(true);return}
   R.tries=0;R.hint=false;R.locked=false;R.pick=null;R.second=false;R.t0=performance.now();
@@ -391,7 +391,7 @@ function answer(i){
   R.log=(R.log||[]);R.log.push(ent);
   if(ok&&ent.help&&window.HQ_ASSESS&&HQ_ASSESS.mission.answered)HQ_ASSESS.mission.answered({q,ok,helped:true,after:$('#fb'),onOwn:r=>{ent.own=!!r}});
   drawTrack();
-  if(R.wrong>=STRIKES){$('#nextBtn').textContent='See what happened ▶';$('#nextBtn').onclick=()=>finish(false)}
+  if(R.wrong>=(R.m.strikes||STRIKES)){ /* a long Final Review round allows 4 misses (Dec 15, 2026) */$('#nextBtn').textContent='See what happened ▶';$('#nextBtn').onclick=()=>finish(false)}
   else if(R.i+1>=R.qs.length){$('#nextBtn').textContent='Finish ▶'}
   $('#nextBtn').classList.remove('hidden');$('#nextBtn').focus()}
 function finish(cleared,quit){
@@ -411,7 +411,7 @@ function finish(cleared,quit){
   HQ.saveWallet(w);
   const lv=level(m.id),SCHPCT=null;
   const title=cleared?(st===3?'Standing ovation!':'Scene complete!'):quit?'Intermission':'The curtain came down early!';
-  const msg=cleared?(lv>lvB?`Level up! ${esc(m.name)} gets harder next time (level ${lv}).`:withHelp?'Cleared with help: that still counts as cleared. Clear it once on your own to level up.':'Clear it again to level up.'):quit?'You kept every gem you earned.':'Three misses and the curtain came down. You keep the gems you earned. Read the explanations, then take it from the top!';
+  const msg=cleared?(lv>lvB?`Level up! ${esc(m.name)} gets harder next time (level ${lv}).`:withHelp?'Cleared with help: that still counts as cleared. Clear it once on your own to level up.':'Clear it again to level up.'):quit?'You kept every gem you earned.':`${(m.strikes||STRIKES)===4?'Four':'Three'} misses and the curtain came down. You keep the gems you earned. Read the explanations, then take it from the top!`;
   $('#resBody').innerHTML=`<h2 style="color:${cleared?'var(--yel)':'var(--ink)'}">${title}</h2>${cleared?`<div class="big">${stars(st)}</div>`:''}
    <div class="got"><svg class="coin" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 4h14l5 7-12 14L2 11z" fill="#ff7ab6" stroke="#9b1d5e" stroke-width="2"/><path d="M2 11h24M9 4l5 21M19 4l-5 21" stroke="#ffd1e6" stroke-width="1.2" fill="none"/></svg>+${total} Spotlight Gems</div>
    <p>${R.right} right, ${R.wrong} missed${m.kind==='read'?` · proved it first try ${R.proofFirst} of ${R.qs.length}`:''}${R.hints?` · ${R.hints} hint${R.hints>1?'s':''}`:''}</p>
@@ -448,7 +448,13 @@ function bonusPaid(id){const w=HQ.wallet();let b=w.bonusDay;if(!b||typeof b!=='o
 
 function teksRows(sub){const w=HQ.wallet();return window.HQ_TEKS.filter(t=>t.sub===sub).map(t=>{const ms=M.filter(m=>m.teks===t.id||(m.kind==='read'&&window.HQ_PASSAGES[m.passage].q.some(q=>q.teks===t.id)));const s=w.teks[t.id];
   return`<tr><td>${esc(t.code)}</td><td>${esc(t.name)}${t.topic?`<br><span class="dim" style="font-size:13px">Class topic: ${esc(t.topic)}</span>`:''}</td><td>${tag(t.id)}</td><td>${ms.length?ms.filter(m=>m.kind!=='soon').map(m=>esc(m.name)).join(', ')||'Lab coming':'<span class="dim">Coming</span>'}</td><td class="n">${s&&s.n?Math.round(100*s.c/s.n)+'% of '+s.n:'—'}</td><td class="n">${s?fmt(s.coins):0}</td></tr>`}).join('')}
-const NEWS=`<div class="news" id="news-2026-12-15-qcheck"><h3>December 15, 2026 — First: what is the question asking? Plus a 🚩 flag</h3><ul>
+const NEWS=`<div class="news" id="news-2026-12-15-ssfinal"><h3>December 15, 2026 — Social Studies Final Review</h3><ul>
+<li>Six new missions in the Social Studies wing, made from your class review set: all 44 questions, in five Final Review rounds (Latin America land and water, culture and religion, maps and where people live, government and economy, and a map check with 3 extra map questions) plus a Final Review Mix of 12 questions picked from all of them.</li>
+<li>Each round asks every one of its questions, and every question starts with "what is it asking?" like all your missions. The longer rounds give you four misses instead of three.</li>
+<li>Right answers earn 20 Spotlight Gems each and clearing a round adds 40, so finishing your review fills your gem bank.</li>
+<li>Your class set showed maps for questions 40 to 44. Those pictures weren't sent, so Map Check tells each map in words.</li></ul>
+<p><b>Why:</b> Your Social Studies final is December 16. Going over every question tonight, with a kind explanation after each answer, is the best way to walk in ready.</p></div>
+<div class="news" id="news-2026-12-15-qcheck"><h3>December 15, 2026 — First: what is the question asking? Plus a 🚩 flag</h3><ul>
 <li>Before the answers show, a mission question now asks you to say what the question wants you to do, in your own words, and name its key words. Tap <b>🎤 Say it</b> to talk, or type it. The little starters help you begin.</li>
 <li>Don't know a word? Tap it. Glossary words show their meaning, and on claude.ai Claude explains any other word.</li>
 <li>On claude.ai, Claude checks your words (never the answer). If it's not quite right, you get one helpful question and another try. After two tries you see one way to say it, and the answers show.</li>
