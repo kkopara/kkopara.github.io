@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thump Parade</title>
+<meta name="claude:search" content="Thump Parade is a kids' drum game where an electronic drum kit, keyboard or game controller plays cartoon critters. Four modes: pop bubbles, copy a drum pattern, march to the beat, and a free jam with a flashing beat ring. Bright parade look with bunting and drum-skin buttons, stars and badges for each player.">
+<style>
+:root{--night:#1d1446;--night2:#2a1f5e;--red:#e63946;--gold:#ffd166;--cream:#f8f4e3;--teal:#2ec4b6;--ink:#1d1446;--soft:#c9c1ee}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--night);color:var(--cream);font:17px/1.45 "Trebuchet MS",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{margin:0;font-family:"Arial Black","Trebuchet MS",system-ui,sans-serif;letter-spacing:.01em}
+.scr{position:fixed;inset:0;display:none;overflow:auto;padding:clamp(14px,3vw,34px);background:var(--night)}
+.scr.on{display:block}
+.wrap{max-width:980px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.muted{color:var(--soft)}.small{font-size:15px}
+#s-title{background:radial-gradient(ellipse at 50% 120%,#4b2d8f 0,var(--night) 62%)}
+#s-title.on{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo{font-size:clamp(46px,10vw,104px);line-height:.95;color:var(--gold);text-shadow:0 5px 0 var(--red),0 10px 24px rgba(0,0,0,.5)}
+.sub{margin:14px 0 18px;color:var(--soft);font-size:clamp(16px,2.2vw,20px)}
+.menu{display:grid;gap:12px;width:min(440px,90vw)}
+.who{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.who button{background:var(--night2);border:3px solid transparent;padding:8px 14px;min-height:44px;border-radius:6px;color:var(--cream)}
+.who button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.status{margin-top:16px;font-size:15px;color:var(--soft);max-width:560px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#6b6491;margin-right:6px;vertical-align:middle}
+.dot.ok{background:var(--teal)}.dot.warn{background:var(--gold)}.dot.bad{background:var(--red)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.mode{text-align:left;padding:18px 18px 16px;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.mode .ic{font-size:34px;line-height:1}
+.mode h3{font-size:21px}
+.mode .best{margin-top:auto;font-size:14px}
+.stars{color:var(--gold);letter-spacing:2px}
+.panel{background:var(--night2);padding:16px 18px;margin:12px 0;border-radius:6px}
+.panel h3{font-size:19px;margin-bottom:8px}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button{background:#3a2e78;border:0;padding:9px 14px;min-height:44px;border-radius:4px;color:var(--cream)}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--ink);font-weight:700}
+.back{background:transparent;border:2px solid #5a4ca0;color:var(--cream);padding:8px 14px;min-height:44px;border-radius:4px}
+input[type=text]{font:inherit;background:var(--night);color:var(--cream);border:2px solid #5a4ca0;padding:7px 10px;border-radius:4px;width:min(220px,60vw)}
+#s-play{padding:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#pz{position:absolute;right:12px;top:10px;width:52px;height:52px;display:grid;place-items:center;background:rgba(0,0,0,.35);border:2px solid #6b5bc0;border-radius:6px;font-size:22px;cursor:pointer;user-select:none}
+#pause{position:absolute;inset:0;background:rgba(20,12,50,.88);display:none;align-items:center;justify-content:center}
+#pause.on{display:flex}
+.big{font-family:"Arial Black",system-ui,sans-serif;font-size:clamp(54px,11vw,110px);line-height:1;color:var(--gold);text-shadow:0 5px 0 var(--red)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.badge{background:var(--night2);padding:10px 12px;border-radius:6px;min-width:130px;text-align:center;font-size:14px}
+.badge b{display:block;font-size:26px}
+.badge.off{opacity:.6;filter:grayscale(1)}
+.badge.off b{opacity:.5}
+.nostar{color:#4b3f86}
+.lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.lane{padding:10px;border:3px solid #5a4ca0;text-align:center;min-height:62px;border-radius:6px}
+.lane.now{border-color:var(--gold);background:#3d3270}.lane.done{border-color:var(--teal)}
+#s-title.on{justify-content:safe center}
+@media (max-height:520px){#s-title .logo{font-size:40px}#s-title .sub{margin:4px 0 8px}#s-title .menu{grid-template-columns:1fr 1fr;width:min(640px,94vw);gap:8px}#s-title .drum{min-height:46px;padding:8px 12px;font-size:16px}.who{margin-bottom:6px}.status{margin-top:6px}}
+@media (min-width:1600px){.scr:not(#s-play){zoom:1.4}}
+.seg button{font-size:17px}
+@media (max-height:460px){#s-res .big{font-size:48px}#r-stars{font-size:30px!important}#r-line{font-size:16px!important;margin:4px 0}#r-tip{font-size:15px!important}.badges{margin:6px 0}.badge{padding:4px 8px}#s-res .drum{min-height:44px;padding:6px 14px}}
+/* ===== Marching Drum look (Dec 20, 2026) =====
+   Buttons are marching-drum shells: red shell, gold hoops top and bottom, white tension cords zig-zagging across,
+   chunky poster lettering. Night-purple parade sky, gold and teal lights. */
+.drum{position:relative;border:0;border-radius:3px;border-top:7px solid var(--gold);border-bottom:7px solid var(--gold);
+  background:repeating-linear-gradient(60deg,transparent 0 22px,rgba(255,255,255,.22) 22px 25px,transparent 25px 44px),
+             repeating-linear-gradient(-60deg,transparent 0 22px,rgba(255,255,255,.22) 22px 25px,transparent 25px 44px),
+             linear-gradient(180deg,#f04b57 0,var(--red) 55%,#b3202d 100%);
+  color:#fff;font-family:"Arial Black","Trebuchet MS",system-ui,sans-serif;font-size:20px;letter-spacing:.02em;padding:14px 20px;min-height:58px;
+  text-shadow:0 2px 0 #7a1020,0 0 6px rgba(0,0,0,.35);box-shadow:0 5px 0 #0e0926;transition:transform .06s}
+.drum:hover{transform:translateY(1px)}
+a.drum{text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+a.drum[hidden]{display:none}
+.drum.door{background:repeating-linear-gradient(60deg,transparent 0 22px,rgba(255,255,255,.22) 22px 25px,transparent 25px 44px),repeating-linear-gradient(-60deg,transparent 0 22px,rgba(255,255,255,.22) 22px 25px,transparent 25px 44px),linear-gradient(180deg,#3a4a8c 0,#28336b 55%,#1b2350 100%);text-shadow:0 2px 0 #0e1433}
+.drum:active{transform:translateY(4px);box-shadow:0 1px 0 #0e0926}
+.drum:focus-visible{outline:4px solid var(--teal);outline-offset:4px}
+.drum.pri{background:repeating-linear-gradient(60deg,transparent 0 22px,rgba(255,255,255,.25) 22px 25px,transparent 25px 44px),
+             repeating-linear-gradient(-60deg,transparent 0 22px,rgba(255,255,255,.25) 22px 25px,transparent 25px 44px),
+             linear-gradient(180deg,#35d6c8 0,#22a99d 100%);text-shadow:0 2px 0 #0b5f58}
+.drum:disabled{opacity:.5;cursor:default}
+.mode.drum{font-family:"Trebuchet MS",system-ui,sans-serif;font-size:16px;letter-spacing:0;text-align:left}
+.mode.drum h3{font-family:"Arial Black",system-ui,sans-serif}
+.mode .desc{background:rgba(248,244,227,.94);color:var(--ink);text-shadow:none;padding:6px 8px;border-radius:3px;font-size:15px}
+.mode .best,.mode .small{background:rgba(29,20,70,.6);padding:2px 6px;border-radius:3px;align-self:flex-start;text-shadow:none}
+</style>
+</head>
+<body>
+<div id="save-warn" hidden style="position:fixed;left:0;right:0;top:0;z-index:9;background:#e63946;color:#fff;padding:8px 14px;text-align:center;font-size:clamp(15px,1.5vw,28px);font-weight:700">Your stars couldn't be saved on this computer (storage is full or blocked).</div>
+<section class="scr on" id="s-title" aria-label="Title">
+  <h1 class="logo">THUMP<br>PARADE</h1>
+  <p class="sub">Hit the drums, wake the critters, lead the parade!</p>
+  <div class="who" id="who" role="group" aria-label="Who's drumming?"></div>
+  <div class="menu">
+    <button class="drum pri" id="b-play">Let's drum!</button>
+    <button class="drum" id="b-setup">🥁 My drums</button>
+    <button class="drum" id="b-wall">🏅 Parade wall</button>
+    <button class="drum" id="b-news">What's new</button>
+    <a class="drum door" id="b-door" href="index.html" hidden>🎹 Music practice</a>
+  </div>
+  <p class="status" id="title-status"></p>
+</section>
+
+<section class="scr" id="s-modes" aria-label="Pick a game">
+ <div class="wrap">
+  <div class="row"><button class="back" data-go="title">◀ Back</button><h2 id="m-who">Pick a game</h2></div>
+  <div class="modes" id="modes"></div>
+ </div>
+</section>
+
+<section class="scr" id="s-play" aria-label="Playing">
+  <canvas id="cv"></canvas>
+  <div id="pz" role="button" aria-label="Pause">❚❚</div>
+  <div id="pause"><div class="menu" style="text-align:center"><h2>Paused</h2><button class="drum pri" id="b-resume">Keep drumming</button><button class="drum" id="b-restart">Start over</button><button class="drum" id="b-quit">Pick another game</button></div></div>
+</section>
+
+<section class="scr" id="s-res" aria-label="Score">
+ <div class="wrap" style="text-align:center">
+  <h2 id="r-mode" style="color:var(--soft)"></h2>
+  <div class="big" id="r-score"></div>
+  <div class="stars" id="r-stars" style="font-size:44px"></div>
+  <p id="r-line" style="font-size:20px"></p>
+  <p id="r-tip" class="muted" style="font-size:18px;max-width:640px;margin:0 auto 10px"></p>
+  <div class="badges" id="r-badges"></div>
+  <div class="row" style="justify-content:center"><button class="drum pri" id="b-again">Again!</button><button class="drum" id="b-other">Another game</button></div>
+ </div>
+</section>
+
+<section class="scr" id="s-setup" aria-label="My drums">
+ <div class="wrap">
+  <div class="row"><button class="back" data-go="title">◀ Back</button><h2>My drums</h2></div>
+  <div class="panel"><h3>Plug in the drum kit</h3><p class="small">Plug the drum kit's USB cable into the computer and turn the kit on. Press Connect and choose Allow.</p>
+    <div class="row"><button class="drum pri" id="b-connect">Connect</button><span id="c-status" class="small"></span></div>
+    <p class="small muted" id="c-heard">Hit a pad to test it.</p></div>
+  <div class="panel"><h3>How many drums?</h3>
+    <div class="seg" role="group" aria-label="Kit size"><button data-kit="small" aria-pressed="true">4 drums (kick, snare, hi-hat, crash)</button><button data-kit="full" aria-pressed="false">The whole kit (8)</button></div></div>
+  <div class="panel"><h3>A drum wakes the wrong critter?</h3><p class="small muted">Press Start, then hit each drum when its name lights up.</p>
+    <div class="lanes" id="learn-lanes"></div>
+    <div class="row" style="margin-top:10px"><button class="drum" id="b-learn">Start</button><button class="drum" id="b-learn-skip" disabled>Skip this pad</button><button class="drum" id="b-learn-reset">Standard pads</button></div></div>
+  <div class="panel"><h3>Drummers</h3><div id="names" class="row"></div></div>
+  <div class="panel"><h3>Sound</h3><label class="row small"><input type="checkbox" id="snd"> Play the kit's sounds on the computer too (turn off if the drum module has its own speakers or headphones)</label></div>
+  <div class="panel"><h3>No drum kit?</h3><p class="small">Keys: <b>Space</b> kick, <b>D</b> snare, <b>S</b> hi-hat, <b>A</b> crash, <b>F J K</b> toms, <b>L</b> ride. Or tap the critters. A controller works too: A kick, B snare, X/Y hi-hat and crash, shoulder buttons toms and ride.</p></div>
+ </div>
+</section>
+
+<section class="scr" id="s-wall" aria-label="Parade wall">
+ <div class="wrap" style="text-align:center">
+  <div class="row"><button class="back" data-go="title">◀ Back</button><h2 id="w-who">Parade wall</h2></div>
+  <div class="badges" id="w-badges"></div>
+ </div>
+</section>
+
+<section class="scr" id="s-news" aria-label="What's new">
+ <div class="wrap">
+  <div class="row"><button class="back" data-go="title">◀ Back</button><h2>What's new</h2></div>
+  <div class="panel"><h3>December 20, 2026 — The parade starts</h3>
+   <ul><li>Four drum games: Bubble Pop, Copy Cat, Parade March (five songs) and Free Jam.</li>
+   <li>Plays with the electronic drum kit over USB, the computer keys, taps or a controller.</li>
+   <li>4-drum or whole-kit setups, and a pad-teaching step for any kit.</li>
+   <li>Points, stars and badges for each drummer on the Parade wall.</li></ul>
+   <p><b>Why:</b> the family's drum kit becomes a game controller, so drumming practice feels like play.</p></div>
+  <div class="panel"><h3>Coming soon</h3><ul><li>Two-drummer turns: pass the sticks and compare scores.</li><li>More parade songs.</li></ul></div>
+ </div>
+</section>
+
+<script>window.TP_DOOR='index.html';</script>
+<script>
+/* Controller steering for the kids' HQs (Dec 14, 2026, fixes after review 2). Shared by Storm HQ and Spotlight HQ.
+   On the TV with a Switch Pro (or any) controller: the d-pad or left stick moves the yellow focus ring from button to
+   button, and A presses the one it is on. That is all: it works on every HQ screen, the typed-answer number pad included.
+
+   House rules kept here:
+   - Ghost pads: a controller counts only after one of its own buttons is pressed. That first press only wakes it up.
+   - A never means "leave". Both face buttons that a Switch Pro reports for A and B (0 and 1) press the focused button;
+     no button here goes back or closes anything. Leaving is always an on-screen button the kid chooses.
+   - Nothing is read while the page is hidden. Touch or mouse use hides the controller ring again.
+   Review 3 (Dec 14, 2026):
+   - A button or stick counts only after it has been seen at rest. A pad that shows up with a trigger held or a stick
+     leaning (a worn pad, or a pretend pad made by the system) never wakes and never steers, and it no longer blocks a
+     real pad. A press wakes a pad; so does letting go of the button that was down when the pad first showed up.
+   - With two pads awake, the one pressed most recently steers.
+   - The ring stays inside the top pop-up: any open [aria-modal="true"], <dialog open> or [data-padscope]. Nothing behind
+     it can be reached or pressed until it is closed.
+   - When the screen changes and the ring's button is gone, the ring moves to the main button of the new screen.
+   Step 1 (Dec 14, 2026): the new kinds of questions (qtypes.js) are all buttons too; the ring starts on the first card
+   of one (.qt-first). Their letter keys stand in for a keyboard when a controller is in use.
+   Step 1 fixes, round 2 (Dec 14, 2026):
+   - A question widget is a group ([data-padgroup]) with an answer area ([data-padbody]) and a main button
+     ([data-padnext], "Check my answer"). Up and down stay inside the answer area; Down from its last control always goes
+     to Check, never past it to "Read aloud" or the tools (the ▲▼ column of "Put in order" sits far right, Check far left).
+   - A pad that wakes on the let-go of a button it was holding when it showed up is not "holding A" any more, so the
+     kid's next A press counts (it used to be swallowed).
+   - The ring keeps clear of the sticky top bar when it scrolls a button into view.
+   The sub-games inside the HQs are separate pages and keep their own controls. */
+(function(){
+'use strict';
+const ST={};let raf=0,dirAt=0,dirKey='',on=false,active='',chkAt=0,quiet=0;
+const SEL='button,a[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+const down=b=>!!(b&&(b.pressed||b.value>.5));
+/* read every pad once: who is awake, who was pressed last, and which pads woke up on this frame */
+function pads(){let ps=[];try{ps=navigator.getGamepads?Array.from(navigator.getGamepads()||[]):[]}catch(e){ps=[]}
+  ps=ps.filter(p=>p&&p.connected!==false&&p.buttons);let woke=false;
+  for(const p of ps){const k=p.index+'|'+p.id,s=ST[k]||(ST[k]={arm:[],prev:[],aarm:[],aprev:[],live:false,hold:false});let edge=false;
+    for(let i=0;i<16&&i<p.buttons.length;i++){const d=down(p.buttons[i]);
+      if(!d){if(s.prev[i]&&!s.arm[i])edge=true;s.arm[i]=true} /* let go of the button that was down at first sight: a real press */
+      else if(s.arm[i]&&!s.prev[i])edge=true;
+      s.prev[i]=d}
+    const ax=p.axes||[];for(let i=0;i<2;i++){const v=+ax[i]||0;if(Math.abs(v)<.3)s.aarm[i]=true;const d=!!s.aarm[i]&&Math.abs(v)>.6;if(d&&!s.aprev[i]&&s.live)edge=true;s.aprev[i]=d}
+    if(edge){if(!s.live){s.live=true;s.hold=down(p.buttons[0])||down(p.buttons[1]);woke=true}active=k}}
+  return{ps:ps.filter(p=>ST[p.index+'|'+p.id].live),woke}}
+function vis(el){if(!el||el.disabled||el.hidden)return false;if(el.offsetParent===null&&getComputedStyle(el).position!=='fixed')return false;
+  const r=el.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&cs.pointerEvents!=='none'}
+/* the top layer wins: an open pop-up, dialog or sheet (the highest one when two are open), else the whole page */
+function scope(){const m=Array.from(document.querySelectorAll('[data-padscope],[aria-modal="true"],dialog[open]')).filter(vis);if(!m.length)return document;
+  let best=m[0],bz=-1e9;for(const el of m){const z=parseInt(getComputedStyle(el).zIndex,10)||0;if(z>=bz){bz=z;best=el}}return best}
+function list(){return Array.from(scope().querySelectorAll(SEL)).filter(vis)}
+/* where the ring starts on a screen: a pad key or an answer, else the main (orange) button, else the first button of the
+   page itself (review 3: not the logo or the top bar, which are on every screen) */
+function first(bs){return bs.find(b=>b.matches('.as-k,.as-c,.choice,.qt-first'))||bs.find(b=>b.classList.contains('pri')&&!b.classList.contains('hidden'))||bs.find(b=>b.getBoundingClientRect().top>=0&&!b.closest('header'))||bs.find(b=>b.getBoundingClientRect().top>=0&&b.id!=='topBack')||bs[0]}
+function ring(){if(!on){on=true;document.documentElement.classList.add('hq-pad');try{window.dispatchEvent(new Event('hq-pad'))}catch(e){}}}
+function focus(el){try{el.focus({preventScroll:true})}catch(e){}try{el.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}}
+function move(dx,dy){const bs=list();if(!bs.length)return;const a=document.activeElement;
+  if(!a||!bs.includes(a)){focus(first(bs));return}
+  /* inside a question's answer area, up and down stay in it; Down past its last control is the group's Check button */
+  const body=dy&&a.closest('[data-padbody]');
+  if(body){const inb=bs.filter(b=>body.contains(b)),to=near(a,inb,0,dy);if(to){focus(to);return}
+    if(dy>0){const g=body.closest('[data-padgroup]'),nx=g&&Array.from(g.querySelectorAll('[data-padnext]')).find(b=>bs.includes(b));if(nx){focus(nx);return}}}
+  /* a slider under the ring: left and right change it */
+  if(a.tagName==='INPUT'&&a.type==='range'&&dx){const st=+a.step||1,v=Math.max(+a.min,Math.min(+a.max,+a.value+dx*st));if(v!==+a.value){a.value=v;a.dispatchEvent(new Event('input',{bubbles:true}));a.dispatchEvent(new Event('change',{bubbles:true}))}return}
+  const best=near(a,bs,dx,dy);
+  if(best)focus(best);else window.scrollBy({top:dy*220,left:0})}
+/* the nearest control the way we are going */
+function near(a,bs,dx,dy){const ra=a.getBoundingClientRect(),ax=ra.left+ra.width/2,ay=ra.top+ra.height/2;let best=null,sc=1e9;
+  for(const b of bs){if(b===a)continue;const r=b.getBoundingClientRect(),x=r.left+r.width/2-ax,y=r.top+r.height/2-ay,
+    /* edge-to-edge distance along the way we are going, so a wide button next door is not "farther" than a small one */
+    along=dx?(dx>0?r.left-ra.right:ra.left-r.right):(dy>0?r.top-ra.bottom:ra.top-r.bottom),
+    lap=dx?Math.max(0,Math.min(r.bottom,ra.bottom)-Math.max(r.top,ra.top)):Math.max(0,Math.min(r.right,ra.right)-Math.max(r.left,ra.left));
+    if(along<-4||(x*dx+y*dy)<=4)continue;const perp=lap>0?0:Math.abs(dx?y:x);const s=Math.max(0,along)+perp*2.4+(lap>0?0:300);if(s<sc){sc=s;best=b}}
+  return best}
+function press(){const a=document.activeElement,bs=list();if(!a||!bs.includes(a)){if(bs.length)focus(first(bs));return}
+  if(a.tagName==='SELECT'){a.selectedIndex=(a.selectedIndex+1)%a.options.length;a.dispatchEvent(new Event('change',{bubbles:true}));return}
+  if(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|button|submit)$/.test(a.type)))return; // typing needs a keyboard; the number pad has its own keys
+  a.click()}
+function tick(now){raf=requestAnimationFrame(tick);step(now)}
+/* After the ring jumps by itself, A is not read for a moment: a quick double press on Next must not also answer the
+   next question. */
+/* the ring's button is gone (a new screen), hidden, or behind a pop-up: the ring moves to the new screen's main button */
+function keep(){const a=document.activeElement,sc=scope();
+  if(a&&a!==document.body&&a!==document.documentElement&&a.isConnected&&vis(a)&&(sc===document||sc.contains(a)))return;
+  const bs=list();if(bs.length){focus(first(bs));return true}}
+function step(now){if(document.visibilityState==='hidden')return;const r=pads(),ps=r.ps;if(!ps.length)return;
+  if(r.woke){ring();dirKey='wake';const a=document.activeElement,bs=list(),typing=a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(range|checkbox|radio|button|submit)$/.test(a.type)));
+    /* the ring starts on a button; from a typing box it moves to the keys (a controller cannot type) */
+    if(bs.length&&(!bs.includes(a)||typing))focus(first(bs));chkAt=now+120;return}
+  if(on&&now>=chkAt){chkAt=now+120;if(keep())quiet=now+300}
+  const p=ps.find(x=>x.index+'|'+x.id===active)||ps[0],s=ST[p.index+'|'+p.id],b=i=>!!s.arm[i]&&down(p.buttons[i]),ax=p.axes||[],av=i=>s.aarm[i]?+ax[i]||0:0;
+  let dx=0,dy=0;if(b(14)||av(0)<-.6)dx=-1;else if(b(15)||av(0)>.6)dx=1;if(b(12)||av(1)<-.6)dy=-1;else if(b(13)||av(1)>.6)dy=1;
+  const ok=b(0)||b(1);
+  if(dx&&dy){if(dirKey[0]==='x')dy=0;else dx=0}
+  const key=dx?'x'+dx:dy?'y'+dy:'';
+  if(key){ring();if(dirKey==='wake'){/* the press that woke the pad is used up */}else if(key!==dirKey){dirKey=key;dirAt=now+380;move(dx,dy)}else if(now>=dirAt){dirAt=now+150;move(dx,dy)}}else dirKey='';
+  /* the press that woke this pad up is used up: wait for A to be let go */
+  if(ok){if(!s.hold){s.hold=true;ring();if(now>=quiet){press();chkAt=now+60}}}else s.hold=false}
+function start(){if(!raf)raf=requestAnimationFrame(tick)}
+window.addEventListener('gamepadconnected',start);
+window.addEventListener('gamepaddisconnected',e=>{try{const p=e.gamepad;if(p){const k=p.index+'|'+p.id;delete ST[k];if(active===k)active=''}}catch(x){}});
+try{if(navigator.getGamepads&&Array.from(navigator.getGamepads()||[]).some(Boolean))start()}catch(e){}
+['pointerdown','touchstart'].forEach(t=>window.addEventListener(t,()=>{if(on){on=false;document.documentElement.classList.remove('hq-pad')}},{passive:true,capture:true}));
+const st=document.createElement('style');st.textContent='html.hq-pad :focus{outline:4px solid var(--yel,#ffd60a)!important;outline-offset:3px!important}html.hq-pad{scroll-padding-top:var(--hq-top,96px);scroll-padding-bottom:24px}';document.head.appendChild(st);
+window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,list,scope,keep,step:t=>step(t==null?performance.now():t)};
+})();
+
+</script>
+<script>
+/* MIDI core (Dec 20, 2026), shared by Lightfall (falling-notes trainer) and Thump Parade (kids' drum game).
+   One event stream for every way a note can arrive: a real MIDI device (Web MIDI), the computer keyboard,
+   on-screen taps, or the test hook. Also: drum pad map with a "learn my kit" step, a Standard MIDI File reader
+   and a small Web Audio synth (piano + drum kit). Controller menus come from padnav.js (ghost-pad rule).
+   Each game's build.py pastes this file into its single index.html. */
+(function () {
+  'use strict';
+  const listeners = new Set();
+  const held = new Map();                 // note -> {vel, t, src}
+  const st = { supported: !!navigator.requestMIDIAccess, access: null, status: 'off', detail: '', ports: [], heard: false, lastSrc: '' };
+  function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+  const lastOn = {};
+  function emit(ev) {
+    ev.t = ev.t || performance.now();
+    if (ev.type === 'on' && ev.src === 'midi') {             // one stroke on a rubber pad can fire twice: drop a repeat of the same note within 35 ms
+      const lt = lastOn[ev.note]; lastOn[ev.note] = ev.t; if (lt && ev.t - lt < 35 && ev.t >= lt) return;
+    }
+    if (ev.type === 'on') held.set(ev.note, { vel: ev.vel, t: ev.t, src: ev.src });
+    else if (ev.type === 'off') held.delete(ev.note);
+    if (ev.src === 'midi') { st.heard = true; st.lastSrc = ev.port || 'MIDI'; }
+    for (const fn of [...listeners]) { try { fn(ev); } catch (e) { console.error(e); } }
+  }
+  function noteOn(note, vel, src, extra) { emit(Object.assign({ type: 'on', note, vel: vel == null ? 100 : vel, src: src || 'sim' }, extra)); }
+  function noteOff(note, src, extra) { emit(Object.assign({ type: 'off', note, vel: 0, src: src || 'sim' }, extra)); }
+
+  // ---------- Web MIDI ----------
+  const statusFns = new Set();
+  function onStatus(fn) { statusFns.add(fn); fn(st); return () => statusFns.delete(fn); }
+  function setStatus(s, detail) { st.status = s; st.detail = detail || ''; for (const fn of statusFns) fn(st); }
+  function frameBlocksMidi() {
+    const fp = document.permissionsPolicy || document.featurePolicy;
+    try { return !!(fp && fp.allowsFeature && !fp.allowsFeature('midi')); } catch (e) { return false; }
+  }
+  function onMessage(port, e) {
+    const d = e.data; if (!d || !d.length) return;
+    const s = d[0]; if (s >= 0xF0) return;                       // clock, active sensing, sysex
+    const type = s & 0xF0, ch = s & 0x0F, name = port.name || 'MIDI device', t = e.timeStamp || performance.now();
+    if (type === 0x90 && d[2] > 0) noteOn(d[1], d[2], 'midi', { ch, port: name, t });
+    else if (type === 0x80 || type === 0x90) noteOff(d[1], 'midi', { ch, port: name, t });
+    else if (type === 0xB0) emit({ type: 'cc', cc: d[1], value: d[2], ch, src: 'midi', port: name, t });
+  }
+  function listPorts() {
+    if (!st.access) return;
+    const ins = [...st.access.inputs.values()].filter(p => p.state === 'connected');
+    ins.forEach(p => { p.onmidimessage = e => onMessage(p, e); });
+    st.ports = ins.map(p => p.name || 'MIDI device');
+    if (ins.length) setStatus('ready', st.ports.join(', '));
+    else setStatus('none', 'No MIDI device found. Plug in the USB cable and turn the instrument on.');
+  }
+  async function connect() {
+    if (!st.supported) { setStatus('unsupported', 'This browser can\'t read MIDI. Use Chrome or Edge on a computer.'); return st; }
+    if (frameBlocksMidi()) { setStatus('frame', 'MIDI is blocked inside this window. Open the downloaded copy or the family site in its own Chrome tab.'); return st; }
+    if (st.access) { listPorts(); return st; }
+    setStatus('asking', 'If Chrome asks to use MIDI devices, choose Allow.');
+    try {
+      st.access = await navigator.requestMIDIAccess({ sysex: false });
+      st.access.onstatechange = e => { if (e.port && e.port.type === 'input') { if (e.port.state !== 'connected') held.clear(); listPorts(); } };
+      listPorts();
+    } catch (err) {
+      const n = err && err.name;
+      setStatus('blocked', n === 'SecurityError' || n === 'NotAllowedError'
+        ? 'Chrome is blocking MIDI for this page. Click the icon left of the address bar, set MIDI devices to Allow, then reload.'
+        : 'Chrome couldn\'t open MIDI: ' + ((err && err.message) || 'reload and try again.'));
+    }
+    return st;
+  }
+  async function autoConnect() {                               // connect without a prompt only if already allowed
+    if (!st.supported) { setStatus('unsupported', 'This browser can\'t read MIDI. Use Chrome or Edge on a computer. Keys and taps still work.'); return; }
+    if (frameBlocksMidi()) { setStatus('frame', 'This window blocks MIDI instruments. Keys and taps work here; for the real instrument, open the downloaded copy in Chrome.'); return; }
+    try { const p = await navigator.permissions.query({ name: 'midi', sysex: false }); if (p.state === 'granted') connect(); } catch (e) {}
+  }
+
+  // ---------- note names ----------
+  const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const nameOf = n => NAMES[n % 12] + (Math.floor(n / 12) - 1);
+  const isBlack = n => [1, 3, 6, 8, 10].includes(n % 12);
+  function parseNote(s) {
+    const m = /^([A-Ga-g])([#b]?)(-?\d)$/.exec(s.trim()); if (!m) throw new Error('bad note ' + s);
+    const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1].toUpperCase()];
+    return base + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (parseInt(m[3], 10) + 1) * 12;
+  }
+
+  // ---------- drum pads ----------
+  // Default map covers General MIDI plus the variants cheap modules (Donner, iBeat/Hampback, Alesis) send.
+  // 44 (hi-hat pedal closing) and 4 (pedal CC) are ignored so stepping on the pedal never counts as a hit.
+  const LANES = [
+    { id: 'crash', name: 'Crash', key: 'a', notes: [49, 57, 55, 52], col: '#ffcf3a' },
+    { id: 'hihat', name: 'Hi-hat', key: 's', notes: [42, 46, 22, 26], col: '#5ad1ff' },
+    { id: 'snare', name: 'Snare', key: 'd', notes: [38, 40, 37, 39], col: '#ff5d73' },
+    { id: 'tom1', name: 'High tom', key: 'f', notes: [48, 50], col: '#7bea7b' },
+    { id: 'tom2', name: 'Mid tom', key: 'j', notes: [45, 47], col: '#b48cff' },
+    { id: 'tom3', name: 'Floor tom', key: 'k', notes: [43, 41, 58], col: '#ff9a4d' },
+    { id: 'ride', name: 'Ride', key: 'l', notes: [51, 59, 53], col: '#e6e6e6' },
+    { id: 'kick', name: 'Kick', key: ' ', notes: [36, 35], col: '#ff7ad9' }
+  ];
+  const LANE_NOTE = { crash: 49, hihat: 42, snare: 38, tom1: 48, tom2: 45, tom3: 43, ride: 51, kick: 36 };
+  const DRUM_KEY = 'fa-midi-drum-map';
+  function loadDrumMap() { try { return JSON.parse(localStorage.getItem(DRUM_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  let custom = loadDrumMap();
+  function laneOf(note) {
+    if (custom[note]) return custom[note] === 'ignore' ? null : custom[note];
+    for (const l of LANES) if (l.notes.includes(note)) return l.id;
+    return null;
+  }
+  function learn(note, lane) { custom[note] = lane; try { localStorage.setItem(DRUM_KEY, JSON.stringify(custom)); } catch (e) {} }
+  function resetDrumMap() { custom = {}; try { localStorage.removeItem(DRUM_KEY); } catch (e) {} }
+
+  // ---------- computer keyboard ----------
+  // Piano: two rows like a music app. Bottom row Z..M = C3..B3 (S D G H J black), top row Q..U = C4..B4 (2 3 5 6 7 black), I O P = C5 D5 E5.
+  const PIANO_KEYS = { z: 0, s: 1, x: 2, d: 3, c: 4, v: 5, g: 6, b: 7, h: 8, n: 9, j: 10, m: 11, ',': 12,
+    q: 12, 2: 13, w: 14, 3: 15, e: 16, r: 17, 5: 18, t: 19, 6: 20, y: 21, 7: 22, u: 23, i: 24, 9: 25, o: 26, 0: 27, p: 28 };
+  let kb = { mode: null, octave: 0, down: new Set() };
+  function keyboardMode(mode) { kb.mode = mode; }            // 'piano' | 'drums' | null
+  function keyNote(k) {
+    if (kb.mode === 'piano' && k in PIANO_KEYS) return 48 + kb.octave * 12 + PIANO_KEYS[k];
+    if (kb.mode === 'drums') { const l = LANES.find(l => l.key === k); if (l) return LANE_NOTE[l.id]; }
+    return null;
+  }
+  addEventListener('keydown', e => {
+    if (!kb.mode || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (kb.mode === 'piano' && (k === '[' || k === ']')) { kb.octave = Math.max(-2, Math.min(2, kb.octave + (k === ']' ? 1 : -1))); e.preventDefault(); return; }
+    const n = keyNote(k); if (n == null) return;
+    e.preventDefault();
+    if (kb.down.has(k)) return;                                // ignore auto-repeat
+    kb.down.add(k); noteOn(n, 96, 'keys');
+  }, true);
+  addEventListener('keyup', e => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (!kb.down.has(k)) return; kb.down.delete(k);
+    const n = keyNote(k); if (n != null) noteOff(n, 'keys');
+  }, true);
+  addEventListener('blur', () => { for (const k of kb.down) { const n = keyNote(k); if (n != null) noteOff(n, 'keys'); } kb.down.clear(); });
+
+  // ---------- Standard MIDI File reader ----------
+  function readMidi(buf) {
+    const b = new Uint8Array(buf); let p = 0;
+    const u32 = () => (b[p++] << 24 | b[p++] << 16 | b[p++] << 8 | b[p++]) >>> 0, u16 = () => b[p++] << 8 | b[p++];
+    const str = n => { let s = ''; for (let i = 0; i < n; i++) s += String.fromCharCode(b[p + i]); return s; };
+    const vlq = () => { let v = 0, c; do { c = b[p++]; v = (v << 7) | (c & 0x7F); } while (c & 0x80 && p < b.length); return v; };
+    if (str(4) !== 'MThd') throw new Error('Not a MIDI file');
+    p += 4; const hl = u32(); const fmt = u16(), ntr = u16(), div = u16(); p = 8 + hl;
+    if (!div) throw new Error('This MIDI file has no timing information');
+    if (div & 0x8000) throw new Error('This MIDI file uses SMPTE timing, which isn\'t supported yet');
+    const tempos = [{ tick: 0, us: 500000, dflt: true }], sigs = [], tracks = [];
+    for (let ti = 0; ti < ntr && p < b.length; ti++) {
+      if (str(4) !== 'MTrk') { p += 4; const len = u32(); p += len; continue; }
+      p += 4; const len = u32(), end = Math.min(b.length, p + len);
+      let tick = 0, run = 0, name = '', prog = null; const open = {}, notes = [], chans = new Set();
+      while (p < end) {
+        tick += vlq(); let s = b[p];
+        if (s & 0x80) p++; else s = run;
+        if (s === 0xFF) {
+          const t = b[p++], l = vlq();
+          if (t === 0x51 && l === 3) { const us = Math.max(2e5, Math.min(3e6, b[p] << 16 | b[p + 1] << 8 | b[p + 2]));   /* 20-300 beats a minute */ if (tick === 0 && tempos.length === 1 && tempos[0].dflt) tempos[0] = { tick: 0, us }; else tempos.push({ tick, us }); }
+          else if ((t === 0x03 || t === 0x04) && !name) name = new TextDecoder().decode(b.subarray(p, p + l)).trim();
+          else if (t === 0x58) sigs.push({ tick, num: b[p], den: 1 << b[p + 1] });
+          p += l; if (t === 0x2F) break; continue;
+        }
+        if (s === 0xF0 || s === 0xF7) { const l = vlq(); p += l; continue; }
+        run = s; const type = s & 0xF0, ch = s & 15;
+        const d1 = b[p++], d2 = (type === 0xC0 || type === 0xD0) ? 0 : b[p++];
+        if (type === 0x90 && d2 > 0) { const k = ch * 128 + d1; (open[k] = open[k] || []).push({ tick, vel: d2 }); chans.add(ch); }
+        else if (type === 0x80 || type === 0x90) { const k = ch * 128 + d1, q = open[k]; if (q && q.length) { const o = q.shift(); notes.push({ tick: o.tick, end: tick, n: d1, v: o.vel, ch }); } }
+        else if (type === 0xC0 && prog == null) prog = d1;
+      }
+      for (const k in open) for (const o of open[k]) notes.push({ tick: o.tick, end: o.tick + div / 2, n: k % 128, v: o.vel, ch: Math.floor(k / 128) });
+      p = end;
+      if (notes.length) tracks.push({ name: name || 'Track ' + (tracks.length + 1), notes, chans: [...chans], prog });
+    }
+    // a track that mixes drums (channel 10) with other parts becomes two tracks, so drums can be picked on their own
+    for (let i = tracks.length - 1; i >= 0; i--) { const t = tracks[i]; if (t.chans.includes(9) && t.chans.some(ch => ch !== 9)) {
+      tracks.splice(i, 1, { name: t.name, notes: t.notes.filter(n => n.ch !== 9), chans: t.chans.filter(ch => ch !== 9), prog: t.prog }, { name: t.name + ' (drums)', notes: t.notes.filter(n => n.ch === 9), chans: [9], prog: null }); } }
+    tempos.sort((a, c) => a.tick - c.tick);
+    const segs = []; let sec = 0;                               // tick -> seconds through the tempo map
+    for (let i = 0; i < tempos.length; i++) {
+      if (i) sec += (tempos[i].tick - tempos[i - 1].tick) * tempos[i - 1].us / 1e6 / div;
+      segs.push({ tick: tempos[i].tick, sec, us: tempos[i].us });
+    }
+    const toSec = tk => { let s = segs[0]; for (const g of segs) { if (g.tick <= tk) s = g; else break; } return s.sec + (tk - s.tick) * s.us / 1e6 / div; };
+    for (const tr of tracks) { for (const n of tr.notes) { n.t = toSec(n.tick); n.d = Math.max(0.05, toSec(n.end) - n.t); } tr.notes.sort((a, c) => a.t - c.t || a.n - c.n); }
+    const sig = sigs[0] || { num: 4, den: 4 };
+    return { format: fmt, bpm: Math.round(60e6 / tempos[0].us), beatsPerBar: sig.num, beatUnit: sig.den, tracks, toSec, div, tmap: segs.map(g => ({ b: g.tick / div, t: g.sec, bpm: 60e6 / g.us })) };
+  }
+
+  // ---------- synth ----------
+  let ac = null, master = null, noiseBuf = null;
+  function audio() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0.6;
+      const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
+      noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const ch = noiseBuf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
+  function piano(note, vel, when, dur) {
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime);
+    const f = 440 * Math.pow(2, (note - 69) / 12), v = 0.18 * (vel || 90) / 127, len = Math.min(3, Math.max(0.4, (dur || 0.6) + 0.5));
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(9000, f * 6); lp.connect(master);
+    [[1, 'triangle', 1], [2, 'sine', 0.35], [3, 'sine', 0.12]].forEach(([m, type, amp]) => {
+      const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f * m;
+      env(g, t, 0.006, v * amp, len / m); o.connect(g); g.connect(lp); o.start(t); o.stop(t + len + 0.1);
+    });
+  }
+  function noise(t, dur, type, freq, q, peak) {
+    const a = ac, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
+    env(g, t, 0.002, peak, dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.05);
+  }
+  function tone(t, f0, f1, dur, peak, type) {
+    const a = ac, o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine';
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8);
+    env(g, t, 0.003, peak, dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function drum(lane, vel, when) {
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), v = Math.max(0.25, (vel || 100) / 127);
+    switch (lane) {
+      case 'kick': tone(t, 140, 45, 0.35, 0.9 * v); break;
+      case 'snare': tone(t, 220, 160, 0.12, 0.35 * v, 'triangle'); noise(t, 0.18, 'highpass', 1500, 0.7, 0.5 * v); break;
+      case 'hihat': noise(t, 0.06, 'highpass', 7500, 0.8, 0.3 * v); break;
+      case 'ride': noise(t, 0.5, 'bandpass', 6000, 2, 0.18 * v); tone(t, 520, 500, 0.4, 0.05 * v, 'square'); break;
+      case 'crash': noise(t, 1.2, 'highpass', 4500, 0.5, 0.4 * v); break;
+      case 'tom1': tone(t, 300, 180, 0.3, 0.6 * v); break;
+      case 'tom2': tone(t, 220, 130, 0.35, 0.6 * v); break;
+      case 'tom3': tone(t, 150, 85, 0.45, 0.7 * v); break;
+      case 'click': tone(t, 1600, 1500, 0.04, 0.25 * v, 'square'); break;
+      case 'clickHi': tone(t, 2400, 2300, 0.04, 0.3 * v, 'square'); break;
+    }
+  }
+  function now() { const a = audio(); return a ? a.currentTime : 0; }
+  function setVolume(x) { audio(); if (master) master.gain.value = x; }
+
+  window.MidiCore = {
+    on, noteOn, noteOff, held, st, connect, autoConnect, onStatus, frameBlocksMidi,
+    nameOf, isBlack, parseNote, LANES, LANE_NOTE, laneOf, learn, resetDrumMap, customDrumMap: () => Object.assign({}, custom),
+    keyboardMode, kb, PIANO_KEYS, readMidi, audio, piano, drum, now, setVolume
+  };
+  // test hook: the gate and tests play notes as if a real device sent them
+  window.__midiSim = { on: (n, v) => noteOn(n, v == null ? 100 : v, 'midi', { port: 'Test kit' }), off: n => noteOff(n, 'midi', { port: 'Test kit' }) };
+})();
+
+</script>
+<script>
+/* Built-in songs (Dec 20, 2026). Piano pieces are public-domain melodies, arranged simply here; drum grooves are
+   plain practice patterns written for these games. Shared by Lightfall and Thump Parade.
+   Piano notation, one string per hand: NOTE:beats (1.5 = dotted, 1/3 = a triplet eighth), sharps C#4 or flats Bb4, chords with +, rests r:beats,
+   ~ after a length ties into the same note next, bar lines | (checked).
+   Drum notation: 16 steps per 4/4 bar per lane, x = hit, X = accent, . = rest. */
+(function () {
+  const M = window.MidiCore;
+  function hand(str, hand, bpm, beatsPerBar, pickup) {
+    const sec = 60 / bpm, out = [], ties = new Map(); let beat = 0, barStart = 0, barNo = 0, nearThird = false;
+    const fmt = x => String(Math.round(x * 1000) / 1000);
+    for (const raw of str.trim().split(/\s+/)) {
+      if (raw === '|') {
+        const len = beat - barStart, want = barNo === 0 && pickup ? pickup : beatsPerBar;
+        if (Math.abs(len - want) > 1e-6) throw new Error(`${hand} bar ${barNo + 1} has ${fmt(len)} beats, wants ${fmt(want)}` + (nearThird ? ' (for triplets write 1/3 or 2/3, not 0.33)' : ''));
+        barStart = beat; barNo++; nearThird = false; continue;
+      }
+      const tie = raw.endsWith('~'), [n, d] = (tie ? raw.slice(0, -1) : raw).split(':');
+      const fr = /^(\d+)\/(\d+)$/.exec(d || ''), dur = fr ? +fr[1] / +fr[2] : /^\d*\.?\d+$/.test(d || '') ? parseFloat(d) : NaN;
+      if (!(dur > 0) || dur > 64) throw new Error('missing length: ' + raw);
+      if (!fr && Math.abs(dur * 3 - Math.round(dur * 3)) < 0.05 && Math.abs(dur * 4 - Math.round(dur * 4)) > 1e-6) nearThird = true;
+      if (n !== 'r') for (const one of n.split('+')) {
+        const key = M.parseNote(one), held = ties.get(key);
+        if (held) { held.d += dur * sec; held.bd += dur; ties.delete(key); if (tie) ties.set(key, held); continue; }   // "C4:2~ | C4:1" is one note held across the bar line
+        const note = { t: (beat - (pickup || 0)) * sec, d: dur * sec * 0.95, n: key, v: 90, hand, b: beat, bd: dur };
+        const acc = /^[A-Ga-g]([#b])/.exec(one.trim()); if (acc) note.sp = acc[1];   // keep the spelling that was typed (C# stays C#, Db stays Db)
+        out.push(note); if (tie) ties.set(key, note);
+      }
+      beat += dur;
+    }
+    return out;
+  }
+  function piano(id, title, info, bpm, beatsPerBar, right, left, opts) {
+    opts = opts || {};
+    const notes = hand(right, 'R', bpm, beatsPerBar, opts.pickup).concat(left ? hand(left, 'L', bpm, beatsPerBar, opts.pickup) : []);
+    notes.sort((a, b) => a.t - b.t || a.n - b.n);
+    const song = { id, title, info, kind: 'piano', bpm, beatsPerBar, level: opts.level || 1, pickup: opts.pickup || 0, notes };
+    if (opts.key != null) song.key = opts.key;
+    if (/(^|[\s+])[A-G]b-?\d/.test(right + ' ' + (left || ''))) song.spell = 'flat';   // typed flats stay flats on the page
+    return song;
+  }
+  function drums(id, title, info, bpm, sections, level) {
+    const step = 60 / bpm / 4, notes = []; let bar = 0;
+    for (const s of sections) for (let r = 0; r < (s.repeat || 1); r++) {
+      for (const lane in s.lanes) {
+        const g = s.lanes[lane].replace(/\s/g, ''); if (g.length !== 16) throw new Error(`${title} ${lane} needs 16 steps`);
+        [...g].forEach((c, i) => { if (c === 'x' || c === 'X') notes.push({ t: (bar * 16 + i) * step, d: step, n: M.LANE_NOTE[lane], lane, v: c === 'X' ? 120 : 90 }); });
+      }
+      bar++;
+    }
+    notes.sort((a, b) => a.t - b.t || a.n - b.n);
+    return { id, title, info, kind: 'drums', bpm, beatsPerBar: 4, level: level || 1, notes };
+  }
+
+  const SONGS = [
+    piano('mary', 'Mary Had a Little Lamb', 'Traditional, 1830. Right hand: four notes close together. Left hand: two.', 90, 4,
+      'E4:1 D4:1 C4:1 D4:1 | E4:1 E4:1 E4:2 | D4:1 D4:1 D4:2 | E4:1 G4:1 G4:2 | E4:1 D4:1 C4:1 D4:1 | E4:1 E4:1 E4:1 E4:1 | D4:1 D4:1 E4:1 D4:1 | C4:4 |',
+      'C3:4 | C3:4 | G2:4 | C3:4 | C3:4 | C3:4 | G2:4 | C3:4 |', { level: 1 }),
+    piano('twinkle', 'Twinkle, Twinkle, Little Star', 'Traditional French melody. The right hand stays between C and A.', 90, 4,
+      'C4:1 C4:1 G4:1 G4:1 | A4:1 A4:1 G4:2 | F4:1 F4:1 E4:1 E4:1 | D4:1 D4:1 C4:2 | G4:1 G4:1 F4:1 F4:1 | E4:1 E4:1 D4:2 | G4:1 G4:1 F4:1 F4:1 | E4:1 E4:1 D4:2 | C4:1 C4:1 G4:1 G4:1 | A4:1 A4:1 G4:2 | F4:1 F4:1 E4:1 E4:1 | D4:1 D4:1 C4:2 |',
+      'C3:4 | F3:2 C3:2 | F3:2 C3:2 | G2:2 C3:2 | C3:2 G2:2 | C3:2 G2:2 | C3:2 G2:2 | C3:2 G2:2 | C3:4 | F3:2 C3:2 | F3:2 C3:2 | G2:2 C3:2 |', { level: 1 }),
+    piano('ode', 'Ode to Joy', 'Beethoven, Symphony No. 9 (1824). Melody in C.', 96, 4,
+      'E4:1 E4:1 F4:1 G4:1 | G4:1 F4:1 E4:1 D4:1 | C4:1 C4:1 D4:1 E4:1 | E4:1.5 D4:0.5 D4:2 | E4:1 E4:1 F4:1 G4:1 | G4:1 F4:1 E4:1 D4:1 | C4:1 C4:1 D4:1 E4:1 | D4:1.5 C4:0.5 C4:2 | D4:1 D4:1 E4:1 C4:1 | D4:1 E4:0.5 F4:0.5 E4:1 C4:1 | D4:1 E4:0.5 F4:0.5 E4:1 D4:1 | C4:1 D4:1 G3:2 | E4:1 E4:1 F4:1 G4:1 | G4:1 F4:1 E4:1 D4:1 | C4:1 C4:1 D4:1 E4:1 | D4:1.5 C4:0.5 C4:2 |',
+      'C3:4 | G2:4 | C3:4 | G2:4 | C3:4 | G2:4 | C3:4 | G2:2 C3:2 | G2:2 C3:2 | G2:2 C3:2 | G2:2 C3:2 | C3:2 G2:2 | C3:4 | G2:4 | C3:4 | G2:2 C3:2 |', { level: 2 }),
+    piano('jingle', 'Jingle Bells (chorus)', 'James Lord Pierpont, 1857. In C.', 110, 4,
+      'E4:1 E4:1 E4:2 | E4:1 E4:1 E4:2 | E4:1 G4:1 C4:1.5 D4:0.5 | E4:4 | F4:1 F4:1 F4:1.5 F4:0.5 | F4:1 E4:1 E4:1 E4:0.5 E4:0.5 | E4:1 D4:1 D4:1 E4:1 | D4:2 G4:2 | E4:1 E4:1 E4:2 | E4:1 E4:1 E4:2 | E4:1 G4:1 C4:1.5 D4:0.5 | E4:4 | F4:1 F4:1 F4:1.5 F4:0.5 | F4:1 E4:1 E4:1 E4:0.5 E4:0.5 | G4:1 G4:1 F4:1 D4:1 | C4:4 |',
+      'C3:4 | C3:4 | C3:4 | C3:4 | F2:4 | C3:4 | G2:4 | G2:4 | C3:4 | C3:4 | C3:4 | C3:4 | F2:4 | C3:4 | G2:4 | C3:4 |', { level: 2 }),
+    piano('scale', 'C Major Scale, Hands Together', 'Up and down one octave. Thumb tucks after E going up (right hand).', 72, 4,
+      'C4:1 D4:1 E4:1 F4:1 | G4:1 A4:1 B4:1 C5:1 | B4:1 A4:1 G4:1 F4:1 | E4:1 D4:1 C4:2 |',
+      'C3:1 D3:1 E3:1 F3:1 | G3:1 A3:1 B3:1 C4:1 | B3:1 A3:1 G3:1 F3:1 | E3:1 D3:1 C3:2 |', { level: 2 }),
+    piano('minuet', 'Minuet in G (first part)', 'Christian Petzold, about 1725 (long credited to Bach). Simplified left hand.', 100, 3,
+      'D5:1 G4:0.5 A4:0.5 B4:0.5 C5:0.5 | D5:1 G4:1 G4:1 | E5:1 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 | G5:1 G4:1 G4:1 | C5:1 D5:0.5 C5:0.5 B4:0.5 A4:0.5 | B4:1 C5:0.5 B4:0.5 A4:0.5 G4:0.5 | F#4:1 G4:0.5 A4:0.5 B4:0.5 G4:0.5 | A4:3 |',
+      'G3:2 A3:1 | B3:3 | C4:3 | B3:3 | A3:3 | G3:3 | D4:1 B3:1 G3:1 | D3:3 |', { level: 3, key: 1 }),
+    piano('elise', 'Für Elise (opening)', 'Beethoven, 1810. The famous first phrase, both hands.', 66, 1.5,
+      'E5:0.25 D#5:0.25 | E5:0.25 D#5:0.25 E5:0.25 B4:0.25 D5:0.25 C5:0.25 | A4:0.5 r:0.25 C4:0.25 E4:0.25 A4:0.25 | B4:0.5 r:0.25 E4:0.25 G#4:0.25 B4:0.25 | C5:0.5 r:0.25 E4:0.25 E5:0.25 D#5:0.25 | E5:0.25 D#5:0.25 E5:0.25 B4:0.25 D5:0.25 C5:0.25 | A4:0.5 r:0.25 C4:0.25 E4:0.25 A4:0.25 | B4:0.5 r:0.25 E4:0.25 C5:0.25 B4:0.25 | A4:1.5 |',
+      'r:0.5 | r:1.5 | A2:0.25 E3:0.25 A3:0.25 r:0.75 | E2:0.25 E3:0.25 G#3:0.25 r:0.75 | A2:0.25 E3:0.25 A3:0.25 r:0.75 | r:1.5 | A2:0.25 E3:0.25 A3:0.25 r:0.75 | E2:0.25 E3:0.25 G#3:0.25 r:0.75 | A2:0.25 E3:0.25 A3:0.25 r:0.75 |', { level: 3, pickup: 0.5 }),
+
+    drums('first-beat', 'First Beat', 'Kick on 1 and 3, snare on 2 and 4, hi-hat on every count.', 70, [
+      { repeat: 8, lanes: { hihat: 'x...x...x...x...', snare: '....x.......x...', kick: 'x.......x.......' } }], 1),
+    drums('rock8', 'Eighth-Note Rock', 'Hi-hat eighths, a kick on the "and" of 3. The beat behind most rock songs.', 88, [
+      { repeat: 7, lanes: { hihat: 'x.x.x.x.x.x.x.x.', snare: '....X.......X...', kick: 'x.......x.x.....' } },
+      { lanes: { hihat: 'x.x.x.x.x.x.x.x.', snare: '....X.......X...', kick: 'x.......x.x.....' } }], 2),
+    drums('floor', 'Four on the Floor', 'Kick on every count, hi-hat between the counts. Dance-music feel.', 112, [
+      { repeat: 8, lanes: { kick: 'x...x...x...x...', snare: '....x.......x...', hihat: '..x...x...x...x.' } }], 2),
+    drums('fill', 'First Fill', 'Three bars of beat, a fill down the toms, a crash, and the same again with a second fill.', 80, [
+      { repeat: 3, lanes: { hihat: 'x.x.x.x.x.x.x.x.', snare: '....x.......x...', kick: 'x.......x.......' } },
+      { lanes: { snare: 'x.x.x.x.........', tom1: '........x.x.....', tom3: '............x.x.', kick: 'x...............' } },
+      { repeat: 3, lanes: { hihat: '..x.x.x.x.x.x.x.', crash: 'X...............', snare: '....x.......x...', kick: 'x.......x.......' } },
+      { lanes: { snare: 'x.x.....x.......', tom1: '....x.x.........', tom2: '..........x.x...', tom3: '..............x.', kick: 'x...............' } },
+      { lanes: { crash: 'X...............', kick: 'x...............' } }], 3),
+    drums('ride', 'Ride and Crash', 'Ride cymbal eighths with a crash to open every four bars.', 96, [
+      { lanes: { crash: 'X...............', ride: '..x.x.x.x.x.x.x.', snare: '....x.......x...', kick: 'x.....x.x.......' } },
+      { repeat: 3, lanes: { ride: 'x.x.x.x.x.x.x.x.', snare: '....x.......x...', kick: 'x.....x.x.......' } },
+      { lanes: { crash: 'X...............', ride: '..x.x.x.x.x.x.x.', snare: '....x.......x...', kick: 'x.....x.x.......' } },
+      { repeat: 3, lanes: { ride: 'x.x.x.x.x.x.x.x.', snare: '....x.......x...', kick: 'x.....x.x.......' } },
+      { lanes: { crash: 'X...............', kick: 'x...............' } }], 3)
+  ];
+  window.MIDI_SONGS = { SONGS, piano, drums };
+})();
+
+</script>
+<script>
+/* Thump Parade app (Dec 20, 2026): kids' drum games where the drum kit is the controller.
+   Bubble Pop, Copy Cat, Parade March, Free Jam. Points, stars, badges per drummer. */
+(function () {
+'use strict';
+const M = window.MidiCore;
+const $ = id => document.getElementById(id);
+const KEY = 'thumpparade-v1';
+const PCOLS = ['#ffd166', '#2ec4b6', '#ff7ad9', '#7bea7b'];
+const DEF = { v: 1, players: [{ id: 'p1', name: 'Drummer 1' }, { id: 'p2', name: 'Drummer 2' }], cur: 'p1', best: {}, badges: {}, kit: 'small', snd: false, totals: {} };
+function load() {
+  let o = JSON.parse(JSON.stringify(DEF));
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object' && !Array.isArray(s)) o = Object.assign(o, s); } catch (e) {}
+  o.players = (Array.isArray(o.players) ? o.players : []).filter(p => p && typeof p.id === 'string').map((p, i) => ({ id: p.id, name: String(p.name || 'Drummer ' + (i + 1)).slice(0, 16) })).slice(0, 4);
+  if (!o.players.length) o.players = JSON.parse(JSON.stringify(DEF.players));
+  if (!o.players.some(p => p.id === o.cur)) o.cur = o.players[0].id;
+  ['best', 'badges', 'totals'].forEach(k => { if (!o[k] || typeof o[k] !== 'object' || Array.isArray(o[k])) o[k] = {}; });
+  for (const id in o.badges) if (!Array.isArray(o.badges[id])) o.badges[id] = [];
+  for (const id in o.best) { const b = o.best[id]; if (!b || typeof b !== 'object') { delete o.best[id]; continue; } for (const k in b) if (!b[k] || !isFinite(b[k].score)) delete b[k]; else b[k].stars = Math.max(0, Math.min(3, Math.round(+b[k].stars) || 0)); }
+  for (const id in o.totals) if (!isFinite(o.totals[id])) o.totals[id] = 0;
+  if (!['small', 'full'].includes(o.kit)) o.kit = 'small'; o.snd = !!o.snd;
+  return o;
+}
+const S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); const n = document.getElementById('save-warn'); if (n) n.hidden = true; return true; } catch (e) { const n = document.getElementById('save-warn'); if (n) n.hidden = false; return false; } }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const player = () => S.players.find(p => p.id === S.cur) || S.players[0];
+
+// critters: one per pad (all drawn in code)
+const CRIT = {
+  kick: { name: 'Boomer', shape: 'bear' }, snare: { name: 'Snapjaw', shape: 'crab' }, hihat: { name: 'Tiks', shape: 'bird' }, crash: { name: 'Zing', shape: 'star' },
+  tom1: { name: 'Lo', shape: 'frog' }, tom2: { name: 'Mo', shape: 'frog' }, tom3: { name: 'Po', shape: 'frog' }, ride: { name: 'Ringo', shape: 'snail' }
+};
+const SMALL = ['crash', 'hihat', 'snare', 'kick'], FULL = ['crash', 'hihat', 'snare', 'tom1', 'tom2', 'tom3', 'ride', 'kick'];
+const lanesOn = () => S.kit === 'full' ? FULL : SMALL;
+const laneCol = id => (M.LANES.find(l => l.id === id) || {}).col || '#fff';
+const fold = id => lanesOn().includes(id) ? id : ({ tom1: 'snare', tom2: 'snare', tom3: 'snare', ride: 'hihat' })[id] || null;
+
+// ---------- screens ----------
+let screen = 'title';
+function go(id) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+  screen = id; M.keyboardMode(id === 'play' || id === 'setup' ? 'drums' : null);
+  if (id === 'title') renderWho(); if (id === 'modes') renderModes(); if (id === 'setup') renderSetup(); if (id === 'wall') renderWall();
+  const f = document.querySelector('#s-' + id + ' .pri') || document.querySelector('#s-' + id + ' button'); if (f && id !== 'play') f.focus({ preventScroll: true });
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (screen === 'play') { togglePause(); return; } const b = document.querySelector('#s-' + screen + ' [data-go]'); if (b) b.click(); });
+$('b-play').onclick = () => go('modes'); $('b-setup').onclick = () => go('setup'); $('b-wall').onclick = () => go('wall'); $('b-news').onclick = () => go('news');
+function renderWho() {
+  const box = $('who'); box.textContent = '';
+  S.players.forEach((p, i) => { const b = document.createElement('button'); b.textContent = '🥁 ' + p.name; b.style.color = S.cur === p.id ? '' : PCOLS[i % 4]; b.setAttribute('aria-pressed', S.cur === p.id); b.onclick = () => { S.cur = p.id; save(); renderWho(); }; box.append(b); });
+  const ed = document.createElement('button'); ed.textContent = '✎ Names'; ed.setAttribute('aria-label', 'Change or add drummers'); ed.onclick = () => { go('setup'); setTimeout(() => { const n = document.querySelector('#names input'); if (n) { n.scrollIntoView({ block: 'center' }); n.focus(); } }, 50); }; box.append(ed);
+}
+M.onStatus(st => {
+  const map = { ready: ['ok', 'Drum kit connected: <b>' + esc(st.detail) + '</b>'], none: ['warn', esc(st.detail)], asking: ['warn', 'Asking Chrome…'], off: ['', 'No drum kit yet. Keys, taps and controllers work too. Plug the kit in under My drums.'] };
+  const [c, h] = map[st.status] || ['bad', esc(st.detail)];
+  $('title-status').innerHTML = '<span class="dot ' + c + '"></span>' + h; $('c-status').innerHTML = '<span class="dot ' + c + '"></span>' + h;
+});
+M.autoConnect();
+
+// ---------- modes ----------
+const MODES = {
+  bubble: { ic: '🫧', name: 'Bubble Pop', how: 'Bubbles float up from the critters. Hit that drum to pop them before they get away!', stars: [300, 900, 1400] },
+  copy: { ic: '🦜', name: 'Copy Cat', how: 'Watch the critters drum, then play it back. It gets one longer every time.', stars: [300, 800, 1300] },
+  march: { ic: '🥁', name: 'Parade March', how: 'Hit each beat as it reaches the line. Every 8 in a row, someone joins your parade.', stars: [0.5, 0.75, 0.9] },
+  jam: { ic: '🎆', name: 'Free Jam', how: 'Hit a drum each time the circle flashes. Keep it going to build your GROOVE for bigger points!', stars: [300, 650, 1000] }
+};
+const MARCH_LEVELS = [
+  { id: 'warm', name: 'Warm-up March', bpm: 76, bars: 12, lanes: { kick: 'x.......x.......', snare: '....x.......x...' } },
+  { id: 'hop', name: 'Hi-Hat Hop', bpm: 80, bars: 12, lanes: { kick: 'x.......x.......', snare: '....x.......x...', hihat: 'x...x...x...x...' } },
+  { id: 'trot', name: 'Tom-Tom Trot', bpm: 80, bars: 12, lanes: { kick: 'x.......x.......', snare: '....x.......x...', tom1: '..x.............', tom3: '..........x.....' }, end: { crash: 'x...............', kick: 'x...............' } },
+  { id: 'big', name: 'Big Parade', bpm: 84, bars: 16, lanes: { kick: 'x.......x.x.....', snare: '....x.......x...', hihat: 'x.x.x.x.x.x.x.x.' }, every4: { crash: 'x...............' }, fill: { snare: 'x.x.x.x.........', tom1: '........x.x.....', tom3: '............x.x.', kick: 'x...............' }, end: { crash: 'x...............', kick: 'x...............' } },
+  { id: 'speedy', name: 'Speedy Street', bpm: 100, bars: 16, lanes: { kick: 'x.....x.x.......', snare: '....x.......x...', hihat: 'x.x.x.x.x.x.x.x.' }, every4: { crash: 'x...............' }, fill: { snare: 'x.x.x.x.x.x.....', tom2: '............x...', tom3: '..............x.', kick: 'x...............' }, end: { crash: 'x...............', kick: 'x...............' } }
+];
+let marchLevel = 0;
+function bestOf(mode, extra) { const b = (S.best[S.cur] || {})[mode + (extra || '')]; return b; }
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+function renderModes() {
+  $('m-who').textContent = player().name + ', pick a game';
+  const box = $('modes'); box.textContent = '';
+  for (const id in MODES) {
+    const m = MODES[id], b = document.createElement('button'); b.className = 'mode drum' + (id === 'bubble' ? ' pri' : '');
+    const best = id === 'march' ? bestOf('march', ':' + MARCH_LEVELS[marchLevel].id) : bestOf(id);
+    b.innerHTML = '<span class="ic" aria-hidden="true">' + m.ic + '</span><h3>' + m.name + '</h3><span class="desc">' + m.how + '</span>' + (id === 'march' ? '<span class="small">Song: <b>' + MARCH_LEVELS[marchLevel].name + '</b></span>' : '') + '<span class="best">' + (best ? '<span class="stars">' + starStr(best.stars) + '</span> best ' + best.score : 'Not played yet') + '</span>';
+    b.onclick = () => start(id); box.append(b);
+  }
+  const lv = document.createElement('div'); lv.className = 'panel'; lv.innerHTML = '<h3>Parade March song</h3>';
+  const seg = document.createElement('div'); seg.className = 'seg';
+  MARCH_LEVELS.forEach((l, i) => { const b = document.createElement('button'); b.textContent = (i + 1) + '. ' + l.name; b.setAttribute('aria-pressed', i === marchLevel); b.onclick = () => { marchLevel = i; renderModes(); }; seg.append(b); });
+  lv.append(seg); box.append(lv);
+}
+
+// ---------- game state ----------
+let G = null;
+function start(mode) {
+  const lanes = lanesOn().slice();
+  G = { mode, lanes, score: 0, combo: 0, bestCombo: 0, t: 0, last: performance.now(), paused: false, done: false, fx: [], bounce: {}, msg: '', msgAt: 0, hits: 0, lastLanes: [] };
+  if (mode === 'bubble') Object.assign(G, { dur: 60, bubbles: [], nextSpawn: 0.8, popped: 0, escaped: 0 });
+  if (mode === 'copy') Object.assign(G, { hearts: 3, len: 2, pat: [], pos: 0, phase: 'show', showAt: 1.0, showI: 0, round: 0, longest: 0 });
+  G.extra = 0; G.wrongPads = 0;
+  if (mode === 'march') { const L = MARCH_LEVELS[marchLevel]; Object.assign(G, { level: L, notes: marchNotes(L), perfect: 0, good: 0, miss: 0, marchers: 0 }); G.t = -60 / L.bpm * 3; G.beatNext = -3; G.end = G.notes.length ? G.notes[G.notes.length - 1].t + 1.2 : 1; }
+  if (mode === 'jam') Object.assign(G, { dur: 45, bpm: 90, beatNext: 0, onBeat: 0, kinds: new Set(), beatUsed: {}, beatPts: {}, groove: 0, lastBeat: -9 });
+  if (mode === 'copy') newPattern();
+  $('pause').classList.remove('on'); go('play'); resize();
+  say(mode === 'march' ? 'Get ready: 3, 2, 1, go!' : mode === 'copy' ? 'Watch!' : mode === 'bubble' ? 'Pop the bubbles!' : '');
+}
+function marchNotes(L) {
+  const step = 60 / L.bpm / 4, out = [];
+  for (let bar = 0; bar < L.bars + (L.end ? 1 : 0); bar++) {
+    const fillBar = L.fill && bar % 4 === 3, grid = bar === L.bars ? L.end : fillBar ? L.fill : Object.assign({}, L.lanes, L.every4 && bar % 4 === 0 ? L.every4 : {});
+    for (const lane in grid) [...grid[lane]].forEach((c, i) => { if (c !== 'x') return; const ln = fold(lane); if (ln && !out.some(n => n.lane === ln && Math.abs(n.t - (bar * 16 + i) * step) < 1e-6)) out.push({ t: (bar * 16 + i) * step, lane: ln, hit: false, miss: false }); });
+  }
+  return out.sort((a, b) => a.t - b.t);
+}
+function say(m) { if (!G) return; G.msg = m; G.msgAt = performance.now(); }
+function newPattern() {
+  const pat = []; for (let i = 0; i < G.len; i++) { let l; do { l = G.lanes[Math.floor(Math.random() * G.lanes.length)]; } while (i > 1 && l === pat[i - 1] && l === pat[i - 2]); pat.push(l); }
+  G.pat = pat; G.pos = 0; G.phase = 'show'; G.showI = 0; G.showAt = G.t + 1.0;
+}
+
+// ---------- input ----------
+M.on(ev => {
+  if (ev.type !== 'on') return;
+  const raw = M.laneOf(ev.note);
+  if (screen === 'setup') { heard(ev, raw); if (learning) { learnHit(ev); return; } }
+  if (raw == null) return;
+  if (ev.src !== 'midi' || S.snd) M.drum(raw, ev.vel);
+  const lane = fold(raw); if (!lane) return;
+  if (screen !== 'play' || !G || G.paused || G.done) return;
+  const lt = G.lastHit && G.lastHit[lane]; if (lt && ev.t - lt < 45) return; (G.lastHit = G.lastHit || {})[lane] = ev.t;
+  G.bounce[lane] = performance.now(); hit(lane, ev);
+});
+function burst(lane, col, n, big) { const p = padPos(lane); if (!p) return; for (let i = 0; i < (n || 12); i++) { const a = Math.random() * Math.PI * 2, v = (big ? 4 : 2.5) + Math.random() * 3; G.fx.push({ x: p.x, y: p.y - p.r, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, col: col || laneCol(lane), at: performance.now(), life: 700 + Math.random() * 400 }); } }
+function floatText(lane, text, col) { const p = padPos(lane); if (p) G.fx.push({ text, x: p.x, y: p.y - p.r - 20, col: col || '#fff', at: performance.now(), life: 900 }); }
+function addScore(n, lane) { G.score += n; G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo); G.hits++; if (lane) floatText(lane, '+' + n, '#ffd166'); }
+// the hit's own time (the MIDI message's timestamp), not the last frame's
+function hitTime(ev) { const sc = window.__tpScale || 1; return G.t + Math.max(-0.05, Math.min(0.05, ((ev && ev.t) - G.last) / 1000 || 0)) * sc; }
+function grooveLevel() { return G.groove > 0 ? Math.min(3, 1 + Math.floor((G.groove - 1) / 4)) : 0; }
+function hit(lane, ev) {
+  if (G.mode === 'bubble') {
+    let best = null; for (const b of G.bubbles) if (b.lane === lane && !b.pop && b.y < 1.0 && (!best || b.y < best.y)) best = b;   // the one closest to getting away
+    if (best) { best.pop = performance.now(); G.popped++; const mult = Math.min(4, 1 + Math.floor(G.combo / 8)); addScore((best.gold ? 50 : 10) * mult, lane); burst(lane, best.gold ? '#ffd166' : laneCol(lane), best.gold ? 22 : 12, best.gold); }
+    else { G.combo = 0; G.wrongPads++; burst(lane, '#9a90c8', 4); }   // no bubble there: the combo starts over (no points lost)
+  } else if (G.mode === 'copy') {
+    if (G.phase !== 'play') { burst(lane, laneCol(lane), 3); return; }
+    if (lane === G.pat[G.pos]) {
+      G.pos++; addScore(10, lane); burst(lane);
+      if (G.pos >= G.pat.length) { G.round++; G.longest = Math.max(G.longest, G.len); G.score += 20 * G.len; let m = 'Yes! ' + G.len + ' in a row! +' + 20 * G.len;
+        if (G.round % 3 === 0 && G.hearts < 3) { G.hearts++; m += ' Heart back!'; } say(m); G.len++; G.phase = 'wait'; G.showAt = G.t + 1.2; }
+    } else {
+      if (G.round >= 3) G.hearts--; G.combo = 0; say(G.round < 3 ? 'Oops! No heart lost.' : G.hearts > 0 ? 'Oops! Watch again.' : 'Nice try!'); burst(lane, '#888', 6);
+      if (G.hearts <= 0) { G.phase = 'over'; G.showAt = G.t + 1.2; } else { G.phase = 'wait'; G.pos = 0; G.again = true; G.showAt = G.t + 1.2; }
+    }
+  } else if (G.mode === 'march') {
+    const th = hitTime(ev); if (th < -0.25) { burst(lane, laneCol(lane), 3); return; }   // warming up during 3-2-1 is fine
+    let best = null, bd = 1e9; for (const n of G.notes) { if (n.t > th + 0.2) break; if (n.hit || n.miss || n.lane !== lane) continue; const d = Math.abs(n.t - th); if (d < bd && d <= 0.18) { bd = d; best = n; } }
+    if (!best) { G.extra++; G.combo = 0; burst(lane, '#9a90c8', 3); return; }   // a beat that isn't there: combo starts over
+    best.hit = true; const perfect = bd <= 0.09; perfect ? G.perfect++ : G.good++;
+    addScore(perfect ? 20 : 10, null); floatText(lane, perfect ? 'Perfect!' : 'Good!', perfect ? '#7dffb0' : '#ffd166'); burst(lane);
+    if (G.combo % 8 === 0 && G.marchers < 12) { G.marchers++; say('Someone joined your parade!'); }
+  } else if (G.mode === 'jam') {
+    // Groove scoring: a drum right on the flashing beat (±85 ms) scores 5 × your groove level (×1 to ×3, one level up for every
+    // 4 beats in a row). Hits on the in-between eighth are fine and score nothing; any other hit drops one groove level.
+    // Up to three drums on one beat is a normal downbeat (kick + hi-hat + crash); four or more at once is a smash and scores nothing.
+    const th = hitTime(ev), beat = 60 / G.bpm, bi = Math.round(th / beat), off = Math.abs(th - bi * beat), half = Math.abs(th - Math.round(th / (beat / 2)) * beat / 2);
+    const used = G.beatUsed[bi] = G.beatUsed[bi] || [], before = grooveLevel(); let pts = 0;
+    if (off <= 0.085 && !used.includes(lane)) {
+      used.push(lane);
+      if (used.length <= 3) { if (G.lastBeat !== bi) { G.groove = G.lastBeat === bi - 1 ? (G.groove || 0) + 1 : Math.max(1, G.groove - 3); G.lastBeat = bi; } pts = 5 * grooveLevel(); G.onBeat++; G.beatPts[bi] = (G.beatPts[bi] || 0) + pts; }
+      else if (used.length === 4) { G.score -= G.beatPts[bi] || 0; G.onBeat -= 3; G.beatPts[bi] = 0; say('Two or three drums at a time is plenty!'); }
+    } else if (half > 0.09 && off > 0.085) { G.groove = Math.max(0, G.groove - 4); G.lastBeat = -9; }
+    const after = grooveLevel(); if (after !== before) { G.groovePop = { at: performance.now(), up: after > before, lv: after }; }
+    if (G.lastLanes.length > 6) G.lastLanes.shift();
+    G.lastLanes.push(lane); G.kinds.add(lane); if (pts) addScore(pts, lane); else { G.hits++; } burst(lane, null, pts ? 18 : 5, !!pts);
+  }
+}
+// controller as drums during play: A kick, B snare, X hi-hat, Y crash, L/R high/mid tom, ZL floor tom, ZR ride (pads count after a press)
+const PAD_LANE = { 0: 'kick', 1: 'snare', 2: 'hihat', 3: 'crash', 4: 'tom1', 5: 'tom2', 6: 'tom3', 7: 'ride' };
+const padPrev = {}, padLive = new Set();
+function padPoll() {
+  const ps = navigator.getGamepads ? navigator.getGamepads() : [];
+  for (const g of ps) {
+    if (!g) continue; const prev = padPrev[g.index] || [], now = g.buttons.map(b => !!(b && b.pressed));
+    if (!padLive.has(g.index)) { if (prev.length && now.some((v, i) => v && !prev[i])) padLive.add(g.index); padPrev[g.index] = now; continue; }   // the waking press is used up
+    if (screen === 'play') { now.forEach((v, i) => { if (v && !prev[i]) { if (i === 9) togglePause(); else if (PAD_LANE[i] && G && !G.paused) M.noteOn(M.LANE_NOTE[PAD_LANE[i]], 100, 'pad'); } }); }
+    padPrev[g.index] = now;
+  }
+}
+
+// ---------- update ----------
+function update(now) {
+  if (!G || screen !== 'play') return;
+  const sc = window.__tpScale || 1, dt = Math.min(0.1, (now - G.last) / 1000) * sc; G.last = now; if (G.paused || G.done) return;
+  G.t += dt;   // __tpScale: test-only fast-forward
+  if (G.mode === 'bubble') {
+    const prog = Math.min(1, G.t / G.dur), rise = 6.5 - prog * 3, gap = 1.5 - prog * 0.85;
+    if (G.t >= G.nextSpawn && G.t < G.dur - 1.5) { const lane = G.lanes[Math.floor(Math.random() * G.lanes.length)]; G.bubbles.push({ lane, y: 1.05, v: 1 / rise, gold: Math.random() < 0.09, wob: Math.random() * 6 }); G.nextSpawn = G.t + gap * (0.7 + Math.random() * 0.6); }
+    for (const b of G.bubbles) if (!b.pop) { b.y -= b.v * dt; if (b.y < -0.05) { b.pop = -1; G.escaped++; G.combo = 0; } }
+    G.bubbles = G.bubbles.filter(b => !b.pop || (b.pop > 0 && now - b.pop < 300));
+    if (G.t >= G.dur) finish();
+  } else if (G.mode === 'copy') {
+    if (G.phase === 'wait' && G.t >= G.showAt) { if (G.again) { G.again = false; G.phase = 'show'; G.showI = 0; G.showAt = G.t + 0.3; } else newPattern(); say('Watch!'); }
+    if (G.phase === 'show' && G.t >= G.showAt) {
+      if (G.showI < G.pat.length) { const l = G.pat[G.showI++]; G.bounce[l] = now; M.drum(l, 100); burst(l, laneCol(l), 6); G.showAt = G.t + Math.max(0.38, 0.7 - G.len * 0.03); }
+      else { G.phase = 'play'; G.pos = 0; say('Your turn!'); }
+    }
+    if (G.phase === 'over' && G.t >= G.showAt) finish();
+  } else if (G.mode === 'march') {
+    const beat = 60 / G.level.bpm; while (G.beatNext * beat <= G.t) { if (G.beatNext < 0) { M.drum(G.beatNext === -3 ? 'clickHi' : 'click', 100); say(String(-G.beatNext)); } else { if (G.beatNext === 0) say('Go!'); if (G.t < G.end - 1) M.drum('click', 40); } G.beatNext++; }
+    for (const n of G.notes) { if (n.t > G.t) break; if (!n.hit && !n.miss && G.t > n.t + 0.18) { n.miss = true; G.miss++; G.combo = 0; } }
+    if (G.t >= G.end) finish();
+  } else if (G.mode === 'jam') {
+    const beat = 60 / G.bpm; while (G.beatNext * beat <= G.t) { if (G.t < G.dur) M.drum(G.beatNext % 4 === 0 ? 'clickHi' : 'click', 50); G.beatNext++; }
+    if (G.t >= G.dur) finish();
+  }
+  G.fx = G.fx.filter(f => now - f.at < f.life);
+}
+
+// ---------- finish, stars, badges ----------
+const BADGES = [
+  { id: 'first', ic: '🥁', name: 'First thump', test: r => r.hits > 0 },
+  { id: 'pop50', ic: '🫧', name: '50 bubbles in one game', test: r => r.mode === 'bubble' && r.popped >= 50 },
+  { id: 'gold', ic: '✨', name: 'Bubble score 1200', test: r => r.mode === 'bubble' && r.score >= 1200 },
+  { id: 'copy6', ic: '🦜', name: 'Copied 6 in a row', test: r => r.mode === 'copy' && r.longest >= 6 },
+  { id: 'copy9', ic: '🧠', name: 'Copied 9 in a row', test: r => r.mode === 'copy' && r.longest >= 9 },
+  { id: 'band', ic: '🎺', name: '6 marchers in your parade', test: r => r.mode === 'march' && r.marchers >= 6 },
+  { id: 'big', ic: '🏆', name: 'Big Parade with 2+ stars', test: r => r.mode === 'march' && r.level === 'big' && r.stars >= 2 },
+  { id: 'combo30', ic: '🔥', name: '30 in a row', test: r => r.bestCombo >= 30 },
+  { id: 'jamall', ic: '🎆', name: 'Every drum in one jam', test: r => r.mode === 'jam' && r.kinds >= r.lanes },
+  { id: 'beat', ic: '⏱️', name: '25 on-the-beat jam hits', test: r => r.mode === 'jam' && r.onBeat >= 25 }
+];
+function finish() {
+  if (!G || G.done) return; G.done = true; G.paused = false; $('pause').classList.remove('on');
+  const m = MODES[G.mode]; let score = G.score, stars, line;
+  if (G.mode === 'march') { const tot = G.notes.length, acc = tot ? (G.perfect + G.good * 0.7) / (tot + 0.25 * G.extra) : 0; stars = m.stars.filter(s => acc >= s).length; line = Math.round(acc * 100) + '% of the beats · ' + G.marchers + ' marchers joined'; }
+  else { stars = m.stars.filter(s => score >= s).length; line = G.mode === 'bubble' ? G.popped + (G.popped === 1 ? ' bubble' : ' bubbles') + ' popped' : G.mode === 'copy' ? 'Longest copy: ' + G.longest + ' in a row' : G.hits + ' hits · ' + G.onBeat + ' on the beat · ' + G.kinds.size + ' different drums'; }
+  const key = G.mode + (G.mode === 'march' ? ':' + G.level.id : ''), pb = (S.best[S.cur] = S.best[S.cur] || {}), old = pb[key];
+  if (!old || stars > old.stars || (stars === old.stars && score > old.score)) { pb[key] = { score, stars, at: new Date().toISOString().slice(0, 10) }; if (old) line += ' · New best!'; }
+  S.totals[S.cur] = (S.totals[S.cur] || 0) + G.hits;
+  const res = { mode: G.mode, score, stars, hits: G.hits, popped: G.popped, longest: G.longest, marchers: G.marchers, level: G.level && G.level.id, bestCombo: G.bestCombo, kinds: G.kinds ? G.kinds.size : 0, lanes: G.lanes.length, onBeat: G.onBeat };
+  const mine = S.badges[S.cur] = S.badges[S.cur] || [], fresh = BADGES.filter(b => !mine.includes(b.id) && b.test(res));
+  fresh.forEach(b => mine.push(b.id)); save();
+  $('r-mode').textContent = player().name + ' · ' + m.name + (G.mode === 'march' ? ': ' + G.level.name : '');
+  $('r-score').textContent = score; $('r-stars').innerHTML = '<span>' + '★'.repeat(stars) + '</span><span class="nostar">' + '★'.repeat(3 - stars) + '</span>';
+  const next = m.stars[stars];
+  let tip = next == null ? 'Three stars! Can you beat ' + (G.mode === 'march' ? 'it on the next song' : score) + '?' : G.mode === 'march' ? 'Next star at ' + Math.round(next * 100) + '% of the beats.' : 'Next star at ' + next + ' points.';
+  if (G.mode === 'bubble' && G.wrongPads > G.popped / 2) tip += ' Tip: find a bubble first, then hit its drum to keep your combo going.';
+  else if (G.mode === 'bubble' && G.escaped > 5) tip += ' Tip: watch the top of the screen. Bubbles up high are about to get away.';
+  else if (G.mode === 'march' && G.extra > G.notes.length / 4) tip += ' Tip: only hit when a beat reaches the circle.';
+  else if (G.mode === 'march' && G.miss > G.notes.length / 4) tip += ' Tip: try the song before this one, or count along with the clicks.';
+  else if (G.mode === 'jam' && G.onBeat < G.hits / 2) tip += ' Tip: hit right when the circle flashes. Try the kick on the flash and the snare in between.';
+  else if (G.mode === 'copy' && G.longest < 6) tip += ' Tip: say the critter names in your head while you watch.';
+  $('r-line').textContent = line; $('r-tip').textContent = tip;
+  $('r-badges').innerHTML = fresh.map(b => '<div class="badge"><b>' + b.ic + '</b>New badge: ' + esc(b.name) + '</div>').join('');
+  go('res');
+}
+function togglePause(f) { if (!G || G.done) return; G.paused = f != null ? f : !G.paused; $('pause').classList.toggle('on', G.paused); if (G.paused) $('b-resume').focus({ preventScroll: true }); }
+$('pz').onclick = () => togglePause(); $('b-resume').onclick = () => togglePause(false);
+$('b-restart').onclick = () => start(G.mode); $('b-quit').onclick = () => { G.done = true; go('modes'); };
+$('b-again').onclick = () => start(G.mode); $('b-other').onclick = () => go('modes');
+document.addEventListener('visibilitychange', () => { if (document.hidden && G && screen === 'play') togglePause(true); });
+
+// ---------- drawing ----------
+const cv = $('cv'), cx = cv.getContext('2d'); let W = 0, H = 0;
+function resize() { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener('resize', () => { if (screen === 'play') resize(); });
+function padPos(lane) {
+  if (!G) return null; const ls = G.lanes, i = ls.indexOf(lane); if (i < 0) return null;
+  const tall = H > W * 1.2, lw = W / ls.length, r = Math.max(18, Math.min(lw * (tall ? 0.38 : 0.3), H * (G.mode === 'march' ? 0.085 : 0.11), 110)), groundY = H - Math.max(34, Math.min(60, H * 0.07));
+  return { x: lw * (i + 0.5), y: groundY - r, r, lw };
+}
+function critter(lane, x, y, r, bounceAt, now) {
+  const b = bounceAt ? Math.max(0, 1 - (now - bounceAt) / 260) : 0, sy = 1 - b * 0.25, sx = 1 + b * 0.18, col = laneCol(lane), shape = CRIT[lane].shape;
+  cx.save(); cx.translate(x, y); cx.scale(sx, sy);
+  cx.fillStyle = col; cx.strokeStyle = '#1d1446'; cx.lineWidth = 3;
+  cx.beginPath();
+  if (shape === 'star') { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.55 : r * 1.05; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.closePath(); }
+  else if (shape === 'crab') { cx.ellipse(0, 0, r * 1.1, r * 0.75, 0, 0, 7); }
+  else if (shape === 'bird') { cx.arc(0, 0, r * 0.85, 0, 7); }
+  else if (shape === 'frog') { cx.ellipse(0, r * 0.1, r, r * 0.8, 0, 0, 7); }
+  else if (shape === 'snail') { cx.arc(r * 0.15, 0, r * 0.8, 0, 7); }
+  else cx.arc(0, 0, r, 0, 7);
+  cx.fill(); cx.stroke();
+  // features
+  if (shape === 'bear') { [-1, 1].forEach(s => { cx.beginPath(); cx.arc(s * r * 0.7, -r * 0.75, r * 0.28, 0, 7); cx.fill(); cx.stroke(); }); }
+  if (shape === 'crab') { [-1, 1].forEach(s => { cx.beginPath(); cx.arc(s * r * 1.25, -r * 0.55, r * 0.3, 0, 7); cx.fill(); cx.stroke(); }); }
+  if (shape === 'bird') { cx.fillStyle = '#ffb547'; cx.beginPath(); cx.moveTo(r * 0.7, -r * 0.05); cx.lineTo(r * 1.2, r * 0.1); cx.lineTo(r * 0.7, r * 0.25); cx.fill(); cx.stroke(); }
+  if (shape === 'snail') { cx.strokeStyle = '#1d1446'; cx.beginPath(); for (let a = 0; a < 12; a += 0.3) { const rr = r * 0.06 * a; cx.lineTo(r * 0.15 + Math.cos(a) * rr, Math.sin(a) * rr); } cx.stroke(); }
+  const ey = shape === 'frog' ? -r * 0.55 : -r * 0.15, ex = r * 0.32, er = Math.max(3, r * 0.2);
+  [-1, 1].forEach(s => { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(s * ex - (shape === 'snail' ? r * 0.5 : 0), ey, er, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = '#1d1446'; cx.beginPath(); cx.arc(s * ex - (shape === 'snail' ? r * 0.5 : 0) + (b ? 0 : 1), ey + 1, er * 0.5, 0, 7); cx.fill(); });
+  cx.strokeStyle = '#1d1446'; cx.lineWidth = 3; cx.beginPath(); cx.arc(shape === 'snail' ? -r * 0.5 : 0, r * 0.2, r * (b ? 0.3 : 0.22), 0.15 * Math.PI, 0.85 * Math.PI); cx.stroke();
+  cx.restore();
+}
+function drawPads(now, labels) {
+  const showKeys = !M.st.heard;
+  for (const lane of G.lanes) {
+    const p = padPos(lane); if (!p) continue; const lt = G.mode === 'copy' && G.phase === 'play' ? 0 : 0;
+    cx.fillStyle = 'rgba(0,0,0,.25)'; cx.beginPath(); cx.ellipse(p.x, p.y + p.r * 0.95, p.r * 1.1, p.r * 0.25, 0, 0, 7); cx.fill();
+    critter(lane, p.x, p.y, p.r, G.bounce[lane], now);
+    const lit = G.bounce[lane] && now - G.bounce[lane] < 160; if (lit) { cx.strokeStyle = laneCol(lane); cx.lineWidth = 6; cx.globalAlpha = 0.7; cx.beginPath(); cx.arc(p.x, p.y, p.r * 1.35, 0, 7); cx.stroke(); cx.globalAlpha = 1; }
+    if (labels) { const L = M.LANES.find(l => l.id === lane), fs = Math.max(11, Math.min(26, p.lw / 5.2, H / 30)); cx.fillStyle = '#f8f4e3'; cx.font = 'bold ' + fs + 'px "Trebuchet MS",sans-serif'; cx.textAlign = 'center';
+      const nm = p.lw < 90 ? ({ crash: 'Crash', hihat: 'Hat', snare: 'Snare', tom1: 'Tom 1', tom2: 'Tom 2', tom3: 'Floor', ride: 'Ride', kick: 'Kick' })[lane] : L.name;
+      cx.fillText(nm + (showKeys && p.lw >= 110 ? ' (' + (L.key === ' ' ? 'Space' : L.key.toUpperCase()) + ')' : ''), p.x, Math.min(H - 8, p.y + p.r + fs + 6)); }
+  }
+}
+const TS = () => Math.max(1, Math.min(W, H) / 640);
+function draw(now) {
+  if (screen !== 'play' || !G) return;
+  const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1d1446'); g.addColorStop(1, '#4b2d8f'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  // bunting
+  cx.fillStyle = '#ffd166'; for (let x = 0; x < W; x += 46) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x + 46, 0); cx.lineTo(x + 23, 20); cx.fill(); cx.fillStyle = cx.fillStyle === '#ffd166' ? '#e63946' : '#ffd166'; }
+  cx.textAlign = 'center';
+  if (G.mode === 'bubble') drawBubbles(now); else if (G.mode === 'march') drawMarch(now); else if (G.mode === 'copy') drawCopy(now); else drawJam(now);
+  drawPads(now, G.mode !== 'march');
+  // effects
+  for (const f of G.fx) { const a = (now - f.at) / f.life; cx.globalAlpha = Math.max(0, 1 - a);
+    if (f.text) { cx.fillStyle = f.col; cx.font = 'bold ' + Math.round(24 * TS()) + 'px "Arial Black",sans-serif'; cx.fillText(f.text, f.x, f.y - a * 50); }
+    else { const t = (now - f.at) / 16; cx.fillStyle = f.col; cx.beginPath(); cx.arc(f.x + f.vx * t, f.y + f.vy * t + 0.06 * t * t, Math.max(0.5, 5 * (1 - a) + 2), 0, 7); cx.fill(); } }
+  cx.globalAlpha = 1;
+  // HUD
+  const hs = Math.max(18, Math.min(W, H) / 22);
+  cx.fillStyle = '#ffd166'; cx.font = 'bold ' + Math.round(hs * 2) + 'px "Arial Black",sans-serif'; cx.textAlign = 'left'; cx.fillText(G.score, 16, 30 + hs * 2);
+  cx.font = 'bold ' + Math.round(hs) + 'px "Trebuchet MS",sans-serif'; cx.fillStyle = '#f8f4e3';
+  const right = G.mode === 'copy' ? '❤'.repeat(Math.max(0, G.hearts)) + '♡'.repeat(Math.max(0, 3 - G.hearts)) : G.mode === 'march' ? (G.combo > 1 ? G.combo + ' in a row' : '') : Math.max(0, Math.ceil(G.dur - G.t)) + 's' + (G.mode === 'jam' && G.groove > 0 ? ' · groove ×' + Math.min(3, 1 + Math.floor((G.groove - 1) / 4)) : '');
+  cx.textAlign = 'right'; cx.fillText(right, W - 78, 26 + hs); cx.textAlign = 'left'; if (G.combo >= 5 && G.mode === 'bubble') cx.fillText(G.combo + ' in a row!', 16, 44 + hs * 3);
+  if (G.msg && now - G.msgAt < 1600) { cx.globalAlpha = Math.min(1, (1600 - (now - G.msgAt)) / 400); cx.textAlign = 'center'; let fz = Math.min(48, W / 14); cx.font = 'bold ' + fz + 'px "Arial Black",sans-serif'; while (fz > 14 && cx.measureText(G.msg).width > W - 24) { fz -= 2; cx.font = 'bold ' + fz + 'px "Arial Black",sans-serif'; } cx.fillStyle = '#fff'; cx.strokeStyle = '#1d1446'; cx.lineWidth = 6; const my = H * (G.mode === 'copy' && H > W * 1.2 ? 0.22 : 0.32); cx.strokeText(G.msg, W / 2, my); cx.fillText(G.msg, W / 2, my); cx.globalAlpha = 1; }
+}
+function drawBubbles(now) {
+  const top = 70, bottomOf = lane => { const p = padPos(lane); return p ? p.y - p.r : H * 0.7; };
+  for (const b of G.bubbles) {
+    const p = padPos(b.lane); if (!p) continue; const yb = bottomOf(b.lane), y = top + (yb - top) * b.y, x = p.x + Math.sin(now / 400 + b.wob) * Math.min(18, p.lw * 0.08);
+    const r = Math.min(60, p.lw * 0.26, H * 0.075);
+    if (b.pop > 0) { const a = (now - b.pop) / 300; cx.globalAlpha = 1 - a; cx.strokeStyle = b.gold ? '#ffd166' : laneCol(b.lane); cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, r * (1 + a), 0, 7); cx.stroke(); cx.globalAlpha = 1; continue; }
+    cx.fillStyle = b.gold ? 'rgba(255,209,102,.45)' : 'rgba(255,255,255,.12)'; cx.strokeStyle = b.gold ? '#ffd166' : laneCol(b.lane); cx.lineWidth = 4;
+    cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.stroke();
+    cx.fillStyle = 'rgba(255,255,255,.7)'; cx.beginPath(); cx.arc(x - r * 0.35, y - r * 0.35, r * 0.18, 0, 7); cx.fill();
+  }
+}
+function drawCopy(now) {
+  const T = TS(), cy = H * (H > W * 1.2 ? 0.34 : 0.18), n = G.pat.length, w = Math.max(4, Math.min(54 * T, (W - 40) / Math.max(1, n))), x0 = W / 2 - (n * w) / 2;
+  for (let i = 0; i < n; i++) {
+    const done = G.phase === 'play' && i < G.pos, show = G.phase === 'show' && i < G.showI;
+    cx.fillStyle = done ? laneCol(G.pat[i]) : show ? laneCol(G.pat[i]) : 'rgba(255,255,255,.15)';
+    cx.beginPath(); cx.arc(x0 + i * w + w / 2, cy, w * 0.32, 0, 7); cx.fill();
+  }
+  if (G.msg && now - G.msgAt < 1600) return;   // the big message says it; don't stack lines under it
+  cx.fillStyle = '#e6e0ff'; cx.font = 'bold ' + Math.round(20 * T) + 'px "Trebuchet MS",sans-serif'; cx.textAlign = 'center';
+  cx.fillText(G.phase === 'play' ? 'Your turn: ' + (n - G.pos) + ' to go' : G.phase === 'show' ? 'Watch the critters…' : '', W / 2, cy + w * 0.32 + 30 * T);
+  if (G.round < 3) { cx.font = Math.round(17 * T) + 'px "Trebuchet MS",sans-serif'; cx.fillStyle = '#ffd166'; cx.fillText('Warm-up: mistakes are free', W / 2, cy + w * 0.32 + 58 * T); }
+}
+function drawJam(now) {
+  const beat = 60 / G.bpm, ph = ((G.t / beat) % 1 + 1) % 1, flash = Math.max(0, 1 - ph / 0.28), R0 = Math.min(W, H) * 0.11, cy = H * (H > W * 1.2 ? 0.36 : 0.3);
+  if (flash > 0) { cx.fillStyle = 'rgba(255,209,102,' + 0.35 * flash + ')'; cx.beginPath(); cx.arc(W / 2, cy, R0 * (1.6 + 0.4 * flash), 0, 7); cx.fill(); }
+  cx.lineWidth = Math.max(10, R0 * 0.16); cx.strokeStyle = flash > 0 ? '#ffffff' : '#ffd166'; cx.globalAlpha = 0.75 + 0.25 * flash;
+  cx.beginPath(); cx.arc(W / 2, cy, R0 * (1 + 0.3 * flash), 0, 7); cx.stroke(); cx.fillStyle = flash > 0 ? 'rgba(255,209,102,' + (0.25 + 0.7 * flash) + ')' : 'rgba(255,209,102,.18)'; cx.fill(); cx.globalAlpha = 1;
+  // the next flash comes in as a shrinking ring
+  cx.strokeStyle = 'rgba(255,224,140,.9)'; cx.lineWidth = Math.max(5, R0 * 0.07); cx.beginPath(); cx.arc(W / 2, cy, R0 * (1 + 1.2 * (1 - ph)), 0, 7); cx.stroke();
+  const lv = grooveLevel(); cx.textAlign = 'center';
+  cx.fillStyle = lv ? ['#c9c1ee', '#7bea7b', '#2ec4b6', '#ffd166'][lv] : '#c9c1ee'; cx.font = 'bold ' + Math.round(R0 * 0.95) + 'px "Arial Black",sans-serif'; cx.strokeStyle = '#1d1446'; cx.lineWidth = 6;
+  cx.strokeText(lv ? '×' + lv : '×1', W / 2, cy + R0 * 0.34); if (flash > 0.3 && !lv) cx.fillStyle = '#1d1446'; cx.fillText(lv ? '×' + lv : '×1', W / 2, cy + R0 * 0.34);
+  cx.font = 'bold ' + Math.max(15, Math.min(26 * TS(), W / 24)) + 'px "Trebuchet MS",sans-serif'; cx.fillStyle = '#f8f4e3';
+  const line = G.t < 6 ? 'Hit a drum when the circle flashes!' : lv ? 'GROOVE ×' + lv + (lv < 3 ? ' · keep going!' : ' · max groove!') : 'Hit on the flash to start your groove';
+  cx.fillText(line, W / 2, cy + R0 * 2.2 + 24);
+  const gp = G.groovePop; if (gp && now - gp.at < 900) { const a = (now - gp.at) / 900; cx.globalAlpha = 1 - a; cx.font = 'bold ' + Math.round(R0 * 0.7) + 'px "Arial Black",sans-serif'; cx.fillStyle = gp.up ? '#7bea7b' : '#ff9a9a'; cx.fillText(gp.up ? 'GROOVE ×' + gp.lv + '!' : 'groove down', W / 2, cy - R0 * 1.4 - a * 30); cx.globalAlpha = 1; }
+}
+function drawMarch(now) {
+  const lanes = G.lanes, rowsTop = 110, rowsBot = H * 0.62, rh = (rowsBot - rowsTop) / lanes.length, hitX = Math.min(170, W * 0.2), pps = Math.min(380, W * 0.38);
+  lanes.forEach((ln, i) => {
+    const y = rowsTop + rh * (i + 0.5); cx.fillStyle = i % 2 ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.08)'; cx.fillRect(0, rowsTop + rh * i, W, rh);
+    cx.fillStyle = laneCol(ln); cx.font = 'bold 14px "Trebuchet MS",sans-serif'; cx.textAlign = 'left'; const L = M.LANES.find(l => l.id === ln);
+    cx.fillText(L.name + (M.st.heard ? '' : ' (' + (L.key === ' ' ? 'Space' : L.key.toUpperCase()) + ')'), 8, y - rh * 0.28 > rowsTop + rh * i + 12 ? y - rh * 0.28 : y + 5);
+    const lit = G.bounce[ln] && now - G.bounce[ln] < 150; cx.strokeStyle = lit ? '#fff' : laneCol(ln); cx.lineWidth = lit ? 6 : 4; cx.beginPath(); cx.arc(hitX, y, Math.min(rh * 0.36, 26), 0, 7); cx.stroke();
+  });
+  for (const n of G.notes) {
+    const x = hitX + (n.t - G.t) * pps; if (x > W + 40) break; if (x < -40) continue; const i = lanes.indexOf(n.lane); if (i < 0) continue;
+    const y = rowsTop + rh * (i + 0.5), r = Math.min(rh * 0.3, 22);
+    cx.globalAlpha = n.hit ? 0.25 : n.miss ? 0.2 : 1; cx.fillStyle = laneCol(n.lane); cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.strokeStyle = '#1d1446'; cx.lineWidth = 3; cx.stroke();
+  }
+  cx.globalAlpha = 1;
+  // the parade: marchers walk along the bottom
+  const gy = H * 0.86 - 8, n = G.marchers + 1;
+  for (let i = 0; i < n; i++) {
+    const x = ((now / 30 + i * 70) % (W + 80)) - 40, step = Math.sin(now / 120 + i) * 4, col = i === 0 ? '#ffd166' : PCOLS[i % 4];
+    cx.fillStyle = col; cx.fillRect(x - 6, gy - 34 + step, 12, 22); cx.beginPath(); cx.arc(x, gy - 42 + step, 8, 0, 7); cx.fill();
+    cx.fillStyle = '#e63946'; cx.fillRect(x - 7, gy - 52 + step, 14, 6);
+  }
+}
+
+// taps on critters
+cv.addEventListener('pointerdown', e => {
+  if (!G || G.paused) return; let best = null, bd = 1e9;
+  for (const lane of G.lanes) { const p = padPos(lane); if (!p) continue; const d = Math.hypot(e.clientX - p.x, e.clientY - p.y); if (d < bd && d < Math.max(p.r * 1.8, 60) && Math.abs(e.clientX - p.x) < p.lw / 2) { bd = d; best = lane; } }
+  if (G.mode === 'march' && !best) { const rowsTop = 110, rowsBot = H * 0.62, rh = (rowsBot - rowsTop) / G.lanes.length, i = Math.floor((e.clientY - rowsTop) / rh); if (i >= 0 && i < G.lanes.length) best = G.lanes[i]; }
+  if (best) { e.preventDefault(); M.noteOn(M.LANE_NOTE[best], 100, 'touch'); }
+});
+
+// ---------- setup, learning, names ----------
+let learning = null;
+function renderSetup() {
+  document.querySelectorAll('[data-kit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kit === S.kit)); $('snd').checked = S.snd;
+  const box = $('learn-lanes'); box.textContent = ''; const cm = M.customDrumMap();
+  for (const l of M.LANES) { const mapped = Object.keys(cm).filter(n => cm[n] === l.id); const d = document.createElement('div'); d.className = 'lane' + (learning && learning.lane === l.id ? ' now' : mapped.length ? ' done' : ''); d.innerHTML = '<b style="color:' + l.col + '">' + l.name + '</b><div class="small muted">' + CRIT[l.id].name + (mapped.length ? ' · note ' + mapped.join(', ') : '') + '</div>'; box.append(d); }
+  const nb = $('names'); nb.textContent = '';
+  S.players.forEach((p, i) => { const inp = document.createElement('input'); inp.type = 'text'; inp.value = p.name; inp.maxLength = 16; inp.setAttribute('aria-label', 'Drummer ' + (i + 1) + ' name'); inp.onchange = () => { p.name = inp.value.trim().slice(0, 16) || 'Drummer ' + (i + 1); save(); }; nb.append(inp); });
+  if (S.players.length < 4) { const add = document.createElement('button'); add.className = 'back'; add.textContent = '+ Add a drummer'; add.onclick = () => { S.players.push({ id: 'p' + Date.now().toString(36), name: 'Drummer ' + (S.players.length + 1) }); save(); renderSetup(); }; nb.append(add); }
+}
+document.querySelectorAll('[data-kit]').forEach(b => b.onclick = () => { S.kit = b.dataset.kit; save(); renderSetup(); });
+$('snd').onchange = () => { S.snd = $('snd').checked; save(); };
+$('b-connect').onclick = () => M.connect();
+function heard(ev, lane) { $('c-heard').textContent = 'Heard note ' + ev.note + (lane ? ' → ' + (M.LANES.find(l => l.id === lane) || {}).name + ' (' + CRIT[lane].name + ')' : ' → no drum (ignored)') + ' from ' + (ev.port || ev.src); }
+function learnHit(ev) {
+  const id = learning.lane, cm = M.customDrumMap();
+  for (const n in cm) if (cm[n] === id) { const std = M.LANES.find(l => l.notes.includes(+n)); M.learn(+n, std ? std.id : 'ignore'); }
+  M.learn(ev.note, id); M.drum(id, 100); nextLearn();
+}
+function nextLearn() { learning.i++; if (learning.i >= M.LANES.length) { learning = null; $('b-learn').textContent = 'Start again'; $('b-learn-skip').disabled = true; renderSetup(); return; } learning.lane = M.LANES[learning.i].id; $('b-learn').textContent = 'Hit the ' + M.LANES[learning.i].name + ' pad'; renderSetup(); }
+$('b-learn').onclick = () => { learning = { i: -1 }; $('b-learn-skip').disabled = false; nextLearn(); };
+$('b-learn-skip').onclick = () => { if (learning) nextLearn(); };
+$('b-learn-reset').onclick = () => { M.resetDrumMap(); learning = null; $('b-learn').textContent = 'Start'; $('b-learn-skip').disabled = true; renderSetup(); };
+function renderWall() {
+  $('w-who').textContent = player().name + '\u2019s parade wall';
+  const mine = S.badges[S.cur] || []; $('w-badges').innerHTML = BADGES.map(b => '<div class="badge' + (mine.includes(b.id) ? '' : ' off') + '"><b>' + b.ic + '</b>' + esc(b.name) + '</div>').join('') + '<div class="badge"><b>' + (S.totals[S.cur] || 0) + '</b>drum hits so far</div>';
+}
+
+function loop(now) { padPoll(); update(now); draw(now); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+renderWho();
+if (window.TP_DOOR) { const d = $('b-door'); d.href = window.TP_DOOR; d.hidden = false; }
+// Enter or Space with nothing focused presses the screen's main button
+addEventListener('keydown', e => { if ((e.key !== 'Enter' && e.key !== ' ') || screen === 'play' || screen === 'setup' || screen === 'conn' || (document.activeElement && document.activeElement !== document.body)) return; const b = document.querySelector('#s-' + screen + ' .pri:not([hidden])') || document.querySelector('#s-' + screen + ' button:not([hidden])'); if (b) { e.preventDefault(); b.click(); } });
+window.__tp = { S, get G() { return G; }, get screen() { return screen; }, start, finish, go, padPos, MODES, MARCH_LEVELS, setLevel: i => { marchLevel = i; }, BADGES };
+})();
+
+</script>
+</body>
+</html>
