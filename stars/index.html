@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Patrol</title>
+<meta name="claude:search" content="Star Patrol is a backyard stargazing app for a family with a small telescope. It says whether tonight is clear enough to go out, shows a sky you can turn all the way around, the best nights coming up for the Moon, planets and meteor showers, telescope targets with eyepiece tips, a setup checklist and mission patches a young astronomer earns for each object found. Red-on-black field look that keeps night vision, with an indoor color mode for planning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an observer's field log for a dad and a 4th grader: calm, short, practical.
+   IDEA: the astronomer's red flashlight; the whole page is red on black so night vision survives.
+   PICTURE: the live south sky over the backyard fence, drawn from real positions.
+   COLOUR and TYPE: black ground, ember red ink, brighter red for planets; Space Grotesk titles, IBM Plex Sans text.
+   LAYOUT: sky first, then what is up now; tabs for nights, targets, patches, setup. Indoor colors for planning. */
+:root{color-scheme:dark;--bg:#0a0303;--deep:#050101;--card:#160605;--line:#3d120b;--ink:#ff5a3c;--soft:#d4472c;--dim:#9a3420;--acc:#ff6a48;--gold:#ff8a60;--good:#ff7a55;--sky1:#1e0705;--sky2:#0a0303;--star:#ff6a48;--ground:#040000;--on:#0a0303}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+body.indoor{--bg:#14100e;--deep:#0c0908;--card:#221a16;--line:#3a2c25;--ink:#f6ece4;--soft:#cdb9ab;--dim:#9a8577;--acc:#ff6a48;--gold:#ffc27a;--good:#9fe0a8;--sky1:#1c1830;--sky2:#0d0b18;--star:#ffffff;--ground:#060508;--on:#14100e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,46px)}h2{font-size:26px}h3{font-size:19px}
+a{color:var(--gold)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:22px;border:2px solid var(--acc);background:transparent;padding:6px 16px;font-weight:800}
+button.solid{background:var(--acc);color:var(--on)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{padding:18px 0 6px}
+.hrow{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.sub{color:var(--soft);font-size:14px}
+.redbtn{border-color:var(--line);color:var(--soft);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:2px;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--soft);font-weight:700;font-size:15px;padding:11px 9px;border-radius:22px;min-height:44px}
+nav a[aria-current=page]{background:var(--card);color:var(--ink)}
+section{display:none;padding:14px 0 40px}section.on{display:block}
+.fig{position:relative;height:clamp(280px,62vw,430px);border-radius:48% 48% 14px 14px / 30% 30% 14px 14px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#skyfig{touch-action:pan-y;cursor:grab;user-select:none}#skyfig.drag{cursor:grabbing}
+.facing{position:absolute;top:12px;left:50%;transform:translateX(-50%);font:700 13px 'Space Grotesk';color:var(--soft);background:var(--bg);padding:3px 10px;border-radius:10px;border:1px solid var(--line);pointer-events:none}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.turn .sub{text-align:center;font-size:13px}.turn button{min-width:84px;white-space:nowrap}
+.chips.face{margin:6px 0 0}
+.verdict{border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:4px 0 14px;background:var(--card)}
+.verdict.go{border-color:var(--acc)}.verdict.stay{border-style:dashed}
+.vbig{font:700 clamp(28px,7vw,40px)/1.05 'Space Grotesk'}
+.verdict p{margin:6px 0 0}.vnext{font-size:15px}
+.hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:5px;margin-top:10px}
+.hr{text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 4px;font-size:13px;color:var(--soft)}
+.hr b{display:block;font:700 15px 'Space Grotesk';color:var(--ink)}.hr.clear{border-color:var(--acc)}.hr.cloudy{opacity:.6}
+.tag.wx{border:1px solid var(--line)}.tag.wx.ok{border-color:var(--acc)}.tag.wx.bad{opacity:.75}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{min-height:40px;padding:4px 12px;border-width:1px;border-color:var(--line);font-weight:700}
+.chips button[aria-pressed=true]{background:var(--card);border-color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 16px}
+.fact{background:var(--card);border-radius:14px;padding:10px 12px}
+.fact b{display:block;font:700 19px 'Space Grotesk';white-space:nowrap}
+.fact span{font-size:13px;color:var(--soft)}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:10px 12px}
+.item p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.item .got{color:var(--good);font-weight:800;font-size:13px}
+.patchico{width:56px;height:56px}
+.note{background:var(--deep);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--soft);font-size:14px;margin:12px 0}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0 18px}
+.pick{background:var(--card);border-radius:18px;padding:14px;border:2px solid var(--acc)}
+.pick .when{font:700 22px 'Space Grotesk'}
+.pick ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:10px;padding:2px 8px;margin:2px 4px 2px 0;background:var(--deep);color:var(--gold);white-space:nowrap}
+.nrow{display:grid;grid-template-columns:30px 104px minmax(0,1fr) 16px;gap:8px;align-items:center;padding:7px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;text-align:left;font-weight:400;min-height:44px;background:none;color:inherit}
+.nrow .go{color:var(--soft);font-size:20px}.pick{cursor:pointer}
+.place{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}.place p{margin:4px 0;font-size:15px}.nup{margin:6px 0;padding-left:18px}
+.nrow .d{font-weight:800;white-space:nowrap}
+.nrow.top{background:var(--card);border-radius:12px}
+.tcard{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
+.tcard .hd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.tcard dl{margin:10px 0 0;display:grid;gap:6px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.pics figure{margin:0}.pics img,.pics .eye{width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px;display:block;background:var(--deep)}
+.pics .eye{border-radius:50%}
+.pics figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+body:not(.indoor) .pics img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(-28deg) brightness(.75)}
+.tcard dt{font-weight:800;color:var(--gold);font-size:14px}
+.tcard dd{margin:0 0 4px;font-size:15px}
+.lvl{font-size:13px;color:var(--soft)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin:14px 0}
+.patch{text-align:center;font:700 13px 'Space Grotesk';color:var(--dim);background:none;border:0;padding:0;border-radius:12px}
+.patch svg{width:100%;max-width:120px;aspect-ratio:1;display:block;margin:0 auto 4px}
+.patch.won{color:var(--ink)}.patch:not(.won) svg{opacity:.4}
+.patch.new svg{animation:pop .7s ease}
+@keyframes pop{0%{transform:scale(.4) rotate(-20deg)}70%{transform:scale(1.1)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.patch.new svg{animation:none}}
+.bar{height:14px;border-radius:9px;background:var(--card);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.rank{font:700 22px 'Space Grotesk';margin:10px 0 6px}
+.log{margin:12px 0;padding:0;list-style:none}
+.log li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.log time{color:var(--soft);font-size:13px;display:block}
+.check{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.check input{width:28px;height:28px;margin:8px;accent-color:var(--acc)}
+.check p{margin:2px 0 0;font-size:14px;color:var(--soft);font-weight:400}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+label{font-weight:800;font-size:14px;display:grid;gap:4px}
+input[type=number],input[type=text],textarea{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;min-height:44px;width:100%}
+table{width:100%;border-collapse:collapse;margin:8px 0}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.sheet .box{background:var(--bg);border:2px solid var(--acc);border-radius:22px 22px 0 0;padding:18px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.small{font-size:13px;color:var(--dim)}
+footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
+@media(max-width:380px){nav a{padding:11px 5px;font-size:14px}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.fact b{font-size:16px}.item{grid-template-columns:44px minmax(0,1fr) auto}.patchico{width:44px;height:44px}.nrow{grid-template-columns:28px 100px minmax(0,1fr) 14px}.tag{font-size:11.5px;padding:1px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="hrow">
+    <div><div class="sub" id="today">Houston backyard, facing south</div><h1>Star Patrol</h1></div>
+    <button class="redbtn" id="red" aria-pressed="false">Indoor colors</button>
+  </div>
+</header>
+<nav><div class="scroll">
+  <a href="#tonight">Tonight</a><a href="#nights">Nights</a><a href="#targets">Targets</a><a href="#patches">Patches</a><a href="#setup">Setup</a>
+</div></nav>
+
+<section id="v-tonight">
+  <div class="verdict unknown" id="verdict" aria-live="polite"></div>
+  <div class="fig" id="skyfig" tabindex="0" aria-label="Sky drawing. Drag, scroll or use the arrow keys to turn around."><svg id="sky" role="img" aria-label="Drawing of the sky around the backyard"></svg><span class="facing" id="facing">Facing south</span></div>
+  <div class="turn"><button id="turnl" aria-label="Turn left">&lsaquo; Left</button><span class="sub">Drag or scroll the sky to spin around</span><button id="turnr" aria-label="Turn right">Right &rsaquo;</button></div>
+  <div class="chips face"><button data-face="0">North</button><button data-face="90">East</button><button data-face="180">South</button><button data-face="270">West</button></div>
+  <div class="chips" id="times" aria-label="Pick a time"></div>
+  <div class="facts" id="facts"></div>
+  <h2 id="uphead">Up now</h2>
+  <p class="sub" id="upsub">Missions you can try at this time. Tap one for how to find it.</p>
+  <div class="list" id="uplist"></div>
+  <div class="note" id="tonightnote"></div>
+</section>
+
+<section id="v-nights">
+  <h2>Best nights coming up</h2>
+  <p class="sub">Picked from real Moon and planet positions for Houston, checked at 8 PM and 9:30 PM. The next 7 nights also use the cloud forecast, fetched fresh when you open the app.</p>
+  <div class="picks" id="picks"></div>
+  <div class="note">Cloud check: <a href="https://forecast.weather.gov/MapClick.php?lat=29.76&amp;lon=-95.6&amp;FcstType=graphical" target="_blank" rel="noopener">National Weather Service hourly sky cover for Houston</a>. Under about 30% sky cover after dark is a go. <a href="https://clearoutside.com/forecast/29.76/-95.6" target="_blank" rel="noopener">Clear Outside</a> shows low, middle and high clouds by the hour.</div>
+  <h3>Every night, next 6 weeks</h3>
+  <p class="sub">Tap a night: is it worth going out, and is your backyard the best spot?</p>
+  <div id="nlist"></div>
+</section>
+
+<section id="v-targets">
+  <h2>Targets</h2>
+  <p class="sub">Every one is a patch. Level 1 is easy, level 3 is a stretch. "Up tonight" is checked live.</p>
+  <div id="tlist"></div>
+</section>
+
+<section id="v-patches">
+  <h2>Mission patches</h2>
+  <label style="max-width:320px;margin-top:10px">Cadet name<input type="text" id="cadet" maxlength="24" placeholder="Type a name"></label>
+  <div class="rank" id="rank"></div>
+  <div class="bar"><i id="rankbar"></i></div>
+  <p class="sub" id="ranknext"></p>
+  <div class="pgrid" id="pgrid"></div>
+  <h3>Sky log</h3>
+  <ul class="log" id="log"></ul>
+  <p class="small" id="savewhere"></p>
+  <div class="note">Storm HQ link: Jupiter's Great Red Spot is the biggest storm we know of, and the Geminids are space rocks like the one that hit Spring, Texas. Read more in <a href="https://kkopara.github.io/storm/" target="_blank" rel="noopener">Storm HQ</a>.</div>
+</section>
+
+<section id="v-setup">
+  <h2>Before you go out</h2>
+  <div id="checks"></div>
+  <button id="resetchecks" style="margin-top:10px">Clear the ticks</button>
+  <h2 style="margin-top:28px">Your telescope</h2>
+  <p class="sub">The "670x" on the box is the most it could ever magnify with every lens stacked, and the picture is a blur up there. A small scope shows the most at about 2 times its width in millimeters. Fill in what's printed on yours.</p>
+  <div class="calc">
+    <label>Telescope focal length (mm)<input type="number" id="focal" min="200" max="3000" inputmode="numeric"></label>
+    <label>Front lens width (mm)<input type="number" id="aper" min="40" max="300" inputmode="numeric"></label>
+    <label>Eyepieces (mm, commas)<input type="text" id="eps"></label>
+    <label>Barlow (2 or 3, 0 for none)<input type="number" id="barlow" min="0" max="5" inputmode="numeric"></label>
+  </div>
+  <div class="scroll"><table id="eptable"></table></div>
+  <h2 style="margin-top:28px">Where you look from</h2>
+  <p class="sub">The sky and the cloud forecast are worked out for one spot. Save your own and it stays on this phone only, rounded to about a kilometer.</p>
+  <p class="small" id="locnow"></p>
+  <button id="locuse">Use my location</button> <button id="locclear" hidden>Go back to the default spot</button>
+  <h2 style="margin-top:28px">What's new</h2>
+  <div class="note"><b>December 20, 2026 — Fresh clouds when you open it</b><br>The cloud forecast now comes straight from the weather service each time you open the app (at most once an hour), instead of being saved in the background a few times a day. New in Setup: Use my location, which keeps your spot on this phone only.<br><b>Why:</b> no background work on nights nobody looks, and the forecast is never hours old.</div>
+  <div class="note"><b>December 19, 2026 — Clouds, 360° sky, pictures, where to go</b><br>Tonight now says Go out, Try a certain hour, or Stay in from the cloud forecast, hour by hour. Drag or scroll the sky to turn all the way around (North Star, Big Dipper, Cassiopeia added). Every object has a NASA photo and a drawing of what your telescope really shows. Tap any night to see if your backyard is enough or which darker park is worth the drive. Best nights skip cloudy ones.<br><b>Why:</b> we went out on a cloudy night and saw nothing; the app should have said so.</div>
+  <div class="note"><b>December 10, 2026 — First build</b><br>Tonight's south sky drawn live for the backyard, the best nights for the next 6 weeks (Geminids, half-moon crater nights, dark-sky nights), 12 targets with eyepiece tips, a setup checklist, an eyepiece calculator and 12 mission patches.<br><b>Why:</b> so picking a night and finding things takes one look at the phone, and every new object earns a patch.</div>
+  <p class="small"><b>What is a Barlow?</b> A small tube that goes between the telescope and the eyepiece and multiplies its power: a 3x Barlow makes a 20 mm eyepiece three times stronger. Use it on steady nights for Moon craters and Saturn; leave it out for finding things, because the view gets smaller and dimmer. The big number on the box comes from stacking the Barlow with the tiniest eyepiece.</p>
+  <p class="small">Focal length and lens width are usually printed on a sticker near the eyepiece end or on the front ring, like "D=70mm F=700mm". Each eyepiece has its mm on the side.</p>
+</section>
+
+<footer>Positions are computed live on your phone with the open-source Astronomy Engine, for the backyard in Houston, Texas. Meteor shower dates checked Dec 2026.</footer>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shtitle"><div class="box">
+  <div class="tcard" style="background:none;padding:0;margin:0" id="shbody"></div>
+  <label style="margin-top:12px">What did you see? (optional)<textarea id="shnote" rows="2" maxlength="200"></textarea></label>
+  <div class="btnrow"><button class="solid" id="shfound">We found it</button><button id="shclose">Close</button><button id="shundo" hidden>Take patch off</button></div>
+</div></div>
+
+<div class="sheet" id="nsheet" role="dialog" aria-modal="true" aria-labelledby="ntitle"><div class="box"><div id="nbody"></div><div class="btnrow"><button id="nclose">Close</button></div></div></div>
+<script src="astronomy.js"></script>
+<script src="data.js"></script>
+<script src="sky.js"></script>
+<script src="app.js"></script>
+</body></html>

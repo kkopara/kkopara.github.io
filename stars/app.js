@@ -1,0 +1,507 @@
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T = window.TARGETS, S = window.SKY;
+const LS = 'starpatrol.v1';
+
+// ---------- state ----------
+let store = {v:1, log:{}, name:'', scope:Object.assign({}, window.SCOPE_DEFAULT), checks:{}, red:false};
+try { const s = JSON.parse(localStorage.getItem(LS)||'null'); if (s && typeof s === 'object') { store = Object.assign(store, s); if (!store.log || typeof store.log !== 'object') store.log = {}; if (!store.checks || typeof store.checks !== 'object') store.checks = {}; store.scope = Object.assign({}, window.SCOPE_DEFAULT, store.scope); store.v = 1; } } catch(e){}
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch(e){} };
+let db = null, justWon = null;
+
+// "Tonight" = the evening date in Houston (after midnight still counts as last night until 6 AM)
+const now = new Date();
+const eve = S.katyDate(new Date(now.getTime() - 6*3600e3));
+function defaultTime(){
+  const n = new Date();
+  const set = S.sunset(S.katyTime(eve.y,eve.m,eve.d,12,0));
+  const late = S.katyTime(eve.y,eve.m,eve.d,23,59).getTime() + 5*3600e3;
+  return (set && n > new Date(set.getTime()-20*60e3) && n.getTime() < late) ? n : S.katyTime(eve.y,eve.m,eve.d,20,0);
+}
+let selTime = defaultTime();
+let viewAz = 180; // which way you face; 180 = south
+const DIRS = ['north','northeast','east','southeast','south','southwest','west','northwest'];
+// ---------- clouds (straight from Open-Meteo where allowed, else the db copy) ----------
+let weather = null; // {updated, hours:[[localISO, cloud, low, mid, high, rainPct], ...]}
+try { const w = JSON.parse(localStorage.getItem(LS+'.wx')||'null'); if (w && Array.isArray(w.hours)) weather = w; } catch(e){}
+const wxFresh = () => weather && (Date.now() - Date.parse(weather.updated) < 14*3600e3);
+const pad2 = n => String(n).padStart(2,'0');
+function wxHours(y,m,d){ // 6 PM to midnight on that Houston evening
+  if (!weather) return [];
+  const key = `${y}-${pad2(m)}-${pad2(d)}T`;
+  return weather.hours.filter(h => h[0].startsWith(key) && +h[0].slice(11,13) >= 18).map(h => ({h:+h[0].slice(11,13), c:+h[1], low:+h[2], mid:+h[3], high:+h[4], rain:+h[5]||0}));
+}
+function clouds(y,m,d){
+  const hs = wxHours(y,m,d); if (hs.length < 3) return null;
+  const avg = hs.reduce((s,x) => s + x.c, 0) / hs.length;
+  const best = hs.slice().sort((a,b) => a.c - b.c || a.h - b.h)[0];
+  const rain = Math.max(...hs.map(x => x.rain));
+  const word = rain >= 50 ? 'Rain likely' : avg <= 25 ? 'Clear' : avg <= 50 ? 'Some clouds' : avg <= 75 ? 'Mostly cloudy' : 'Cloudy';
+  return {avg, best, rain, word, hs, good: rain < 50 && avg <= 40, okHour: best.c <= 30 && rain < 50};
+}
+const hr12 = h => (h % 12 || 12) + (h >= 12 && h < 24 ? ' PM' : ' AM');
+function verdict(n){
+  const cl = clouds(n.y, n.m, n.d);
+  const sky = [];
+  if (n.shower && n.shower.strength >= 4) sky.push(n.shower.name+' meteors');
+  if (n.tags.includes('craters')) sky.push('good Moon craters');
+  if (n.planets.some(p => p.name==='Saturn')) sky.push('Saturn');
+  if (n.tags.includes('jupiter')) sky.push('Jupiter');
+  if (n.tags.includes('dark')) sky.push('dark sky for the Orion Nebula');
+  const skyTxt = sky.length ? sky.join(', ') : 'the usual stars';
+  if (!cl) return {k:'unknown', big:'Check the clouds', line:`Sky has ${skyTxt}. No cloud forecast for this night yet, so look at the National Weather Service link before heading out.`};
+  if (cl.good) return {k:'go', big:'Go out tonight', line:`${cl.word} (${Math.round(cl.avg)}% cloud cover after dark). Up there: ${skyTxt}. Best hour: ${hr12(cl.best.h)}.`, cl};
+  if (cl.okHour) return {k:'maybe', big:`Try ${hr12(cl.best.h)}`, line:`Clouds come and go (${Math.round(cl.avg)}% on average), but ${hr12(cl.best.h)} looks clearest at ${cl.best.c}%. Up there: ${skyTxt}.`, cl};
+  return {k:'stay', big:'Stay in tonight', line:`${cl.word}: ${Math.round(cl.avg)}% cloud cover after dark${cl.rain>=50?`, ${cl.rain}% chance of rain`:''}. You won't see much.`, cl};
+}
+function nextClear(fromIdx){
+  const list = S.nights(8, S.katyTime(eve.y,eve.m,eve.d,12,0));
+  return list.slice(fromIdx).find(n => { const c = clouds(n.y,n.m,n.d); return c && c.good; }) || null;
+}
+
+
+// ---------- icons (patches) ----------
+function icon(kind, won, size){
+  const r = won ? 'var(--acc)' : 'var(--line)', f = won ? 'var(--card)' : 'var(--deep)', g = won ? 'var(--gold)' : 'var(--dim)', w = won ? '#fff' : 'var(--dim)';
+  const art = {
+    moon:`<circle cx="50" cy="50" r="22" fill="${g}"/><circle cx="60" cy="44" r="20" fill="${f}"/>`,
+    crater:`<circle cx="50" cy="50" r="24" fill="${g}"/><circle cx="42" cy="44" r="6" fill="none" stroke="${f}" stroke-width="3"/><circle cx="58" cy="58" r="4" fill="none" stroke="${f}" stroke-width="3"/><circle cx="57" cy="40" r="3" fill="${f}"/>`,
+    saturn:`<circle cx="50" cy="50" r="15" fill="${g}"/><ellipse cx="50" cy="50" rx="30" ry="7" fill="none" stroke="${w}" stroke-width="4" transform="rotate(-18 50 50)"/>`,
+    titan:`<circle cx="44" cy="52" r="12" fill="${g}"/><ellipse cx="44" cy="52" rx="22" ry="5" fill="none" stroke="${w}" stroke-width="3" transform="rotate(-18 44 52)"/><circle cx="74" cy="40" r="4" fill="${w}"/>`,
+    jupiter:`<circle cx="50" cy="50" r="13" fill="${g}"/><circle cx="22" cy="50" r="2.6" fill="${w}"/><circle cx="31" cy="50" r="2.6" fill="${w}"/><circle cx="72" cy="50" r="2.6" fill="${w}"/><circle cx="80" cy="50" r="2.6" fill="${w}"/>`,
+    bands:`<circle cx="50" cy="50" r="22" fill="${g}"/><rect x="29" y="42" width="42" height="4" fill="${f}"/><rect x="29" y="54" width="42" height="4" fill="${f}"/><ellipse cx="58" cy="60" rx="5" ry="3" fill="${r}"/>`,
+    cluster:[[38,40],[50,34],[60,42],[54,52],[42,54],[64,58],[48,62]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i<2?4:3}" fill="${w}"/>`).join(''),
+    nebula:`<ellipse cx="50" cy="52" rx="24" ry="16" fill="${g}" opacity=".45"/><ellipse cx="48" cy="50" rx="13" ry="9" fill="${g}" opacity=".7"/><circle cx="50" cy="50" r="3" fill="${w}"/><circle cx="44" cy="54" r="2" fill="${w}"/>`,
+    belt:`<circle cx="32" cy="58" r="4" fill="${w}"/><circle cx="50" cy="50" r="4" fill="${w}"/><circle cx="68" cy="42" r="4" fill="${w}"/><circle cx="34" cy="28" r="4" fill="${g}"/><circle cx="68" cy="74" r="4" fill="${w}"/>`,
+    star:`<path d="M50 22 L56 44 L78 50 L56 56 L50 78 L44 56 L22 50 L44 44Z" fill="${w}"/>`,
+    galaxy:`<ellipse cx="50" cy="50" rx="30" ry="9" fill="${g}" opacity=".5" transform="rotate(-30 50 50)"/><ellipse cx="50" cy="50" rx="14" ry="5" fill="${g}" transform="rotate(-30 50 50)"/>`,
+    meteor:`<path d="M28 28 L64 64" stroke="${g}" stroke-width="4" stroke-linecap="round"/><path d="M38 24 L66 52" stroke="${g}" stroke-width="2" opacity=".6"/><circle cx="66" cy="66" r="6" fill="${w}"/>`
+  }[kind] || '';
+  return `<svg viewBox="0 0 100 100" ${size?`width="${size}" height="${size}"`:''} aria-hidden="true"><circle cx="50" cy="50" r="45" fill="${f}" stroke="${r}" stroke-width="7"/><circle cx="50" cy="50" r="37" fill="none" stroke="${r}" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/>${art}</svg>`;
+}
+
+
+// ---------- "in your telescope" drawings: roughly what a small 70 mm scope shows ----------
+function eyeView(kind){
+  let s = 7; const rnd = () => (s = s*16807 % 2147483647) / 2147483647;
+  const field = (inner, label) => `<svg viewBox="0 0 200 200" class="eye" role="img" aria-label="${label}"><defs><clipPath id="ec-${kind}"><circle cx="100" cy="100" r="92"/></clipPath><radialGradient id="eg-${kind}"><stop offset="0" stop-color="var(--gold)" stop-opacity=".55"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="var(--deep)" stroke="var(--line)" stroke-width="4"/><g clip-path="url(#ec-${kind})">${inner}</g></svg>`;
+  const bg = n => { let o=''; for (let i=0;i<n;i++) o += `<circle cx="${(rnd()*200).toFixed(1)}" cy="${(rnd()*200).toFixed(1)}" r="${(rnd()*.7+.3).toFixed(2)}" fill="var(--star)" opacity="${(.3+rnd()*.5).toFixed(2)}"/>`; return o; };
+  const V = {
+    moon: field(`<circle cx="100" cy="100" r="70" fill="var(--gold)"/><path d="M100 30 A70 70 0 0 0 100 170 A30 70 0 0 1 100 30Z" fill="var(--deep)" opacity=".92"/>`+
+      [[118,70,14],[132,96,10],[116,118,16],[140,128,8],[124,146,9]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="var(--deep)" opacity=".28"/>`).join('')+
+      [[104,60,4],[107,88,5],[103,112,3.5],[109,134,4.5],[105,152,3]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--deep)" stroke-width="1.5" opacity=".7"/>`).join(''), 'The whole Moon at low power, half lit, with gray seas and craters along the edge'),
+    crater: field(`<rect x="0" y="0" width="200" height="200" fill="var(--gold)"/><path d="M60 0 Q48 50 62 100 T58 200 H0 V0Z" fill="var(--deep)"/>`+
+      [[84,40,14],[96,92,20],[80,140,11],[118,60,9],[130,120,15],[150,165,10],[160,40,7]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--gold)" stroke="var(--deep)" stroke-width="1" opacity=".95"/><path d="M${x-r} ${y} A${r} ${r} 0 0 1 ${x+r} ${y} A${r} ${r*.6} 0 0 0 ${x-r} ${y}Z" fill="var(--deep)" opacity="${x<110?.75:.4}" transform="rotate(-90 ${x} ${y})"/>`).join('')+`<path d="M96 92 l3 -5 l3 5Z" fill="var(--gold)"/>`, 'Close-up of craters on the line between light and dark, with long shadows inside'),
+    saturn: field(bg(10)+`<ellipse cx="100" cy="100" rx="30" ry="4.5" fill="none" stroke="var(--gold)" stroke-width="2.4" opacity=".95"/><circle cx="100" cy="100" r="11" fill="var(--gold)"/><path d="M70 100 A30 4.5 0 0 0 130 100" fill="none" stroke="var(--gold)" stroke-width="2.4"/>`, 'Saturn as a small pale ball with thin rings through it'),
+    titan: field(bg(10)+`<ellipse cx="80" cy="102" rx="24" ry="3.6" fill="none" stroke="var(--gold)" stroke-width="2"/><circle cx="80" cy="102" r="9" fill="var(--gold)"/><circle cx="160" cy="97" r="2" fill="var(--star)"/><text x="160" y="86" fill="var(--soft)" font-size="13" text-anchor="middle">Titan</text>`, 'Saturn small on the left with Titan as a tiny dot off to the side'),
+    jupiter: field(bg(6)+`<circle cx="100" cy="100" r="13" fill="var(--gold)"/><rect x="88" y="95" width="24" height="2.4" fill="var(--deep)" opacity=".5"/><rect x="88" y="103" width="24" height="2.4" fill="var(--deep)" opacity=".5"/>`+[[44],[66],[132],[170]].map(([x]) => `<circle cx="${x}" cy="${100+(x%7-3)*.6}" r="2" fill="var(--star)"/>`).join(''), 'Jupiter as a small bright disk with four tiny moons in a line'),
+    bands: field(`<circle cx="100" cy="100" r="42" fill="var(--gold)"/><rect x="58" y="84" width="84" height="7" fill="var(--deep)" opacity=".45"/><rect x="58" y="106" width="84" height="8" fill="var(--deep)" opacity=".45"/><ellipse cx="118" cy="118" rx="7" ry="4" fill="var(--deep)" opacity=".35"/><circle cx="100" cy="100" r="42" fill="none" stroke="var(--deep)" stroke-width="5" opacity=".25"/>`, 'Jupiter at higher power with two darker cloud stripes'),
+    cluster: field(bg(26)+[[70,80,3.4],[98,66,3.8],[118,84,3.2],[106,104,3.6],[80,110,2.8],[128,112,3.0],[92,128,2.6],[60,60,1.8],[140,70,1.6],[146,140,1.8],[56,138,1.6],[112,148,1.6]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r*2.6}" fill="url(#eg-${kind})"/><circle cx="${x}" cy="${y}" r="${r}" fill="var(--star)"/>`).join(''), 'The Pleiades as a bunch of bright stars in a tiny dipper shape'),
+    nebula: field(bg(14)+`<path d="M60 70 Q90 40 130 64 Q160 90 140 130 Q110 160 76 140 Q46 116 60 70Z" fill="var(--soft)" opacity=".18"/><path d="M78 82 Q100 66 122 84 Q134 104 116 120 Q96 132 82 116 Q70 100 78 82Z" fill="var(--soft)" opacity=".22"/>`+[[96,98],[102,96],[99,103],[105,101]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="var(--star)"/>`).join(''), 'A faint gray glowing cloud with four small stars in the middle'),
+    belt: field(`<rect width="200" height="200" fill="var(--deep)"/>`+bg(20)+[[70,58,3.4,'Betelgeuse'],[130,62,2.6,''],[86,104,2.6,''],[100,100,2.6,''],[114,96,2.6,''],[72,150,2.4,''],[134,146,3.2,'Rigel']].map(([x,y,r,n]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--star)"/>${n?`<text x="${x}" y="${y-8}" fill="var(--soft)" font-size="13" text-anchor="middle">${n}</text>`:''}`).join('')+`<path d="M100 108 L100 124" stroke="var(--soft)" stroke-width="1" opacity=".6" stroke-dasharray="2 2"/>`, 'Orion with eyes only: three belt stars in a row, Betelgeuse above and Rigel below'),
+    star: field(bg(8)+`<circle cx="100" cy="100" r="22" fill="url(#eg-${kind})"/><circle cx="100" cy="100" r="5" fill="var(--star)"/><path d="M100 76 V124 M76 100 H124" stroke="var(--star)" stroke-width="1" opacity=".6"/>`, 'Sirius as one very bright twinkling point'),
+    galaxy: field(bg(14)+`<ellipse cx="100" cy="100" rx="70" ry="16" fill="var(--soft)" opacity=".1" transform="rotate(-35 100 100)"/><ellipse cx="100" cy="100" rx="30" ry="8" fill="var(--soft)" opacity=".2" transform="rotate(-35 100 100)"/><circle cx="100" cy="100" r="4" fill="var(--soft)" opacity=".6"/>`, 'Andromeda as a faint long smudge with a brighter middle'),
+    meteor: field(`<rect width="200" height="200" fill="var(--deep)"/>`+bg(30)+`<path d="M40 40 L150 132" stroke="url(#eg-${kind})" stroke-width="5" stroke-linecap="round"/><path d="M60 57 L150 132" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/><circle cx="150" cy="132" r="2.4" fill="var(--star)"/>`, 'A shooting star as a quick bright streak across the stars')
+  };
+  return V[kind] || '';
+}
+
+// ---------- targets: live status ----------
+function moonOkFor(t, m){ return !t.phase || (m.frac >= t.phase[0] && m.frac <= t.phase[1]); }
+function status(t, date){
+  const m = S.moon(date);
+  const moonUp = S.horizBody('Moon', date).alt > 0;
+  if (t.anyTime) {
+    const n = S.night(eve.y, eve.m, eve.d);
+    return {ok:true, where: n.shower ? n.shower.name+' night: look anywhere, mostly straight up' : 'Anywhere overhead; about 5 an hour on a normal night', w:null};
+  }
+  const r = S.ok(t, date, m.frac, moonUp);
+  if (!moonOkFor(t, m)) return {ok:false, w:r.w, why:'needs a crescent, half or gibbous moon'};
+  if (r.moonWash) return {ok:false, w:r.w, why:'too much moonlight tonight'};
+  const where = `${S.compass(r.w.az)}, ${S.height(r.w.alt)} (${S.fists(r.w.alt)} fists up)`;
+  let why = '';
+  if (r.w.alt < (t.minAlt||15)) {
+    const rise = t.body ? S.riseSet(t.body, +1, date, 0.6) : null;
+    why = r.w.alt < 0 ? (rise && t.body !== 'Moon' ? 'rises '+S.fmtTime(rise)+' in the east' : 'below the horizon now') : 'still too low now';
+  }
+  return {ok:r.ok, w:r.w, where, dim:r.dim, why};
+}
+
+// ---------- sky drawing (looking south) ----------
+function drawSky(){
+  const svg = $('sky'), W = svg.clientWidth || 360, H = svg.clientHeight || 300;
+  const date = selTime;
+  const ground = H*0.84, top = 12;
+  const span = W < 600 ? 150 : 200; // degrees of horizon shown
+  const rel = az => ((az - viewAz + 540) % 360) - 180;
+  const X = az => W/2 + rel(az) / span * W;
+  const Y = alt => ground - alt/90 * (ground - top);
+  const vis = (h) => h.alt > -1 && Math.abs(rel(h.az)) < span/2 + 4;
+  const labels = [];
+  // (facing badge at top centre is an obstacle)
+  // placed last, most important first, never overlapping
+  const dots = [{x0:W/2-70, y0:0, x1:W/2+70, y1:40}]; const dot = (x, y, r) => dots.push({x0:x-r-1, y0:y-r-1, x1:x+r+1, y1:y+r+1});
+  const lab = (x, y, text, pri, o) => labels.push(Object.assign({x, y, text, pri, size:11, fill:'var(--soft)', weight:400, font:''}, o||{}));
+  let o = '';
+  let s = 11; const rnd = () => (s = s*16807 % 2147483647) / 2147483647;
+  for (let i=0;i<240;i++) { const az = rnd()*360, al = rnd()*88, r = rnd()*.8+.3, op = .15+rnd()*.3; if (Math.abs(rel(az)) < span/2) o += `<circle cx="${X(az).toFixed(1)}" cy="${Y(al).toFixed(1)}" r="${r.toFixed(2)}" fill="var(--star)" opacity="${op.toFixed(2)}"/>`; }
+  [30,60].forEach(a => { o += `<line x1="0" x2="${W}" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--line)" stroke-dasharray="2 6"/>`; lab(6, Y(a)-4, `${a/10} fists up`, -1, {fill:'var(--dim)', anchor:'start', guide:true}); });
+  const pos = {};
+  window.STARS.forEach(([n,ra,dec,mag]) => { pos[n] = Object.assign(S.horizFixed(ra,dec,date), {mag}); });
+  window.LINES.forEach(([a,b]) => { const p=pos[a], q=pos[b]; if (p && q && vis(p) && vis(q) && p.alt>0 && q.alt>0) o += `<line x1="${X(p.az)}" y1="${Y(p.alt)}" x2="${X(q.az)}" y2="${Y(q.alt)}" stroke="var(--soft)" stroke-opacity=".35" stroke-width="1.2"/>`; });
+  window.CONST_LABELS.forEach(([n,ra,dec]) => { const p = S.horizFixed(ra,dec,date); if (vis(p) && p.alt>8) lab(X(p.az), Y(p.alt), n, 6, {fill:'var(--dim)', italic:true, anchor:'middle'}); });
+  const named = ['Polaris','Betelgeuse','Rigel','Aldebaran','Fomalhaut','Canopus','Procyon','Pollux','Capella'];
+  window.STARS.forEach(([n,,,mag]) => { const p = pos[n]; if (!vis(p) || p.alt < 0) return;
+    const r = Math.max(1, 3.4 - mag*0.9), x = X(p.az), y = Y(p.alt);
+    o += `<circle cx="${x}" cy="${y}" r="${r.toFixed(2)}" fill="var(--star)"/>`; if (r >= 1.4) dot(x, y, r);
+    if (named.includes(n)) lab(x, y, n==='Polaris' ? 'North Star' : n, n==='Polaris' ? 2 : 5, {dx:6, dy:12}); });
+  T.filter(t => t.ra && !t.eyesOnly).forEach(t => { const p = S.horizFixed(t.ra,t.dec,date); if (!vis(p) || p.alt < 2) return;
+    const x = X(p.az), y = Y(p.alt);
+    o += `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="3 2"/>`; dot(x, y, 8);
+    lab(x, y, t.name.split(',')[0].replace('The ',''), 3, {fill:'var(--acc)', anchor:'middle', dy:-11}); });
+  window.SKY.planets.forEach(n => { const p = S.horizBody(n, date); if (!vis(p) || p.alt < 1) return;
+    const x = Math.max(9, Math.min(W-9, X(p.az))), y = Y(p.alt); dot(x, y, n==='Saturn' ? 11 : 7);
+    if (n==='Saturn') o += `<ellipse cx="${x}" cy="${y}" rx="11" ry="3" fill="none" stroke="var(--gold)" stroke-width="1.6" transform="rotate(-15 ${x} ${y})"/>`;
+    o += `<circle cx="${x}" cy="${y}" r="${n==='Venus'||n==='Jupiter'?6:5}" fill="var(--gold)"/>`;
+    lab(x, y, n, 1, {fill:'var(--gold)', size:14, weight:700, font:'Space Grotesk', dx:14, dy:5}); });
+  const mp = S.horizBody('Moon', date), mo = S.moon(date);
+  if (vis(mp) && mp.alt > 1) { const x = Math.max(14, Math.min(W-14, X(mp.az))), y = Y(mp.alt), R = 13; dot(x, y, R); const k = Math.cos(mo.phase*Math.PI/180);
+    const lit = mo.waxing ? 1 : -1;
+    o += `<circle cx="${x}" cy="${y}" r="${R}" fill="var(--sky2)" stroke="var(--dim)" stroke-width=".6"/>`;
+    o += `<path d="M${x} ${y-R} A${R} ${R} 0 0 ${lit>0?1:0} ${x} ${y+R} A${Math.abs(k*R).toFixed(2)} ${R} 0 0 ${(k>0)===(lit>0)?0:1} ${x} ${y-R}Z" fill="var(--gold)"/>`;
+    lab(x, y, 'Moon', 0, {fill:'var(--gold)', size:14, weight:700, font:'Space Grotesk', dx:18, dy:5}); }
+  o += `<path d="M0 ${ground} Q${W*.25} ${ground-6} ${W*.5} ${ground-2} T${W} ${ground} V${H} H0Z" fill="var(--ground)"/>`;
+  let fence = ''; for (let x=0; x<W; x+=14) fence += `<rect x="${x}" y="${ground-16}" width="10" height="20" rx="2" fill="var(--ground)"/>`;
+  o += fence;
+  // a tree and the house roof sit at fixed directions, so they turn with the sky
+  [[250,1],[75,.8]].forEach(([az,s]) => { if (Math.abs(rel(az)) > span/2 + 10) return; const x = X(az);
+    o += `<circle cx="${x}" cy="${ground-38*s}" r="${26*s}" fill="var(--ground)"/><circle cx="${x+18*s}" cy="${ground-52*s}" r="${20*s}" fill="var(--ground)"/><rect x="${x}" y="${ground-20}" width="6" height="22" fill="var(--ground)"/>`;
+    dots.push({x0:x-28*s, y0:ground-74*s, x1:x+40*s, y1:ground}); });
+  if (Math.abs(rel(0)) < span/2 + 30) { const x = X(0); o += `<path d="M${x-70} ${ground} L${x-70} ${ground-30} L${x} ${ground-62} L${x+70} ${ground-30} L${x+70} ${ground}Z" fill="var(--ground)"/>`; dots.push({x0:x-72, y0:ground-64, x1:x+72, y1:ground}); }
+  const tx = W*.5, ty = ground+8;
+  o += `<g fill="var(--acc)"><rect x="${tx-2}" y="${ty-4}" width="4" height="22" transform="rotate(20 ${tx} ${ty})"/><rect x="${tx-2}" y="${ty-4}" width="4" height="22" transform="rotate(-20 ${tx} ${ty})"/><rect x="${tx-5}" y="${ty-30}" width="10" height="30" rx="3" transform="rotate(35 ${tx} ${ty})"/></g>`;
+  [['N',0],['NE',45],['E',90],['SE',135],['S',180],['SW',225],['W',270],['NW',315]].forEach(([l,az]) => { if (Math.abs(rel(az)) < span/2 - 3) o += `<text x="${X(az)}" y="${H-8}" fill="var(--soft)" font-size="13" font-weight="800" text-anchor="middle">${l}</text>`; });
+  // place labels: try a few spots around each point, skip if nothing fits
+  const placed = dots.slice();
+  const box = (x, y, L, anchor) => { const w = L.text.length * L.size * (L.weight>600?.64:.6), h = L.size*1.15;
+    const x0 = anchor==='middle' ? x - w/2 : anchor==='end' ? x - w : x; return {x0, y0:y - h*.85, x1:x0 + w, y1:y + h*.2}; };
+  const hit = (b) => b.x0 < 10 || b.x1 > W-10 || b.y0 < 2 || b.y1 > ground-4 || placed.some(p => b.x0 < p.x1 && p.x0 < b.x1 && b.y0 < p.y1 && p.y0 < b.y1);
+  labels.sort((a,b) => a.pri - b.pri).forEach(L => {
+    const a0 = L.anchor || 'start', dx = L.dx||0, dy = L.dy||0;
+    const tries = L.guide ? [[6, L.y, 'start'], [W-6, L.y, 'end'], [W*.5, L.y, 'middle']] : [[L.x+dx, L.y+dy, a0], [L.x-Math.abs(dx||8), L.y+dy, 'end'], [L.x, L.y-14, 'middle'], [L.x, L.y+20, 'middle'], [L.x+Math.abs(dx||8), L.y-10, 'start'], [L.x-Math.abs(dx||8), L.y-10, 'end'], [L.x, L.y+28, 'middle'], [L.x, L.y-26, 'middle'], [L.x+12, L.y+4, 'start'], [L.x-12, L.y+4, 'end']];
+    if (L.pri <= 3) for (let r = 34; r <= 70; r += 12) for (let k = 0; k < 8; k++) { const an = k*Math.PI/4; tries.push([L.x + Math.cos(an)*r, L.y + Math.sin(an)*r*.7 + 4, Math.cos(an) > .3 ? 'start' : Math.cos(an) < -.3 ? 'end' : 'middle']); }
+    for (const [x, y, an] of tries) { const b = box(x, y, L, an); if (!hit(b)) { placed.push(b);
+      o += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${L.fill}" font-size="${L.size}" font-weight="${L.weight}"${L.font?` font-family="${L.font}"`:''}${L.italic?' font-style="italic"':''} text-anchor="${an}">${esc(L.text)}</text>`; return; } }
+  });
+  svg.innerHTML = o;
+  const f = $('facing'); if (f) f.textContent = 'Facing ' + DIRS[Math.round(((viewAz%360)+360)%360/45)%8];
+}
+const ro = new ResizeObserver(() => drawSky());
+
+// ---------- tonight ----------
+function timeChips(){
+  const opts = [];
+  const n = new Date();
+  const set = S.sunset(S.katyTime(eve.y,eve.m,eve.d,12,0));
+  const late = S.katyTime(eve.y,eve.m,eve.d,23,59);
+  if (n > new Date(set.getTime()-20*60e3) && n.getTime() < late.getTime()+5*3600e3) opts.push(['Now', n]);
+  [7,8,9,10,11].forEach(h => opts.push([h+' PM', S.katyTime(eve.y,eve.m,eve.d,h+12,0)]));
+  $('times').innerHTML = opts.map(([l,d],i) => `<button data-t="${d.getTime()}" aria-pressed="${Math.abs(d-selTime)<60e3}">${l}</button>`).join('');
+}
+function renderTonight(){
+  timeChips();
+  const noon = S.katyTime(eve.y,eve.m,eve.d,12,0);
+  const n = S.night(eve.y,eve.m,eve.d);
+  const mo = S.moon(selTime), mAlt = S.horizBody('Moon', selTime).alt;
+  $('today').textContent = S.fmtLong(noon) + ' · Houston backyard, facing south';
+  const nextRise = S.riseSet('Moon', +1, selTime, 1), nextSet = S.riseSet('Moon', -1, selTime, 1);
+  const moonLine = mAlt > 0 ? (nextSet ? 'up, sets '+S.fmtTime(nextSet) : 'up all night')
+    : (n.moonSet && n.moonSet < selTime && n.moonSet > n.set ? 'set at '+S.fmtTime(n.moonSet) : nextRise && nextRise - selTime < 9*3600e3 ? 'rises '+S.fmtTime(nextRise) : 'down tonight');
+  $('facts').innerHTML = `<div class="fact"><b>${S.fmtTime(n.set)}</b><span>Sunset</span></div><div class="fact"><b>${S.fmtTime(n.dark)}</b><span>Dark enough</span></div><div class="fact"><b>Moon ${Math.round(mo.frac*100)}%</b><span>${esc(moonLine)}</span></div>`;
+  const rows = T.map(t => ({t, st: status(t, selTime)})).sort((a,b) => (b.st.ok - a.st.ok) || (a.t.lvl - b.t.lvl));
+  const up = rows.filter(r => r.st.ok);
+  $('uphead').textContent = up.length ? `Up at ${S.fmtTime(selTime)}: ${up.length} missions` : `Nothing easy at ${S.fmtTime(selTime)}`;
+  $('uplist').innerHTML = up.map(({t,st}) => `<div class="item"><span class="patchico">${icon(t.icon, !!store.log[t.id])}</span><div><h3>${esc(t.name)}</h3><p>${esc(st.where)}${st.dim?' · a bit washed out by the Moon':''}</p>${store.log[t.id]?'<span class="got">Patch earned</span>':''}</div><button data-open="${t.id}">Go</button></div>`).join('') || '<p class="sub">Try a later time, or check Best nights.</p>';
+  const later = rows.filter(r => !r.st.ok).map(r => `${r.t.name} (${r.st.why||'not up'})`);
+  let note = '';
+  if (n.shower) note += `<b>${esc(n.shower.name)} tonight.</b> ${esc(n.shower.note)} `;
+  note += 'Not now: ' + esc(later.join(', ')) + '.';
+  $('tonightnote').innerHTML = note;
+  renderVerdict(n);
+  drawSky();
+}
+
+
+function renderVerdict(n){
+  const v = verdict(n), box = $('verdict');
+  box.className = 'verdict ' + v.k;
+  let html = `<div class="vbig">${esc(v.big)}</div><p>${esc(v.line)}</p>`;
+  if (v.cl) html += `<div class="hours">${v.cl.hs.map(h => `<span class="hr${h.c<=30?' clear':h.c>=70?' cloudy':''}"><b>${h.c}%</b>${hr12(h.h).replace(' ','\u00a0')}</span>`).join('')}</div>`;
+  if (v.k === 'stay' || v.k === 'unknown') { const nc = nextClear(1); if (nc) html += `<p class="vnext">Next clear night: <b>${esc(S.fmtDay(S.katyTime(nc.y,nc.m,nc.d,12,0)))}</b> (${Math.round(clouds(nc.y,nc.m,nc.d).avg)}% clouds).</p>`; }
+  html += `<p class="small">${wxFresh() ? 'Cloud forecast updated ' + esc(new Date(weather.updated).toLocaleString('en-US',{timeZone:S.tz,weekday:'short',hour:'numeric',minute:'2-digit'})) + ' (Open-Meteo).' : weather ? 'Cloud forecast is old. Check the weather service link on the Nights tab.' : 'Cloud forecast not loaded yet.'}</p>`;
+  box.innerHTML = html;
+}
+
+// ---------- best nights ----------
+const TAGTXT = {craters:'Moon craters', bright:'Bright full-ish moon', dark:'Dark sky', jupiter:'Jupiter by 9:30', saturn:'Saturn', meteors:'Meteor shower'};
+function moonGlyph(m){ const k = Math.cos(m.phase*Math.PI/180), R = 11, lit = m.waxing ? 1 : -1;
+  return `<svg viewBox="-13 -13 26 26" width="26" height="26" aria-label="Moon ${Math.round(m.frac*100)}%"><circle r="${R}" fill="var(--deep)" stroke="var(--dim)" stroke-width=".8"/><path d="M0 ${-R} A${R} ${R} 0 0 ${lit>0?1:0} 0 ${R} A${Math.abs(k*R).toFixed(2)} ${R} 0 0 ${(k>0)===(lit>0)?0:1} 0 ${-R}Z" fill="var(--gold)"/></svg>`; }
+function nightWhy(n){
+  const out = [];
+  if (n.shower) out.push(`${n.shower.name} meteor shower: ${n.shower.rate}.`);
+  if (n.tags.includes('craters')) out.push(`${S.moonName(n.moon)} (${Math.round(n.moon.frac*100)}%) up in the evening: great craters.`);
+  if (n.tags.includes('dark')) { const ms = n.moonSet && n.moonSet > n.set && n.moonSet < S.katyTime(n.y,n.m,n.d,23,59) ? ', sets '+S.fmtTime(n.moonSet) : '';
+    out.push(`Moon out of the way${ms}: best for the Orion Nebula and Pleiades.`); }
+  else if (!n.moonEvening && n.moonRise && n.moonRise > n.set) out.push(`${S.moonName(n.moon)} rises ${S.fmtTime(n.moonRise)}, so go out early for faint things.`);
+  if (n.tags.includes('bright')) out.push(`Big bright moon (${Math.round(n.moon.frac*100)}%): great for the Moon itself, too bright for faint fuzzies.`);
+  const sat = n.planets.find(p=>p.name==='Saturn'); if (sat) out.push(`Saturn ${S.compass(S.horizBody('Saturn', n.look).az)}, sets ${S.fmtTime(sat.set)}.`);
+  const jup = n.planets.find(p=>p.name==='Jupiter'); if (jup) out.push(`Jupiter rises ${S.fmtTime(jup.rise)} in the east.`);
+  return out;
+}
+function renderNights(){
+  const list = S.nights(42, S.katyTime(eve.y,eve.m,eve.d,12,0));
+  list.forEach(n => { const c = clouds(n.y,n.m,n.d); n.cl = c; if (c) n.score += c.good ? 3 : c.okHour ? 0 : -8; });
+  const top = list.slice().sort((a,b) => b.score - a.score);
+  // pick 3 distinct kinds: best overall, best craters, best dark, spread at least 2 days apart
+  const picks = [];
+  const add = n => { if (n && !(n.cl && !n.cl.good && !n.cl.okHour) && !picks.some(p => Math.abs(Date.UTC(p.y,p.m-1,p.d) - Date.UTC(n.y,n.m-1,n.d)) < 2.5*864e5)) picks.push(n); };
+  // 0) the next night the cloud forecast says is clear
+  add(list.find(n => n.cl && n.cl.good));
+  // 1) a strong meteor shower in range
+  add(top.find(n => n.shower && n.shower.strength >= 4));
+  // 2) the NEXT half-moon run: closest to half lit, a Friday/Saturday wins if it is in the run
+  const runStart = list.findIndex(n => n.tags.includes('craters') && n.moon.frac >= .35 && n.moon.frac <= .65 && !(n.cl && !n.cl.good));
+  if (runStart >= 0) { const run = []; for (let i = runStart; i < list.length && list[i].moon.frac <= .65 && list[i].tags.includes('craters'); i++) run.push(list[i]);
+    add(run.find(n => n.dow===5 || n.dow===6) || run.slice().sort((a,b) => Math.abs(a.moon.frac-.5) - Math.abs(b.moon.frac-.5))[0]); }
+  // 3) the next dark night with Jupiter up by 9:30 (or any dark night)
+  add(list.find(n => n.tags.includes('dark') && n.tags.includes('jupiter') && !picks.includes(n)) || list.find(n => n.tags.includes('dark') && !n.shower));
+  top.forEach(n => { if (picks.length < 3) add(n); });
+  picks.sort((a,b) => new Date(a.y,a.m-1,a.d) - new Date(b.y,b.m-1,b.d));
+  const label = n => n.shower ? `${n.shower.name} night` : n.tags.includes('craters') ? 'Crater night' : n.tags.includes('dark') ? 'Dark-sky night' : n.tags.includes('bright') ? 'Moon night' : 'Saturn night';
+  $('picks').innerHTML = picks.map(n => `<div class="pick" role="button" tabindex="0" data-night="${n.y}-${n.m}-${n.d}"><div class="sub">${label(n)}${n.cl?' · '+esc(n.cl.word)+' forecast':' · too far out for a cloud forecast'}</div><div class="when">${S.fmtDay(S.katyTime(n.y,n.m,n.d,12,0))}</div><ul>${nightWhy(n).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  const best = new Set(top.slice(0,8).map(n => n.y*1e4+n.m*100+n.d));
+  $('nlist').innerHTML = list.map(n => `<button class="nrow${best.has(n.y*1e4+n.m*100+n.d)?' top':''}" data-night="${n.y}-${n.m}-${n.d}">${moonGlyph(n.moon)}<span class="d">${S.fmtDay(S.katyTime(n.y,n.m,n.d,12,0))}</span><span>${n.cl?`<span class="tag wx${n.cl.good?' ok':n.cl.okHour?'':' bad'}">${esc(n.cl.word)} ${Math.round(n.cl.avg)}%</span>`:''}${n.tags.map(t=>`<span class="tag">${TAGTXT[t]}</span>`).join('')}</span><span class="go">›</span></button>`).join('');
+  window.__picks = picks.map(n => `${n.y}-${n.m}-${n.d}`);
+}
+
+
+// ---------- one night in detail: backyard or drive? ----------
+function whereToGo(n){
+  const faint = n.tags.includes('dark') || (n.shower && n.shower.strength >= 2);
+  const brightMoon = n.moon.frac > .6 && (n.moonEvening || n.moonAlt11 > 0);
+  const cl = clouds(n.y, n.m, n.d);
+  const out = {home:'', go:[], why:''};
+  if (cl && !cl.good && !cl.okHour) { out.home = 'Stay home: the cloud forecast says no.'; out.why = 'The parks nearby are under the same clouds, so driving won\u2019t help.'; return out; }
+  if (brightMoon) { out.home = 'Your backyard is the best spot tonight.'; out.why = `A ${Math.round(n.moon.frac*100)}% moon lights up the sky everywhere, even at dark parks, so driving buys almost nothing. Enjoy the Moon and planets from home.`; return out; }
+  if (!faint) { out.home = 'Your backyard is the best spot tonight.'; out.why = 'Tonight\u2019s best targets (the Moon, Saturn, Jupiter, bright stars) look the same from the city as from a dark park.'; return out; }
+  out.home = 'Your backyard works, but a darker sky is a lot better tonight.';
+  out.why = n.shower ? `Away from city lights you can see 2 to 3 times as many ${n.shower.name}.` : 'With no Moon, a darker park shows the Orion Nebula\u2019s glow, the Andromeda Galaxy and the Milky Way, which city light hides.';
+  const sat = n.dow === 6;
+  out.go = window.PLACES.filter(p => !p.saturday || sat);
+  return out;
+}
+function openNight(key){
+  const [y,m,dd] = key.split('-').map(Number);
+  const n = S.night(y,m,dd), cl = clouds(y,m,dd), v = verdict(n), w = whereToGo(n);
+  const up = nightWhy(n);
+  let h = `<h3 id="ntitle">${esc(S.fmtLong(S.katyTime(y,m,dd,12,0)))}</h3><p class="sub">Sunset ${esc(S.fmtTime(n.set))} · dark by ${esc(S.fmtTime(n.dark))} · ${esc(S.moonName(n.moon))} ${Math.round(n.moon.frac*100)}%</p>`;
+  h += `<div class="verdict ${v.k}" style="margin-top:10px"><div class="vbig" style="font-size:24px">${esc(v.big)}</div><p>${esc(cl ? v.line : (weather && weather.hours.length && key > weather.hours[weather.hours.length-1][0].slice(0,10).replace(/-0/g,'-')) ? 'Too far out for a cloud forecast. The app knows about 7 days ahead.' : 'No cloud forecast for this night yet. Check the weather service link before you go.')}</p></div>`;
+  h += `<h3>What\u2019s up</h3><ul class="nup">${up.map(x => `<li>${esc(x)}</li>`).join('') || '<li>Bright stars and Orion.</li>'}</ul>`;
+  h += `<h3>Backyard or drive?</h3><p><b>${esc(w.home)}</b> ${esc(w.why)}</p>`;
+  if (w.go.length) h += w.go.map(p => `<div class="place"><b>${esc(p.name)}</b> <span class="small">${esc(p.town)} · ${esc(p.drive)} · darkness ${p.bortle} vs your yard ${window.HOME.bortle}</span><p>${esc(p.note)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener">Park or event page</a></div>`).join('');
+  if (n.dow === 6 && !w.go.some(p => p.saturday)) { const g = window.PLACES.find(p => p.saturday); h += `<p class="small">It\u2019s a Saturday: <a href="${esc(g.url)}" target="_blank" rel="noopener">George Observatory</a> has public stargazing with big telescopes (tickets ahead).</p>`; }
+  $('nbody').innerHTML = h;
+  $('nsheet').classList.add('on'); $('nsheet').querySelector('.box').scrollTop = 0; $('nclose').focus({preventScroll:true});
+}
+
+// ---------- targets ----------
+function targetCard(t, full){
+  const st = status(t, selTime);
+  const got = store.log[t.id];
+  return `<div class="hd"><span>${icon(t.icon, !!got, 64)}</span><div><h3 id="${full?'shtitle':''}">${esc(t.name)}</h3><div class="lvl">Level ${t.lvl}${t.eyesOnly?' · eyes only':''} · ${st.ok ? 'Up at '+S.fmtTime(selTime)+': '+esc(st.where) : 'Not at '+S.fmtTime(selTime)+': '+esc(st.why||'not up')}</div>${got?`<span class="got" style="color:var(--good);font-weight:800;font-size:13px">Patch earned ${esc(new Date(got.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span>`:''}</div></div>
+  <div class="pics">${t.photo ? `<figure><img src="${esc(t.photo)}" alt="Photo of ${esc(t.name)}" loading="lazy"><figcaption>${esc(t.cap||'')}. Photo: ${esc(t.credit||'NASA')}.</figcaption></figure>` : ''}<figure>${eyeView(t.icon)}<figcaption>${t.eyesOnly ? 'With your eyes' : 'In your telescope (about what a 70 mm scope shows)'}</figcaption></figure></div>
+  <dl><dt>How to find it</dt><dd>${esc(t.tip)}</dd><dt>Eyepiece</dt><dd>${esc(t.eye)}</dd><dt>What you'll see</dt><dd>${esc(t.see)}</dd><dt>Cool fact</dt><dd>${esc(t.fact)}</dd><dt>Mission question</dt><dd>${esc(t.ask)}</dd></dl>`;
+}
+function renderTargets(){
+  $('tlist').innerHTML = T.map(t => `<div class="tcard">${targetCard(t)}<div class="btnrow"><button data-open="${t.id}">${store.log[t.id]?'Open':'Found it?'}</button></div></div>`).join('');
+}
+
+// ---------- patches ----------
+const RANKS = [[0,'Cadet'],[3,'Spotter'],[6,'Navigator'],[9,'Pilot'],[12,'Star Commander']];
+function renderPatches(){
+  const n = T.filter(t => store.log[t.id]).length;
+  let ri = 0; RANKS.forEach((r,i) => { if (n >= r[0]) ri = i; });
+  const nm = store.name ? store.name+', ' : '';
+  $('rank').textContent = `${nm}${RANKS[ri][1]} · ${n} of ${T.length} patches`;
+  $('rankbar').style.width = (n/T.length*100)+'%';
+  $('ranknext').textContent = RANKS[ri+1] ? `${RANKS[ri+1][0]-n} more to become ${RANKS[ri+1][1]}.` : 'Every patch earned. Amazing work.';
+  if (document.activeElement !== $('cadet')) $('cadet').value = store.name || '';
+  $('pgrid').innerHTML = T.map(t => `<button class="patch${store.log[t.id]?' won':''}${justWon===t.id?' new':''}" data-open="${t.id}">${icon(t.icon, !!store.log[t.id])}${esc(t.name.replace(' (no telescope)',''))}</button>`).join('');
+  const entries = Object.entries(store.log).sort((a,b) => b[1].at - a[1].at);
+  $('log').innerHTML = entries.length ? entries.map(([id,e]) => { const t = T.find(x=>x.id===id); return `<li><time>${esc(new Date(e.at).toLocaleString('en-US',{timeZone:S.tz,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</time><b>${esc(t?t.name:id)}</b>${e.note?': '+esc(e.note):''}</li>`; }).join('') : '<li class="sub">No patches yet. Your first one could be the Moon or Saturn.</li>';
+  $('savewhere').textContent = db ? 'Saved to your Claude account, so it is here on any device.' : 'Saved on this device.';
+  justWon = null;
+}
+
+// ---------- setup ----------
+function renderSetup(){
+  $('checks').innerHTML = window.CHECKLIST.map((c,i) => `<label class="check"><input type="checkbox" data-ck="${i}" ${store.checks[i]?'checked':''}><span><span style="font-weight:800">${esc(c.t)}</span><p>${esc(c.d)}</p></span></label>`).join('');
+  const sc = store.scope;
+  $('focal').value = sc.focal; $('aper').value = sc.aperture; $('eps').value = sc.eyepieces.join(', '); $('barlow').value = sc.barlow;
+  renderCalc();
+  $('locnow').textContent = S.loc.own ? 'Using the spot saved on this device.' : 'Using the default spot for the area.';
+  $('locclear').hidden = !S.loc.own;
+}
+$('locuse').onclick = () => {
+  const say = m => { $('locnow').textContent = m; };
+  if (!navigator.geolocation) return say('This browser can\u2019t share a location here.');
+  say('Asking for your location\u2026');
+  navigator.geolocation.getCurrentPosition(p => {
+    try { localStorage.setItem('starpatrol.loc', JSON.stringify({lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2)})); localStorage.removeItem(LS+'.wx'); } catch(e){}
+    location.reload();
+  }, () => say('Location wasn\u2019t shared, so the default spot stays. On the claude.ai copy this button can\u2019t work.'), {timeout:15000, maximumAge:600000});
+};
+$('locclear').onclick = () => { try { localStorage.removeItem('starpatrol.loc'); localStorage.removeItem(LS+'.wx'); } catch(e){} location.reload(); };
+function renderCalc(){
+  const sc = store.scope, max = sc.aperture*2;
+  const rows = [];
+  sc.eyepieces.forEach(e => { rows.push([e+' mm', sc.focal/e]); if (sc.barlow>1) rows.push([e+' mm + '+sc.barlow+'x Barlow', sc.focal*sc.barlow/e]); });
+  rows.sort((a,b) => a[1]-b[1]);
+  const use = m => m > max ? 'Too much: blurry and dim' : m < 50 ? 'Finding things, Pleiades, Orion Nebula, whole Moon' : m < 110 ? 'Moon craters, Saturn’s rings, Jupiter’s moons' : 'Moon close-ups on very steady nights';
+  $('eptable').innerHTML = `<thead><tr><th>Eyepiece</th><th class="n">Power</th><th>Use it for</th></tr></thead><tbody>${rows.map(([l,m]) => `<tr><td>${esc(l)}</td><td class="n">${Math.round(m)}x</td><td>${use(m)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3" class="small">Most your telescope can really show: about ${max}x.</td></tr></tfoot>`;
+}
+
+// ---------- sheet ----------
+let openId = null;
+function openSheet(id){
+  const t = T.find(x => x.id === id); if (!t) return;
+  openId = id;
+  $('shbody').innerHTML = targetCard(t, true);
+  $('shnote').value = store.log[id] ? (store.log[id].note||'') : '';
+  $('shfound').textContent = store.log[id] ? 'Save note' : 'We found it';
+  $('shundo').hidden = !store.log[id];
+  $('sheet').classList.add('on');
+  $('sheet').querySelector('.box').scrollTop = 0;
+  $('shfound').focus({preventScroll:true});
+}
+function closeSheet(){ $('sheet').classList.remove('on'); openId = null; }
+
+// ---------- saving ----------
+async function persist(id){
+  saveLocal();
+  if (!db) return;
+  try {
+    if (id && store.log[id]) await db.collection('log').doc(id).set({at:store.log[id].at, note:store.log[id].note||''});
+    else if (id) await db.collection('log').doc(id).delete();
+    else await db.collection('cfg').doc('main').set({name:store.name||'', scope:store.scope});
+  } catch(e) { console.warn('save failed', e && e.message); }
+}
+
+// ---------- routing ----------
+const VIEWS = ['tonight','nights','targets','patches','setup'];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tonight';
+  VIEWS.forEach(x => $('v-'+x).classList.toggle('on', x===v));
+  document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href')==='#'+v ? 'page' : 'false'));
+  if (v==='tonight') renderTonight(); if (v==='nights') renderNights(); if (v==='targets') renderTargets(); if (v==='patches') renderPatches(); if (v==='setup') renderSetup();
+}
+function rerender(){ route(); }
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) { openSheet(o.dataset.open); return; }
+  const nb = e.target.closest('[data-night]'); if (nb) { openNight(nb.dataset.night); return; }
+  const tb = e.target.closest('#times button'); if (tb) { selTime = new Date(+tb.dataset.t); renderTonight(); return; }
+});
+$('shclose').onclick = closeSheet;
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') { if (openId) closeSheet(); $('nsheet').classList.remove('on'); } if ((e.key==='Enter'||e.key===' ') && e.target.dataset && e.target.dataset.night && e.target.tagName!=='BUTTON') { e.preventDefault(); openNight(e.target.dataset.night); } });
+$('nclose').onclick = () => $('nsheet').classList.remove('on');
+$('nsheet').addEventListener('click', e => { if (e.target === $('nsheet')) $('nsheet').classList.remove('on'); });
+$('shfound').onclick = () => {
+  const id = openId; const isNew = !store.log[id];
+  store.log[id] = {at: isNew ? Date.now() : store.log[id].at, note: $('shnote').value.trim().slice(0,200)};
+  if (isNew) justWon = id;
+  persist(id); closeSheet();
+  if (isNew) location.hash = '#patches';
+  rerender();
+};
+$('shundo').onclick = () => { const id = openId; delete store.log[id]; persist(id); closeSheet(); rerender(); };
+const applyMode = () => { document.body.classList.toggle('indoor', !!store.indoor); $('red').setAttribute('aria-pressed', !!store.indoor); $('red').textContent = store.indoor ? 'Red light (outside)' : 'Indoor colors'; };
+$('red').onclick = () => { store.indoor = !store.indoor; applyMode(); saveLocal(); drawSky(); };
+$('cadet').addEventListener('change', () => { store.name = $('cadet').value.trim().slice(0,24); persist(); renderPatches(); });
+$('checks').addEventListener('change', e => { const i = e.target.dataset.ck; if (i==null) return; store.checks[i] = e.target.checked; saveLocal(); });
+$('resetchecks').onclick = () => { store.checks = {}; saveLocal(); renderSetup(); };
+['focal','aper','eps','barlow'].forEach(id => $(id).addEventListener('input', () => {
+  const f = +$('focal').value, a = +$('aper').value, b = +$('barlow').value;
+  const eps = $('eps').value.split(/[,\s]+/).map(Number).filter(x => x>=2 && x<=60);
+  if (f>=200 && f<=3000) store.scope.focal = f; if (a>=40 && a<=300) store.scope.aperture = a; if (b>=0 && b<=5) store.scope.barlow = b; if (eps.length) store.scope.eyepieces = eps;
+  renderCalc(); clearTimeout(window.__st); window.__st = setTimeout(() => persist(), 800);
+}));
+window.addEventListener('hashchange', route);
+// ---------- spin the sky ----------
+{
+  const fig = $('skyfig'); let drag = null, raf = 0;
+  const spin = d => { viewAz = ((viewAz + d) % 360 + 360) % 360; if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawSky(); }); };
+  fig.addEventListener('pointerdown', e => { drag = {x:e.clientX, id:e.pointerId}; fig.setPointerCapture(e.pointerId); fig.classList.add('drag'); });
+  fig.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const W = fig.clientWidth, span = W < 600 ? 150 : 200; spin(-(e.clientX - drag.x) / W * span); drag.x = e.clientX; });
+  const end = () => { drag = null; fig.classList.remove('drag'); };
+  fig.addEventListener('pointerup', end); fig.addEventListener('pointercancel', end);
+  fig.addEventListener('wheel', e => { e.preventDefault(); spin((Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.25); }, {passive:false});
+  fig.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { spin(-15); e.preventDefault(); } if (e.key === 'ArrowRight') { spin(15); e.preventDefault(); } });
+  document.querySelectorAll('[data-face]').forEach(b => b.addEventListener('click', () => { viewAz = +b.dataset.face; drawSky(); }));
+  $('turnl').onclick = () => spin(-45); $('turnr').onclick = () => spin(45);
+}
+
+
+// ---------- clouds straight from Open-Meteo (free, no key) when the page is allowed to reach it ----------
+// The family website can; a claude.ai page can't, so there the forecast comes from the db copy below.
+async function fetchWeather(){
+  if (weather && weather.direct && Date.now() - Date.parse(weather.updated) < 3600e3) return; // fetched in the last hour
+  try {
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + S.loc.lat.toFixed(2) + '&longitude=' + S.loc.lon.toFixed(2) +
+      '&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability&forecast_days=8&timezone=America%2FChicago';
+    const r = await fetch(u, {cache:'no-store'}); if (!r.ok) return;
+    const d = (await r.json()).hourly; if (!d || !Array.isArray(d.time)) return;
+    const K = ['cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','precipitation_probability'];
+    const hours = [];
+    d.time.forEach((t, i) => { if (+t.slice(11,13) >= 17) hours.push([t].concat(K.map(k => String(Math.round((d[k]||[])[i]||0))))); });
+    if (hours.length < 3) return;
+    weather = {updated:new Date().toISOString(), hours, direct:true};
+    try { localStorage.setItem(LS+'.wx', JSON.stringify(weather)); } catch(e){}
+    rerender();
+  } catch(e) { /* blocked or offline: keep the last forecast */ }
+}
+
+// ---------- start ----------
+applyMode();
+ro.observe($('sky'));
+route();
+// test hook for the critic
+window.__sp = {store, eve, setTime: d => { selTime = d; renderTonight(); }, face: az => { viewAz = az; drawSky(); }, setWeather: w => { weather = w; rerender(); }, status, T};
+
+fetchWeather();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchWeather(); });
+
+// cloud save (Claude account) when available
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const d = await window.claude.use('db'); if (!d) return;
+    const [logSnap, cfgSnap] = await Promise.all([d.collection('log').get(), d.collection('cfg').doc('main').get()]);
+    if (logSnap.metadata && logSnap.metadata.fromCache && !logSnap.docs.length) { db = d; return; }
+    db = d;
+    const local = store.log; const merged = {};
+    logSnap.docs.forEach(s => { const v = s.data(); merged[s.id] = {at:v.at, note:v.note||''}; });
+    // keep any patch earned on this device before cloud loaded, and push it up
+    // first sync only: if the cloud log is empty, move this device's patches up. After that the cloud wins,
+    // so a patch taken off on one phone doesn't come back from another.
+    if (!logSnap.docs.length) Object.keys(local).forEach(id => { merged[id] = local[id]; d.collection('log').doc(id).set(local[id]).catch(()=>{}); });
+    store.log = merged;
+    if (cfgSnap.exists) { const c = cfgSnap.data(); if (c.name) store.name = c.name; if (c.scope) store.scope = Object.assign({}, window.SCOPE_DEFAULT, c.scope); }
+    if (!(weather && weather.direct)) try { const ws = await d.collection('weather').doc('katy').get(); if (ws.exists) { const w = ws.data(); if (w && Array.isArray(w.hours)) { weather = {updated:w.updated, hours:w.hours.map(h => Array.isArray(h) ? h : String(h).split(','))}; try { localStorage.setItem(LS+'.wx', JSON.stringify(weather)); } catch(e){} } } } catch(e) {}
+    saveLocal(); rerender();
+  } catch(e) { console.warn('cloud save unavailable', e && e.message); }
+})();
+}
