@@ -129,8 +129,8 @@ body.in #lobby{display:none}body.in #home{display:block}
 const WHO=[
  {id:'captain',name:'Captain',ic:'⛈️',col:'#3aa0e8',sub:'Storm HQ',kid:true,rooms:['storm']},
  {id:'star',name:'Star',ic:'🌟',col:'#e86aa8',sub:'Spotlight HQ',kid:true,rooms:['spotlight']},
- {id:'mom',name:'Mom',ic:'🌷',col:'#8a6cff',sub:'Family Arcade',rooms:['arcade','storm','spotlight','parent']},
- {id:'dad',name:'Dad',ic:'🎮',col:'#2fb7a3',sub:'Family Arcade',rooms:['arcade','storm','spotlight','parent']},
+ {id:'mom',name:'Mom',ic:'🌷',col:'#8a6cff',sub:'Family Arcade',rooms:['arcade','storm','spotlight','parent','stars']},
+ {id:'dad',name:'Dad',ic:'🎮',col:'#2fb7a3',sub:'Family Arcade',rooms:['arcade','storm','spotlight','parent','stars']},
  /* Guest (Dec 13, 2026): friends and family who visit. One shared PIN the family hands out; only its hash is here.
     Guests get the arcade games and nothing else. To change the PIN: sha256 of 'fa-home|guest|<pin>'. */
  {id:'guest',name:'Guest',ic:'🎟️',col:'#e8a23a',sub:'Arcade games',guest:true,fixed:'9379cdf8423ef4c938749ae914417b39b48b9015aef12fb8450617b0e59c2406',rooms:['arcade']}
@@ -139,7 +139,8 @@ const ROOMS={
  arcade:{name:'Family Arcade',url:'arcade/',ic:'🕹️',col:'#ffd678',blurb:'Every couch game and solo game in one hall. Grab the controllers.'},
  storm:{name:'Storm HQ',url:'storm/',ic:'⛈️',col:'#3aa0e8',blurb:'Storm missions, labs and the Survival Library.'},
  spotlight:{name:'Spotlight HQ',url:'spotlight/',ic:'🌟',col:'#e86aa8',blurb:'Stage missions, the studio and the journal.'},
- parent:{name:'Parent HQ',url:'parent/',ic:'📋',col:'#a8bccf',blurb:'Both kids\' progress on one page. Needs the parent key.'}
+ parent:{name:'Parent HQ',url:'parent/',ic:'📋',col:'#a8bccf',blurb:'Both kids\' progress on one page. Needs the parent key.'},
+ stars:{name:'Star Patrol',url:'stars/',ic:'🔭',col:'#ff6b5e',blurb:'Is tonight clear enough to go out? Live sky, telescope targets and patches.'}
 };
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
