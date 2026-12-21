@@ -229,7 +229,7 @@ body.kidmode .lcard p{font-size:clamp(20px,2.6vw,26px)}body.kidmode .lcard h3{fo
 .lbody:focus{outline:none}
 @media (max-height:520px){.lfb,.lfb:empty{min-height:30px;padding:2px 12px}}
 /* ===== Neon studio look (Dec 21, 2026) =====
-   Theo's pick from the three looks. Dark glass panels, buttons outlined in light, a glowing title,
+   Dad's pick from the three looks. Dark glass panels, buttons outlined in light, a glowing title,
    cyan for the right hand and Practice, pink for the left hand and Play. Sheet music stays on paper so it reads well. */
 :root{--night:#08070f;--night2:#151027;--ivory:#efeaff;--ink:#08070f;--soft:#aaa1cc;--teal:#3ee0f5;--amber:#ff5fd2;--felt:#ff5fd2;--glass:rgba(24,18,44,.78);--edge:#3a2f63;--cy:#3ee0f5;--pk:#ff5fd2;--warm:#ffc25c}
 html,body{background:var(--night);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
@@ -563,6 +563,14 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
 <section class="scr" id="s-news" aria-label="What's new">
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">What's new</h2></div>
+  <div class="panel"><h3>December 21, 2026 — Hold the long notes, and play with feeling</h3>
+   <ul><li><b>Long notes count for holding them.</b> When you play a long note, its bar glows and shrinks into the line while you hold the key. Hold it to the end for <b>Held! +100</b>. Let go early and you get part of it.</li>
+   <li><b>Points:</b> 100 for each right note, up to 50 more for timing (Perfect 50, Good 20; in Wait for me, 50 for getting it on the first try) and up to 100 more for holding a long note. The total shows at the top while you play and on the results.</li>
+   <li><b>Touch:</b> a small meter on the right shows how hard you pressed the last key (soft, medium or strong) when your keyboard sends it. The results show your touch and how even it was.</li>
+   <li><b>Keys ring while you hold them</b> when the app makes the sound, and stop when you let go, like a real piano.</li>
+   <li><b>Rewind:</b> drag the bar at the top or the falling notes, scroll, or press ← → to move one bar. ⟲ starts over. A run you jump around in counts as practice, so it doesn't replace your best.</li>
+   <li>Stars and best scores work the same as before, so nobody's stars get harder to earn.</li></ul>
+   <p class="small muted"><b>Why:</b> Dad noticed a long note only counted the tap. Holding it for its full length is half of playing it right, so now that counts too.</p></div>
   <div class="panel"><h3>December 21, 2026 — Piano lessons and a new look</h3>
    <ul><li><b>New look: Neon studio.</b> Dark glass, glowing outlines, cyan for the right hand and pink for the left. Sheet music stays on white paper so it's easy to read.</li>
    <li><b>Piano lessons</b> from the title screen: 34 micro lessons of 3 to 5 minutes in Levels 1 and 2, from the black-key groups to reading both clefs and playing Ode to Joy.</li>
@@ -572,7 +580,7 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
    <li><b>Today plan:</b> a warm-up, reviews that are due, the next new lesson and a song. Anything you miss comes back the next day; things you know come back less often.</li>
    <li>Song lessons open the real practice screen and count when you reach the target score in Wait for me.</li>
    <li><b>39 new built-in songs:</b> 29 piano pieces (folk tunes, carols, hymns, Bach, Brahms, Dvořák, Grieg, Satie and more, Levels 1 to 4) and 10 drum grooves (funk, bossa nova, reggae, punk, a march and fills). Songs are sorted by level, with Level 1 / 2 / 3+ buttons to filter.</li></ul>
-   <p class="small muted"><b>Why:</b> Theo wants the app to teach the whole family piano for years: theory, the science behind it and short lessons, with different ways in for different learners. He picked the Neon studio look out of three.</p></div>
+   <p class="small muted"><b>Why:</b> Dad wants the app to teach the whole family piano for years: theory, the science behind it and short lessons, with different ways in for different learners. He picked the Neon studio look out of three.</p></div>
   <div class="panel"><h3>December 20, 2026 — Sheet music, your own music, and one app</h3>
    <ul><li><b>Two doors:</b> Practice (this trainer) and Play (Thump Parade, the kids' drum games) in one app.</li>
    <li><b>Read the music:</b> real sheet music above the falling notes, or on its own. A teal cursor marks the next note and waits with you in Wait for me.</li>
@@ -588,7 +596,7 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
    <li>Seven public-domain piano pieces and five drum grooves to start. Add your own MIDI files to My songs.</li>
    <li>Drum kit learning: hit each pad once and Lightfall knows your kit.</li>
    <li>A score at the end with stars, streak and whether you tend to rush or drag. Your best is saved.</li></ul>
-   <p><b>Why:</b> Theo has a MIDI piano and an electronic drum kit, and wanted one place to learn songs on both, at his own speed.</p></div>
+   <p><b>Why:</b> Dad has a MIDI piano and an electronic drum kit, and wanted one place to learn songs on both, at his own speed.</p></div>
   <div class="panel"><h3>Coming soon</h3><ul><li>Lessons Levels 3 to 6: two hands, keys and chords, minor and color, making music.</li><li>A new look for the whole app.</li><li>A weekly minutes count.</li><li>Record yourself playing and save it as a song.</li><li>Recordings lined up with a song, so the sheet music follows the MP3.</li></ul></div>
  </div>
 </section>
@@ -757,7 +765,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     setStatus('asking', 'If Chrome asks to use MIDI devices, choose Allow.');
     try {
       st.access = await navigator.requestMIDIAccess({ sysex: false });
-      st.access.onstatechange = e => { if (e.port && e.port.type === 'input') { if (e.port.state !== 'connected') held.clear(); listPorts(); } };
+      st.access.onstatechange = e => { if (e.port && e.port.type === 'input') { if (e.port.state !== 'connected') for (const [n, h] of [...held]) if (h.src === 'midi') noteOff(n, 'midi'); listPorts(); } };
       listPorts();
     } catch (err) {
       const n = err && err.name;
@@ -911,6 +919,21 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
       env(g, t, 0.006, v * amp, len / m); o.connect(g); g.connect(lp); o.start(t); o.stop(t + len + 0.1);
     });
   }
+  // a key you hold keeps sounding (slowly fading, like a real piano) until you let go; returns the release
+  function pianoHold(note, vel) {
+    const a = audio(); if (!a) return () => {}; const t = a.currentTime;
+    const f = 440 * Math.pow(2, (note - 69) / 12), v = 0.18 * (vel || 90) / 127, MAX = 20;
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(9000, f * 6); lp.connect(master);
+    const parts = [[1, 'triangle', 1], [2, 'sine', 0.35], [3, 'sine', 0.12]].map(([m, type, amp]) => {
+      const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f * m;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v * amp, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(v * amp * 0.45, t + 0.006 + 0.9 / m); g.gain.exponentialRampToValueAtTime(v * amp * 0.12, t + 12); g.gain.exponentialRampToValueAtTime(0.0001, t + MAX);
+      o.connect(g); g.connect(lp); o.start(t); o.stop(t + MAX + 0.05); return { o, g };
+    });
+    let done = false;
+    return () => { if (done) return; done = true; const n = a.currentTime;
+      parts.forEach(({ o, g }) => { if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(n); else { g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), n); } g.gain.setTargetAtTime(0.0001, n, 0.06); try { o.stop(n + 0.4); } catch (e) {} }); };
+  }
   function noise(t, dur, type, freq, q, peak) {
     const a = ac, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
     s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
@@ -942,7 +965,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
   window.MidiCore = {
     on, noteOn, noteOff, held, st, connect, autoConnect, onStatus, frameBlocksMidi,
     nameOf, isBlack, parseNote, LANES, LANE_NOTE, laneOf, learn, resetDrumMap, customDrumMap: () => Object.assign({}, custom),
-    keyboardMode, kb, PIANO_KEYS, readMidi, audio, piano, drum, now, setVolume
+    keyboardMode, kb, PIANO_KEYS, readMidi, audio, piano, pianoHold, drum, now, setVolume
   };
   // test hook: the gate and tests play notes as if a real device sent them
   window.__midiSim = { on: (n, v) => noteOn(n, v == null ? 100 : v, 'midi', { port: 'Test kit' }), off: n => noteOff(n, 'midi', { port: 'Test kit' }) };
@@ -1866,7 +1889,7 @@ function start(opts) {
   const first = notes.length ? Math.min(0, notes[0].t) : 0, startAt = loop ? loop.a : first;
   const metro = opts.metro != null ? opts.metro : $('metro').checked;
   R = { s, mode, hand, speed, notes, targets, auto, chords, ci: 0, loop, t: 0, last: performance.now(), waiting: false, paused: false, done: false, natural: false, metro,
-    clicks: [], metroBeat: 0, stats: { perfect: 0, good: 0, miss: 0, wrong: 0, first: 0, chords: 0, streak: 0, best: 0, offs: [] }, trouble: {}, hint: null,
+    clicks: [], metroBeat: 0, stats: { perfect: 0, good: 0, miss: 0, wrong: 0, first: 0, chords: 0, streak: 0, best: 0, offs: [], pts: 0, longs: 0, heldFull: 0, holdPts: 0, vels: [] }, holds: [], trouble: {}, hint: null,
     flash: {}, lit: {}, pops: [], sparks: [], startReal: performance.now(), lastLane: {}, opts: { mode, hand, speed: speed * 100 } };
   countIn(startAt);
   if (loop) skipBefore(loop.a);
@@ -1892,7 +1915,7 @@ function skipBefore(t0) {
   for (const n of R.notes) if (n.t < t0 - 1e-6) { n.hit = n.target; n.played = true; } else { n.hit = false; n.miss = false; n.played = false; }
   R.ci = R.chords.findIndex(c => c.t >= t0 - 1e-6); if (R.ci < 0) R.ci = R.chords.length;
   R.chords.forEach((c, i) => { if (i >= R.ci) { c.got.clear(); c.wrong = 0; } });
-  R.waiting = false;
+  R.waiting = false; if (R.holds) { R.stats.longs -= R.holds.length; for (const n of R.holds) n.holding = false; } R.holds = [];   // a jump drops holds: they don't count either way
 }
 // jump to any point of the song (drag the bar or the notes, scroll, or the arrow keys). A run you jump around in is practice: no best score.
 function seekTo(t, quiet) {
@@ -1921,6 +1944,7 @@ function step(now) {
     if (audible) n.lane ? M.drum(n.lane, n.v) : M.piano(n.n, n.v, 0, n.d / R.speed);
     R.lit[s.kind === 'drums' ? n.lane : n.n] = performance.now() + Math.max(120, n.d / R.speed * 1000);
   }
+  updHolds();
   // play-along misses
   if (R.mode === 'play') for (const n of R.targets) {
     if (n.hit || n.miss) continue; if (n.t > R.t) break;
@@ -1928,7 +1952,7 @@ function step(now) {
   }
   // end / loop
   let over;
-  if (R.mode === 'wait') { const c = R.chords[R.ci], lastT = R.chords.length ? R.chords[R.chords.length - 1].t : 0; over = R.loop ? (!c || c.t >= R.loop.b - 1e-6) : R.ci >= R.chords.length && R.t >= lastT + 0.8 * R.speed; }
+  if (R.mode === 'wait') { const c = R.chords[R.ci], lastT = R.chords.length ? R.chords[R.chords.length - 1].t : 0; over = R.loop ? (!c || c.t >= R.loop.b - 1e-6) && !R.holds.length : R.ci >= R.chords.length && R.t >= lastT + 0.8 * R.speed && !R.holds.length; }
   else over = R.t >= (R.loop ? R.loop.b : s.end + 0.6);
   if (over) {
     const loopable = R.loop && R.loop.b - R.loop.a > 0.2 && (R.mode !== 'wait' || R.chords.some(c => c.t >= R.loop.a - 1e-6 && c.t < R.loop.b));
@@ -1936,10 +1960,13 @@ function step(now) {
     else { R.natural = true; finish(); }
   }
 }
-function pop(n, text, col) { R.pops.push({ k: keyOf(n), text, col, at: performance.now() }); }
+function pop(n, text, col, dy) { R.pops.push({ k: keyOf(n), text, col, dy: dy || 0, at: performance.now() }); }
 function spark(k, col) { for (let i = 0; i < 10; i++) R.sparks.push({ k, x: (Math.random() - .5) * 30, y: 0, vx: (Math.random() - .5) * 3, vy: -2.5 - Math.random() * 3.5, col, at: performance.now() }); }
 
+const ringing = new Map();   // note -> release(): keys you hold keep sounding until you let go
+let touchVel = null;         // last key strength from the keyboard (MIDI velocity 1-127)
 M.on(ev => {
+  if (ev.type === 'off') { const rel = ringing.get(ev.note); if (rel) { rel(); ringing.delete(ev.note); } return; }
   if (ev.type === 'on') {
     lastHeard(ev);
     const drums = screen === 'along' ? window.Along.kind() === 'drums' : screen === 'conn' ? learnKind() === 'drums' : ['lessons', 'lesson', 'lprof'].includes(screen) ? false : !!(cur && cur.kind === 'drums');
@@ -1948,7 +1975,8 @@ M.on(ev => {
     if (drums && lane == null) return;                        // pedal chick or an unmapped pad
     const k = drums ? lane : ev.note;
     if (drums) { const lt = R && R.lastLane[k]; if (lt && ev.t - lt < 40 && ev.t >= lt) return; if (R) R.lastLane[k] = ev.t; }   // two pads of one lane fired by one stroke
-    if (ev.src !== 'midi' || S.settings.snd) drums ? M.drum(lane, ev.vel) : M.piano(ev.note, ev.vel);
+    if (ev.src !== 'midi' || S.settings.snd) { if (drums) M.drum(lane, ev.vel); else { const old = ringing.get(ev.note); if (old) old(); ringing.set(ev.note, M.pianoHold(ev.note, ev.vel)); } }
+    if (!drums && ev.src === 'midi') touchVel = { v: ev.vel, at: performance.now() };
     if (screen !== 'play' || !R || R.paused || R.done || R.mode === 'listen') { if (R) R.flash[k] = { col: '#3ee0f5', until: performance.now() + 160 }; return; }
     judge(k, ev);
   }
@@ -1959,7 +1987,7 @@ function judge(k, ev) {
     const c = R.chords[R.ci];
     if (c && R.t >= c.t - EARLY * R.speed) {
       if (c.need.has(k) && !c.got.has(k)) {
-        c.got.add(k); c.notes.filter(n => keyOf(n) === k).forEach(n => n.hit = true);
+        c.got.add(k); c.notes.filter(n => keyOf(n) === k).forEach(n => { n.hit = true; scoreHit(n, k, ev, c.wrong ? 0 : 50); });
         R.flash[k] = { col: '#7dffb0', until: performance.now() + 200 }; spark(k, col || '#7dffb0');
         if (c.got.size === c.need.size) {
           st.chords++; if (!c.wrong) { st.first++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0;
@@ -1981,8 +2009,31 @@ function judge(k, ev) {
   if (!best) { st.wrong++; trouble(tt); R.flash[k] = { col: '#ff5d73', until: performance.now() + 250 }; return; }
   const off = (tt - best.t) / R.speed; best.hit = true; st.offs.push(off);
   if (Math.abs(off) <= PERFECT) { st.perfect++; pop(best, 'Perfect', '#7dffb0'); } else { st.good++; pop(best, off < 0 ? 'Good (early)' : 'Good (late)', '#ffe08a'); }
+  scoreHit(best, k, ev, Math.abs(off) <= PERFECT ? 50 : 20);
   st.streak++; st.best = Math.max(st.best, st.streak);
   R.flash[k] = { col: '#7dffb0', until: performance.now() + 200 }; spark(k, col || '#7dffb0');
+}
+// points: 100 for the right note, up to 50 more for timing (or a first try in Wait for me), up to 100 more for holding a long note all the way
+const isLong = n => R.s.kind === 'piano' && n.d >= Math.max(0.6, 90 / R.s.bpm - 1e-6);   // a beat and a half or more
+function scoreHit(n, k, ev, bonus) {
+  const st = R.stats; st.pts += 100 + bonus;
+  if (ev && ev.src === 'midi' && ev.vel) st.vels.push(ev.vel);
+  if (isLong(n)) { st.longs++; n.holding = true; n.heldTo = n.t; n.hk = k; R.holds.push(n); }
+}
+function updHolds(force) {
+  if (!R.holds.length) return;
+  const st = R.stats;
+  R.holds = R.holds.filter(n => {
+    const end = R.loop ? Math.min(n.t + n.d, R.loop.b) : n.t + n.d, grace = Math.min(0.1 * R.speed, 0.12 * (end - n.t)), down = !force && M.held.has(n.hk);
+    if (down) n.heldTo = Math.max(n.heldTo, Math.min(end, R.t));
+    if (down && R.t < end - grace) return true;
+    const frac = down ? 1 : Math.max(0, Math.min(1, (n.heldTo - n.t) / Math.max(0.01, end - n.t) + (end - n.heldTo <= grace ? 1 : 0)));
+    n.holding = false; n.held = frac; st.holdPts += Math.round(100 * frac); st.pts += Math.round(100 * frac);
+    if (frac >= 0.999) { st.heldFull++; pop(n, 'Held! +100', '#3ee0f5', 26); }
+    else if (frac > 0.05) pop(n, 'Held ' + Math.round(frac * 100) + '%', '#ffb547', 26);
+    else pop(n, 'Let go early', '#ffb547', 26);
+    return false;
+  });
 }
 function accuracy() {
   const st = R.stats;
@@ -1991,7 +2042,7 @@ function accuracy() {
 }
 const starsFor = a => a >= 0.95 ? 3 : a >= 0.8 ? 2 : a >= 0.6 ? 1 : 0;
 function finish() {
-  if (!R || R.done) return; R.done = true; R.paused = false; $('pause').classList.remove('on');
+  if (!R || R.done) return; if (R.holds.length) updHolds(true); R.done = true; R.paused = false; $('pause').classList.remove('on');
   const st = R.stats, early = !R.natural && R.mode !== 'listen', acc = accuracy(), stars = early ? 0 : starsFor(acc), secs = (performance.now() - R.startReal) / 1000;
   const part = R.s.kind === 'piano' ? ({ R: 'right hand', L: 'left hand', B: 'both hands' })[R.hand] : ({ B: 'whole kit', H: 'hands only', F: 'kick only' })[R.hand];
   $('r-song').textContent = R.s.title + ' · ' + ({ wait: 'Wait for me', play: 'Play along', listen: 'Listen first' })[R.mode] + (R.mode !== 'listen' ? ' · ' + part : '') + ' · ' + Math.round(R.speed * 100) + '% speed';
@@ -2019,6 +2070,13 @@ function finish() {
     }
   }
   if (early) tip = R.tricky ? 'Trickiest spot so far: bars ' + R.tricky[0] + '–' + R.tricky[1] + '.' : 'Play to the end for a score and stars.';
+  if (R.mode !== 'listen') {
+    let extra = stat(st.pts.toLocaleString(), R.scrubbed || R.loop ? 'points (practice run)' : 'points');
+    if (st.longs) extra += stat(st.heldFull + ' / ' + st.longs, 'long notes held all the way');
+    if (st.vels.length >= 8) { const m = st.vels.reduce((a, b) => a + b, 0) / st.vels.length, sd = Math.sqrt(st.vels.reduce((a, b) => a + (b - m) * (b - m), 0) / st.vels.length);
+      extra += stat(m < 55 ? 'Soft' : m < 90 ? 'Medium' : 'Strong', 'your touch' + (sd < 10 ? ', very even' : sd > 25 ? ', loud and soft' : '')); }
+    html = extra + html;
+  }
   $('r-line').textContent = line; $('r-stats').innerHTML = html; $('r-tip').textContent = tip; go('res');
   dispatchEvent(new CustomEvent('lf:finish', { detail: { id: R.s.id, mode: R.mode, hand: R.hand, speed: R.speed, acc, stars, early, loop: !!R.loop || !!R.scrubbed } }));
 }
@@ -2111,9 +2169,15 @@ function draw(now) {
     const r = noteRect(n, pps); if (!r || r.y > L.hitY + 30) continue;
     let col = L.drums ? ((M.LANES.find(l => l.id === n.lane) || {}).col || '#ccc') : n.hand === 'L' ? '#ff5fd2' : n.hand === 'X' ? '#8a83a8' : '#3ee0f5';
     cx.globalAlpha = n.target ? 1 : 0.3;
+    if (n.holding) {   // a long note you're holding: the part still to hold glows; it shrinks into the line
+      const top = r.y, bot = Math.min(r.y + r.h, L.hitY); if (bot > top) { cx.shadowColor = col; cx.shadowBlur = 14; cx.fillStyle = col; rr(r.x, top, r.w, bot - top, 4); cx.fill(); cx.shadowBlur = 0;
+        cx.fillStyle = 'rgba(255,255,255,.55)'; cx.fillRect(r.x + r.w / 2 - 2, top + 3, 4, Math.max(0, bot - top - 6)); }
+      continue;
+    }
     if (n.hit) { col = '#e8fff2'; cx.globalAlpha = 0.45; }
     if (n.miss) cx.globalAlpha = 0.25;
     cx.fillStyle = col; rr(r.x, r.y, r.w, r.h, 4); cx.fill();
+    if (n.hit && n.held != null && n.held < 0.999) { cx.globalAlpha = 0.9; cx.strokeStyle = '#ffb547'; cx.lineWidth = 2; rr(r.x, r.y, r.w, r.h * (1 - n.held), 4); cx.stroke(); }
     if (pend && pend.notes.includes(n) && !n.hit) { cx.globalAlpha = pulse; cx.strokeStyle = '#fff'; cx.lineWidth = 3; rr(r.x - 2, r.y - 2, r.w + 4, r.h + 4, 6); cx.stroke(); }
     if (n.miss) { cx.globalAlpha = 0.8; cx.strokeStyle = '#ff5d73'; cx.lineWidth = 2; rr(r.x, r.y, r.w, r.h, 4); cx.stroke(); }
     if (S.settings.names && !L.drums && r.h > 14 && n.target) { cx.globalAlpha = 1; cx.fillStyle = '#0d1424'; cx.fillText(M.nameOf(n.n).replace(/-?\d+$/, ''), r.x + r.w / 2, r.y + r.h - 4); }
@@ -2148,12 +2212,19 @@ function draw(now) {
   cx.globalAlpha = 1;
   R.pops = R.pops.filter(p => tnow - p.at < 700);
   cx.font = 'bold ' + 16 * U + 'px Inter, "Segoe UI", system-ui, sans-serif';
-  for (const p of R.pops) { const k = L.keyX(p.k); if (!k) continue; const a = (tnow - p.at) / 700; cx.globalAlpha = 1 - a; cx.fillStyle = p.col; cx.fillText(p.text, k.kick ? W / 2 : Math.min(W - 50, Math.max(50, k.x + k.w / 2)), L.hitY - 18 - a * 30 - (k.kick ? 24 : 0)); }
+  for (const p of R.pops) { const k = L.keyX(p.k); if (!k) continue; const a = (tnow - p.at) / 700; cx.globalAlpha = 1 - a; cx.fillStyle = p.col; cx.fillText(p.text, k.kick ? W / 2 : Math.min(W - 50, Math.max(50, k.x + k.w / 2)), L.hitY - 18 - a * 30 - (k.kick ? 24 : 0) - p.dy * U); }
   cx.globalAlpha = 1; cx.textAlign = 'left';
   if (R.hint && tnow - R.hint.at < 2200) { cx.globalAlpha = Math.min(1, (2200 - (tnow - R.hint.at)) / 500); cx.font = 'bold ' + Math.min(22 * U, W / 30) + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.textAlign = 'center'; cx.fillStyle = '#ffe08a'; cx.fillText(R.hint.text, W / 2, Math.max(40, L.hitY - 70)); cx.textAlign = 'left'; cx.globalAlpha = 1; }
   // HUD
   const st = R.stats; $('p-prog').style.width = Math.max(0, Math.min(100, (R.t / Math.max(0.1, R.s.end)) * 100)) + '%';
-  $('p-hud').textContent = R.mode === 'listen' ? 'Listening' : R.mode === 'wait' ? st.first + '/' + st.chords + ' first try' + (st.streak > 2 ? ' · ' + st.streak + ' in a row' : '') : Math.round(accuracy() * 100) + '% · streak ' + st.streak;
+  $('p-hud').textContent = R.mode === 'listen' ? 'Listening' : (R.mode === 'wait' ? st.first + '/' + st.chords + (W < 600 ? '' : ' first try' + (st.streak > 2 ? ' · ' + st.streak + ' in a row' : '')) : Math.round(accuracy() * 100) + '% · ' + (W < 600 ? st.streak + '×' : 'streak ' + st.streak)) + ' · ' + st.pts.toLocaleString() + ' pts';
+  // touch meter: how hard you pressed the last key (only when the keyboard sends it)
+  if (!L.drums && touchVel && tnow - touchVel.at < 4000) {
+    const mh = Math.min(90 * U, L.hitY * 0.3), mx = W - 22 * U, my = 14, f = touchVel.v / 127, a = Math.min(1, (4000 - (tnow - touchVel.at)) / 800);
+    cx.globalAlpha = a; cx.fillStyle = 'rgba(255,255,255,.08)'; rr(mx, my, 10 * U, mh, 5); cx.fill();
+    cx.fillStyle = f < 0.43 ? '#7dffb0' : f < 0.71 ? '#3ee0f5' : '#ff5fd2'; rr(mx, my + mh * (1 - f), 10 * U, mh * f, 5); cx.fill();
+    cx.fillStyle = '#c2baea'; cx.font = 11 * U + 'px system-ui'; cx.textAlign = 'right'; cx.fillText(f < 0.43 ? 'soft' : f < 0.71 ? 'medium' : 'strong', mx - 4, my + 10 * U); cx.textAlign = 'left'; cx.globalAlpha = 1;
+  }
 }
 
 // rewind: drag the progress bar, drag the falling notes, scroll, or use the arrow keys
