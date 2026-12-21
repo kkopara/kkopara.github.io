@@ -134,7 +134,7 @@ table.tr td,table.tr th{padding:6px 8px;border-bottom:1px solid #2a3654;text-ali
 
 
 /* ===== Lessons (Dec 21, 2026) ===== */
-.menu{grid-template-columns:1fr 1fr}.menu .key{grid-column:span 2}.menu #b-how,.menu #b-news{grid-column:span 1;padding-left:18px;padding-right:30px}
+.menu{grid-template-columns:repeat(6,1fr)}.menu .key{grid-column:span 6}.menu #b-badges,.menu #b-how,.menu #b-news{grid-column:span 2;padding-left:12px;padding-right:12px}   /* Badges, How it works, What's new share one row */
 .newtag{font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:var(--ink);padding:2px 6px;border-radius:99px;vertical-align:middle;margin-left:6px}
 .lhead{justify-content:space-between;margin-top:8px}.lhead p{margin:0;font-size:18px}
 .lvh{font-size:20px;margin:16px 0 6px}
@@ -318,7 +318,7 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
   .lkeys{position:sticky;bottom:0;z-index:3}.lfb,.lfb:empty{min-height:0}.lfb:empty{padding:0;margin:0}}
 .lfb{max-width:min(1500px,96vw)}
 @media (max-height:820px){#s-title{padding-bottom:clamp(14px,3vw,36px)}#s-title::after,#s-title::before{display:none}}
-#s-setup .wrap{padding-bottom:28px}
+#s-setup .wrap{padding-bottom:96px}   /* nothing hides under the sticky Start bar */
 /* after the last critic round: feedback always in view, banner smaller, key strip only on wide screens */
 @media (max-height:520px){.lnext{position:sticky;bottom:96px;z-index:4;padding:6px 0;background:linear-gradient(transparent,rgba(8,7,15,.92) 30%)}.lnext .key{min-height:40px;padding:6px 26px}.lfb:not(:empty){position:sticky;bottom:150px;z-index:4;background:#2a0f22;box-shadow:0 0 14px rgba(0,0,0,.7)}.lfb.ok:not(:empty){background:#0d2a33}}
 @media (min-width:1600px){.lfb,.lfb:empty{min-height:calc(clamp(17px,1.5vw,24px) * 2.9 + 12px)}}
@@ -330,6 +330,52 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
 #s-play .prog i::after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--cy)}
 #s-play .prog:focus-visible{outline:3px solid #fff;outline-offset:6px}
 #cv{cursor:grab}
+/* ===== play bar: keyboard + hand chips (Dec 21, 2026) ===== */
+#b-midi.midi-ok{border-color:#7dffb0;box-shadow:0 0 10px rgba(125,255,176,.35)}#b-midi.midi-warn{border-color:#ffb547}#b-midi.midi-bad{border-color:#ff5d73;box-shadow:0 0 10px rgba(255,93,115,.4)}
+#b-hand{font-weight:700;min-width:64px}
+@media (max-width:600px){#b-hand{min-width:48px;font-size:13px}}
+@media (max-width:480px){.bar{gap:4px;padding:0 6px}.bar .chip{min-width:44px;padding:4px 6px}#b-hand{min-width:48px}#b-names{min-width:40px}.bar .hud{font-size:13px}.bar .prog{min-width:36px}#b-over{display:none}}   /* phones: every play-bar chip fits on one line (Start over is also in the pause menu) */
+/* ===== lesson paths (Dec 21, 2026) ===== */
+#lh-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:8px}
+.lpathc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
+.lpathc.on{border-color:var(--cy);box-shadow:0 0 0 2px var(--cy),0 0 18px rgba(62,224,245,.3)}
+.lpathc .lprog{width:100%}.lpathc small{color:#c2baea}
+/* ===== game mode + badges (Dec 21, 2026) ===== */
+#mode-game{background:linear-gradient(90deg,rgba(62,224,245,.18),rgba(255,95,210,.18))}
+#mode-game[aria-pressed="true"]{background:linear-gradient(90deg,#3ee0f5,#ff5fd2);color:#08070f}
+#b-glow{color:#ff5fd2;font-size:20px;opacity:.55}#b-glow[data-state=ready]{opacity:1;border-color:#ff5fd2;animation:glowp .7s ease-in-out infinite alternate}#b-glow[data-state=on]{opacity:1;background:#ff5fd2;color:#08070f;border-color:#ff5fd2;box-shadow:0 0 16px #ff5fd2}
+@keyframes glowp{from{box-shadow:0 0 4px #ff5fd2}to{box-shadow:0 0 18px #ff5fd2;background:rgba(255,95,210,.18)}}
+@media (prefers-reduced-motion:reduce){#b-glow[data-state=ready]{animation:none;box-shadow:0 0 12px #ff5fd2}}
+.gboard{list-style:none;counter-reset:g;padding:0;margin:8px auto;max-width:460px;text-align:left}
+.gboard li{counter-increment:g;display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);margin:4px 0}
+.gboard li::before{content:counter(g);grid-row:span 2;font:800 20px Inter,system-ui,sans-serif;color:#3ee0f5;align-self:center}
+.gboard li b{font-family:Inter,system-ui,sans-serif}.gboard li span{font:800 18px Inter,system-ui,sans-serif;text-align:right}.gboard li small{grid-column:2/4;color:#c2baea}
+.gboard li.me{outline:2px solid #ff5fd2;box-shadow:0 0 16px rgba(255,95,210,.35)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:12px 0;text-align:left}
+.badge{border:1px solid #2d2450;border-radius:14px;padding:12px;background:rgba(255,255,255,.03);opacity:.55}
+.badge.got{opacity:1;border-color:#3ee0f5;box-shadow:0 0 14px rgba(62,224,245,.2)}.badge.new{animation:bpop .6s ease-out}
+.badge .bic{display:block;font-size:30px;line-height:1.2}.badge b{display:block;font-family:Inter,system-ui,sans-serif;margin:4px 0}.badge small{color:#c2baea;font-size:13px}
+@keyframes bpop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.badge.new{animation:none}}
+#r-game h3,#r-badges h3{margin-top:18px}
+
+/* Game round 2 (Dec 21, 2026): compact new-badge row, themed checkboxes, path cards, sticky result buttons */
+.bmini{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 10px}
+.bm{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;background:none;border:0;color:var(--ivory);padding:0;min-height:0;cursor:pointer}
+.bm span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-size:26px;background:radial-gradient(circle at 35% 30%,#2a1f4d,#151027);border:2px solid var(--cy);box-shadow:0 0 12px rgba(62,224,245,.45)}
+.bm.more span{font-size:16px;font-weight:800;border-color:var(--pk);box-shadow:0 0 12px rgba(255,95,210,.45)}
+.bm small{font-size:12px;line-height:1.2;text-align:center;color:#c2baea}
+input[type=checkbox]{accent-color:var(--cy);width:20px;height:20px}
+select.txt{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--cy) 50%),linear-gradient(135deg,var(--cy) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lpathc .lprog{margin-top:auto}
+@media (hover:none){.lpathc:hover:not(.on){box-shadow:none;border-color:var(--edge)}}
+#s-res .stat{border-radius:12px}#r-stats.g6{grid-template-columns:repeat(3,1fr)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;border-radius:5px;border:1.5px solid rgba(62,224,245,.55);background:#151027;display:inline-grid;place-items:center;cursor:pointer;margin:0 4px 0 0}
+input[type=checkbox]:checked{background:#3ee0f5;border-color:#3ee0f5}input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #08070f;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
+.startbar{background:#08070f!important}
+#lp-msg:empty{display:none}
+@media (max-width:480px){#r-stats.g6{grid-template-columns:repeat(2,1fr)}#s-res .stat b{white-space:nowrap}#s-setup select{min-height:44px}}
 </style>
 
 </head>
@@ -348,6 +394,7 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
     <button class="key" id="b-load">Add music</button>
     <button class="key" id="b-along">Play along with a recording</button>
     <button class="key" id="b-connect">Connect my instrument</button>
+    <button class="key" id="b-badges">Badges</button>
     <button class="key" id="b-how">How it works</button>
     <button class="key" id="b-news">What's new</button>
   </div>
@@ -372,15 +419,22 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
   <div class="row"><button class="back" data-go="lib">◀ Songs</button><h2 id="su-title" style="margin-left:8px"></h2></div>
   <p class="muted" id="su-info"></p>
   <div class="panel"><h3>How to practise</h3>
-    <div class="seg" role="group" aria-label="Mode"><button data-mode="wait" aria-pressed="true">Wait for me</button><button data-mode="play" aria-pressed="false">Play along</button><button data-mode="listen" aria-pressed="false">Listen first</button></div>
+    <div class="seg" role="group" aria-label="Mode"><button data-mode="wait" aria-pressed="true">Wait for me</button><button data-mode="play" aria-pressed="false">Play along</button><button data-mode="listen" aria-pressed="false">Listen first</button><button data-mode="game" aria-pressed="false" id="mode-game">Game ✦</button></div>
     <p class="small muted" id="mode-help"></p>
     <div class="seg" role="group" aria-label="What to look at" style="margin-top:10px"><button data-view="notes" aria-pressed="false">Falling notes</button><button data-view="sheet" aria-pressed="false">Sheet music</button><button data-view="both" aria-pressed="true">Both</button></div>
     <p class="small muted" id="view-help"></p>
   </div>
+  <div class="panel" id="game-panel" hidden><h3>Game</h3>
+    <div class="seg" role="group" aria-label="Difficulty"><button data-diff="easy" aria-pressed="false">Easy</button><button data-diff="normal" aria-pressed="true">Normal</button><button data-diff="hard" aria-pressed="false">Hard</button></div>
+    <p class="small muted" id="diff-help"></p>
+    <div class="row small" style="margin-top:10px"><label for="g-who">Who's playing?</label><select id="g-who" class="txt"></select><label class="row"><input type="checkbox" id="g-band" checked> Backing band</label></div>
+    <label class="row small" style="margin-top:8px">Band volume <input type="range" id="g-bandvol" min="0" max="100" step="5" value="70" aria-label="Band volume" style="flex:1;max-width:220px"></label>
+    <h3 style="margin-top:14px">Top scores on this song</h3><div id="g-board"></div>
+  </div>
   <div class="panel" id="hands-panel"><h3>Hands</h3>
     <div class="seg" role="group" aria-label="Hands"><button data-hand="R" aria-pressed="false">Right</button><button data-hand="L" aria-pressed="false">Left</button><button data-hand="B" aria-pressed="true">Both</button></div>
     <label class="row small" style="margin-top:10px"><input type="checkbox" id="hear-other" checked> Hear the other hand while I practise one</label>
-    <p class="small muted" style="margin:8px 0 0"><span style="color:var(--teal)">■</span> Teal notes are the right hand, <span style="color:var(--amber)">■</span> amber the left. Start with one hand, then put them together.</p>
+    <p class="small muted" style="margin:8px 0 0"><span style="color:#3ee0f5">■</span> Cyan notes are the right hand, <span style="color:#ff5fd2">■</span> pink the left. Pick one hand and the other hand's notes disappear. Start with one hand, then put them together.</p>
   </div>
   <div class="panel" id="parts-panel" hidden><h3>Which drums do I play?</h3>
     <div class="seg" role="group" aria-label="Drums"><button data-hand="B" aria-pressed="true">Whole kit</button><button data-hand="H" aria-pressed="false">Hands only</button><button data-hand="F" aria-pressed="false">Kick only</button></div>
@@ -407,6 +461,9 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
     <div class="prog" role="slider" tabindex="0" aria-label="Song position: drag to jump back or forward, or use the arrow keys" title="Drag to jump back or forward"><i id="p-prog"></i></div>
     <span class="hud" id="p-hud"></span>
     <button class="chip hide-s" id="b-slower" aria-label="Slower">−</button><span class="hud hide-s" id="p-spd"></span><button class="chip hide-s" id="b-faster" aria-label="Faster">+</button>
+    <button class="chip" id="b-glow" aria-label="Use Glow" title="Glow: double points (Space or the sustain pedal)" hidden>✦</button>
+    <button class="chip" id="b-hand" aria-label="Which hand: tap to switch">Both</button>
+    <button class="chip" id="b-midi" aria-label="Reconnect the keyboard" title="Reconnect the keyboard">🎹</button>
     <button class="chip" id="b-names" aria-label="Show note names">ABC</button>
   </div>
   <div id="sheet" aria-label="Sheet music"></div>
@@ -415,15 +472,25 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
   <div id="pause"><div class="menu" style="text-align:center"><h2>Paused</h2><button class="key pri" id="b-resume">Keep going</button><button class="key" id="b-restart">Start over</button><button class="key" id="b-finish">Finish and see my score</button><button class="key" id="b-quit">Back to songs</button></div></div>
 </section>
 
+<section class="scr" id="s-badges" aria-label="Badges">
+ <div class="wrap">
+  <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">Badges</h2></div>
+  <div class="row"><label for="bd-who">Whose badges?</label><select id="bd-who" class="txt"></select><span class="muted" id="bd-count"></span></div>
+  <div class="bgrid" id="bd-grid"></div>
+ </div>
+</section>
+
 <section class="scr" id="s-res" aria-label="Score">
  <div class="wrap" style="text-align:center">
   <p class="muted" id="r-song"></p>
   <div class="big" id="r-acc"></div>
   <div class="stars" id="r-stars" style="font-size:34px"></div>
   <p id="r-line"></p>
+  <div id="r-badges"></div>
   <div class="grid3" id="r-stats"></div>
+  <div id="r-game"></div>
   <p class="muted" id="r-tip"></p>
-  <div class="row r-btns" style="justify-content:center"><button class="key pri" id="b-tricky" hidden></button><button class="key" id="b-again">Play again</button><button class="key" id="b-slow">Again, slower</button><button class="key" id="b-songs">Choose another song</button><button class="key pri" id="b-res-lesson" hidden>Back to the lesson</button></div>
+  <div class="row r-btns" style="justify-content:center"><button class="key pri" id="b-tricky" hidden></button><button class="key pri" id="b-again">Play again</button><button class="key" id="b-slow">Again, slower</button><button class="key" id="b-songs">Choose another song</button><button class="key pri" id="b-res-lesson" hidden>Back to the lesson</button></div>
  </div>
 </section>
 
@@ -513,11 +580,13 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
 <section class="scr" id="s-lessons" aria-label="Piano lessons">
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">Piano lessons</h2></div>
-  <div class="row lhead"><p id="lh-who"></p><button class="back" id="lh-who-btn">Switch person or path</button></div>
+  <div class="row lhead"><p id="lh-who"></p><button class="back" id="lh-who-btn">Switch person</button></div>
   <p class="muted small" id="lh-stats"></p>
+  <h3 class="lvh">Your paths</h3>
+  <div class="lpaths" id="lh-paths"></div>
   <h3 class="lvh">Today <span class="muted small" id="lh-mins"></span></h3>
   <div class="lplan" id="lh-plan"></div>
-  <h3 class="lvh" style="margin-top:22px">Skill map</h3>
+  <h3 class="lvh" style="margin-top:22px" id="lh-maph">Skill map</h3>
   <div id="lh-map"></div>
  </div>
 </section>
@@ -531,9 +600,8 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
    <h3>Add a person</h3>
    <div class="row"><label for="lp-name">Name</label><input class="txt" id="lp-name" maxlength="20" autocomplete="off"></div>
    <label class="row small" style="margin-top:10px"><input type="checkbox" id="lp-kid"> Kid mode: shorter lessons, bigger buttons, stickers</label>
-   <div class="row" style="margin-top:12px"><button class="key pri" id="lp-start">Next: find my path</button><span class="lfb no" id="lp-msg" role="alert"></span></div>
+   <div class="row" style="margin-top:12px"><button class="key pri" id="lp-start">Start lessons</button><span class="lfb no" id="lp-msg" role="alert"></span></div>
   </div>
-  <div class="panel" id="lp-quiz" hidden></div>
  </div>
 </section>
 
@@ -563,6 +631,19 @@ select,.txt{border-radius:8px;border-color:var(--edge);background:var(--night2)}
 <section class="scr" id="s-news" aria-label="What's new">
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">What's new</h2></div>
+  <div class="panel"><h3>December 21, 2026 — Game mode, badges, hands and paths</h3>
+   <ul><li><b>Game ✦</b> (piano): pick it under How to practise. Every 10 notes in a row raise your multiplier, up to ×4. Perfect notes and long holds fill <b>Glow</b>; press Space, the sustain pedal or ✦ to double your points for a few seconds. A crowd cheers along the top.</li>
+   <li><b>Easy, Normal, Hard.</b> Easy gives a wider timing window and nobody leaves. On Hard the crowd meter drains when you miss, and the song ends if it empties.</li>
+   <li><b>Backing band:</b> drums, bass and pads play along in the song's key and tempo, and more instruments join as your multiplier grows. Turn it off in the Game box. The Game setup screen has its own tune while you choose (off when the band is off).</li>
+   <li><b>Band volume</b> slider in the Game box (you hear it change on the setup tune).</li>
+   <li><b>Sounds for the big moments:</b> a chime when Glow is ready, a whoosh when it starts and ends, a groan from the crowd when you lose a combo of 10 or more, a cheer at the end of a song and a sad exit on Hard if the crowd leaves.</li>
+   <li><b>Top scores</b> for each song and each person on this computer, shown before and after you play.</li>
+   <li><b>Badges:</b> 20 to earn in practice and the game, like a perfect run, 50 in a row, every long note held, or 10 songs played. See them all with Badges on the title screen.</li>
+   <li><b>Hands:</b> the Both / Right / Left chip on the play bar switches hands mid-song. The other hand's notes disappear instead of turning grey.</li>
+   <li><b>Keyboard chip</b> on the play bar reconnects your MIDI keyboard without leaving the song.</li>
+   <li><b>Lesson paths:</b> no quiz. Each person sees three paths (Play songs, Read music, How music works) and picks one; each path is a list of mini lessons.</li>
+   <li>Stars and best scores from before stay as they were. The game keeps its own best, so practice scores aren't touched.</li></ul>
+   <p class="small muted"><b>Why:</b> Dad asked for a real game with achievements and music, a quick way to practise one hand, a reconnect button inside the song, and paths you choose instead of a quiz.</p></div>
   <div class="panel"><h3>December 21, 2026 — Hold the long notes, and play with feeling</h3>
    <ul><li><b>Long notes count for holding them.</b> When you play a long note, its bar glows and shrinks into the line while you hold the key. Hold it to the end for <b>Held! +100</b>. Let go early and you get part of it.</li>
    <li><b>Points:</b> 100 for each right note, up to 50 more for timing (Perfect 50, Good 20; in Wait for me, 50 for getting it on the first try) and up to 100 more for holding a long note. The total shows at the top while you play and on the results.</li>
@@ -775,6 +856,8 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     }
     return st;
   }
+  // start MIDI over: forget the old connection and ask again (a keyboard that slept, was unplugged or switched ports)
+  async function reconnect() { if (st.access) { for (const p of st.access.inputs.values()) p.onmidimessage = null; st.access.onstatechange = null; } st.access = null; held.clear(); return connect(); }
   async function autoConnect() {                               // connect without a prompt only if already allowed
     if (!st.supported) { setStatus('unsupported', 'This browser can\'t read MIDI. Use Chrome or Edge on a computer. Keys and taps still work.'); return; }
     if (frameBlocksMidi()) { setStatus('frame', 'This window blocks MIDI instruments. Keys and taps work here; for the real instrument, open the downloaded copy in Chrome.'); return; }
@@ -934,15 +1017,52 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     return () => { if (done) return; done = true; const n = a.currentTime;
       parts.forEach(({ o, g }) => { if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(n); else { g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), n); } g.gain.setTargetAtTime(0.0001, n, 0.06); try { o.stop(n + 0.4); } catch (e) {} }); };
   }
+  // backing band voices for game mode (Dec 21, 2026): a round bass, a soft pad chord and a crowd cheer
+  let dest = null;   // when set (withBus), band voices go to this gain node instead of master, so a whole layer can fade out at once
+  const out = () => dest || master;
+  function bus(gain) { const a = audio(); if (!a) return null; const g = a.createGain(); g.gain.value = gain == null ? 1 : gain; g.connect(master); return g; }
+  function withBus(b, fn) { const was = dest; dest = b || null; try { fn(); } finally { dest = was; } }
+  function fadeBus(b, secs) { if (!b || !ac) return; const n = ac.currentTime; b.gain.cancelScheduledValues(n); b.gain.setValueAtTime(b.gain.value, n); b.gain.setTargetAtTime(0, n, secs || 0.05); setTimeout(() => { try { b.disconnect(); } catch (e) {} }, 1500); }
+  function bass(note, when, dur, vel) {
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), f = 440 * Math.pow(2, (note - 69) / 12), v = 0.22 * (vel || 90) / 127, len = Math.max(0.15, dur || 0.4);
+    const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter(); o.type = 'sawtooth'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f / 2;
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(220, t + len); lp.Q.value = 4;
+    env(g, t, 0.01, v, len); o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(out()); o.start(t); o2.start(t); o.stop(t + len + 0.1); o2.stop(t + len + 0.1);
+  }
+  function pad(notes, when, dur, vel) {
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), v = 0.05 * (vel || 80) / 127, len = Math.max(0.4, dur || 2);
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200; lp.connect(out());
+    notes.forEach(n => [-4, 4].forEach(cents => { const o = a.createOscillator(), g = a.createGain(); o.type = 'sawtooth'; o.frequency.value = 440 * Math.pow(2, (n - 69) / 12); o.detune.value = cents;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.25); g.gain.setValueAtTime(v, t + len * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); g.connect(lp); o.start(t); o.stop(t + len + 0.05); }));
+  }
+  function cheer(when, size) {
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), k = Math.max(0.3, Math.min(1.5, size || 1));
+    for (let i = 0; i < 6; i++) noise(t + i * 0.05, 0.9 * k, 'bandpass', 900 + i * 350, 0.8, 0.07 * k);
+    noise(t, 1.4 * k, 'highpass', 3000, 0.5, 0.05 * k);
+  }
   function noise(t, dur, type, freq, q, peak) {
     const a = ac, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
     s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
-    env(g, t, 0.002, peak, dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.05);
+    env(g, t, 0.002, peak, dur); s.connect(f); f.connect(g); g.connect(out()); s.start(t); s.stop(t + dur + 0.05);
   }
   function tone(t, f0, f1, dur, peak, type) {
     const a = ac, o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine';
     o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8);
-    env(g, t, 0.003, peak, dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+    env(g, t, 0.003, peak, dur); o.connect(g); g.connect(out()); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function sweep(t, f0, f1, dur, peak) {   // filtered noise that rises or falls
+    const a = ac, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = 1.2;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur); env(g, t, dur * 0.4, peak, dur * 0.6); s.connect(f); f.connect(g); g.connect(out()); s.start(t); s.stop(t + dur + 0.05);
+  }
+  // game cues (Dec 21, 2026): Glow ready, Glow on/off, the crowd groaning at a lost combo, the crowd leaving
+  function sfx(kind, when, note) {   // note: the song's chord root (MIDI), so the Glow-ready chime fits the key
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), f = 440 * Math.pow(2, ((note || 81) - 69) / 12);
+    if (kind === 'ready') { tone(t, f * 2, f * 2, 0.12, 0.14, 'triangle'); tone(t + 0.12, f * 3, f * 3, 0.16, 0.14, 'triangle'); noise(t, 0.08, 'bandpass', 8000, 2, 0.06); }
+    else if (kind === 'glowOn') { sweep(t, 400, 6000, 0.5, 0.18); tone(t + 0.42, 1760, 1760, 0.25, 0.07, 'triangle'); }
+    else if (kind === 'glowOff') { sweep(t, 5000, 500, 0.45, 0.3); tone(t, 1320, 660, 0.2, 0.09, 'triangle'); }
+    else if (kind === 'aww') { sweep(t, 900, 420, 0.7, 0.5); sweep(t + 0.02, 520, 260, 0.75, 0.45); tone(t, 330, 220, 0.7, 0.07, 'sawtooth'); tone(t, 335, 223, 0.7, 0.07, 'sawtooth'); }
+    else if (kind === 'fail') { sweep(t, 3000, 300, 1.0, 0.07); tone(t + 0.2, 110, 55, 0.9, 0.18); }
   }
   function drum(lane, vel, when) {
     const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), v = Math.max(0.25, (vel || 100) / 127);
@@ -955,6 +1075,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
       case 'tom1': tone(t, 300, 180, 0.3, 0.6 * v); break;
       case 'tom2': tone(t, 220, 130, 0.35, 0.6 * v); break;
       case 'tom3': tone(t, 150, 85, 0.45, 0.7 * v); break;
+      case 'clap': for (let i = 0; i < 3; i++) noise(t + i * 0.012, 0.09, 'bandpass', 1400, 0.7, 1.2 * v); break;
       case 'click': tone(t, 1600, 1500, 0.04, 0.25 * v, 'square'); break;
       case 'clickHi': tone(t, 2400, 2300, 0.04, 0.3 * v, 'square'); break;
     }
@@ -963,9 +1084,9 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
   function setVolume(x) { audio(); if (master) master.gain.value = x; }
 
   window.MidiCore = {
-    on, noteOn, noteOff, held, st, connect, autoConnect, onStatus, frameBlocksMidi,
+    on, noteOn, noteOff, held, st, connect, reconnect, autoConnect, onStatus, frameBlocksMidi,
     nameOf, isBlack, parseNote, LANES, LANE_NOTE, laneOf, learn, resetDrumMap, customDrumMap: () => Object.assign({}, custom),
-    keyboardMode, kb, PIANO_KEYS, readMidi, audio, piano, pianoHold, drum, now, setVolume
+    keyboardMode, kb, PIANO_KEYS, readMidi, audio, piano, pianoHold, bass, pad, cheer, drum, now, setVolume, bus, withBus, fadeBus, sfx
   };
   // test hook: the gate and tests play notes as if a real device sent them
   window.__midiSim = { on: (n, v) => noteOn(n, v == null ? 100 : v, 'midi', { port: 'Test kit' }), off: n => noteOff(n, 'midi', { port: 'Test kit' }) };
@@ -1732,7 +1853,8 @@ Format, one line per hand:
 /* Lightfall app (Dec 20, 2026): screens, song library, practice engine (wait / play along / listen), drawing, saves. */
 (function () {
 'use strict';
-const M = window.MidiCore, SONGS = window.MIDI_SONGS.SONGS;
+const M = window.MidiCore, SONGS = window.MIDI_SONGS.SONGS, G_DIFFS = ['easy', 'normal', 'hard'];
+const LG = () => window.LFGame;   // game mode + badges (game.js, loaded after this file)
 const $ = id => document.getElementById(id);
 const KEY = 'lightfall-v1';
 const DEF = { v: 1, best: {}, settings: { speed: 100, lat: 0, snd: false, vol: 60, names: true, hearOther: true, mode: 'wait', hand: 'R', metro: null, view: 'both' }, mine: [] };
@@ -1747,8 +1869,12 @@ if (!Array.isArray(S.mine)) S.mine = [];
 S.mine = S.mine.filter(m => m && typeof m.id === 'string' && ((typeof m.b64 === 'string' && Array.isArray(m.roles)) || typeof m.xml === 'string'));
 if (!S.settings || typeof S.settings !== 'object') S.settings = Object.assign({}, DEF.settings);
 const clampSet = (k, lo, hi) => { const v = +S.settings[k]; S.settings[k] = isFinite(v) ? Math.max(lo, Math.min(hi, v)) : DEF.settings[k]; };
-clampSet('speed', 25, 150); clampSet('lat', -80, 120); clampSet('vol', 0, 100);
-if (!['wait', 'play', 'listen'].includes(S.settings.mode)) S.settings.mode = 'wait';
+if (typeof S.settings.bandVol !== 'number') S.settings.bandVol = 70;
+clampSet('speed', 25, 150); clampSet('bandVol', 0, 100); clampSet('lat', -80, 120); clampSet('vol', 0, 100);
+if (!['wait', 'play', 'listen', 'game'].includes(S.settings.mode)) S.settings.mode = 'wait';
+if (!G_DIFFS.includes(S.settings.diff)) S.settings.diff = 'normal';
+for (const k of ['board', 'badges', 'played']) if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {};
+for (const id in S.board) S.board[id] = Array.isArray(S.board[id]) ? S.board[id].filter(r => r && typeof r.pts === 'number' && typeof r.who === 'string' && typeof r.acc === 'number') : [];
 if (!['notes', 'sheet', 'both'].includes(S.settings.view)) S.settings.view = 'both';
 if (!['R', 'L', 'B'].includes(S.settings.hand)) S.settings.hand = 'R';
 function save() {   // a lesson may borrow mode/hand/view/speed for one song; the saved copy always keeps your own settings
@@ -1768,6 +1894,7 @@ function go(id) {
   if (id === 'conn') renderConn();
   rainOn = id === 'title'; if (!rainOn) rx.clearRect(0, 0, rc.width, rc.height);
   if (window.Lessons) window.Lessons.enter(id);
+  if (LG()) { LG().menuLoop(id === 'setup' && S.settings.mode === 'game' && cur && cur.kind === 'piano'); if (id === 'badges') LG().renderBadges(); }
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
 addEventListener('keydown', e => {
@@ -1783,6 +1910,7 @@ M.onStatus(st => {
   const [cls, html] = map[st.status] || ['bad', esc(st.detail)];
   $('title-status').innerHTML = '<span class="dot ' + cls + '"></span>' + html;
   if ($('c-status')) $('c-status').innerHTML = '<span class="dot ' + cls + '"></span>' + html;
+  $('b-midi').className = 'chip midi-' + (cls || 'off'); $('b-midi').title = st.status === 'ready' ? 'Keyboard connected: ' + st.detail + '. Tap to reconnect.' : 'Tap to reconnect the keyboard';
   if (st.status === 'none' && st.heard && screen === 'play' && R && !R.done) { togglePause(true); toast('The instrument was unplugged'); }
 });
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -1794,6 +1922,7 @@ $('b-along').onclick = () => go('along');
 $('b-connect').onclick = () => go('conn');
 $('b-how').onclick = () => go('how');
 $('b-news').onclick = () => go('news');
+$('b-badges').onclick = () => go('badges');
 
 // ---------- library ----------
 let tab = 'piano', cur = null;
@@ -1825,7 +1954,7 @@ function renderLib() {
 }
 
 // ---------- setup ----------
-const MODE_HELP = { wait: 'Each note stops at the line until you play it. Best for learning a new song.', play: 'The song keeps going. Stay in time for Perfect and Good.', listen: 'Hear the song and watch the keys first. No score.' };
+const MODE_HELP = { wait: 'Each note stops at the line until you play it. Best for learning a new song.', play: 'The song keeps going. Stay in time for Perfect and Good.', listen: 'Hear the song and watch the keys first. No score.', game: 'Play for points: build a combo for up to ×4, fill the Glow meter for double points, and keep the crowd cheering. A backing band plays along and gets bigger as you go.' };
 function songEnd(s) { let e = 0; for (const n of s.notes) e = Math.max(e, n.t + n.d); return e; }
 function barDur(s) { return s.beatsPerBar * 60 / s.bpm; }
 function openSetup(s) {
@@ -1833,6 +1962,7 @@ function openSetup(s) {
   $('su-title').textContent = s.title; $('su-info').textContent = s.info + ' · ' + Math.round(s.bpm) + ' beats a minute';
   $('hands-panel').hidden = s.kind !== 'piano' || !s.notes.some(n => n.hand === 'L') || !s.notes.some(n => n.hand === 'R');
   $('parts-panel').hidden = s.kind !== 'drums' || !s.notes.some(n => n.lane === 'kick');
+  $('mode-game').hidden = s.kind !== 'piano';   // drums get their game later
   $('metro').checked = S.settings.metro == null ? s.kind === 'drums' : S.settings.metro;
   const bars = Math.max(1, Math.ceil(s.end / barDur(s) - 1e-6)), a = $('loop-a'), b = $('loop-b'); a.textContent = ''; b.textContent = '';
   for (let i = 1; i <= bars; i++) { a.add(new Option(i, i)); b.add(new Option(i, i)); }
@@ -1844,11 +1974,18 @@ function openSetup(s) {
 }
 const VIEW_HELP = { notes: 'Notes fall onto the keys. Easiest to start with.', sheet: 'Read real sheet music. A teal cursor shows the note to play, and the keys light up below.', both: 'Sheet music on top and falling notes below, so you can learn to read while you play.' };
 function setView(v) { S.settings.view = v; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v)); $('view-help').textContent = VIEW_HELP[v]; }
-function setMode(m) { S.settings.mode = m; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('mode-help').textContent = MODE_HELP[m]; showBest(); }
+function setMode(m) { if (m === 'game' && cur && cur.kind !== 'piano') m = 'play'; S.settings.mode = m; $('game-panel').hidden = m !== 'game';
+  if (m === 'game' && LG()) { LG().fillPlayerSelect($('g-who')); setDiff(S.settings.diff); $('g-band').checked = S.settings.band !== false; $('g-bandvol').value = S.settings.bandVol; $('g-board').innerHTML = LG().boardHtml((S.board || {})[cur.id]); }
+  if (LG() && screen === 'setup') LG().menuLoop(m === 'game'); document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('mode-help').textContent = MODE_HELP[m]; showBest(); }
 function setHand(h, keep) { if (!keep) { if (cur && cur.kind === 'drums') S.settings.part = h; else S.settings.hand = h; } curHand = h; document.querySelectorAll('[data-hand]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hand === h)); showBest(); }
 let curHand = 'B';
 function showBest() { if (!cur) return; const b = S.best[cur.id + '|' + S.settings.mode + '|' + curHand]; $('su-best').textContent = b ? 'Your best this way: ' + Math.round(b.acc * 100) + '% ' + starStr(b.stars) + ' at ' + b.speed + '% speed' : ''; }
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+function setDiff(d) { S.settings.diff = d; document.querySelectorAll('[data-diff]').forEach(b => b.setAttribute('aria-pressed', b.dataset.diff === d)); $('diff-help').textContent = LG() ? LG().DIFFS[d].blurb : ''; save(); }
+document.querySelectorAll('[data-diff]').forEach(b => b.onclick = () => setDiff(b.dataset.diff));
+$('g-band').onchange = () => { S.settings.band = $('g-band').checked; save(); LG().menuLoop(S.settings.band); };
+$('g-bandvol').oninput = () => { S.settings.bandVol = +$('g-bandvol').value; LG().setBandVol(S.settings.bandVol); };
+$('g-bandvol').onchange = () => save();
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
 document.querySelectorAll('[data-hand]').forEach(b => b.onclick = () => setHand(b.dataset.hand));
 $('spd').oninput = () => { S.settings.speed = +$('spd').value; $('spd-v').textContent = S.settings.speed + '%'; };
@@ -1876,8 +2013,9 @@ const GOOD = 0.14, PERFECT = 0.06, EARLY = 0.35;   // real seconds
 let R = null;
 const keyOf = n => cur.kind === 'drums' ? n.lane : n.n;
 function start(opts) {
-  opts = opts || {};
-  const s = cur, mode = opts.mode || S.settings.mode, hand = opts.hand || curHand, speed = (opts.speed || S.settings.speed) / 100;
+  opts = opts || {}; if (R && R.game && LG()) LG().stop(R);
+  const s = cur, hand = opts.hand || curHand, speed = (opts.speed || S.settings.speed) / 100; let mode = opts.mode || S.settings.mode;
+  const game = mode === 'game' && s.kind === 'piano'; if (mode === 'game') mode = 'play';   // the game is Play along with points, a crowd and a band
   const notes = s.notes.map(n => Object.assign({}, n, { hit: false, miss: false, played: false }));
   const mine = n => mode !== 'listen' && n.hand !== 'X' && (s.kind === 'drums' ? hand === 'B' || (hand === 'H' ? n.lane !== 'kick' : hand === 'F' ? n.lane === 'kick' : true) : hand === 'B' || n.hand === hand);
   const targets = notes.filter(mine), auto = notes.filter(n => !mine(n));
@@ -1887,13 +2025,15 @@ function start(opts) {
   const bd = barDur(s), loopOn = $('loop-on').checked && !opts.noLoop;
   const loop = loopOn ? { a: (+$('loop-a').value - 1) * bd, b: Math.min(s.end + 0.01, +$('loop-b').value * bd), passes: 0 } : null;
   const first = notes.length ? Math.min(0, notes[0].t) : 0, startAt = loop ? loop.a : first;
-  const metro = opts.metro != null ? opts.metro : $('metro').checked;
+  const metro = opts.metro != null ? opts.metro : $('metro').checked && !(game && S.settings.band !== false && !(s.tmap && s.tmap.length > 1));   // the band keeps time in the game
   R = { s, mode, hand, speed, notes, targets, auto, chords, ci: 0, loop, t: 0, last: performance.now(), waiting: false, paused: false, done: false, natural: false, metro,
     clicks: [], metroBeat: 0, stats: { perfect: 0, good: 0, miss: 0, wrong: 0, first: 0, chords: 0, streak: 0, best: 0, offs: [], pts: 0, longs: 0, heldFull: 0, holdPts: 0, vels: [] }, holds: [], trouble: {}, hint: null,
-    flash: {}, lit: {}, pops: [], sparks: [], startReal: performance.now(), lastLane: {}, opts: { mode, hand, speed: speed * 100 } };
+    flash: {}, lit: {}, pops: [], sparks: [], startReal: performance.now(), speedMin: speed, lastLane: {}, opts: { mode: game ? 'game' : mode, hand, speed: speed * 100 } };
+  if (LG()) LG().init(R, { game, diff: S.settings.diff, band: S.settings.band !== false });
   countIn(startAt);
   if (loop) skipBefore(loop.a);
   $('p-title').textContent = s.title; $('pause').classList.remove('on'); updSpd();
+  $('b-hand').hidden = s.kind !== 'piano' || mode === 'listen'; $('b-glow').hidden = !R.game; $('b-hand').textContent = HAND_NAME[hand] || 'Both';
   go('play'); resize(); toast(mode === 'wait' ? 'Play each note as it reaches the line' : mode === 'play' ? 'Count-in…' : 'Listen and watch');
 }
 // count-in: about one bar of clicks, never more than ~4 s of waiting, with clicks at least every 0.9 s
@@ -1923,6 +2063,7 @@ function seekTo(t, quiet) {
   t = Math.max(lo, Math.min(hi - 0.05, t)); R.pos = t; R.posAt = performance.now();
   skipBefore(t); for (const n of R.auto) n.played = n.t < t - 1e-6;
   R.clicks = []; R.pops = []; R.t = t - (R.mode === 'wait' ? 0.4 : 1) * R.speed; R.metroBeat = Math.ceil((t - 1e-6) / (60 / s.bpm));
+  if (R.game) LG().seek(R);
   if (!R.scrubbed) { R.scrubbed = true; if (!quiet) toast('Practice run: jump anywhere'); }
 }
 const songPos = () => R.pos != null && performance.now() - R.posAt < 600 ? R.pos : Math.max(0, R.t);
@@ -1942,13 +2083,14 @@ function step(now) {
     n.played = true; if (n.t < R.t - 0.25) continue;
     const audible = R.mode === 'listen' || n.hand === 'X' || S.settings.hearOther || s.kind === 'drums';
     if (audible) n.lane ? M.drum(n.lane, n.v) : M.piano(n.n, n.v, 0, n.d / R.speed);
-    R.lit[s.kind === 'drums' ? n.lane : n.n] = performance.now() + Math.max(120, n.d / R.speed * 1000);
+    if (audible || n.hand === 'X') R.lit[s.kind === 'drums' ? n.lane : n.n] = performance.now() + Math.max(120, n.d / R.speed * 1000);
   }
   updHolds();
+  if (R.game && LG().step(R) === 'fail') { R.failed = true; finish(); return; }
   // play-along misses
   if (R.mode === 'play') for (const n of R.targets) {
     if (n.hit || n.miss) continue; if (n.t > R.t) break;
-    if (R.t > n.t + (GOOD + Math.max(0, S.settings.lat / 1000)) * R.speed) { n.miss = true; R.stats.miss++; R.stats.streak = 0; trouble(n.t); pop(n, 'Miss', '#ff5d73'); }
+    if (R.t > n.t + (GOOD * (R.game ? R.game.d.window : 1) + Math.max(0, S.settings.lat / 1000)) * R.speed) { n.miss = true; R.stats.miss++; R.stats.streak = 0; if (R.game) LG().miss(R, false); trouble(n.t); pop(n, 'Miss', '#ff5d73'); }
   }
   // end / loop
   let over;
@@ -1966,6 +2108,7 @@ function spark(k, col) { for (let i = 0; i < 10; i++) R.sparks.push({ k, x: (Mat
 const ringing = new Map();   // note -> release(): keys you hold keep sounding until you let go
 let touchVel = null;         // last key strength from the keyboard (MIDI velocity 1-127)
 M.on(ev => {
+  if (ev.type === 'cc') { if (ev.cc === 64 && ev.value >= 64 && screen === 'play' && R && R.game) LG().glowPress(R); return; }   // sustain pedal = Glow in the game
   if (ev.type === 'off') { const rel = ringing.get(ev.note); if (rel) { rel(); ringing.delete(ev.note); } return; }
   if (ev.type === 'on') {
     lastHeard(ev);
@@ -2005,10 +2148,11 @@ function judge(k, ev) {
   }
   const since = Math.max(-0.05, Math.min(0.05, ((ev && ev.t) - R.last) / 1000 || 0));   // the note's own time, not the last frame's
   const tt = R.t + since * R.speed - (S.settings.lat / 1000) * R.speed; let best = null, bd = 1e9;
-  for (const n of R.targets) { if (n.t > tt + GOOD * R.speed) break; if (n.hit || n.miss || keyOf(n) !== k) continue; const d = Math.abs(n.t - tt); if (d < bd && d <= GOOD * R.speed) { bd = d; best = n; } }
-  if (!best) { st.wrong++; trouble(tt); R.flash[k] = { col: '#ff5d73', until: performance.now() + 250 }; return; }
+  const gw = GOOD * (R.game ? R.game.d.window : 1);
+  for (const n of R.targets) { if (n.t > tt + gw * R.speed) break; if (n.hit || n.miss || keyOf(n) !== k) continue; const d = Math.abs(n.t - tt); if (d < bd && d <= gw * R.speed) { bd = d; best = n; } }
+  if (!best) { if (R.game && R.t >= 0 && !R.clicks.length) { LG().miss(R, true); st.streak = 0; } st.wrong++; trouble(tt); R.flash[k] = { col: '#ff5d73', until: performance.now() + 250 }; return; }
   const off = (tt - best.t) / R.speed; best.hit = true; st.offs.push(off);
-  if (Math.abs(off) <= PERFECT) { st.perfect++; pop(best, 'Perfect', '#7dffb0'); } else { st.good++; pop(best, off < 0 ? 'Good (early)' : 'Good (late)', '#ffe08a'); }
+  if (Math.abs(off) <= PERFECT) { st.perfect++; pop(best, 'Perfect', '#efeaff'); } else { st.good++; pop(best, off < 0 ? 'Good (early)' : 'Good (late)', '#ffe08a'); }
   scoreHit(best, k, ev, Math.abs(off) <= PERFECT ? 50 : 20);
   st.streak++; st.best = Math.max(st.best, st.streak);
   R.flash[k] = { col: '#7dffb0', until: performance.now() + 200 }; spark(k, col || '#7dffb0');
@@ -2016,7 +2160,7 @@ function judge(k, ev) {
 // points: 100 for the right note, up to 50 more for timing (or a first try in Wait for me), up to 100 more for holding a long note all the way
 const isLong = n => R.s.kind === 'piano' && n.d >= Math.max(0.6, 90 / R.s.bpm - 1e-6);   // a beat and a half or more
 function scoreHit(n, k, ev, bonus) {
-  const st = R.stats; st.pts += 100 + bonus;
+  const st = R.stats; st.pts += (100 + bonus) * (R.game ? LG().mult(R) : 1); if (R.game) LG().hit(R, bonus >= 50 ? 'perfect' : 'good');
   if (ev && ev.src === 'midi' && ev.vel) st.vels.push(ev.vel);
   if (isLong(n)) { st.longs++; n.holding = true; n.heldTo = n.t; n.hk = k; R.holds.push(n); }
 }
@@ -2028,8 +2172,8 @@ function updHolds(force) {
     if (down) n.heldTo = Math.max(n.heldTo, Math.min(end, R.t));
     if (down && R.t < end - grace) return true;
     const frac = down ? 1 : Math.max(0, Math.min(1, (n.heldTo - n.t) / Math.max(0.01, end - n.t) + (end - n.heldTo <= grace ? 1 : 0)));
-    n.holding = false; n.held = frac; st.holdPts += Math.round(100 * frac); st.pts += Math.round(100 * frac);
-    if (frac >= 0.999) { st.heldFull++; pop(n, 'Held! +100', '#3ee0f5', 26); }
+    n.holding = false; n.held = frac; st.holdPts += Math.round(100 * frac); st.pts += Math.round(100 * frac) * (R.game ? LG().mult(R) : 1); if (R.game && frac >= 0.999) LG().hit(R, 'hold');
+    if (frac >= 0.999) { st.heldFull++; pop(n, 'Held! +100', '#efeaff', 26); }
     else if (frac > 0.05) pop(n, 'Held ' + Math.round(frac * 100) + '%', '#ffb547', 26);
     else pop(n, 'Let go early', '#ffb547', 26);
     return false;
@@ -2043,9 +2187,10 @@ function accuracy() {
 const starsFor = a => a >= 0.95 ? 3 : a >= 0.8 ? 2 : a >= 0.6 ? 1 : 0;
 function finish() {
   if (!R || R.done) return; if (R.holds.length) updHolds(true); R.done = true; R.paused = false; $('pause').classList.remove('on');
-  const st = R.stats, early = !R.natural && R.mode !== 'listen', acc = accuracy(), stars = early ? 0 : starsFor(acc), secs = (performance.now() - R.startReal) / 1000;
+  const st = R.stats, early = (!R.natural || R.failed) && R.mode !== 'listen', acc = accuracy(), stars = early ? 0 : starsFor(acc), secs = (performance.now() - R.startReal) / 1000;
+  if (R.game) { LG().stop(R, R.natural ? 0.4 : 0.04); if (R.failed) { if (M.sfx) M.sfx('fail'); } else if (!early && M.cheer) M.cheer(0, 0.4 + 0.3 * stars); }
   const part = R.s.kind === 'piano' ? ({ R: 'right hand', L: 'left hand', B: 'both hands' })[R.hand] : ({ B: 'whole kit', H: 'hands only', F: 'kick only' })[R.hand];
-  $('r-song').textContent = R.s.title + ' · ' + ({ wait: 'Wait for me', play: 'Play along', listen: 'Listen first' })[R.mode] + (R.mode !== 'listen' ? ' · ' + part : '') + ' · ' + Math.round(R.speed * 100) + '% speed';
+  $('r-song').textContent = R.s.title + ' · ' + (R.game ? 'Game · ' + R.game.d.name : ({ wait: 'Wait for me', play: 'Play along', listen: 'Listen first' })[R.mode]) + (R.mode !== 'listen' ? ' · ' + part : '') + ' · ' + Math.round(R.speed * 100) + '% speed';
   // the two bars in a row with the most misses
   let tb = 0, tv = 0; for (const b in R.trouble) { const v = R.trouble[b] + (R.trouble[+b + 1] || 0); if (v > tv) { tv = v; tb = +b; } }
   const lastBar = Math.max(1, Math.ceil(R.s.end / barDur(R.s) - 1e-6)); if (tb >= lastBar) tb = Math.max(1, lastBar - 1);
@@ -2055,9 +2200,10 @@ function finish() {
   let html = '', line = '', tip = '';
   if (R.mode === 'listen') { $('r-acc').textContent = '♪'; $('r-stars').textContent = ''; line = 'Now try it yourself with Wait for me.'; }
   else {
-    $('r-acc').textContent = Math.round(acc * 100) + '%'; $('r-stars').innerHTML = early ? '' : starHtml(stars);
-    const key = R.s.id + '|' + R.mode + '|' + R.hand, old = S.best[key];
-    if (early) { line = 'Stopped early, so no stars and nothing saved. Finish the song to score it.'; $('r-acc').textContent = 'Stopped'; }
+    $('r-acc').textContent = Math.round(acc * 100) + '%'; $('r-acc').title = ''; $('r-stars').innerHTML = early ? '' : starHtml(stars);
+    const key = R.s.id + '|' + (R.game ? 'game' : R.mode) + '|' + R.hand, old = S.best[key];
+    if (R.failed) { line = 'The crowd went home! Hard ends the song when the crowd meter empties. Try Normal, or slow it down a little.'; $('r-acc').textContent = 'Crowd left'; }
+    else if (early) { line = 'Stopped early, so no stars and nothing saved. Finish the song to score it.'; $('r-acc').textContent = 'Stopped'; }
     else if (!R.loop && !R.scrubbed && (!old || acc > old.acc)) { S.best[key] = { acc: +acc.toFixed(3), stars, speed: Math.round(R.speed * 100), at: new Date().toISOString().slice(0, 10) }; const ok = save(); line = !ok ? 'Couldn\'t save this score (storage is full).' : old ? 'New best! Up from ' + Math.round(old.acc * 100) + '%.' : 'First score saved.'; }
     else line = R.scrubbed ? 'Practice run: you jumped around in the song, so it doesn\'t replace your best. Play it straight through to score it.' : R.loop ? 'Loop practice (' + (R.loop.passes + 1) + ' times through). Loops don\'t replace your best.' : 'Your best this way is ' + Math.round(old.acc * 100) + '%.';
     if (R.mode === 'wait') {
@@ -2077,25 +2223,51 @@ function finish() {
       extra += stat(m < 55 ? 'Soft' : m < 90 ? 'Medium' : 'Strong', 'your touch' + (sd < 10 ? ', very even' : sd > 25 ? ', loud and soft' : '')); }
     html = extra + html;
   }
-  $('r-line').textContent = line; $('r-stats').innerHTML = html; $('r-tip').textContent = tip; go('res');
-  dispatchEvent(new CustomEvent('lf:finish', { detail: { id: R.s.id, mode: R.mode, hand: R.hand, speed: R.speed, acc, stars, early, loop: !!R.loop || !!R.scrubbed } }));
+  // game: leaderboard for this song; everyone: badges
+  let gh = '';
+  if (R.game) {
+    if (!R.failed && !early) { $('r-acc').textContent = st.pts.toLocaleString() + ' pts'; $('r-acc').title = 'points'; }   // in the game, points are the headline
+    html = stat(Math.round(acc * 100) + '%', R.scrubbed || R.loop ? 'accuracy (practice run)' : 'accuracy') + stat(st.bestCombo || 0, 'best combo') + stat(st.perfect + ' · ' + st.good, 'perfect · good') + stat(st.miss, 'missed') + (st.longs ? stat(st.heldFull + ' / ' + st.longs, 'long notes held') : '') + stat(R.game.glows, 'Glow used');
+    if (!early && !R.loop && !R.scrubbed) { const { rank, list } = LG().addScore(R, st.pts, acc); gh = '<h3>' + (rank === 0 ? '🏆 New top score!' : rank >= 0 ? 'You placed #' + (rank + 1) : 'Top scores') + '</h3>' + LG().boardHtml(list, list[rank]); }
+    else gh = '<h3>Top scores</h3>' + LG().boardHtml((S.board || {})[R.s.id]) + '<p class="muted small">' + (R.failed ? 'A song the crowd walked out on doesn\'t go on the board.' : 'Only full runs go on the board.') + '</p>';
+  }
+  const earned = LG() ? LG().checkBadges(R, { acc, stars, early: early || R.failed, practice: !!(R.loop || R.scrubbed) }) : [];
+  // new badges as a compact row of round icons (hover or tap one for what it's for); the Badges screen has the full cards
+  const shown = earned.slice(0, 8);
+  $('r-badges').innerHTML = earned.length ? '<h3>New badge' + (earned.length > 1 ? 's' : '') + '! (' + earned.length + ')</h3><div class="bmini">' + shown.map(b => '<button class="bm" title="' + esc(b.how) + '" aria-label="' + esc(b.name + ': ' + b.how) + '"><span>' + b.ic + '</span><small>' + esc(b.name) + '</small></button>').join('') + (earned.length > shown.length ? '<button class="bm more" data-go="badges"><span>+' + (earned.length - shown.length) + '</span><small>more</small></button>' : '') + '</div>' : '';
+  $('r-badges').querySelectorAll('.bm:not(.more)').forEach(el => el.onclick = () => toast(el.getAttribute('aria-label')));
+  const more = $('r-badges').querySelector('.more'); if (more) more.onclick = () => go('badges');
+  if (earned.length && M.cheer) M.cheer(0.5, 0.6);
+  save();
+  $('r-line').textContent = line; $('r-stats').innerHTML = html; $('r-stats').classList.toggle('g6', !!R.game); $('r-game').innerHTML = gh; $('r-tip').textContent = tip; go('res');
+  dispatchEvent(new CustomEvent('lf:finish', { detail: { id: R.s.id, mode: R.opts.mode, hand: R.hand, speed: R.speed, acc, stars, early, loop: !!R.loop || !!R.scrubbed } }));
 }
 const fmtTime = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 function togglePause(force) {
-  if (!R || R.done) return; R.paused = force != null ? force : !R.paused; $('pause').classList.toggle('on', R.paused);
+  if (!R || R.done) return; R.paused = force != null ? force : !R.paused; $('pause').classList.toggle('on', R.paused); if (R.paused && LG()) LG().stop(R);
   if (R.paused) $('b-resume').focus({ preventScroll: true });
 }
 $('b-pause').onclick = () => togglePause(); $('b-resume').onclick = () => togglePause(false);
-$('b-restart').onclick = () => start({ mode: R.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
+$('b-restart').onclick = () => start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
 $('b-finish').onclick = () => finish();
-$('b-quit').onclick = () => { R.done = true; go('lib'); };
-$('b-again').onclick = () => start({ mode: R.mode, hand: R.hand, speed: R.speed * 100 });
-$('b-slow').onclick = () => { S.settings.speed = Math.max(25, Math.round(R.speed * 100) - 15); save(); start({ mode: R.mode, hand: R.hand, speed: S.settings.speed }); };
+$('b-quit').onclick = () => { R.done = true; if (LG()) LG().stop(R); go('lib'); };
+$('b-again').onclick = () => start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100 });
+$('b-slow').onclick = () => { S.settings.speed = Math.max(25, Math.round(R.speed * 100) - 15); save(); start({ mode: R.opts.mode, hand: R.hand, speed: S.settings.speed }); };
 $('b-songs').onclick = () => go('lib');
 $('b-tricky').onclick = () => { const [a, b] = R.tricky, o = R.opts; $('loop-a').value = a; $('loop-b').value = b; $('loop-on').checked = true; start({ mode: o.mode, hand: o.hand, speed: Math.max(25, Math.round(o.speed) - 20) }); };
 function updSpd() { $('p-spd').textContent = Math.round(R.speed * 100) + '%'; }
-$('b-slower').onclick = () => { R.speed = Math.max(0.25, Math.round(R.speed * 20 - 1) / 20); updSpd(); };
+$('b-slower').onclick = () => { R.speed = Math.max(0.25, Math.round(R.speed * 20 - 1) / 20); R.speedMin = Math.min(R.speedMin || R.speed, R.speed); updSpd(); };
 $('b-faster').onclick = () => { R.speed = Math.min(1.5, Math.round(R.speed * 20 + 1) / 20); updSpd(); };
+$('b-glow').onclick = () => { if (R && R.game && !LG().glowPress(R)) toast(R.game.glow < 100 ? 'Fill the Glow meter first: Perfect notes and long holds fill it' : 'Glow is already on'); };
+addEventListener('keydown', e => { if (e.key === ' ' && screen === 'play' && R && R.game && !R.done && !R.paused) { e.preventDefault(); if (!LG().glowPress(R) && R.game.glow < 100) toast('Glow isn\'t full yet'); } });
+// reconnect the keyboard without leaving the song: pauses, asks MIDI again, says what it found
+$('b-midi').onclick = async () => { if (R && !R.done && !R.paused) togglePause(true); const st = await M.reconnect();
+  toast(st.status === 'ready' ? 'Keyboard connected: ' + st.detail + '. Press resume.' : st.detail || 'No keyboard found'); };
+// switch hands mid-song: Right, Left, Both. Starts again from the same bar (a practice run).
+const HAND_NAME = { R: 'Right', L: 'Left', B: 'Both' };
+$('b-hand').onclick = () => { if (!R || R.s.kind !== 'piano') return; let nx = { R: 'L', L: 'B', B: 'R' }[R.hand]; const at = songPos();
+  if (nx !== 'B' && !R.s.notes.some(n => n.hand === nx)) nx = { R: 'L', L: 'B' }[nx];   // skip a hand the song doesn't have
+  setHand(nx, true); start({ mode: R.opts.mode, hand: nx, speed: R.speed * 100, noLoop: !R.loop }); if (at > 0.5) seekTo(Math.floor(at / barDur(R.s)) * barDur(R.s), true); toast(HAND_NAME[nx] + (nx === 'B' ? ' hands' : ' hand only')); };
 $('b-names').onclick = () => { S.settings.names = !S.settings.names; save(); $('b-names').setAttribute('aria-pressed', S.settings.names); };
 $('b-names').setAttribute('aria-pressed', S.settings.names);
 addEventListener('keydown', e => { if (screen === 'play' && (e.key === 'p' || e.key === 'P') && cur && cur.kind === 'drums') togglePause(); });
@@ -2166,6 +2338,7 @@ function draw(now) {
   cx.font = 'bold ' + 12 * U + 'px system-ui'; cx.textAlign = 'center';
   for (const n of R.notes) {
     if (n.t > R.t + look + 0.1) break; if (n.t + n.d < R.t - 0.6) continue;
+    if (!n.target && R.mode !== 'listen' && !L.drums && n.hand !== 'X') continue;   // Right or Left only: the other hand's notes are gone, not greyed
     const r = noteRect(n, pps); if (!r || r.y > L.hitY + 30) continue;
     let col = L.drums ? ((M.LANES.find(l => l.id === n.lane) || {}).col || '#ccc') : n.hand === 'L' ? '#ff5fd2' : n.hand === 'X' ? '#8a83a8' : '#3ee0f5';
     cx.globalAlpha = n.target ? 1 : 0.3;
@@ -2208,19 +2381,22 @@ function draw(now) {
   }
   // sparks and judgement pops
   R.sparks = R.sparks.filter(p => tnow - p.at < 500);
-  for (const p of R.sparks) { const k = L.keyX(p.k); if (!k) continue; const a = (tnow - p.at) / 500; cx.globalAlpha = 1 - a; cx.fillStyle = p.col; const x = k.kick ? W / 2 + p.x * 8 : k.x + k.w / 2 + p.x * 0.3 + p.vx * a * 40, y = L.hitY + p.vy * a * 40 + a * a * 60; cx.fillRect(x - 3, y - 3, 6, 6); }
+  for (const p of R.sparks) { const k = L.keyX(p.k); if (!k) continue; const a = (tnow - p.at) / 500; cx.globalAlpha = 1 - a; cx.fillStyle = p.col; const x = k.kick ? W / 2 + p.x * 8 : k.x + k.w / 2 + p.x * 0.3 + p.vx * a * 40, y = L.hitY + p.vy * a * 40 + a * a * 60; cx.beginPath(); cx.arc(x, y, 3.2, 0, 7); cx.fill(); }
   cx.globalAlpha = 1;
   R.pops = R.pops.filter(p => tnow - p.at < 700);
   cx.font = 'bold ' + 16 * U + 'px Inter, "Segoe UI", system-ui, sans-serif';
-  for (const p of R.pops) { const k = L.keyX(p.k); if (!k) continue; const a = (tnow - p.at) / 700; cx.globalAlpha = 1 - a; cx.fillStyle = p.col; cx.fillText(p.text, k.kick ? W / 2 : Math.min(W - 50, Math.max(50, k.x + k.w / 2)), L.hitY - 18 - a * 30 - (k.kick ? 24 : 0) - p.dy * U); }
+  cx.font = '800 ' + 18 * U + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.lineWidth = 4; cx.strokeStyle = 'rgba(8,7,15,.85)'; cx.lineJoin = 'round';
+  for (const p of R.pops) { const k = L.keyX(p.k); if (!k) continue; const a = (tnow - p.at) / 700; cx.globalAlpha = a < 0.55 ? 1 : (1 - a) / 0.45; cx.fillStyle = p.col; const px = k.kick ? W / 2 : Math.min(W - 50, Math.max(50, k.x + k.w / 2)), py = L.hitY - 18 - a * 30 - (k.kick ? 24 : 0) - p.dy * U; cx.strokeText(p.text, px, py); cx.fillText(p.text, px, py); }
+  cx.globalAlpha = 1;
   cx.globalAlpha = 1; cx.textAlign = 'left';
   if (R.hint && tnow - R.hint.at < 2200) { cx.globalAlpha = Math.min(1, (2200 - (tnow - R.hint.at)) / 500); cx.font = 'bold ' + Math.min(22 * U, W / 30) + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.textAlign = 'center'; cx.fillStyle = '#ffe08a'; cx.fillText(R.hint.text, W / 2, Math.max(40, L.hitY - 70)); cx.textAlign = 'left'; cx.globalAlpha = 1; }
+  if (R.game) { LG().draw(cx, L, W, R, tnow, U); const gs = LG().glowing(R) ? 'on' : R.game.glow >= 100 ? 'ready' : 'empty'; if ($('b-glow').dataset.state !== gs) $('b-glow').dataset.state = gs; }
   // HUD
   const st = R.stats; $('p-prog').style.width = Math.max(0, Math.min(100, (R.t / Math.max(0.1, R.s.end)) * 100)) + '%';
-  $('p-hud').textContent = R.mode === 'listen' ? 'Listening' : (R.mode === 'wait' ? st.first + '/' + st.chords + (W < 600 ? '' : ' first try' + (st.streak > 2 ? ' · ' + st.streak + ' in a row' : '')) : Math.round(accuracy() * 100) + '% · ' + (W < 600 ? st.streak + '×' : 'streak ' + st.streak)) + ' · ' + st.pts.toLocaleString() + ' pts';
+  $('p-hud').textContent = R.mode === 'listen' ? 'Listening' : R.game ? (W < 600 ? '' : 'streak ' + st.streak + ' · ') + st.pts.toLocaleString() + ' pts' : (R.mode === 'wait' ? st.first + '/' + st.chords + (W < 600 ? '' : ' first try' + (st.streak > 2 ? ' · ' + st.streak + ' in a row' : '')) : Math.round(accuracy() * 100) + '%' + (W < 600 ? '' : ' · streak ' + st.streak)) + ' · ' + st.pts.toLocaleString() + ' pts';
   // touch meter: how hard you pressed the last key (only when the keyboard sends it)
   if (!L.drums && touchVel && tnow - touchVel.at < 4000) {
-    const mh = Math.min(90 * U, L.hitY * 0.3), mx = W - 22 * U, my = 14, f = touchVel.v / 127, a = Math.min(1, (4000 - (tnow - touchVel.at)) / 800);
+    const mh = Math.min(90 * U, L.hitY * 0.3), mx = W - 22 * U, my = R.game ? 135 * U : 14, f = touchVel.v / 127, a = Math.min(1, (4000 - (tnow - touchVel.at)) / 800);
     cx.globalAlpha = a; cx.fillStyle = 'rgba(255,255,255,.08)'; rr(mx, my, 10 * U, mh, 5); cx.fill();
     cx.fillStyle = f < 0.43 ? '#7dffb0' : f < 0.71 ? '#3ee0f5' : '#ff5fd2'; rr(mx, my + mh * (1 - f), 10 * U, mh * f, 5); cx.fill();
     cx.fillStyle = '#c2baea'; cx.font = 11 * U + 'px system-ui'; cx.textAlign = 'right'; cx.fillText(f < 0.43 ? 'soft' : f < 0.71 ? 'medium' : 'strong', mx - 4, my + 10 * U); cx.textAlign = 'left'; cx.globalAlpha = 1;
@@ -2246,7 +2422,7 @@ cv.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) 
 cv.addEventListener('wheel', e => { if (!R || R.done || !layout) return; e.preventDefault(); const pps = layout.hitY / (2.8 * Math.pow(R.speed, 0.6)); seekTo(songPos() + e.deltaY / pps * 0.6); R.posAt = performance.now(); }, { passive: false });
 addEventListener('keydown', e => { if (screen !== 'play' || !R || R.done || e.target === progEl) return; if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault();
   const bd = barDur(R.s), b = Math.floor((Math.max(0, R.t) + 1e-6) / bd); seekTo((e.key === 'ArrowLeft' ? Math.max(0, b - 1) : b + 1) * bd); });
-$('b-over').onclick = () => start({ mode: R.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
+$('b-over').onclick = () => start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
 
 // touch / mouse on the keys and pads
 const touches = new Map();
@@ -2503,7 +2679,7 @@ function rain(now) {
 function loop(now) { padPause(); step(now); if (R && sheetFor === R.s && screen === 'play') window.Sheet.follow(window.Notation.scoreBeat(R.s, Math.max(0, R.t))); draw(now); rain(now); requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
 M.setVolume(S.settings.vol / 100);
-document.addEventListener('visibilitychange', () => { if (document.hidden && R && screen === 'play' && !R.done) togglePause(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && R && screen === 'play' && !R.done) togglePause(true); if (LG() && screen === 'setup') LG().menuLoop(!document.hidden && S.settings.mode === 'game' && cur && cur.kind === 'piano'); });
 
 // Enter or Space with nothing focused presses the screen's main button
 addEventListener('keydown', e => { if ((e.key !== 'Enter' && e.key !== ' ') || screen === 'play' || screen === 'setup' || screen === 'conn' || (document.activeElement && document.activeElement !== document.body)) return; const b = document.querySelector('#s-' + screen + ' .pri:not([hidden])') || document.querySelector('#s-' + screen + ' button:not([hidden])'); if (b) { e.preventDefault(); b.click(); } });
@@ -2513,7 +2689,7 @@ window.__lfSongList = () => SONGS.map(s => ({ id: s.id, title: s.title })).conca
 window.__lfSongById = id => { const b = SONGS.find(s => s.id === id); if (b) return b; const m = S.mine.find(x => x.id === id); try { return m ? songFromMine(m) : null; } catch (e) { return null; } };
 
 // test hook for the gate and the tests
-window.__lf = { toast, S, get R() { return R; }, get screen() { return screen; }, songs: SONGS, open: id => openSetup(SONGS.find(s => s.id === id)), start, finish, go, prepare, buildSong, guess, songFromMine, openEditor, edSongNow: () => edSong() };
+window.__lf = { toast, save, barDur, S, get R() { return R; }, get screen() { return screen; }, songs: SONGS, open: id => openSetup(SONGS.find(s => s.id === id)), start, finish, go, prepare, buildSong, guess, songFromMine, openEditor, edSongNow: () => edSong() };
 })();
 
 </script>
@@ -2612,17 +2788,14 @@ const LEVELS = [
   { n: 1, name: 'Find your way', blurb: 'The keyboard map, middle C, finger numbers, a steady beat and your first tunes.' },
   { n: 2, name: 'First reading', blurb: 'The staff, both clefs, steps and skips, rests, 3/4 time and hands taking turns.' }
 ];
+// Paths (Dec 21, 2026): each person picks one of three paths, and each path is its own list of mini lessons.
+// A path also pulls in any lesson from another strand that its lessons need, so it always plays straight through.
 const PATHS = {
-  songs: { name: 'Songs first', blurb: 'Playing lessons and songs come first. Reading comes along the way.', order: ['play', 'ear', 'read', 'theory', 'science'] },
-  read: { name: 'Read first', blurb: 'Reading notes and rhythm comes first. Once you know the staff, songs open in the sheet music view.', order: ['read', 'play', 'theory', 'ear', 'science'] },
-  ear: { name: 'Ear first', blurb: 'Ear lessons come first and every example plays itself before you try it.', order: ['ear', 'play', 'read', 'science', 'theory'] },
-  why: { name: 'Why first', blurb: 'Theory and science come first, and each lesson opens with why it works.', order: ['theory', 'science', 'read', 'play', 'ear'] }
+  songs: { name: 'Play songs', blurb: 'Hands, fingers and the songs themselves. Play from the first lesson.', strands: ['play'], order: ['play', 'ear', 'read', 'theory', 'science'] },
+  read: { name: 'Read music', blurb: 'The staff, note names, rhythm and rests, until you can read a new piece.', strands: ['read'], order: ['read', 'play', 'theory', 'ear', 'science'] },
+  why: { name: 'How music works', blurb: 'Theory, the science of sound and training your ear: why music sounds the way it does.', strands: ['theory', 'science', 'ear'], order: ['theory', 'science', 'ear', 'read', 'play'] }
 };
-const QUIZ = [
-  { q: 'You hear a song you love. What do you want to do first?', a: [['Play it right away', 'songs'], ['See how it is written', 'read'], ['Work it out by ear', 'ear'], ['Know why it sounds so good', 'why']] },
-  { q: 'When you learn something new, you like to…', a: [['Jump in and try', 'songs'], ['Go step by step', 'read'], ['Watch and copy', 'ear'], ['Understand it first', 'why']] },
-  { q: 'Your goal for the next few months:', a: [['Play songs I like', 'songs'], ['Read any sheet music', 'read'], ['Play by ear and jam', 'ear'], ['Really understand music', 'why']] }
-];
+const OLD_PATHS = { ear: 'why' };   // saves from before Dec 21 keep their place
 
 const L = [];
 const add = o => L.push(Object.assign({ needs: [], mins: 4 }, o));
@@ -2855,7 +3028,7 @@ add({ id: 'l2-jingle', lv: 2, strand: 'play', title: 'Song: Jingle Bells', needs
   see: [{ t: 'E E E (hold), E E E (hold), E G C D E. Thumb on C, so E is finger 3 and G is finger 5. Listen for the long C and quick D.', melody: { bpm: 110, notes: [E4, E4, E4, E4, E4, E4, E4, G4, C4, D4, E4], pattern: 'q q h | q q h | q q dq e | w' }, keys: [C4, D4, E4, G4], fingers: [1, 2, 3, 5] }],
   check: { type: 'song', id: 'jingle', hand: 'R', min: 0.75 } });
 
-window.LESSON_DATA = { STRANDS, LEVELS, PATHS, QUIZ, LESSONS: L };
+window.LESSON_DATA = { STRANDS, LEVELS, PATHS, OLD_PATHS, LESSONS: L };
 })();
 
 </script>
@@ -2885,7 +3058,7 @@ function fixProfile(p) {
   const t = obj(p.today), pend = obj(p.pending);
   return Object.assign({}, p, {
     id: String(p.id).replace(/[^\w-]/g, '').slice(0, 40) || 'p' + Math.random().toString(36).slice(2, 8),
-    name: String(p.name == null ? 'Player' : p.name).slice(0, 20) || 'Player', kid: !!p.kid, path: D.PATHS[p.path] ? p.path : 'songs', done, skills,
+    name: String(p.name == null ? 'Player' : p.name).slice(0, 20) || 'Player', kid: !!p.kid, path: D.PATHS[p.path] ? p.path : D.OLD_PATHS[p.path] || 'songs', done, skills,
     days: Array.isArray(p.days) ? p.days.filter(isDay).slice(-60) : [],
     today: { date: isDay(t.date) ? t.date : '', did: Array.isArray(t.did) ? t.did.filter(x => typeof x === 'string') : [] },
     pending: BY_ID[pend.lesson] && typeof pend.song === 'string' ? Object.assign({}, pend, { acc: typeof pend.acc === 'number' && isFinite(pend.acc) ? pend.acc : null, min: typeof pend.min === 'number' && isFinite(pend.min) ? pend.min : 0.7 }) : null });
@@ -2906,9 +3079,16 @@ const me = () => ST.profiles.find(p => p.id === ST.cur) || null;
 const NEED_STARS = p => p.kid ? 1 : 2;     // adults need 2 stars to unlock what comes next; kids need 1 (never harder for kids)
 const unlocked = (p, l) => l.needs.every(n => p.done[n] && p.done[n].stars >= NEED_STARS(p));
 const DEPENDENTS = {}; D.LESSONS.forEach(l => l.needs.forEach(n => (DEPENDENTS[n] = DEPENDENTS[n] || []).push(l.id)));
+// a path's own lessons plus everything they need, in teaching order
+const PATH_LIST = {};
+for (const k in D.PATHS) {
+  const out = [], placed = new Set(), place = l => { if (placed.has(l.id)) return; l.needs.forEach(n => place(BY_ID[n])); placed.add(l.id); out.push(l); };
+  D.LESSONS.filter(l => D.PATHS[k].strands.includes(l.strand)).forEach(place); PATH_LIST[k] = out; }   // each own lesson brings what it needs just before it
+const redo = (p, l) => !p.done[l.id] || (p.done[l.id].stars < NEED_STARS(p) && DEPENDENTS[l.id]);   // a lesson below the unlock mark comes back so nobody gets stuck
 function nextLesson(p) {
-  const order = D.PATHS[p.path].order;
-  const c = D.LESSONS.filter(l => unlocked(p, l) && (!p.done[l.id] || (p.done[l.id].stars < NEED_STARS(p) && DEPENDENTS[l.id])));   // a lesson below the unlock mark comes back so nobody gets stuck
+  const inPath = PATH_LIST[p.path].find(l => unlocked(p, l) && redo(p, l)); if (inPath) return inPath;   // the path first, in its order
+  const order = D.PATHS[p.path].order;   // path finished: the rest of the lessons, nearest strands first
+  const c = D.LESSONS.filter(l => unlocked(p, l) && redo(p, l));   // a lesson below the unlock mark comes back so nobody gets stuck
   const base = l => order.indexOf(l.strand) * 1.5 + (l.lv - 1) * 3;   // the path's favourite strands first, but never far ahead of your level
   // a lesson is as urgent as the most wanted lesson waiting on it, so a path pulls the prerequisites of its favourites forward
   const memo = {}, eff = (id, depth) => { if (memo[id] != null) return memo[id]; memo[id] = Infinity; let v = base(BY_ID[id]); for (const d of DEPENDENTS[id] || []) if (!p.done[d]) v = Math.min(v, eff(d, depth + 1) + 0.6); return (memo[id] = v); };
@@ -3078,7 +3258,15 @@ function renderHome() {
   $('lh-mins').textContent = 'About ' + mins + ' minutes today';
   $('lh-plan').innerHTML = plan;
   $('lh-plan').querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act));
-  renderMap(p);
+  renderPaths(p); renderMap(p);
+}
+// the person's paths: tap one to follow it; each shows how far along it is and what's next
+function renderPaths(p) {
+  $('lh-paths').innerHTML = Object.entries(D.PATHS).map(([k, v]) => { const list = PATH_LIST[k], n = list.filter(l => p.done[l.id] && p.done[l.id].stars >= NEED_STARS(p)).length;
+    const nx = list.find(l => unlocked(p, l) && redo(p, l)), on = p.path === k;
+    return '<button class="key card lpathc' + (on ? ' on' : '') + '" data-p="' + k + '" aria-pressed="' + on + '"><b>' + (on ? '▶ ' : '') + esc(v.name) + '</b><span>' + esc(v.blurb) + '</span>' +
+      '<span class="lprog"><i style="width:' + Math.round(n / list.length * 100) + '%"></i></span><small>' + n + ' of ' + list.length + ' mini lessons' + (n === list.length ? ' · done!' : nx ? ' · next: ' + esc(p.kid && nx.kidTitle || nx.title) : '') + '</small></button>'; }).join('');
+  $('lh-paths').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { if (p.path === b.dataset.p) return; p.path = b.dataset.p; save(); renderHome(); LF.toast && LF.toast('Now following: ' + D.PATHS[p.path].name); });
 }
 function act(a) {
   const p = me(); const [k, id] = a.split(':');
@@ -3094,12 +3282,14 @@ function warmup(p) {
                : { type: 'seq', say: 'Up and down: 1 2 3 4 5 4 3 2 1', notes: [60, 62, 64, 65, 67, 65, 64, 62, 60], fingers: [1, 2, 3, 4, 5, 4, 3, 2, 1], guide: true } };
 }
 let showAll = false;
+let mapAll = false;   // false: just this path's lessons; true: every lesson
 function renderMap(p) {
-  let h = '', hidden = 0, lockedShown = 0;
+  let h = '', hidden = 0, lockedShown = 0; const inPath = new Set(PATH_LIST[p.path].map(l => l.id));
+  $('lh-maph').textContent = mapAll ? 'Every lesson' : D.PATHS[p.path].name + ': its mini lessons';
   const why = l => l.needs.filter(n => !(p.done[n] && p.done[n].stars >= NEED_STARS(p))).map(n => (p.kid && BY_ID[n].kidTitle) || BY_ID[n].title.replace('Song: ', ''));
   for (const lv of D.LEVELS) {
     let tiles = '';
-    for (const l of D.LESSONS.filter(x => x.lv === lv.n)) {
+    for (const l of (mapAll ? D.LESSONS : PATH_LIST[p.path]).filter(x => x.lv === lv.n)) {
       const d = p.done[l.id], open = unlocked(p, l), s = D.STRANDS[l.strand], name = esc(p.kid && l.kidTitle || l.title);
       if (!d && !open && p.kid && !showAll && lockedShown >= 3) { hidden++; continue; }
       if (!d && !open) { lockedShown++; const w = why(l); tiles += '<button class="ltile locked" data-id="' + l.id + '" style="--sc:' + s.col + '" aria-disabled="true" title="' + esc((NEED_STARS(p) > 1 ? 'Needs 2 stars in: ' : 'After: ') + w.join(', ')) + '"><b>🔒 ' + name + '</b></button>'; continue; }
@@ -3110,50 +3300,33 @@ function renderMap(p) {
   }
   if (hidden) h += '<button class="key lmore" id="lh-all">Show all ' + (hidden) + ' more lessons</button>';
   else if (p.kid && showAll) h += '<button class="key lmore" id="lh-all">Show fewer</button>';
+  h += '<button class="key lmore" id="lh-mapall">' + (mapAll ? 'Show only ' + esc(D.PATHS[p.path].name) : 'Show every lesson') + '</button>';
   h += '<p class="muted small">Levels 3 to 6 (two hands, keys and chords, minor and color, making music) are coming in later builds.</p>';
   $('lh-map').innerHTML = h;
   if ($('lh-all')) $('lh-all').onclick = () => { showAll = !showAll; renderMap(p); };
+  $('lh-mapall').onclick = () => { mapAll = !mapAll; renderMap(p); };
   $('lh-map').querySelectorAll('.ltile').forEach(b => b.onclick = () => { const l = BY_ID[b.dataset.id]; if (!unlocked(p, l) && !p.done[l.id]) { LF.toast && LF.toast((NEED_STARS(p) > 1 ? 'Get 2 stars in: ' : 'Finish first: ') + why(l).join(', ')); return; } startLesson(l, false); });
 }
 
-// ---------- profiles + path quiz ----------
+// ---------- profiles (no quiz: each person picks a path on their lessons page) ----------
 let draft = null;
 function renderProfiles() {
   LF.go('lprof'); setKid(false); draft = null;
   let h = ST.profiles.map(p => '<div class="lprow"><button class="key card lpick" data-id="' + esc(p.id) + '"><b>' + esc(p.name) + (p.kid ? ' <span class="kidtag">kid</span>' : '') + '</b><span>' + esc(D.PATHS[p.path].name) + ' · ' + Object.keys(p.done).filter(id => BY_ID[id]).length + ' lessons done</span></button>' +
-    '<button class="back lpath" data-id="' + esc(p.id) + '">Change path</button><button class="back lrm" data-id="' + esc(p.id) + '">Remove</button></div>').join('');
+    '<button class="back lrm" data-id="' + esc(p.id) + '">Remove</button></div>').join('');
   $('lp-list').innerHTML = h || '<p class="muted">No one has started yet. Add the first person.</p>';
   $('lp-list').querySelectorAll('.lpick').forEach(b => b.onclick = () => { ST.cur = b.dataset.id; save(); LF.go('lessons'); });
-  $('lp-list').querySelectorAll('.lpath').forEach(b => b.onclick = () => { const p = ST.profiles.find(x => x.id === b.dataset.id); draft = { edit: p.id, name: p.name, kid: p.kid, votes: [] }; showQuiz(0); });
   $('lp-list').querySelectorAll('.lrm').forEach(b => b.onclick = () => {
     if (b.dataset.armed) { ST.profiles = ST.profiles.filter(x => x.id !== b.dataset.id); if (ST.cur === b.dataset.id) ST.cur = ST.profiles[0] ? ST.profiles[0].id : null; save(); renderProfiles(); return; }
     b.dataset.armed = '1'; b.textContent = 'Tap again to remove'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Remove'; } }, 3000);
   });
-  $('lp-new').hidden = false; $('lp-quiz').hidden = true; $('lp-name').value = ''; $('lp-kid').checked = false; $('lp-msg').textContent = '';
+  $('lp-new').hidden = false; $('lp-name').value = ''; $('lp-kid').checked = false; $('lp-msg').textContent = '';
 }
 function beginNew() {
   const name = $('lp-name').value.trim().slice(0, 20);
   if (!name) { $('lp-msg').textContent = 'Type a name first.'; $('lp-name').focus(); return; }
   if (ST.profiles.some(p => p.name.toLowerCase() === name.toLowerCase())) { $('lp-msg').textContent = 'That name is taken. Try another.'; return; }
-  draft = { name, kid: $('lp-kid').checked, votes: [] }; showQuiz(0);
-}
-function showQuiz(i) {
-  $('lp-new').hidden = true; $('lp-quiz').hidden = false;
-  if (i >= D.QUIZ.length) return showPaths();
-  const q = D.QUIZ[i];
-  $('lp-quiz').innerHTML = '<p class="muted small">Question ' + (i + 1) + ' of ' + D.QUIZ.length + ' · ' + esc(draft.name) + '</p><h3>' + esc(q.q) + '</h3><div class="lopts">' +
-    q.a.map(([t, v]) => '<button class="key" data-v="' + v + '">' + esc(t) + '</button>').join('') + '</div><button class="back" id="lq-skip">Skip the quiz, let me pick</button>';
-  $('lp-quiz').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { draft.votes.push(b.dataset.v); showQuiz(i + 1); });
-  $('lq-skip').onclick = showPaths;
-  const f = $('lp-quiz').querySelector('button'); if (f) f.focus({ preventScroll: true });
-}
-function showPaths() {
-  const tally = {}; draft.votes.forEach((v, i) => tally[v] = (tally[v] || 0) + (i === 2 ? 1.5 : 1));
-  const best = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0] || 'songs';
-  $('lp-quiz').innerHTML = '<h3>' + (draft.votes.length ? 'Suggested path for ' + esc(draft.name) : 'Pick a path for ' + esc(draft.name)) + '</h3><p class="muted small">Every path teaches the same skills in a different order. You can switch any time and keep everything you have done.</p><div class="lpaths">' +
-    Object.entries(D.PATHS).map(([k, v]) => '<button class="key card' + (k === best ? ' pri' : '') + '" data-p="' + k + '"><b>' + esc(v.name) + (k === best && draft.votes.length ? ' · suggested' : '') + '</b><span>' + esc(v.blurb) + '</span></button>').join('') + '</div>';
-  $('lp-quiz').querySelectorAll('[data-p]').forEach(b => b.onclick = () => finishDraft(b.dataset.p));
-  const f = $('lp-quiz').querySelector('.pri'); if (f) f.focus({ preventScroll: true });
+  draft = { name, kid: $('lp-kid').checked }; finishDraft('songs');
 }
 function finishDraft(path) {
   if (draft.edit) { const p = ST.profiles.find(x => x.id === draft.edit); if (p) { p.path = path; ST.cur = p.id; } }
@@ -3165,7 +3338,7 @@ function finishDraft(path) {
 // ---------- lesson player ----------
 function buildSteps(l, p, review) {
   if (review || l.id === 'warm') return (l.id === 'warm' ? [{ k: 'see', c: l.see[0] }] : []).concat([{ k: 'task', task: l.check, check: true }]);
-  const s = [], whyFirst = p.path === 'why';
+  const s = [], whyFirst = p.path === 'why' && !p.kid;   // kids get it as a Cool fact instead
   if (whyFirst && l.why) s.push({ k: 'why' });
   l.see.forEach(c => s.push({ k: 'see', c }));
   if (l.try) s.push({ k: 'task', task: l.try, check: false });
@@ -3205,7 +3378,7 @@ function showStep() {
     const notes = [].concat(c.keys || [], ...(c.demo || []).map(x => Array.isArray(x) ? x : [x]), c.staff ? c.staff.notes : [], c.melody ? c.melody.notes : []);
     setKeys(notes); if (c.keys) kb.mark(c.keys, 'tgt', c.fingers); if (c.labels) kb.letters(true);
     const listen = () => { if (c.melody) playMelody(c.melody.bpm, c.melody.notes, c.melody.pattern); else if (c.demo) playSeq(c.demo); else if (c.beat) playBeat(c.beat.bpm, c.beat.n, c.beat.bar); else playPattern(c.beatDemo.bpm, c.beatDemo.pattern); };
-    if ($('ll-listen')) { $('ll-listen').onclick = listen; if (L.p.path === 'ear' && (c.demo || c.melody)) later(listen, 300); }
+    if ($('ll-listen')) { $('ll-listen').onclick = listen; if (L.p.path === 'why' && L.l.strand === 'ear' && (c.demo || c.melody)) later(listen, 300); }
     onNote = () => {};
   } else {
     next.hidden = true; runTask(st.task, st.check, res => {
@@ -3226,7 +3399,7 @@ function finishLesson() {
   let h = '<div class="lcard done"><div class="ldone">' + (sticker ? '<span class="sticker">' + sticker + '</span>' : '') + (st ? '<span class="stars">' + '★'.repeat(st) + '<i>' + '★'.repeat(3 - st) + '</i></span>' : '') + '</div>' +
     '<h3>' + (l.id === 'warm' ? 'Warmed up.' : L.review ? (res.misses ? 'Good practice. This one comes back tomorrow.' : 'Still got it. Next review in ' + BOX_DAYS[p.skills[l.id].box] + ' days.') : (p.kid ? 'You did it!' : 'Lesson done.')) + '</h3>';
   if (!L.review && l.id !== 'warm' && p.done[l.id].stars < NEED_STARS(p) && DEPENDENTS[l.id]) h += '<p class="lfb no">Get 2 stars to unlock the next lessons. Try it once more, slowly.</p>';
-  if (!L.review && l.why && p.path !== 'why') h += '<details' + (p.kid ? ' open' : '') + '><summary>' + (p.kid ? 'Cool fact' : 'Why it works') + '</summary><p>' + esc(l.why) + '</p></details>';
+  if (!L.review && l.why && (p.path !== 'why' || p.kid)) h += '<details' + (p.kid ? ' open' : '') + '><summary>' + (p.kid ? 'Cool fact' : 'Why it works') + '</summary><p>' + esc(l.why) + '</p></details>';
   h += '</div>';
   $('ll-body').innerHTML = h; $('ll-fb').textContent = ''; dots();
   const next = $('ll-next'); next.hidden = false; next.disabled = false;
@@ -3473,9 +3646,281 @@ window.Lessons = {
     if (id === 'lessons') { if (!p) { renderProfiles(); return; } renderHome(); } else if (id !== 'lesson' && id !== 'lprof') setKid(false);
   },
   // test hooks
-  get state() { return ST; }, get run() { return L; }, data: D, nextLesson, dueReviews, streak, startLesson: (id, review) => startLesson(BY_ID[id], review), act, day,
+  get state() { return ST; }, get run() { return L; }, data: D, pathList: k => PATH_LIST[k], nextLesson, dueReviews, streak, startLesson: (id, review) => startLesson(BY_ID[id], review), act, day,
   reload() { const s = load(); Object.assign(ST, s); }
 };
+})();
+
+</script>
+<script>
+/* Lightfall game mode + badges: content only (Dec 21, 2026). Logic lives in game.js and app.js. */
+(function () {
+'use strict';
+// Easy never fails and has wider timing; Normal never fails; Hard has the crowd meter: let it empty and the song stops.
+const DIFFS = {
+  easy: { name: 'Easy', blurb: 'Wider timing, no way to fail. Good for kids and new songs.', window: 1.5, fail: false, drain: 0 },
+  normal: { name: 'Normal', blurb: 'Normal timing. The crowd reacts to misses, but you can\'t fail.', window: 1, fail: false, drain: 0.5 },
+  hard: { name: 'Hard', blurb: 'Keep the crowd happy. Miss too much and they go home.', window: 0.85, fail: true, drain: 1 }
+};
+// combo -> multiplier, and what the announcer shouts when you reach it
+const MULT_EVERY = 10, MULT_MAX = 4;
+const SHOUTS = [[10, 'You got it!'], [25, 'On fire!'], [50, 'Unstoppable!'], [100, 'Legendary!'], [150, 'Are you even human?'], [200, 'Piano wizard!']];
+const GLOW = { gainPerfect: 5, gainGood: 2, gainHold: 8, secs: 8, mult: 2 };   // fill the Glow meter, then press Space, the sustain pedal or tap ✦
+const ENERGY = { start: 60, hit: 2, hold: 3, miss: 9, wrong: 5 };
+
+// Badges: id, icon, name, how to get it. Checked when a song ends (see game.js checkBadges). Kid-friendly words.
+const BADGES = [
+  { id: 'first-song', ic: '🎵', name: 'First song', how: 'Finish any song.' },
+  { id: 'three-stars', ic: '⭐', name: 'Star player', how: 'Get 3 stars on any song.' },
+  { id: 'first-try', ic: '🎯', name: 'Right first time', how: 'Wait for me: play every note right on the first try.' },
+  { id: 'perfect-run', ic: '💎', name: 'Perfect run', how: 'Play along or Game: 100% with no misses and no extra notes.' },
+  { id: 'all-perfect', ic: '👑', name: 'Every note Perfect', how: 'Play along or Game: every single note Perfect.' },
+  { id: 'full-combo', ic: '🔗', name: 'Full combo', how: 'Game: finish a song without breaking your combo.' },
+  { id: 'streak-25', ic: '🔥', name: 'On fire', how: 'Hit 25 notes in a row.' },
+  { id: 'streak-50', ic: '⚡', name: 'Unstoppable', how: 'Hit 50 notes in a row.' },
+  { id: 'streak-100', ic: '🌟', name: 'Legendary', how: 'Hit 100 notes in a row.' },
+  { id: 'held-all', ic: '🎹', name: 'Hold it', how: 'Hold every long note to the end (a song with 3 or more).' },
+  { id: 'both-hands', ic: '🙌', name: 'Both hands', how: 'Get 3 stars with both hands.' },
+  { id: 'left-hero', ic: '🤚', name: 'Left hand hero', how: 'Get 3 stars with the left hand alone.' },
+  { id: 'speed-up', ic: '🚀', name: 'Speed up', how: 'Finish a song at 120% speed or faster with 2 or more stars.' },
+  { id: 'glow-1', ic: '✦', name: 'Glow time', how: 'Game: use Glow for the first time.' },
+  { id: 'glow-3', ic: '✨', name: 'Glow master', how: 'Game: use Glow 3 times in one song.' },
+  { id: 'score-10k', ic: '💯', name: '10,000 club', how: 'Game: score 10,000 points in one song.' },
+  { id: 'hard-clear', ic: '🏆', name: 'Hard as nails', how: 'Game: finish a song on Hard.' },
+  { id: 'crowd-wild', ic: '🙋', name: 'Crowd goes wild', how: 'Game: end a song with the crowd meter almost full.' },
+  { id: 'loop-5', ic: '🔁', name: 'Practice makes progress', how: 'Loop a few bars and start a 5th time through.' },
+  { id: 'ten-songs', ic: '📚', name: 'Ten songs', how: 'Finish 10 different songs.' }
+];
+window.GAME_DATA = { DIFFS, MULT_EVERY, MULT_MAX, SHOUTS, GLOW, ENERGY, BADGES };
+})();
+
+</script>
+<script>
+/* Lightfall game mode (Dec 21, 2026): combo multiplier, Glow meter, a crowd that reacts, an original backing band that grows
+   with your combo, Hard-mode fail meter, per-person leaderboards and badges. app.js calls in through window.LFGame. */
+(function () {
+'use strict';
+const G = window.GAME_DATA, M = window.MidiCore;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let LF = null;   // app state hooks, set by app.js: { S, save, toast, barDur }
+
+// ---------- who is playing: the lesson profiles, plus Guest ----------
+function players() { const ps = (window.Lessons && Lessons.state && Lessons.state.profiles || []).map(p => p.name); return ps.concat(ps.includes('Guest') ? [] : ['Guest']); }
+function player() { const S = LF.S, ps = players(); if (ps.includes(S.settings.player)) return S.settings.player;
+  const cur = window.Lessons && Lessons.state && Lessons.state.profiles.find(p => p.id === Lessons.state.cur); return cur ? cur.name : ps[0]; }
+function fillPlayerSelect(sel) { const ps = players(), me = player(); sel.innerHTML = ps.map(n => '<option' + (n === me ? ' selected' : '') + '>' + esc(n) + '</option>').join(''); sel.onchange = () => { LF.S.settings.player = sel.value; LF.save(); }; }
+
+// ---------- harmony for the band: a root and major/minor per bar, from the song's own notes ----------
+function harmony(s, bd) {
+  const bars = Math.max(1, Math.ceil(s.end / bd)), out = []; let last = { root: 0, minor: false };
+  for (let b = 0; b < bars; b++) {
+    const t0 = b * bd, t1 = t0 + bd, w = new Array(12).fill(0); let low = null;
+    for (const n of s.notes) { if (n.n == null || n.lane) continue; const a = Math.max(t0, n.t), e = Math.min(t1, n.t + Math.max(0.1, n.d)); if (e <= a) continue; w[n.n % 12] += e - a; if (low == null || n.n < low) low = n.n; }
+    if (low == null) { out.push(last); continue; }
+    const root = low % 12, m3 = w[(root + 3) % 12], M3 = w[(root + 4) % 12];
+    out.push(last = { root, minor: m3 > M3, open: !m3 && !M3, low });
+  }
+  return out;
+}
+
+// ---------- start / scoring hooks ----------
+function init(R, opts) {
+  if (!opts.game || R.s.kind !== 'piano') { R.game = null; return; }
+  const D = G.DIFFS[opts.diff] ? opts.diff : 'normal', bd = LF.barDur(R.s);
+  const multiTempo = !!(R.s.tmap && R.s.tmap.length > 1), band = opts.band !== false && !multiTempo;
+  if (opts.band !== false && multiTempo && LF.toast) LF.toast('This song changes tempo, so the backing band sits this one out');
+  R.game = { diff: D, d: G.DIFFS[D], mult: 1, glow: 0, glowLeft: 0, lastT: R.t, glowAt: -1e9, shakeAt: -1e9, glows: 0, energy: G.ENERGY.start, lowest: G.ENERGY.start, combo: 0, comboBroken: false, failed: false,
+    beat: Math.ceil(R.t / (60 / R.s.bpm)), harm: harmony(R.s, bd), bd, shout: null, shoutsDone: {}, cheerAt: 0, band, bus: null, who: player() };
+}
+const glowing = g => !!(g && g.glowLeft > 0);   // Glow runs in song time, so it pauses with the song
+function mult(R) { const g = R.game; return g ? g.mult * (glowing(g) ? G.GLOW.mult : 1) : 1; }
+function hit(R, kind) {   // kind: perfect | good | hold
+  const g = R.game; if (!g) return; const st = R.stats;
+  if (kind !== 'hold') { g.combo++; g.mult = Math.min(G.MULT_MAX, 1 + Math.floor(g.combo / G.MULT_EVERY)); }
+  if (!glowing(g) && g.glow < 100) { g.glow = Math.min(100, g.glow + (kind === 'perfect' ? G.GLOW.gainPerfect : kind === 'good' ? G.GLOW.gainGood : G.GLOW.gainHold)); if (g.glow >= 100 && M.sfx) { const h = g.harm[Math.min(g.harm.length - 1, Math.max(0, Math.floor(R.t / g.bd)))] || { root: 9 }; M.sfx('ready', 0, 72 + h.root); } }
+  g.energy = Math.min(100, g.energy + (kind === 'hold' ? G.ENERGY.hold : G.ENERGY.hit));
+  for (const [n, txt] of G.SHOUTS) if (g.combo === n && !g.shoutsDone[n]) { g.shoutsDone[n] = 1; g.shout = { text: txt, at: performance.now() }; if (M.cheer) M.cheer(0, 0.5 + n / 100); }
+  st.bestCombo = Math.max(st.bestCombo || 0, g.combo);
+}
+function miss(R, wrong) {
+  const g = R.game; if (!g) return;
+  if (g.combo > 0 || wrong) { g.comboBroken = true; }
+  if (g.combo >= 10) { g.shakeAt = performance.now(); if (M.sfx) M.sfx('aww');   // the band dips so the crowd's groan is heard
+    if (g.bus) { const n = M.now(), v = 0.7 * (LF.S.settings.bandVol ?? 70) / 70; g.bus.gain.setTargetAtTime(v * 0.5, n, 0.03); g.bus.gain.setTargetAtTime(v, n + 0.6, 0.1); } }
+  g.combo = 0; g.mult = 1;
+  g.energy = Math.max(0, g.energy - (wrong ? G.ENERGY.wrong : G.ENERGY.miss) * (g.d.drain ?? 0.5));
+  g.lowest = Math.min(g.lowest, g.energy);
+  if (g.d.fail && g.energy <= 0) g.failed = true;
+}
+function glowPress(R) {
+  const g = R && R.game; if (!g || g.glow < 100 || glowing(g) || R.done || R.paused) return false;
+  g.glow = 0; g.glowLeft = G.GLOW.secs; g.lastT = R.t; g.glows++; g.glowAt = performance.now();
+  g.shout = { text: 'GLOW! Points ×2', at: performance.now() }; if (M.sfx) M.sfx('glowOn'); if (M.cheer) M.cheer(0.1, 1);
+  return true;
+}
+
+// ---------- the band: scheduled one beat ahead in song time, so it follows the speed ----------
+function band(R) {
+  const g = R.game; if (!g || !g.band || R.paused || R.waiting || R.done) return;
+  const beat = 60 / R.s.bpm, bpb = Math.max(1, Math.round(R.s.beatsPerBar)), lvl = glowing(g) ? 4 : g.mult, gl = glowing(g);
+  const want = Math.ceil(Math.max(0, R.t) / beat);   // resync after a loop wrap, a seek or a start mid-song: never a burst, never a gap
+  if (g.beat < want - 1 || g.beat * beat > R.t + 1) g.beat = want;
+  if (!g.bus) g.bus = M.bus ? M.bus(0.7 * (LF.S.settings.bandVol ?? 70) / 70) : null;   // Band volume slider: 70 = the mix the critics tuned
+  M.withBus ? M.withBus(g.bus, () => beats(R, g, beat, bpb, lvl, gl)) : beats(R, g, beat, bpb, lvl, gl);
+}
+function beats(R, g, beat, bpb, lvl, gl) {
+  while (g.beat * beat <= R.t + 0.12) {
+    const bt = g.beat * beat; if (bt < 0 || bt > R.s.end) { g.beat++; continue; }
+    const when = M.now() + Math.max(0, (bt - R.t) / R.speed), inBar = g.beat % bpb, bar = Math.floor(bt / g.bd + 1e-6), h = g.harm[Math.min(g.harm.length - 1, bar)] || { root: 0, minor: false };
+    const step = beat / R.speed / 2;
+    if (inBar === 0 || (bpb === 4 && inBar === 2)) M.drum('kick', 40, when);
+    M.drum('hihat', 34, when); M.drum('hihat', 22, when + step);
+    if (lvl >= 2 && bpb >= 2 && (inBar % 2 === 1)) M.drum('snare', 52, when);
+    if (lvl >= 2) { const bn = 36 + ((h.root - 0 + 12) % 12); M.bass(bn, when, beat / R.speed * 0.9, 80); if (lvl >= 4) M.bass(bn + 12, when + step, beat / R.speed * 0.4, 60); }
+    if (lvl >= 3 && inBar === 0) {   // pad below the tune: a third only when the bar has one, otherwise an open fifth
+      let r = 48 + h.root - (h.root > 7 ? 12 : 0); if (h.low != null && h.low < r + 10) r -= 12;
+      const ch = h.open ? [r, r + 7, r + 12] : [r, r + (h.minor ? 3 : 4), r + 7]; M.pad(ch, when, g.bd / R.speed, 70); if (gl) M.pad(ch.map(x => x + 12), when, g.bd / R.speed, 45); }
+    if (gl && bpb >= 2 && inBar % 2 === 1) { M.drum('clap', 70, when + 0.01); M.drum('ride', 50, when + step); }   // Glow adds claps and an open ride on top of ×4
+    if (lvl >= 4 && inBar === 0 && bar % 4 === 0) M.drum('crash', 55, when);
+    g.beat++;
+  }
+}
+function step(R) {
+  const g = R.game; if (!g) return null;
+  if (g.glowLeft > 0) { const dt = R.t - g.lastT; if (dt > 0 && dt < 0.5) g.glowLeft -= dt; if (g.glowLeft <= 0) { g.glowLeft = 0; if (M.sfx) M.sfx('glowOff'); } }
+  g.lastT = R.t;
+  band(R);
+  if (g.failed && !R.done) return 'fail';
+  return null;
+}
+function seek(R) { const g = R.game; if (!g) return; stop(R); g.beat = Math.ceil(Math.max(0, R.t) / (60 / R.s.bpm)); g.lastT = R.t; g.combo = 0; g.mult = 1; }
+function stop(R, secs) { const g = R && R.game; if (!g) return; g.beat = Math.ceil(Math.max(0, R.t) / (60 / R.s.bpm)); if (!g.bus) return; if (M.fadeBus) M.fadeBus(g.bus, secs || 0.04); g.bus = null; }   // secs 0.4 at a natural end lets the last chord ring   // pause, seek, quit, finish: the band stops ringing
+
+// ---------- drawing: crowd along the top, multiplier, Glow and crowd meters ----------
+function draw(cx, L, W, R, now, U) {
+  const g = R.game; if (!g) return;
+  const ch = Math.round(54 * U), beat = 60 / R.s.bpm, ph = (R.t / beat) % 1, mood = g.energy / 100, glow = glowing(g);
+  const phone = W < 600, k = W >= 1000 ? 1.6 : 1;   // k: across-the-room sizes on a TV or laptop
+  cx.save();
+  if (glow) { cx.fillStyle = 'rgba(255,95,210,.18)'; cx.fillRect(0, L.hitY - 6 * U, W, 12 * U); }
+  if (now - g.glowAt < 160) { cx.globalAlpha = 0.35 * (1 - (now - g.glowAt) / 160); cx.fillStyle = '#ff5fd2'; cx.fillRect(0, 0, W, L.hitY); cx.globalAlpha = 1; }
+  cx.globalAlpha = 0.6;
+  const grd = cx.createLinearGradient(0, 0, 0, ch); grd.addColorStop(0, 'rgba(8,7,15,.95)'); grd.addColorStop(1, 'rgba(8,7,15,0)'); cx.fillStyle = grd; cx.fillRect(0, 0, W, ch + 10);
+  const n = Math.max(8, Math.floor(W / (26 * U)));
+  for (let i = 0; i < n; i++) {
+    const x = (i + 0.5) * W / n, jumpy = mood > 0.5 ? (mood - 0.5) * 2 : 0, seed = Math.sin(i * 12.9898) * 43758.5 % 1;
+    const bob = Math.max(0, Math.sin((ph + seed) * Math.PI * 2)) * (3 + 9 * jumpy + (glow ? 6 : 0)) * U, y = ch - 4 * U - bob, r = 7 * U;
+    cx.fillStyle = glow ? (i % 2 ? '#ff5fd2' : '#3ee0f5') : mood > 0.35 ? '#3a2d63' : '#241c3d';
+    cx.beginPath(); cx.arc(x, y - 16 * U, r, 0, 7); cx.fill();
+    cx.beginPath(); cx.ellipse(x, y, 11 * U, 9 * U, 0, Math.PI, 0); cx.fill();
+    if (mood > 0.8 || glow) { cx.strokeStyle = cx.fillStyle; cx.lineWidth = 3 * U; cx.beginPath(); cx.moveTo(x - 8 * U, y - 6 * U); cx.lineTo(x - 13 * U, y - 26 * U - bob * 0.5); cx.moveTo(x + 8 * U, y - 6 * U); cx.lineTo(x + 13 * U, y - 26 * U - bob * 0.5); cx.stroke(); }
+  }
+  cx.globalAlpha = 1;
+  const F = (w, px) => w + ' ' + Math.round(px) + 'px Inter, system-ui, sans-serif';
+  const plate = (x, y, w, h) => { cx.fillStyle = 'rgba(8,7,15,.6)'; cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, w, h, 10 * U); else cx.rect(x, y, w, h); cx.fill(); };
+  // multiplier, combo and Glow meter, left, on a dark plate so notes passing behind never hide them
+  const mw = phone ? Math.min(120 * U, W * 0.32) : Math.min(260 * U, W * 0.28) * (k > 1 ? 1 : 0.75), bh = (phone ? 8 : 14 * (k > 1 ? 1 : 0.7)) * U;
+  const big = (phone ? 22 : 34 * k) * U, small = (phone ? 13 : 12 * k) * U, mx = 10 * U, top = ch + 4 * U;
+  const ready0 = g.glow >= 100 && !glow, label = glow ? '✦ GLOW ×2' : ready0 ? (phone ? '✦ Glow ready! Tap ✦' : '✦ Glow ready: Space, pedal or ✦') : '✦ Glow';
+  cx.font = F('700', small); plate(mx - 4 * U, top, Math.max(mw + 8 * U, cx.measureText(label).width + 16 * U), big + small * 2 + bh + 18 * U);
+  const sh = now - g.shakeAt < 220 ? Math.sin((now - g.shakeAt) / 18) * 5 * U : 0;
+  const m = mult(R); cx.textAlign = 'left'; cx.font = F('800', big); cx.fillStyle = glow ? '#ff5fd2' : m >= 3 ? '#3ee0f5' : '#efeaff'; cx.shadowColor = cx.fillStyle; cx.shadowBlur = m > 1 ? 16 : 0;
+  cx.fillText('×' + m, mx + 4 * U + sh, top + big + 2 * U); cx.shadowBlur = 0;
+  cx.font = F('600', small); cx.fillStyle = '#efeaff'; if (!phone) cx.fillText(g.combo + ' combo', mx + 4 * U + big * 1.6, top + big * 0.55); cx.font = F('800', small * 1.15); cx.fillStyle = '#3ee0f5'; cx.fillText(phone ? g.combo + ' combo' : R.stats.pts.toLocaleString() + ' pts', mx + 4 * U + big * 1.6, top + big * (phone ? 0.8 : 1.02));
+  const my = top + big + 10 * U, ready = g.glow >= 100 && !glow, pulse = ready ? 0.55 + 0.45 * Math.sin(now / 160) : 1;
+  cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(mx + 4 * U, my, mw - 8 * U, bh);
+  const f = glow ? g.glowLeft / G.GLOW.secs : g.glow / 100;
+  const gg = cx.createLinearGradient(mx, 0, mx + mw, 0); gg.addColorStop(0, '#3ee0f5'); gg.addColorStop(1, '#ff5fd2'); cx.fillStyle = ready ? '#ff5fd2' : gg; cx.fillRect(mx + 4 * U, my, (mw - 8 * U) * f, bh); if (ready) { cx.globalAlpha = 0.45 * pulse; cx.fillStyle = '#fff'; cx.fillRect(mx + 4 * U, my, mw - 8 * U, bh); cx.globalAlpha = 1; }
+  if (ready) { cx.strokeStyle = '#ff5fd2'; cx.lineWidth = 2; cx.shadowColor = '#ff5fd2'; cx.shadowBlur = 12 * pulse; cx.strokeRect(mx + 4 * U, my, mw - 8 * U, bh); cx.shadowBlur = 0; }
+  cx.font = F('700', small); cx.fillStyle = ready || glow ? '#ff5fd2' : '#c2baea';
+  cx.fillText(label, mx + 4 * U, my + bh + small + 2 * U);
+  // crowd meter, right (on Hard it can empty)
+  const ew = phone ? Math.min(110 * U, W * 0.3) : Math.min(240 * U, W * 0.24) * (k > 1 ? 1 : 0.75), ex = W - ew - (phone ? 10 : 46) * U, ey = top + 10 * U;
+  plate(ex - 8 * U, top, ew + 16 * U, bh + small + 22 * U);
+  cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(ex, ey, ew, bh);
+  const cg = cx.createLinearGradient(ex, 0, ex + ew, 0); cg.addColorStop(0, '#3ee0f5'); cg.addColorStop(1, '#ff5fd2'); cx.fillStyle = mood < 0.25 ? '#ff5d73' : cg; cx.fillRect(ex, ey, ew * mood, bh);
+  cx.fillStyle = '#efeaff'; cx.textAlign = 'right'; cx.font = F('600', small); cx.fillText(phone ? 'Crowd · ' + g.d.name : (g.d.fail ? 'Crowd (don\'t let it empty)' : 'Crowd') + ' · ' + g.d.name, ex + ew, ey + bh + small + 4 * U);
+  // announcer: full strength for most of its time, below the HUD on a phone
+  if (g.shout && now - g.shout.at < 1400) { const t = now - g.shout.at, a = t < 900 ? 1 : 1 - (t - 900) / 500; cx.globalAlpha = Math.max(0, a); cx.textAlign = 'center';
+    cx.font = F('900', phone ? Math.min(30 * U, W / 13) : Math.min(46 * U * Math.min(k, 1.25), W / 16)); cx.fillStyle = '#efeaff'; cx.shadowColor = glow ? '#ff5fd2' : '#3ee0f5'; cx.shadowBlur = 22;
+    cx.fillText(g.shout.text, W / 2, (phone ? top + 120 * U : ch + 80 * U * k) - Math.min(1, t / 1400) * 16); cx.shadowBlur = 0; cx.globalAlpha = 1; }
+  cx.restore(); cx.textAlign = 'left';
+}
+
+// ---------- leaderboards (per song, everyone on this device) ----------
+function addScore(R, pts, acc) {
+  const S = LF.S, g = R.game; S.board = S.board && typeof S.board === 'object' ? S.board : {};
+  const list = (S.board[R.s.id] = Array.isArray(S.board[R.s.id]) ? S.board[R.s.id] : []);
+  const row = { who: g.who, pts, acc: +acc.toFixed(3), diff: g.diff, at: new Date().toISOString().slice(0, 10) };
+  list.push(row); list.sort((a, b) => b.pts - a.pts); list.splice(10);
+  return { rank: list.indexOf(row), list };
+}
+function boardHtml(list, mark) {
+  list = (list || []).filter(r => r && typeof r.pts === 'number');
+  if (!list.length) return '<p class="muted small">No scores yet. Be the first.</p>';
+  const rows = list.slice(0, 5); if (mark && !rows.includes(mark) && list.includes(mark)) rows.push(mark);
+  return '<ol class="gboard">' + rows.map((r, i) => '<li' + (r === mark ? ' class="me"' : '') + ' value="' + (list.indexOf(r) + 1) + '"><b>' + esc(r.who) + '</b><span>' + r.pts.toLocaleString() + '</span><small>' + esc((G.DIFFS[r.diff] || {}).name || '') + ' · ' + Math.round((+r.acc || 0) * 100) + '%</small></li>').join('') + '</ol>';
+}
+
+// ---------- badges ----------
+function badgeBook(who) { const S = LF.S; S.badges = S.badges && typeof S.badges === 'object' ? S.badges : {}; return (S.badges[who] = S.badges[who] && typeof S.badges[who] === 'object' ? S.badges[who] : {}); }
+function checkBadges(R, x) {   // x: { acc, stars, early, practice }
+  if (R.mode === 'listen' || !R.targets.length) return [];
+  const who = R.game ? R.game.who : player(), book = badgeBook(who), st = R.stats, g = R.game, earned = [];
+  const give = id => { if (!book[id]) { book[id] = new Date().toISOString().slice(0, 10); earned.push(G.BADGES.find(b => b.id === id)); } };
+  if (R.loop && R.loop.passes >= 4) give('loop-5');
+  if (x.early) return earned.filter(Boolean);
+  const songs = (LF.S.played = LF.S.played && typeof LF.S.played === 'object' ? LF.S.played : {}); (songs[who] = Array.isArray(songs[who]) ? songs[who] : []);
+  if (!x.practice && !songs[who].includes(R.s.id)) songs[who].push(R.s.id);
+  if (x.practice) return earned.filter(Boolean);
+  give('first-song');
+  if (x.stars >= 3) give('three-stars');
+  if (R.mode === 'wait' && st.chords && st.first === st.chords) give('first-try');
+  if (R.mode === 'play' && x.acc >= 0.999 && !st.miss && !st.wrong) give('perfect-run');
+  if (R.mode === 'play' && st.perfect && !st.good && !st.miss && !st.wrong) give('all-perfect');
+  const streak = Math.max(st.best || 0, st.bestCombo || 0);
+  if (streak >= 25) give('streak-25'); if (streak >= 50) give('streak-50'); if (streak >= 100) give('streak-100');
+  if (st.longs >= 3 && st.heldFull === st.longs) give('held-all');
+  if (x.stars >= 3 && R.hand === 'B' && R.s.kind === 'piano' && R.s.notes.some(n => n.hand === 'L')) give('both-hands');
+  if (x.stars >= 3 && R.hand === 'L') give('left-hero');
+  if (Math.min(R.speed, R.speedMin || R.speed) >= 1.195 && x.stars >= 2) give('speed-up');   // the whole run at 120% or faster
+  if (songs[who].length >= 10) give('ten-songs');
+  if (g) {
+    if (!g.comboBroken && !st.miss && !st.wrong) give('full-combo');
+    if (g.glows >= 1) give('glow-1'); if (g.glows >= 3) give('glow-3');
+    if (st.pts >= 10000) give('score-10k');
+    if (g.diff === 'hard' && !g.failed) give('hard-clear');
+    if (g.energy >= 90) give('crowd-wild');
+  }
+  return earned.filter(Boolean);
+}
+const niceDate = d => { const t = new Date(d + 'T12:00:00'); return isNaN(t) ? d : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+function renderBadges() {
+  const sel = $('bd-who'); fillPlayerSelect(sel); sel.onchange = () => { LF.S.settings.player = sel.value; LF.save(); renderBadges(); };
+  const book = badgeBook(player()), got = G.BADGES.filter(b => book[b.id]).length;
+  $('bd-count').textContent = got + ' of ' + G.BADGES.length + ' badges';
+  $('bd-grid').innerHTML = G.BADGES.map(b => '<div class="badge' + (book[b.id] ? ' got' : '') + '"><span class="bic">' + (book[b.id] ? b.ic : '🔒') + '</span><b>' + esc(b.name) + '</b><small>' + esc(b.how) + (book[b.id] ? '<br>Earned ' + niceDate(book[b.id]) : '') + '</small></div>').join('');
+}
+
+// ---------- a short original loop on the game setup screen ----------
+let loopT = null, loopBus = null, loopNext = 0, loopBar = 0;
+function menuLoop(on) {
+  if (on && (LF.S.settings.band === false)) on = false;
+  if (on && loopT) return;
+  clearTimeout(loopT); loopT = null; if (loopBus) { M.fadeBus(loopBus, 0.05); loopBus = null; }
+  if (!on || !M.audio() || !M.bus) return;
+  const b = 60 / 104, prog = [[0, false], [9, true], [5, false], [7, false]];
+  loopBus = M.bus(0.8 * (LF.S.settings.bandVol ?? 70) / 70); loopNext = M.now() + 0.05; loopBar = 0;
+  const bar = () => { const [root, minor] = prog[loopBar++ % 4], t = Math.max(loopNext, M.now() + 0.02), r = 57 + root - (root > 6 ? 12 : 0);
+    M.withBus(loopBus, () => { M.pad([r, r + (minor ? 3 : 4), r + 7], t, 4 * b, 55);
+      for (let k = 0; k < 4; k++) { M.bass(33 + root + (root > 6 ? -12 : 0) + 12, t + k * b, b * 0.8, 60); M.drum('hihat', 20, t + k * b + b / 2); if (k % 2 === 0) M.drum('kick', 32, t + k * b); } });
+    loopNext = t + 4 * b; loopT = setTimeout(bar, Math.max(50, (loopNext - M.now() - 0.3) * 1000)); };
+  bar();
+}
+
+if (window.__lf) LF = { S: __lf.S, save: __lf.save, toast: __lf.toast, barDur: __lf.barDur };
+window.LFGame = { connect(h) { LF = h; }, init, hit, miss, mult, glowPress, step, seek, draw, addScore, boardHtml, checkBadges, renderBadges, fillPlayerSelect, player, menuLoop, menuOn: () => !!loopT, setBandVol: v => { if (loopBus) loopBus.gain.setTargetAtTime(0.8 * v / 70, M.now(), 0.03); }, stop, glowing: R => glowing(R && R.game), DIFFS: G.DIFFS };
 })();
 
 </script>
