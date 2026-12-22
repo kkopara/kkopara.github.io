@@ -328,7 +328,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     setStatus('asking', 'If Chrome asks to use MIDI devices, choose Allow.');
     try {
       st.access = await navigator.requestMIDIAccess({ sysex: false });
-      st.access.onstatechange = e => { if (e.port && e.port.type === 'input') { if (e.port.state !== 'connected') held.clear(); listPorts(); } };
+      st.access.onstatechange = e => { if (e.port && e.port.type === 'input') { if (e.port.state !== 'connected') for (const [n, h] of [...held]) if (h.src === 'midi') noteOff(n, 'midi'); listPorts(); } };
       listPorts();
     } catch (err) {
       const n = err && err.name;
@@ -338,6 +338,8 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     }
     return st;
   }
+  // start MIDI over: forget the old connection and ask again (a keyboard that slept, was unplugged or switched ports)
+  async function reconnect() { if (st.access) { for (const p of st.access.inputs.values()) p.onmidimessage = null; st.access.onstatechange = null; } st.access = null; held.clear(); return connect(); }
   async function autoConnect() {                               // connect without a prompt only if already allowed
     if (!st.supported) { setStatus('unsupported', 'This browser can\'t read MIDI. Use Chrome or Edge on a computer. Keys and taps still work.'); return; }
     if (frameBlocksMidi()) { setStatus('frame', 'This window blocks MIDI instruments. Keys and taps work here; for the real instrument, open the downloaded copy in Chrome.'); return; }
@@ -482,15 +484,68 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
       env(g, t, 0.006, v * amp, len / m); o.connect(g); g.connect(lp); o.start(t); o.stop(t + len + 0.1);
     });
   }
+  // a key you hold keeps sounding (slowly fading, like a real piano) until you let go; returns the release
+  function pianoHold(note, vel) {
+    const a = audio(); if (!a) return () => {}; const t = a.currentTime;
+    const f = 440 * Math.pow(2, (note - 69) / 12), v = 0.18 * (vel || 90) / 127, MAX = 20;
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(9000, f * 6); lp.connect(master);
+    const parts = [[1, 'triangle', 1], [2, 'sine', 0.35], [3, 'sine', 0.12]].map(([m, type, amp]) => {
+      const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f * m;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v * amp, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(v * amp * 0.45, t + 0.006 + 0.9 / m); g.gain.exponentialRampToValueAtTime(v * amp * 0.12, t + 12); g.gain.exponentialRampToValueAtTime(0.0001, t + MAX);
+      o.connect(g); g.connect(lp); o.start(t); o.stop(t + MAX + 0.05); return { o, g };
+    });
+    let done = false;
+    return () => { if (done) return; done = true; const n = a.currentTime;
+      parts.forEach(({ o, g }) => { if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(n); else { g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), n); } g.gain.setTargetAtTime(0.0001, n, 0.06); try { o.stop(n + 0.4); } catch (e) {} }); };
+  }
+  // backing band voices for game mode (Dec 21, 2026): a round bass, a soft pad chord and a crowd cheer
+  let dest = null;   // when set (withBus), band voices go to this gain node instead of master, so a whole layer can fade out at once
+  const out = () => dest || master;
+  function bus(gain) { const a = audio(); if (!a) return null; const g = a.createGain(); g.gain.value = gain == null ? 1 : gain; g.connect(master); return g; }
+  function withBus(b, fn) { const was = dest; dest = b || null; try { fn(); } finally { dest = was; } }
+  function fadeBus(b, secs) { if (!b || !ac) return; const n = ac.currentTime; b.gain.cancelScheduledValues(n); b.gain.setValueAtTime(b.gain.value, n); b.gain.setTargetAtTime(0, n, secs || 0.05); setTimeout(() => { try { b.disconnect(); } catch (e) {} }, 1500); }
+  function bass(note, when, dur, vel) {
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), f = 440 * Math.pow(2, (note - 69) / 12), v = 0.22 * (vel || 90) / 127, len = Math.max(0.15, dur || 0.4);
+    const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter(); o.type = 'sawtooth'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f / 2;
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(220, t + len); lp.Q.value = 4;
+    env(g, t, 0.01, v, len); o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(out()); o.start(t); o2.start(t); o.stop(t + len + 0.1); o2.stop(t + len + 0.1);
+  }
+  function pad(notes, when, dur, vel) {
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), v = 0.05 * (vel || 80) / 127, len = Math.max(0.4, dur || 2);
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200; lp.connect(out());
+    notes.forEach(n => [-4, 4].forEach(cents => { const o = a.createOscillator(), g = a.createGain(); o.type = 'sawtooth'; o.frequency.value = 440 * Math.pow(2, (n - 69) / 12); o.detune.value = cents;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.25); g.gain.setValueAtTime(v, t + len * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); g.connect(lp); o.start(t); o.stop(t + len + 0.05); }));
+  }
+  function cheer(when, size) {
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), k = Math.max(0.3, Math.min(1.5, size || 1));
+    for (let i = 0; i < 6; i++) noise(t + i * 0.05, 0.9 * k, 'bandpass', 900 + i * 350, 0.8, 0.07 * k);
+    noise(t, 1.4 * k, 'highpass', 3000, 0.5, 0.05 * k);
+  }
   function noise(t, dur, type, freq, q, peak) {
     const a = ac, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
     s.buffer = noiseBuf; f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
-    env(g, t, 0.002, peak, dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.05);
+    env(g, t, 0.002, peak, dur); s.connect(f); f.connect(g); g.connect(out()); s.start(t); s.stop(t + dur + 0.05);
   }
   function tone(t, f0, f1, dur, peak, type) {
     const a = ac, o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine';
     o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8);
-    env(g, t, 0.003, peak, dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+    env(g, t, 0.003, peak, dur); o.connect(g); g.connect(out()); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function sweep(t, f0, f1, dur, peak) {   // filtered noise that rises or falls
+    const a = ac, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = noiseBuf; f.type = 'bandpass'; f.Q.value = 1.2;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur); env(g, t, dur * 0.4, peak, dur * 0.6); s.connect(f); f.connect(g); g.connect(out()); s.start(t); s.stop(t + dur + 0.05);
+  }
+  // game cues (Dec 21, 2026): Glow ready, Glow on/off, the crowd groaning at a lost combo, the crowd leaving
+  function sfx(kind, when, note) {   // note: the song's chord root (MIDI), so the Glow-ready chime fits the key
+    const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), f = 440 * Math.pow(2, ((note || 81) - 69) / 12);
+    if (kind === 'ready') { tone(t, f * 2, f * 2, 0.12, 0.14, 'triangle'); tone(t + 0.12, f * 3, f * 3, 0.16, 0.14, 'triangle'); noise(t, 0.08, 'bandpass', 8000, 2, 0.06); }
+    else if (kind === 'glowOn') { sweep(t, 400, 6000, 0.5, 0.18); tone(t + 0.42, 1760, 1760, 0.25, 0.07, 'triangle'); }
+    else if (kind === 'glowOff') { sweep(t, 5000, 500, 0.45, 0.3); tone(t, 1320, 660, 0.2, 0.09, 'triangle'); }
+    else if (kind === 'aww') { sweep(t, 900, 420, 0.7, 0.5); sweep(t + 0.02, 520, 260, 0.75, 0.45); tone(t, 330, 220, 0.7, 0.07, 'sawtooth'); tone(t, 335, 223, 0.7, 0.07, 'sawtooth'); }
+    else if (kind === 'low') { for (let i = 0; i < 3; i++) tone(t + i * 0.16, 392, 370, 0.12, 0.1, 'square'); }
+    else if (kind === 'fail') { sweep(t, 3000, 300, 1.0, 0.07); tone(t + 0.2, 110, 55, 0.9, 0.18); }
   }
   function drum(lane, vel, when) {
     const a = audio(); if (!a) return; const t = Math.max(a.currentTime, when || a.currentTime), v = Math.max(0.25, (vel || 100) / 127);
@@ -503,6 +558,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
       case 'tom1': tone(t, 300, 180, 0.3, 0.6 * v); break;
       case 'tom2': tone(t, 220, 130, 0.35, 0.6 * v); break;
       case 'tom3': tone(t, 150, 85, 0.45, 0.7 * v); break;
+      case 'clap': for (let i = 0; i < 3; i++) noise(t + i * 0.012, 0.09, 'bandpass', 1400, 0.7, 1.2 * v); break;
       case 'click': tone(t, 1600, 1500, 0.04, 0.25 * v, 'square'); break;
       case 'clickHi': tone(t, 2400, 2300, 0.04, 0.3 * v, 'square'); break;
     }
@@ -511,9 +567,9 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
   function setVolume(x) { audio(); if (master) master.gain.value = x; }
 
   window.MidiCore = {
-    on, noteOn, noteOff, held, st, connect, autoConnect, onStatus, frameBlocksMidi,
+    on, noteOn, noteOff, held, st, connect, reconnect, autoConnect, onStatus, frameBlocksMidi,
     nameOf, isBlack, parseNote, LANES, LANE_NOTE, laneOf, learn, resetDrumMap, customDrumMap: () => Object.assign({}, custom),
-    keyboardMode, kb, PIANO_KEYS, readMidi, audio, piano, drum, now, setVolume
+    keyboardMode, kb, PIANO_KEYS, readMidi, audio, piano, pianoHold, bass, pad, cheer, drum, now, setVolume, bus, withBus, fadeBus, sfx
   };
   // test hook: the gate and tests play notes as if a real device sent them
   window.__midiSim = { on: (n, v) => noteOn(n, v == null ? 100 : v, 'midi', { port: 'Test kit' }), off: n => noteOff(n, 'midi', { port: 'Test kit' }) };
