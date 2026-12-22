@@ -64,11 +64,14 @@ table.tr td,table.tr th{padding:6px 8px;border-bottom:1px solid #2a3654;text-ali
 .hud{font-variant-numeric:tabular-nums;font-size:15px}
 .chip{border:1px solid #3a4870;background:transparent;color:var(--ivory);padding:6px 10px;min-height:40px;min-width:40px}
 #banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:clamp(28px,6vw,64px);text-shadow:0 2px 18px #000;pointer-events:none;text-align:center}
-#ready{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:12px;justify-content:center;width:max-content;max-width:calc(100% - 16px);padding:10px 14px;border-radius:16px;background:rgba(8,12,24,.94);border:1px solid rgba(62,224,245,.6);box-shadow:0 0 24px rgba(62,224,245,.25)}#ready[hidden]{display:none}#ready.side{left:auto;right:12px;transform:none;max-width:min(560px,calc(100% - 24px))}#ready.side .rd-txt{max-width:260px}
+#ready{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:12px;justify-content:center;width:max-content;max-width:calc(100% - 16px);padding:10px 14px;border-radius:16px;background:rgba(8,12,24,.98);border:1px solid rgba(62,224,245,.6);box-shadow:0 0 24px rgba(62,224,245,.25)}#ready[hidden]{display:none}#ready.side{left:auto;right:12px;transform:none;max-width:min(560px,calc(100% - 24px))}#ready.side .rd-txt{max-width:260px}
 #ready #rd-play{font-size:23px;font-weight:800;min-width:150px;min-height:58px;background:#3ee0f5;color:#08101c;border-color:#3ee0f5;box-shadow:0 0 18px rgba(62,224,245,.7)}#ready #rd-play:hover,#ready #rd-play:focus-visible{background:#7befff}
 .rd-txt{display:flex;flex-direction:column;gap:2px;font-size:16px;max-width:440px}.rd-txt b{font-size:18px}#pause{z-index:5}
 @media (min-width:1600px){#ready.side{max-width:760px}#ready.side .rd-txt{max-width:420px}#ready #rd-play{min-height:66px;font-size:27px;min-width:180px}.rd-txt{font-size:19px;max-width:520px}.rd-txt b{font-size:21px}.rd-txt .small{font-size:16px}#ready .key{min-height:58px;font-size:20px}}
 #ready .key{white-space:nowrap}
+.rd-txt #rd-help b{font-size:inherit;color:#ffb547}.rd-syms{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.rd-syms .chip{font-size:14px;padding:4px 10px;min-height:32px;border-radius:999px;background:rgba(255,181,71,.14);border:1px solid #ffb547;color:#ffd79a;cursor:pointer}
+.symtip{position:absolute;top:64px;left:10px;z-index:4;max-width:min(360px,calc(100% - 20px));padding:10px 14px;border-radius:14px;background:rgba(8,12,24,.92);border:1px solid #ffb547;color:#f4f1ea;font-size:16px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.4)}.symtip b{color:#ffb547;margin-right:4px}
+.rmk{font:700 11px Inter,system-ui,sans-serif}.rmk.dim{opacity:.3}#ready.side #rd-syms{display:none}
 @media (max-width:560px){.rd-long{display:none}}
 @media (max-width:900px),(max-height:500px){#ready{gap:8px;padding:6px 8px;flex-wrap:wrap}.rd-txt{display:none}#ready #rd-play{min-width:110px;min-height:48px;font-size:19px}#ready .key{min-height:48px;padding:0 12px}}
 #pause{position:absolute;inset:56px 0 0 0;background:rgba(8,12,24,.86);display:none;align-items:center;justify-content:center}
@@ -413,6 +416,10 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 .gal.fresh .ghere{background:#ffd56a}.gal.here svg,.gal.fresh svg{border-radius:50%;box-shadow:0 0 0 3px var(--gc),0 0 26px var(--gc)}
 .gal .ghere{position:absolute;top:-16px;z-index:1;font:800 13px/26px Inter,sans-serif;background:var(--gc);color:#03030b;border-radius:99px;padding:0 12px;white-space:nowrap}
 .gal:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.gal.warm{width:13%}.gal.warm svg{max-height:15vh;border:2px dashed var(--gc);border-radius:50%;box-sizing:border-box}.gal .gtag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:1;font:800 11px/20px Inter,sans-serif;letter-spacing:.08em;color:var(--gc);border:1.5px solid var(--gc);background:rgba(3,3,11,.8);border-radius:99px;padding:0 9px}.gal.warm.here .gtag{display:none}
+#m-set li.one{list-style:none;margin-left:-1.1em}#m-set li.one .q{font-weight:600}
+#m-rampw{margin-top:6px;gap:10px;align-items:center;flex-wrap:nowrap;min-height:38px;cursor:pointer}#m-rampw span{flex:1;min-width:0}#m-rampw input{width:26px;height:26px;flex:none;border-color:var(--gc);margin:0}#m-rampw input:checked{background:var(--gc);border-color:var(--gc)}#m-ptitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#m-set li.one{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#m-rampw input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#m-launch{position:sticky;bottom:0}.gramp{display:inline-block;margin:6px auto 0;padding:4px 14px;border-radius:99px;font:800 15px/1.6 Inter,sans-serif;color:#03030b;background:var(--gc)}
 #m-me{position:absolute;left:3%;bottom:14px;margin:0;font-weight:700;color:#d5ccff;font-size:clamp(14px,1.4vw,18px);max-width:62%}
 #m-panel{position:absolute;right:2.5%;bottom:3%;width:min(350px,30%);max-height:52%;overflow:auto;background:rgba(12,10,42,.94);border:2px solid var(--gc);box-shadow:0 0 16px var(--gc);border-radius:18px;padding:16px 20px;z-index:4}
 #m-panel h3{font-family:Orbitron,Inter,sans-serif;font-size:16px;text-transform:uppercase;color:var(--gc);margin:0 0 8px}
@@ -444,6 +451,8 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 @media (max-width:599px),(max-aspect-ratio:1/1){.route.wide{display:none}.route.grid{display:block}.mtop{position:relative;left:auto;right:auto;top:auto;padding:12px 12px 4px;flex-wrap:wrap;gap:8px}.mtop label{display:none}.mlede{position:relative;left:auto;top:auto;max-width:none;padding:0 14px 6px}#m-gals{position:relative;inset:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px 6px;padding:14px 10px}.gal{position:relative;left:auto;top:auto;transform:none;width:100%}.gal:nth-child(even){top:16px}.gal svg{max-height:min(11vh,150px);width:84%;max-width:270px;margin-bottom:8px}#m-panel{display:flex;flex-direction:column}#m-set,#m-panel details{order:2}.gal .gno{left:5%!important}#m-sky{position:fixed}#m-set{font-size:15px;line-height:1.3;margin-top:12px}#m-dhelp{min-height:0}.mlede{display:none}
   .gal .ghere{margin-left:30px;top:-10px}.gal.here svg{margin-top:4px}#s-leg .grid3{grid-template-columns:repeat(3,1fr);gap:6px}#s-leg .stat{padding:8px 2px;font-size:13px}#s-leg .stat b{font-size:18px}
   #m-me{position:relative;left:auto;bottom:auto;max-width:none;padding:18px 14px 8px}#m-panel{position:relative;right:auto;bottom:auto;overflow:visible;width:auto;max-height:none;margin:0 12px 20px;padding:12px 16px}.mlede,#m-me,.mtop{z-index:2}}
+@media (max-height:520px) and (min-width:600px){.gal.warm{--x:82%!important;--y:90%!important;width:auto;flex-direction:row;gap:6px;border:1.5px dashed var(--gc);border-radius:99px;padding:6px 14px;min-height:44px;box-sizing:border-box;align-items:center}.gal.warm svg{display:none}.gal.warm b,.gal.warm small{font-size:12px;background:none}.gal.warm.here{box-shadow:0 0 0 2px var(--gc),0 0 14px var(--gc)}.gal.warm .ghere,.gal.warm .gtag{display:none}}
+@media (max-width:599px),(max-aspect-ratio:1/1){.gal.warm{grid-column:1/-1;width:62%;justify-self:center;margin-top:34px;top:0!important}.gal.warm::before{content:'';position:absolute;top:-22px;left:-20%;right:-20%;border-top:1px solid rgba(182,255,94,.35)}.gal.warm .ghere{display:none}.gal.warm .gtag{top:-12px}}
 @media (prefers-reduced-motion:no-preference){.gal.fresh svg{animation:here .8s ease-in-out infinite alternate}#s-leg.on #g-head{animation:gpop .45s cubic-bezier(.2,1.6,.4,1) both}#s-leg.on #g-stars .stars{display:inline-block;animation:gpop .5s .3s cubic-bezier(.2,1.8,.4,1) both}#s-leg.on .gopen{animation:gpop .6s .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes gpop{from{transform:scale(.4);opacity:0}}.gal.here svg{animation:here 2.4s ease-in-out infinite alternate}@keyframes here{from{box-shadow:0 0 0 3px var(--gc),0 0 10px var(--gc)}to{box-shadow:0 0 0 3px var(--gc),0 0 30px var(--gc)}}}
 .ltune{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;margin:10px 0 4px}
 .ltbar{display:flex;gap:6px;padding:5px 6px;border:1px solid var(--edge);border-radius:12px;margin:0 4px}
@@ -482,7 +491,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
   <div class="doors" role="group" aria-label="Choose a door">
     <button class="door practice" id="b-play"><b>Practice</b><span>Learn songs on the piano or drum kit, with sheet music</span></button>
     <button class="door game" id="b-game"><b>Game</b><span>Drive the piano road: shuffled songs, stars and new galaxies</span></button>
-    <a class="door kids" id="b-kids" href="play.html"><b>Play</b><span>Thump Parade: drum games for the kids</span></a>
+    <a class="door kids" id="b-kids" href="play.html"><b>Drums</b><span>Thump Parade drum games</span></a>
   </div>
   <div class="menu">
     <button class="key pri" id="b-lessons">Piano lessons <small class="newtag">new</small></button>
@@ -519,6 +528,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
     <p class="small muted" id="mode-help"></p>
     <div class="seg" role="group" aria-label="What to look at" style="margin-top:10px"><button data-view="notes" aria-pressed="false">Falling notes</button><button data-view="sheet" aria-pressed="false">Sheet music</button><button data-view="both" aria-pressed="true">Both</button></div>
     <p class="small muted" id="view-help"></p>
+    <label class="row small" id="marks-row" style="margin-top:8px"><input type="checkbox" id="marks" checked> Show steps and skips on the sheet: <b style="color:#2ed1c0">↑1</b> step · <b style="color:#ffb547">↑2</b> skip · <b style="color:#ff5fa8">↑3+</b> jump</label>
   </div>
   <div class="panel" id="hands-panel"><h3>Hands</h3>
     <div class="seg" role="group" aria-label="Hands"><button data-hand="R" aria-pressed="false">Right</button><button data-hand="L" aria-pressed="false">Left</button><button data-hand="B" aria-pressed="true">Both</button></div>
@@ -558,7 +568,8 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
   <div id="sheet" aria-label="Sheet music"></div>
   <canvas id="cv-bg" aria-hidden="true"></canvas><canvas id="cv"></canvas>
   <div id="banner"></div>
-  <div id="ready" hidden><button class="key pri" id="rd-play">▶ Play</button><div class="rd-txt"><b>Ready when you are</b><span id="rd-help"></span><span class="muted small" id="rd-keys"></span></div><button class="key" id="rd-sheet">♪ <span class="rd-long">Show the </span>sheet music</button><button class="key" id="rd-back">◀ Setup</button></div>
+  <div id="ready" hidden><button class="key pri" id="rd-play">▶ Play</button><div class="rd-txt"><b>Ready when you are</b><span id="rd-help"></span><span class="muted small" id="rd-keys"></span><div id="rd-syms" class="rd-syms" hidden></div></div><button class="key" id="rd-sheet">♪ <span class="rd-long">Show the </span>sheet music</button><button class="key" id="rd-back">◀ Setup</button></div>
+  <div id="symtip" class="symtip" role="status" hidden></div>
   <div id="pause"><div class="menu" style="text-align:center"><h2>Paused</h2><button class="key pri" id="b-resume">Keep going</button><button class="key" id="b-restart">Start over</button><button class="key" id="b-finish">Finish and see my score</button><div id="s-pause-run" hidden><button class="key" id="b-pnames">Note letters</button><button class="key" id="b-pmidi">Reconnect the keyboard</button></div><button class="key" id="b-quit">Back to songs</button></div></div>
 </section>
 
@@ -573,6 +584,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
   <ol id="m-set"></ol>
   <div id="m-diffs" role="group" aria-label="Difficulty"><button data-rdiff="easy">Easy</button><button data-rdiff="normal">Normal</button><button data-rdiff="hard">Hard</button></div>
   <div id="m-hands" role="group" aria-label="Which hand plays"><button data-rhand="L">Left</button><button data-rhand="R">Right</button><button data-rhand="B">Both</button></div>
+  <label class="row small" id="m-rampw" hidden><input type="checkbox" id="m-ramp"><span>Speed up after clean drills</span></label>
   <p class="small" id="m-dhelp"></p>
   <button class="key pri" id="m-launch">Launch ✦</button>
   <details><summary>Band and top runs</summary>
@@ -590,6 +602,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
   <h2 id="g-song"></h2>
   <div class="big" id="g-head"></div>
   <div id="g-stars"></div>
+  <p id="g-ramp" class="gramp" hidden></p>
   <p id="g-line"></p>
   <div class="row r-btns" style="justify-content:center"><button class="key pri" id="g-next"></button><button class="key pri" id="g-again" hidden>Try this song again</button><button class="key pri" id="g-keep" hidden>Keep going: 5 more</button><button class="key" id="g-map">End the run</button></div>
   <button id="g-wait"></button>
@@ -758,6 +771,20 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 <section class="scr" id="s-news" aria-label="What's new">
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">What's new</h2></div>
+  <div class="panel"><h3>December 22, 2026 — Read as you play, and four new songs</h3>
+   <ul><li><b>Steps and skips on the sheet:</b> small marks between the notes show which way your hand goes and how many white keys: <b>↑1</b> is a step up, <b>↓2</b> a skip down, a bigger number a bigger jump. Turn them off in Setup once you can see it yourself.</li>
+   <li><b>What's this?</b> The Ready card lists the symbols in a song you haven't met yet: tap one to see what it means. The first time a new one comes up while you play (a dotted note, a rest, a sharp, a tie), a short note explains it.</li>
+   <li>Three new reading lessons: <b>Steps and skips on the staff</b>, <b>How long to hold each note</b> and <b>Read the shape, not every note</b>.</li>
+   <li>Four new originals in the spirit of Midnight Mouse: <b>Ember Run</b> and <b>Skyline Kites</b> (fast), <b>Paper Lantern</b> and <b>Rain on the Glass</b> (slow).</li>
+   <li>The <b>Play</b> door is now called <b>Drums</b>, so everyone knows what's behind it.</li></ul>
+   <p class="small muted"><b>Why:</b> reading the sheet and the falling notes together works best when you can see where the music goes: up a step, down a skip. Now the sheet says so, and explains each new symbol as it shows up.</p></div>
+  <div class="panel"><h3>December 22, 2026 — Warm-ups in the Game</h3>
+   <ul><li>A new <b>Warm-ups</b> track on the star map, open from the start: 30 drills instead of songs. Slow ones and fast ones: five-finger walks, moving your hand from C to G, scales, chord shapes, broken chords, Alberti bass, arpeggios in each hand, scales in a mirror, finger pairs, skips, quick repeats, every key, leaps, and a classic finger stretch from 1873.</li>
+   <li>Drills keep every note of the hand you pick, so they train evenness. Left plays a drill's own left-hand part.</li>
+   <li>Easy, Normal and Hard set the speed. Turn on <b>Speed-up</b> and each drill you play clean makes the next one faster; a rough one eases it back.</li>
+   <li>Kid profiles warm up on Easy, with no speed-up. Drill stars count toward opening galaxies.</li>
+   <li>The drills are in Practice too: pick <b>Warm-ups</b> in the song list, or find them after the songs of each level.</li></ul>
+   <p class="small muted"><b>Why:</b> a run of warm-up drills, slow and fast, is a great way to get the feel of the piano without a tune. Now it plays like the rest of the Game.</p></div>
   <div class="panel"><h3>December 22, 2026 — Moving your hand, scales and keys</h3>
    <ul><li><b>Moving your hand:</b> new Level 2 lessons on getting past five notes. When to reach, when to tuck the thumb, when to cross finger 3 over, and how to get ready during a long note. There's one for the left hand too.</li>
    <li><b>Timing practice:</b> play the notes with a beat. A ring shows where your hand lands next while you're still playing the note before it, and a line tells you when to start moving. Land late or early and the lesson says which.</li>
@@ -823,7 +850,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
    <li><b>39 new built-in songs:</b> 29 piano pieces (folk tunes, carols, hymns, Bach, Brahms, Dvořák, Grieg, Satie and more, Levels 1 to 4) and 10 drum grooves (funk, bossa nova, reggae, punk, a march and fills). Songs are sorted by level, with Level 1 / 2 / 3+ buttons to filter.</li></ul>
    <p class="small muted"><b>Why:</b> Dad wants the app to teach the whole family piano for years: theory, the science behind it and short lessons, with different ways in for different learners. He picked the Neon studio look out of three.</p></div>
   <div class="panel"><h3>December 20, 2026 — Sheet music, your own music, and one app</h3>
-   <ul><li><b>Two doors:</b> Practice (this trainer) and Play (Thump Parade, the kids' drum games) in one app.</li>
+   <ul><li><b>Two doors:</b> Practice (this trainer) and Drums (Thump Parade, the drum games) in one app.</li>
    <li><b>Read the music:</b> real sheet music above the falling notes, or on its own. A teal cursor marks the next note and waits with you in Wait for me.</li>
    <li><b>Add music:</b> MIDI, MusicXML and compressed .mxl files come in exactly. PDFs: Claude reads each page into notes, then you check them in the note editor before saving.</li>
    <li><b>Write my own:</b> type a piece bar by bar and see it as sheet music as you go. Every bar is checked.</li>
@@ -1479,6 +1506,20 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     piano('mouse', 'Midnight Mouse', 'An original piece written for Lightfall (2026). A mouse tiptoes through a dark house in A minor: the sneaky tune, a walking bass, the cat wakes, a chase, the tune up high, a second chase and a quiet escape. 60 bars; needs 61 keys.', 126, 4,
       'r:4 | r:4 | E5:0.5 r:0.5 E5:0.5 r:0.5 E5:0.5 r:0.5 D#5:0.5 r:0.5 | E5:1 r:3 | A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 G#4:0.5 A4:1 | E4:0.5 F4:0.5 E4:0.5 D#4:0.5 E4:2 | A4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 D5:0.5 C5:1 | B4:0.5 C5:0.5 B4:0.5 A4:0.5 G#4:2 | A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 G#4:0.5 A4:1 | E4:0.5 F4:0.5 G#4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:1 | C5:0.5 B4:0.5 A4:0.5 G#4:0.5 A4:0.5 E4:0.5 C5:0.5 A5:0.5 | r:0.5 A3:0.5 A4:0.5 r:0.5 A4:1 r:1 | A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 G#4:0.5 A4:1 | E4:0.5 F4:0.5 E4:0.5 D#4:0.5 E4:2 | A4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 D5:0.5 C5:1 | B4:0.5 C5:0.5 B4:0.5 A4:0.5 G#4:2 | A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 G#4:0.5 A4:1 | E4:0.5 F4:0.5 G#4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:1 | C5:0.5 B4:0.5 A4:0.5 G#4:0.5 A4:0.5 E4:0.5 C5:0.5 A5:0.5 | r:0.5 A3:0.5 A4:0.5 r:0.5 A4:1 r:1 | D5:2 C#5:2 | D5:1 E5:1 F5:2 | E5:2 D5:2 | C#5:4 | D5:2 C#5:2 | D5:1 F5:1 A5:2 | G#5:2 A5:1 E5:1 | E5:0.5 r:0.5 E5:0.5 r:0.5 E5:0.5 F5:0.5 F#5:0.5 G#5:0.5 | A4:0.5 C5:0.5 E5:0.5 C5:0.5 A4:0.5 C5:0.5 E5:0.5 C5:0.5 | G#4:0.5 B4:0.5 E5:0.5 B4:0.5 G#4:0.5 B4:0.5 E5:0.5 B4:0.5 | A4:0.5 D5:0.5 F5:0.5 D5:0.5 A4:0.5 D5:0.5 F5:0.5 D5:0.5 | G#4:0.5 B4:0.5 E5:0.5 B4:0.5 G#4:0.5 B4:0.5 D5:0.5 B4:0.5 | C5:0.5 E5:0.5 A5:0.5 E5:0.5 C5:0.5 E5:0.5 A5:0.5 E5:0.5 | B4:0.5 E5:0.5 G#5:0.5 E5:0.5 B4:0.5 E5:0.5 G#5:0.5 E5:0.5 | C5:0.5 D5:0.5 E5:0.5 F5:0.5 G#5:0.5 A5:0.5 B5:0.5 C6:0.5 | B5:0.5 A5:0.5 G#5:0.5 F5:0.5 E5:1 r:1 | A5:0.5 B5:0.5 C6:0.5 B5:0.5 A5:0.5 G#5:0.5 A5:1 | E5:0.5 F5:0.5 E5:0.5 D#5:0.5 E5:2 | A5:0.5 B5:0.5 C6:0.5 D6:0.5 E6:0.5 D6:0.5 C6:1 | B5:0.5 C6:0.5 B5:0.5 A5:0.5 G#5:2 | A5:0.5 B5:0.5 C6:0.5 B5:0.5 A5:0.5 G#5:0.5 A5:1 | E5:0.5 F5:0.5 G#5:0.5 A5:0.5 B5:0.5 C6:0.5 D6:1 | C6:0.5 B5:0.5 A5:0.5 G#5:0.5 A5:0.5 E5:0.5 C6:1 | r:0.5 A4:0.5 A5:0.5 r:0.5 A5:1 r:1 | A5:0.5 C6:0.5 E6:0.5 C6:0.5 A5:0.5 C6:0.5 E6:0.5 C6:0.5 | G#5:0.5 B5:0.5 E6:0.5 B5:0.5 G#5:0.5 B5:0.5 E6:0.5 B5:0.5 | A5:0.5 D6:0.5 F6:0.5 D6:0.5 A5:0.5 D6:0.5 F6:0.5 D6:0.5 | G#5:0.5 B5:0.5 E6:0.5 B5:0.5 G#5:0.5 B5:0.5 D6:0.5 B5:0.5 | C6:0.5 A5:0.5 E5:0.5 A5:0.5 C6:0.5 A5:0.5 E5:0.5 A5:0.5 | B5:0.5 G#5:0.5 E5:0.5 G#5:0.5 B5:0.5 G#5:0.5 E5:0.5 G#5:0.5 | C5:0.5 D5:0.5 E5:0.5 F5:0.5 G#5:0.5 A5:0.5 B5:0.5 C6:0.5 | A5+C6+E6:1 G#5+B5+E6:1 A5+C6+E6:1 r:1 | A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 G#4:0.5 A4:1 | E4:0.5 F4:0.5 E4:0.5 D#4:0.5 E4:2 | A4:0.5 r:0.5 G#4:0.5 r:0.5 G4:0.5 r:0.5 F#4:0.5 r:0.5 | F4:0.5 r:0.5 E4:0.5 r:0.5 D#4:0.5 r:0.5 E4:1 | r:4 | E5:0.5 r:0.5 E5:0.5 r:0.5 E5:0.5 r:0.5 G#5:0.5 r:0.5 | A5:1 E5:1 C5:1 A4:1 | A3+C4+E4+A4:2 r:2 |',
       'A2:0.5 r:0.5 E3:0.5 r:0.5 A2:0.5 r:0.5 E3:0.5 r:0.5 | A2:0.5 r:0.5 E3:0.5 r:0.5 A2:0.5 r:0.5 E3:0.5 r:0.5 | A2:0.5 r:0.5 E3:0.5 r:0.5 A2:0.5 r:0.5 E3:0.5 r:0.5 | A2:0.5 r:0.5 E3:0.5 r:0.5 A2:0.5 r:0.5 E3:0.5 r:0.5 | A2:1 C3+E3:1 A2:1 C3+E3:1 | E2:1 G#2+B2:1 E2:1 G#2+B2:1 | A2:1 C3+E3:1 A2:1 C3+E3:1 | E2:1 G#2+B2:1 E2:1 G#2+B2:1 | A2:1 C3+E3:1 A2:1 C3+E3:1 | E2:1 G#2+B2:1 E2:1 G#2+B2:1 | A2:1 C3+E3:1 A2:1 C3+E3:1 | A2:1 r:1 A2:1 r:1 | A2:1 C3:1 D3:1 E3:1 | E2:1 F#2:1 G#2:1 B2:1 | A2:1 C3:1 D3:1 E3:1 | E2:1 F#2:1 G#2:1 B2:1 | A2:1 C3:1 D3:1 E3:1 | E2:1 F#2:1 G#2:1 B2:1 | A2:1 C3:1 D3:1 E3:1 | A2:1 E2:1 A2:2 | D2+A2:4 | D2+A2:4 | A2+E3:4 | A2+E3:4 | D2+A2:4 | F2+C3:4 | E2+B2:4 | E2:0.5 r:0.5 E2:0.5 r:0.5 E2:0.5 r:0.5 E2:1 | A2:0.5 A3:0.5 A2:0.5 A3:0.5 A2:0.5 A3:0.5 A2:0.5 A3:0.5 | E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 | D2:0.5 D3:0.5 D2:0.5 D3:0.5 D2:0.5 D3:0.5 D2:0.5 D3:0.5 | E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 | A2:0.5 A3:0.5 A2:0.5 A3:0.5 A2:0.5 A3:0.5 A2:0.5 A3:0.5 | E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 | F2:0.5 F3:0.5 F2:0.5 F3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 | E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:1 r:1 | A2+E3+A3:2 A2+E3+A3:2 | E2+B2+E3:2 E2+B2+E3:2 | A2+E3+A3:2 A2+E3+A3:2 | E2+B2+E3:2 E2+B2+E3:2 | A2+E3+A3:2 A2+E3+A3:2 | E2+B2+E3:2 E2+B2+E3:2 | A2+E3+A3:2 A2+E3+A3:2 | A2:1 E3:1 A3:2 | A2:0.5 A3:0.5 A2:0.5 A3:0.5 A2:0.5 A3:0.5 A2:0.5 A3:0.5 | E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 | D2:0.5 D3:0.5 D2:0.5 D3:0.5 D2:0.5 D3:0.5 D2:0.5 D3:0.5 | E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 | A2:0.5 A3:0.5 A2:0.5 A3:0.5 A2:0.5 A3:0.5 A2:0.5 A3:0.5 | E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 | F2:0.5 F3:0.5 F2:0.5 F3:0.5 E2:0.5 E3:0.5 E2:0.5 E3:0.5 | A2+A3:1 E2+E3:1 A2+A3:1 r:1 | A2:1 C3+E3:1 A2:1 C3+E3:1 | E2:1 G#2+B2:1 E2:1 G#2+B2:1 | A2:2 E2:2 | D#3:2 E3:2 | r:4 | r:3 E2:1 | A2:4 | A2+E3:2 r:2 |', { level: 3 }),
+    // ---------- Originals, Dec 22, 2026: two fast, two slow ----------
+    piano('ember', 'Ember Run', 'An original piece written for Lightfall (2026). A night-time race in D minor: a galloping left hand under a hook that lands off the beat; then long notes in F major, a race in 8ths over stepping octaves, the hook up an octave over chord hits, a second race and a last sprint home. 60 bars; fits 49 keys.', 138, 4,
+      'r:4 | r:4 | D5:0.5 r:1 D5:0.5 r:1 C5:0.5 r:0.5 | A4:1 r:3 | D4:0.5 F4:0.5 A4:0.5 G4:1 F4:0.5 E4:1 | D4:0.5 F4:0.5 A4:0.5 C5:1 Bb4:0.5 A4:1 | Bb4:0.5 A4:0.5 F4:0.5 D4:1 F4:0.5 Bb4:1 | C5:0.5 Bb4:0.5 G4:0.5 E4:1 G4:0.5 C5:1 | D4:0.5 F4:0.5 A4:0.5 G4:1 F4:0.5 E4:1 | A4:0.5 C5:0.5 Bb4:0.5 A4:1 G4:0.5 F4:1 | G4:0.5 Bb4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 E4:0.5 | E4:1.5 C#4:0.5 r:0.5 E4:0.5 A4:1 | D4:0.5 F4:0.5 A4:0.5 G4:1 F4:0.5 E4:1 | D4:0.5 F4:0.5 A4:0.5 C5:1 Bb4:0.5 A4:1 | Bb4:0.5 A4:0.5 F4:0.5 D4:1 F4:0.5 Bb4:1 | C5:0.5 Bb4:0.5 G4:0.5 E4:1 G4:0.5 C5:1 | D4:0.5 F4:0.5 A4:0.5 G4:1 F4:0.5 E4:1 | A4:0.5 C5:0.5 Bb4:0.5 A4:1 G4:0.5 F4:1 | G4:0.5 Bb4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 C#4:0.5 E4:0.5 | D4:1 r:0.5 A4:0.5 D5:1 r:1 | A5:2 F5:2 | G5:1.5 E5:0.5 C5:2 | Bb5:2 G5:2 | A5:1 F5:1 D5:2 | D5:2 F5:2 | C5:1 F5:1 A5:2 | Bb5:1 A5:1 G5:1 D5:1 | C#5:0.5 E5:0.5 A5:0.5 E5:0.5 C#5:0.5 E5:0.5 A5:1 | D5:0.5 A4:0.5 F5:0.5 A4:0.5 E5:0.5 A4:0.5 D5:0.5 A4:0.5 | D5:0.5 Bb4:0.5 F5:0.5 Bb4:0.5 D5:0.5 Bb4:0.5 C5:0.5 Bb4:0.5 | E5:0.5 C5:0.5 G5:0.5 C5:0.5 F5:0.5 C5:0.5 E5:0.5 C5:0.5 | E5:0.5 C#5:0.5 A5:0.5 C#5:0.5 G5:0.5 C#5:0.5 E5:0.5 C#5:0.5 | F5:0.5 A4:0.5 A5:0.5 A4:0.5 G5:0.5 A4:0.5 F5:0.5 A4:0.5 | D5:0.5 Bb4:0.5 F5:0.5 Bb4:0.5 D5:0.5 Bb4:0.5 C5:0.5 Bb4:0.5 | A4:0.5 Bb4:0.5 C#5:0.5 D5:0.5 E5:0.5 F5:0.5 G5:0.5 A5:0.5 | Bb5:0.5 A5:0.5 G5:0.5 E5:0.5 C#5:1 r:1 | D5:0.5 F5:0.5 A5:0.5 G5:1 F5:0.5 E5:1 | D5:0.5 F5:0.5 A5:0.5 C6:1 Bb5:0.5 A5:1 | Bb5:0.5 A5:0.5 F5:0.5 D5:1 F5:0.5 Bb5:1 | C6:0.5 Bb5:0.5 G5:0.5 E5:1 G5:0.5 C6:1 | D5:0.5 F5:0.5 A5:0.5 G5:1 F5:0.5 E5:1 | A5:0.5 C6:0.5 Bb5:0.5 A5:1 G5:0.5 F5:1 | G5:0.5 Bb5:0.5 A5:0.5 G5:0.5 F5:0.5 E5:0.5 C#5:0.5 E5:0.5 | D5:1 r:0.5 A5:0.5 r:0.5 A5:0.5 D5:1 | F5:0.5 D5:0.5 A5:0.5 D5:0.5 G5:0.5 D5:0.5 F5:0.5 D5:0.5 | F5:0.5 D5:0.5 Bb5:0.5 D5:0.5 A5:0.5 D5:0.5 F5:0.5 D5:0.5 | G5:0.5 E5:0.5 C6:0.5 E5:0.5 Bb5:0.5 E5:0.5 G5:0.5 E5:0.5 | G5:0.5 E5:0.5 A5:0.5 E5:0.5 G5:0.5 E5:0.5 C#5:0.5 E5:0.5 | A5:0.5 F5:0.5 D5:0.5 F5:0.5 A5:0.5 F5:0.5 G5:0.5 F5:0.5 | Bb5:0.5 F5:0.5 D5:0.5 F5:0.5 Bb5:0.5 F5:0.5 A5:0.5 F5:0.5 | D5:0.5 E5:0.5 F5:0.5 G5:0.5 A5:0.5 Bb5:0.5 A5:0.5 G5:0.5 | F5:0.5 E5:0.5 D5:0.5 C#5:0.5 D5:1 r:1 | D4:0.5 F4:0.5 A4:0.5 G4:1 F4:0.5 E4:1 | D4:0.5 F4:0.5 A4:0.5 C5:1 Bb4:0.5 A4:1 | D4:0.5 F4:0.5 A4:0.5 r:0.5 D5:0.5 F5:0.5 A5:0.5 r:0.5 | Bb5:1 A5:1 G5:1 E5:1 | D5:0.5 F5:0.5 A5:0.5 G5:1 F5:0.5 E5:1 | D5:0.5 r:0.5 D5:0.5 r:0.5 C#5:0.5 r:0.5 E5:0.5 r:0.5 | D5:1 A4:1 F4:1 D4:1 | D4+F4+A4:2 r:2 |',
+      'D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | Bb2:1 F3:0.5 F3:0.5 Bb2:1 F3:1 | C3:1 G3:0.5 G3:0.5 C3:1 A2:1 | D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | G2:1 D3:0.5 D3:0.5 G2:1 D3:1 | A2:1 E3:0.5 E3:0.5 A2:1 E3:1 | D2:1 A2:1 D3:1 A2:1 | D2:1 A2:1 D3:1 A2:1 | Bb2:1 F3:1 Bb3:1 F3:1 | C3:1 G3:1 E3:1 A2:1 | D2:1 A2:1 D3:1 A2:1 | D2:1 A2:1 D3:1 A2:1 | G2:1 D3:1 A2:1 E3:1 | D2:1 A2:1 D3:1 A2:1 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 F2:1 C3:1 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 C3:1 G3:1 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 G2:1 D3:1 | D2:0.5 A2:0.5 D3:0.5 A2:0.5 D2:1 A2:1 | Bb2:0.5 F3:0.5 Bb3:0.5 F3:0.5 Bb2:1 F3:1 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 F2:1 C3:1 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 G2:1 D3:1 | A2:1 E3:1 A3:1 E3:1 | D2:1 D3:1 D2:1 D3:1 | Bb2:1 Bb3:1 Bb2:1 Bb3:1 | C3:1 C4:1 C3:1 C4:1 | A2:1 A3:1 A2:1 A3:1 | D2:1 D3:1 D2:1 D3:1 | Bb2:1 Bb3:1 Bb2:1 Bb3:1 | A2:1 A3:1 A2:1 A3:1 | A2:1 A3:1 A2:1 r:1 | D2+A2:1.5 D2+A2:1.5 D2+A2:1 | D2+A2:1.5 D2+A2:1.5 D2+A2:1 | Bb2+F3:1.5 Bb2+F3:1.5 Bb2+F3:1 | C3+G3:1.5 C3+G3:1.5 C3+G3:1 | D2+A2:1.5 D2+A2:1.5 D2+A2:1 | D2+A2:1.5 D2+A2:1.5 D2+A2:1 | G2+D3:2 A2+E3:2 | D2+A2:1 r:1 D2+A2:1 r:1 | D2:1 D3:1 D2:1 D3:1 | Bb2:1 Bb3:1 Bb2:1 Bb3:1 | C3:1 C4:1 C3:1 C4:1 | A2:1 A3:1 A2:1 A3:1 | D2:1 D3:1 D2:1 D3:1 | Bb2:1 Bb3:1 Bb2:1 Bb3:1 | G2:1 G3:1 A2:1 A3:1 | A2:1 A3:1 D2+D3:1 r:1 | D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | D2:1 A2:0.5 A2:0.5 D2:1 A2:1 | D2:1 A2:1 D3:1 A2:1 | Bb2:1 F3:1 A2:1 E3:1 | D2:1 A2:1 D3:1 A2:1 | A2:0.5 r:0.5 A2:0.5 r:0.5 A2:0.5 r:0.5 A2:0.5 r:0.5 | D3:1 A2:1 F2:1 D2:1 | D2+A2+D3:2 r:2 |', { level: 3, key: -1 }),
+    piano('skyline', 'Skyline Kites', 'An original piece written for Lightfall (2026). Bright and fast in G major: a bouncing hook that leaps to a high note over punchy left-hand octaves, a calm singing middle, a high tune with sparkles over a bass that steps down, the hook up an octave, the high tune again and a happy landing. 60 bars; fits 49 keys.', 140, 4,
+      'r:4 | r:4 | B4:0.5 D5:0.5 G5:0.5 D5:0.5 B4:0.5 D5:0.5 G5:1 | A4:0.5 D5:0.5 F#5:0.5 D5:0.5 A4:1 r:1 | B4:0.5 G4:0.5 D4:0.5 G4:0.5 B4:1 A4:0.5 G4:0.5 | B4:0.5 G4:0.5 E4:0.5 G4:0.5 B4:0.5 A#4:0.5 B4:1 | C5:0.5 G4:0.5 E4:0.5 G4:0.5 E5:1.5 D5:0.5 | A4:0.5 F#4:0.5 D4:0.5 F#4:0.5 A4:1 r:0.5 D4:0.5 | B4:0.5 G4:0.5 D4:0.5 G4:0.5 B4:1 A4:0.5 G4:0.5 | B4:0.5 G4:0.5 E4:0.5 G4:0.5 B4:0.5 C5:0.5 B4:0.5 G4:0.5 | A4:0.5 C5:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:0.5 F#4:0.5 | G4:1 r:0.5 D4:0.5 G4:0.5 r:0.5 B4:1 | B4:0.5 G4:0.5 D4:0.5 G4:0.5 B4:1 A4:0.5 G4:0.5 | B4:0.5 G4:0.5 E4:0.5 G4:0.5 B4:0.5 A#4:0.5 B4:1 | C5:0.5 G4:0.5 E4:0.5 G4:0.5 E5:1.5 D5:0.5 | A4:0.5 F#4:0.5 D4:0.5 F#4:0.5 A4:1 r:0.5 D4:0.5 | B4:0.5 G4:0.5 D4:0.5 G4:0.5 B4:1 A4:0.5 G4:0.5 | B4:0.5 G4:0.5 E4:0.5 G4:0.5 B4:0.5 C5:0.5 B4:0.5 G4:0.5 | A4:0.5 C5:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:0.5 F#4:0.5 | G4:1 r:0.5 D4:0.5 G4:0.5 r:0.5 B4:1 | B4:2 E5:2 | G5:3 F#5:1 | E5:2 G5:2 | E5:3 D5:1 | C5:2 E5:2 | A5:3 G5:1 | F#5:2 A5:2 | D5:1 E5:1 F#5:1 A5:1 | D5:1 G5:1 B5:1.5 A5:0.5 | A5:1 F#5:1 D5:0.5 F#5:0.5 A5:0.5 F#5:0.5 | E5:1 G5:1 B5:1.5 A5:0.5 | G5:1 E5:1 C5:0.5 E5:0.5 G5:0.5 E5:0.5 | C5:0.5 E5:0.5 A5:1 G5:1 E5:1 | F#5:0.5 A5:0.5 C6:1 A5:1 F#5:1 | G4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 G5:0.5 | A5:0.5 F#5:0.5 D5:0.5 F#5:0.5 A5:1 r:1 | B5:0.5 G5:0.5 D5:0.5 G5:0.5 B5:1 A5:0.5 G5:0.5 | B5:0.5 G5:0.5 E5:0.5 G5:0.5 B5:0.5 A#5:0.5 B5:1 | C6:0.5 G5:0.5 E5:0.5 G5:0.5 C6:1 B5:0.5 A5:0.5 | A5:0.5 F#5:0.5 D5:0.5 F#5:0.5 A5:1 r:0.5 D5:0.5 | B5:0.5 G5:0.5 D5:0.5 G5:0.5 B5:1 A5:0.5 G5:0.5 | B5:0.5 G5:0.5 E5:0.5 G5:0.5 B5:0.5 C6:0.5 B5:0.5 G5:0.5 | A5:0.5 C6:0.5 B5:0.5 A5:0.5 G5:0.5 F#5:0.5 E5:0.5 F#5:0.5 | G5:1 r:0.5 D5:0.5 G5:0.5 r:0.5 B5:1 | B5:1.5 G5:0.5 D5:1 G5:1 | A5:1.5 F#5:0.5 D5:0.5 F#5:0.5 A5:0.5 F#5:0.5 | B5:1.5 G5:0.5 E5:1 G5:1 | C6:1.5 G5:0.5 E5:0.5 G5:0.5 C6:0.5 G5:0.5 | C6:1.5 B5:0.5 A5:2 | A5:1.5 B5:0.5 C6:2 | B5:1.5 A5:0.5 G5:1 D5:1 | D5:0.5 F#5:0.5 A5:0.5 F#5:0.5 D5:1 r:1 | B5:0.5 G5:0.5 D5:0.5 G5:0.5 B5:1 A5:0.5 G5:0.5 | B5:0.5 G5:0.5 E5:0.5 G5:0.5 B5:0.5 A#5:0.5 B5:1 | C6:0.5 G5:0.5 E5:0.5 G5:0.5 C6:1 B5:0.5 A5:0.5 | A5:0.5 F#5:0.5 D5:0.5 F#5:0.5 A5:1 r:1 | G4:0.5 B4:0.5 D5:0.5 G5:0.5 B5:1 r:1 | D5:0.5 r:0.5 D5:0.5 r:0.5 F#5:0.5 r:0.5 A5:0.5 r:0.5 | G5:1 D5:1 B4:1 G4:1 | B4+D5+G5:2 r:2 |',
+      'G2+G3:1 r:0.5 G2+G3:0.5 r:1 G2+G3:1 | G2+G3:1 r:0.5 G2+G3:0.5 r:1 G2+G3:1 | G2+G3:1 r:0.5 G2+G3:0.5 r:1 G2+G3:1 | D2+D3:1 r:0.5 D2+D3:0.5 r:1 D2+D3:1 | G2+G3:1.5 G2+G3:0.5 r:1 G2+G3:1 | E2+E3:1.5 E2+E3:0.5 r:1 E2+E3:1 | C2+C3:1.5 C2+C3:0.5 r:1 C2+C3:1 | D2+D3:1.5 D2+D3:0.5 r:1 D2+D3:1 | G2+G3:1.5 G2+G3:0.5 r:1 G2+G3:1 | E2+E3:1.5 E2+E3:0.5 r:1 E2+E3:1 | C2+C3:1.5 C2+C3:0.5 D2+D3:1 D2+D3:1 | G2+G3:1 r:1 G2+G3:1 r:1 | G2:1 D3:0.5 G3:0.5 G2:1 D3:1 | E2:1 B2:0.5 E3:0.5 E2:1 B2:1 | C3:1 G3:0.5 C4:0.5 C3:1 r:1 | D2:1 A2:0.5 D3:0.5 D2:1 A2:1 | G2:1 D3:0.5 G3:0.5 G2:1 D3:1 | E2:1 B2:0.5 E3:0.5 E2:1 B2:1 | C3:1 G3:1 D3:1 A2:1 | G2:1 D3:1 G3:1 r:1 | E2:1 B2:1 E3:1 B2:1 | E2:1 B2:1 E3:1 B2:1 | C3:1 G3:1 C4:1 G3:1 | C3:1 G3:1 C4:1 G3:1 | A2:1 E3:1 A3:1 E3:1 | A2:1 E3:1 A3:1 E3:1 | D2:1 A2:1 D3:1 A2:1 | D2+D3:1 r:1 D2+D3:1 D2+D3:1 | G2+G3:1.5 G2+G3:1.5 G2+G3:1 | F#2+F#3:1.5 F#2+F#3:1.5 F#2+F#3:1 | E2+E3:1.5 E2+E3:1.5 E2+E3:1 | C2+C3:1.5 C2+C3:1.5 C2+C3:1 | A2+A3:1.5 A2+A3:1.5 A2+A3:1 | D2+D3:1.5 D2+D3:1.5 D2+D3:1 | G2+G3:1 r:1 B2+B3:1 r:1 | D2+D3:1 r:0.5 D2+D3:0.5 D2+D3:1 r:1 | G2+D3:1 r:0.5 G2+D3:0.5 r:1 G2+D3:1 | E2+B2:1 r:0.5 E2+B2:0.5 r:1 E2+B2:1 | C3+G3:1 r:0.5 C3+G3:0.5 r:1 C3+G3:1 | D2+A2:1 r:0.5 D2+A2:0.5 r:1 D2+A2:1 | G2+D3:1 r:0.5 G2+D3:0.5 r:1 G2+D3:1 | E2+B2:1 r:0.5 E2+B2:0.5 r:1 E2+B2:1 | C3+G3:2 D3+C4:2 | G2+D3:1 r:1 G2+D3:1 r:1 | G2:1 G3:1 G2:1 G3:1 | D2:1 D3:1 D2:1 D3:1 | E2:1 E3:1 E2:1 E3:1 | C2:1 C3:1 C2:1 C3:1 | A2:1 A3:1 A2:1 A3:1 | D2:1 D3:1 D2:1 D3:1 | G2:1 G3:1 G2:1 G3:1 | D2:1 D3:1 D2+D3:1 r:1 | G2:1 D3:0.5 G3:0.5 G2:1 D3:1 | E2:1 B2:0.5 E3:0.5 E2:1 B2:1 | C3:1 G3:0.5 C4:0.5 C3:1 r:1 | D2+D3:1 r:1 D2+D3:1 r:1 | G2+G3:1 r:3 | D2+D3:1 r:1 D2+D3:1 r:1 | G3:1 D3:1 B2:1 G2:1 | G2+D3+G3:2 r:2 |', { level: 3, key: 1 }),
+    piano('lantern', 'Paper Lantern', 'An original piece written for Lightfall (2026). Slow and tender in C major, three beats in a bar: a singing tune over flowing left-hand broken chords, a middle that climbs, then the tune again with a second note under it and a quiet close. 48 bars; fits 49 keys.', 70, 3,
+      'r:3 | r:3 | r:3 | r:1 G4:1 D5:1 | E5:2 G5:1 | E5:1.5 D5:0.5 C5:1 | A4:2 C5:1 | D5:2 r:1 | E5:2 G5:1 | A5:1.5 G5:0.5 E5:1 | F5:1 E5:1 D5:1 | C5:3 | E5:1.5 F5:0.5 G5:1 | E5:1.5 D5:0.5 C5:1 | A4:1.5 B4:0.5 C5:1 | D5:2 B4:1 | E5:1.5 F5:0.5 G5:1 | C6:1.5 B5:0.5 A5:1 | A5:1 G5:1 F5:0.5 D5:0.5 | E5:3 | A4:1 C5:1 E5:1 | G5:2 E5:1 | A5:1.5 G5:0.5 F5:1 | E5:2 r:1 | D5:1 F5:1 A5:1 | B5:2 G5:1 | A5:1 G5:1 F5:1 | G5:2 r:1 | C5+E5:2 E5+G5:1 | C5+E5:1.5 D5:0.5 C5:1 | F4+A4:2 A4+C5:1 | B4+D5:2 r:1 | C5+E5:2 E5+G5:1 | E5+C6:1.5 B5:0.5 A5:1 | F5+A5:1 G5:1 D5+F5:1 | C5+E5:3 | C6:2 A5:1 | B5:2 G5:1 | A5:1 B5:1 C6:1 | A5:1 G5:1 F5:0.5 D5:0.5 | E5:3 | G5:1.5 D5:0.5 C5:1 | A4:2 C5:1 | D5:2 B4:1 | C5:1 E5:1 G5:1 | A5:2 F5:1 | G5:1 D5:1 B4:1 | E4+G4+C5:3 |',
+      'C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 A2:0.5 C3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 B2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 A2:0.5 C3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 B2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 G2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 A2:0.5 C3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 B2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 G2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | E3:0.5 G3:0.5 B3:0.5 G3:0.5 E3:0.5 G3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 A2:0.5 C3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | D3:0.5 A3:0.5 C4:0.5 A3:0.5 F3:0.5 A3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 B2:0.5 D3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 A2:0.5 C3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 B2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 A2:0.5 C3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 B2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 G2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 A2:0.5 C3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 B2:0.5 D3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 G2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 C3:0.5 E3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 A2:0.5 C3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 B2:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 G3:0.5 | F2:0.5 C3:0.5 F3:0.5 C3:0.5 A2:0.5 C3:0.5 | G2:1 D3:1 G3:1 | C3+G3:3 |', { level: 2, key: 0 }),
+    piano('rainglass', 'Rain on the Glass', 'An original piece written for Lightfall (2026). Slow and moody in G minor: the tune waits a beat, then climbs, over a low note and a chord; the sun comes out in B flat major, then the tune returns over steady rain and fades. 44 bars; fits 49 keys.', 76, 4,
+      'r:4 | r:2 D5:0.5 r:0.5 D5:0.5 r:0.5 | r:4 | r:1 D5:0.5 r:0.5 D5:0.5 r:0.5 A4:1 | r:1 G4:0.5 Bb4:0.5 D5:2 | r:1 Eb5:1 D5:1 Bb4:1 | C5:1.5 D5:0.5 Eb5:1 C5:1 | A4:3 r:1 | r:1 G4:0.5 Bb4:0.5 D5:2 | r:1 G5:1 F5:1 Eb5:1 | Eb5:1.5 D5:0.5 C5:1 A4:1 | G4:3 r:1 | r:1 G4:0.5 Bb4:0.5 D5:1.5 C5:0.5 | r:1 Eb5:1 D5:0.5 C5:0.5 Bb4:1 | C5:1.5 D5:0.5 Eb5:1 G5:1 | F#5:2 D5:1 r:1 | r:1 G4:0.5 Bb4:0.5 D5:1 G5:1 | Bb5:1.5 G5:0.5 F5:1 Eb5:1 | Eb5:1.5 D5:0.5 C5:1 A4:1 | G4:2 r:2 | G5:2 Bb5:2 | F5:1.5 Eb5:0.5 D5:2 | C5:1 F5:1 A5:2 | Bb5:2 F5:1 r:1 | Bb5:2 G5:1 Eb5:1 | F5:1.5 G5:0.5 F5:1 D5:1 | Eb5:2 C5:1 Eb5:1 | D5:2 r:2 | r:1 G4:0.5 Bb4:0.5 D5:2 | r:1 Eb5:1 D5:1 Bb4:1 | C5:1.5 D5:0.5 Eb5:1 G5:1 | A5:2 F#5:1 r:1 | r:1 Bb5:1 A5:0.5 G5:0.5 D5:1 | r:1 G5:1 F5:1 Eb5:1 | Eb5:1.5 D5:0.5 C5:1 A4:1 | G4:3 r:1 | r:1 G4:0.5 Bb4:0.5 D5:2 | r:1 Eb5:1 D5:1 Bb4:1 | r:1 C5:1 r:1 Eb5:1 | D5:2 r:2 | r:1 G4:0.5 Bb4:0.5 D5:2 | C5:2 A4:2 | G4:1 Bb4:1 D5:2 | G4+Bb4+D5:4 |',
+      'G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | Eb2:1 Bb2+Eb3+G3:2 Bb2+Eb3+G3:1 | G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | D2:1 A2+D3+F#3:2 A2+D3+F#3:1 | G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | Eb2:1 Bb2+Eb3+G3:2 Bb2+Eb3+G3:1 | C3:1 Eb3+G3+C4:2 Eb3+G3+C4:1 | D2:1 A2+D3+F#3:2 A2+D3+F#3:1 | G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | Eb2:1 Bb2+Eb3+G3:2 Bb2+Eb3+G3:1 | C3:1 Eb3+G3:1 D3:1 F#3+A3:1 | G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | Eb2:1 Bb2+Eb3+G3:2 Bb2+Eb3+G3:1 | C3:1 Eb3+G3+C4:2 Eb3+G3+C4:1 | D2:1 A2+D3+F#3:2 A2+D3+F#3:1 | G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | Eb2:1 Bb2+Eb3+G3:2 Bb2+Eb3+G3:1 | C3:1 Eb3+G3:1 D3:1 F#3+A3:1 | G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | Eb2:2 Bb2+Eb3+G3:2 | Bb2:2 D3+F3+Bb3:2 | F2:2 A2+C3+F3:2 | Bb2:2 D3+F3+Bb3:2 | Eb2:2 Bb2+Eb3+G3:2 | Bb2:2 D3+F3+Bb3:2 | C3:2 Eb3+G3+C4:2 | D2:2 A2+D3+F#3:2 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 Bb2:0.5 D3:0.5 G3:0.5 D3:0.5 | Eb2:0.5 Bb2:0.5 Eb3:0.5 Bb2:0.5 G2:0.5 Bb2:0.5 Eb3:0.5 Bb2:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 Eb3:0.5 G3:0.5 C4:0.5 G3:0.5 | D2:0.5 A2:0.5 D3:0.5 A2:0.5 F#2:0.5 A2:0.5 D3:0.5 A2:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 Bb2:0.5 D3:0.5 G3:0.5 D3:0.5 | Eb2:0.5 Bb2:0.5 Eb3:0.5 Bb2:0.5 G2:0.5 Bb2:0.5 Eb3:0.5 Bb2:0.5 | C3:0.5 G3:0.5 C4:0.5 G3:0.5 D3:0.5 A3:0.5 C4:0.5 A3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 G2:2 | G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | Eb2:1 Bb2+Eb3+G3:2 Bb2+Eb3+G3:1 | C3:1 Eb3+G3+C4:2 Eb3+G3+C4:1 | D2:1 A2+D3+F#3:2 A2+D3+F#3:1 | G2:1 Bb2+D3+G3:2 Bb2+D3+G3:1 | C3+Eb3+G3:2 D3+F#3+A3:2 | G2:1 D3:1 G3:2 | G2+D3+G3:4 |', { level: 3, key: -2 }),
+
     // ---------- Level 4 ----------
     piano('prelude', 'Prelude in C (BWV 846)', 'J. S. Bach, 1722. The left hand holds two notes; the right hand rolls the same three-note shape four times a bar.', 66, 4,
       prR, prL, { level: 4 }),
@@ -1531,6 +1572,97 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     leftTune('saints', 'When the Saints, left hand', 'The tune for your left hand alone. C to G only. Count "2, 3, 4" and play on 2.', 1),
     leftTune('ode', 'Ode to Joy, left hand', 'The tune for your left hand alone. One dip to the low G near the end: move the whole hand down, then come back.', 2),
     leftTune('joy', 'Joy to the World, left hand', 'The tune for your left hand alone. Going down, the thumb tucks under after A; going up, finger 3 crosses over.', 3));
+})();
+
+</script>
+<script>
+// Warm-up drills for the Game's Warm-ups track. Generated by games/lightfall/tools/drills.py (Dec 22, 2026); edit there. All written for Lightfall, except the Hanon pattern (1873, public domain).
+(function () {
+  const { SONGS, piano } = window.MIDI_SONGS;
+  const drills = [
+    piano('dr-five-r', 'Five-finger walk (right)', 'Thumb on middle C, one finger per key: up to G and back. Even and steady.', 92, 4,
+      'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:4 |',
+      'r:4 | r:4 | r:4 | r:4 | r:4 |', { level: 1, drill: true }),
+    piano('dr-five-l', 'Five-finger walk (left)', 'Left pinky on the C below middle C: up to G and back with fingers 5 4 3 2 1.', 92, 4,
+      'r:4 | r:4 | r:4 | r:4 | r:4 |',
+      'C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 | C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 | C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 | C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 | C3:4 |', { level: 1, drill: true }),
+    piano('dr-five-both', 'Five-finger walk (both)', 'Both hands walk up and down together, an octave apart. Listen for one sound, not two.', 88, 4,
+      'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:4 |',
+      'C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 | C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 | C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 | C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 | C3:4 |', { level: 2, drill: true }),
+    piano('dr-mirror', 'Mirror walk', 'Right thumb on middle C, left thumb on the C below. The hands move apart and back like a mirror, same fingers at the same time.', 84, 4,
+      'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:4 |',
+      'C3:0.5 B2:0.5 A2:0.5 G2:0.5 F2:0.5 G2:0.5 A2:0.5 B2:0.5 | C3:0.5 B2:0.5 A2:0.5 G2:0.5 F2:0.5 G2:0.5 A2:0.5 B2:0.5 | C3:0.5 B2:0.5 A2:0.5 G2:0.5 F2:0.5 G2:0.5 A2:0.5 B2:0.5 | C3:0.5 B2:0.5 A2:0.5 G2:0.5 F2:0.5 G2:0.5 A2:0.5 B2:0.5 | C3:4 |', { level: 2, drill: true }),
+    piano('dr-shift', 'Move the hand: C to G', 'Four bars in C position, then lift and land with the thumb on G for four bars, then back. Move during the rest: your thumb goes to the key the next notes start on. The same move takes you up to A and B.', 84, 4,
+      'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:1 E4:1 G4:1 E4:1 | G4:2 r:2 | G4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:0.5 | G4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:0.5 | G4:1 B4:1 D5:1 B4:1 | G4:2 r:2 | C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | C4:4 |',
+      'C3:4 | C3:4 | C3:4 | G2:4 | G2:4 | G2:4 | G2:4 | C3:4 | C3:2 G2:2 | C3:4 |', { level: 1, drill: true }),
+    piano('dr-scale-r', 'C major scale (right)', 'One octave up and down. Thumb tucks under after E going up; finger 3 crosses over going down.', 80, 4,
+      'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 | B4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 D4:0.5 | E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 | G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:2 |',
+      'r:4 | r:4 | r:4 | r:4 |', { level: 2, drill: true }),
+    piano('dr-scale-l', 'C major scale (left)', 'Left hand, one octave. Finger 3 crosses over after G going up; thumb tucks under going down.', 80, 4,
+      'r:4 | r:4 | r:4 | r:4 |',
+      'C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 A3:0.5 B3:0.5 C4:0.5 | B3:0.5 A3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 C3:0.5 D3:0.5 | E3:0.5 F3:0.5 G3:0.5 A3:0.5 B3:0.5 C4:0.5 B3:0.5 A3:0.5 | G3:0.5 F3:0.5 E3:0.5 D3:0.5 C3:2 |', { level: 2, drill: true }),
+    piano('dr-scale-c2', 'C major, two octaves (both)', 'Hands together, two octaves up and back. The fingers cross at different times in each hand, so start slow.', 76, 4,
+      'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 | D5:0.5 E5:0.5 F5:0.5 G5:0.5 A5:0.5 B5:0.5 C6:0.5 B5:0.5 | A5:0.5 G5:0.5 F5:0.5 E5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:0.5 | G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:2 |',
+      'C3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 A3:0.5 B3:0.5 C4:0.5 | D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 B4:0.5 | A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 B3:0.5 A3:0.5 | G3:0.5 F3:0.5 E3:0.5 D3:0.5 C3:2 |', { level: 3, drill: true }),
+    piano('dr-scale-g2', 'G major, two octaves (both)', 'Same idea with one black key: F sharp. Two octaves, hands together.', 76, 4,
+      'G3:0.5 A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 F#4:0.5 G4:0.5 | A4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 G5:0.5 F#5:0.5 | E5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:0.5 | D4:0.5 C4:0.5 B3:0.5 A3:0.5 G3:2 |',
+      'G2:0.5 A2:0.5 B2:0.5 C3:0.5 D3:0.5 E3:0.5 F#3:0.5 G3:0.5 | A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 F#4:0.5 G4:0.5 F#4:0.5 | E4:0.5 D4:0.5 C4:0.5 B3:0.5 A3:0.5 G3:0.5 F#3:0.5 E3:0.5 | D3:0.5 C3:0.5 B2:0.5 A2:0.5 G2:2 |', { level: 3, drill: true }),
+    piano('dr-scale-am', 'A minor (harmonic), both hands', 'The spooky scale: G sharp on the way up and down. Two octaves, hands together.', 72, 4,
+      'A3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 F4:0.5 G#4:0.5 A4:0.5 | B4:0.5 C5:0.5 D5:0.5 E5:0.5 F5:0.5 G#5:0.5 A5:0.5 G#5:0.5 | F5:0.5 E5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:0.5 G#4:0.5 F4:0.5 | E4:0.5 D4:0.5 C4:0.5 B3:0.5 A3:2 |',
+      'A2:0.5 B2:0.5 C3:0.5 D3:0.5 E3:0.5 F3:0.5 G#3:0.5 A3:0.5 | B3:0.5 C4:0.5 D4:0.5 E4:0.5 F4:0.5 G#4:0.5 A4:0.5 G#4:0.5 | F4:0.5 E4:0.5 D4:0.5 C4:0.5 B3:0.5 A3:0.5 G#3:0.5 F3:0.5 | E3:0.5 D3:0.5 C3:0.5 B2:0.5 A2:2 |', { level: 3, drill: true }),
+    piano('dr-blocks', 'Chord shapes: C F G C', "Drop three fingers at once on each chord, lift, move, land. The left hand plays each chord's name note: C, F, G.", 72, 4,
+      'C4+E4+G4:1 C4+E4+G4:1 C4+E4+G4:1 C4+E4+G4:1 | C4+F4+A4:1 C4+F4+A4:1 C4+F4+A4:1 C4+F4+A4:1 | B3+D4+G4:1 B3+D4+G4:1 B3+D4+G4:1 B3+D4+G4:1 | C4+E4+G4:1 C4+E4+G4:1 C4+E4+G4:1 C4+E4+G4:1 | C4+E4+G4:1 C4+E4+G4:1 C4+E4+G4:1 C4+E4+G4:1 | C4+F4+A4:1 C4+F4+A4:1 C4+F4+A4:1 C4+F4+A4:1 | B3+D4+G4:1 B3+D4+G4:1 B3+D4+G4:1 B3+D4+G4:1 | C4+E4+G4:1 C4+E4+G4:1 C4+E4+G4:1 C4+E4+G4:1 |',
+      'C3:4 | F3:4 | G3:4 | C3:4 | C3:4 | F3:4 | G3:4 | C3:4 |', { level: 2, drill: true }),
+    piano('dr-broken', 'Broken chords', 'Each chord broken up: bottom, middle, top, middle. C, A minor, F, G, then home. Keep the wrist loose and the notes even.', 84, 4,
+      'C4:0.5 E4:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:0.5 E4:0.5 | A3:0.5 C4:0.5 E4:0.5 C4:0.5 A3:0.5 C4:0.5 E4:0.5 C4:0.5 | F3:0.5 A3:0.5 C4:0.5 A3:0.5 F3:0.5 A3:0.5 C4:0.5 A3:0.5 | G3:0.5 B3:0.5 D4:0.5 B3:0.5 G3:0.5 B3:0.5 D4:0.5 B3:0.5 | C4:0.5 E4:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:0.5 E4:0.5 | A3:0.5 C4:0.5 E4:0.5 C4:0.5 A3:0.5 C4:0.5 E4:0.5 C4:0.5 | F3:0.5 A3:0.5 C4:0.5 A3:0.5 F3:0.5 A3:0.5 C4:0.5 A3:0.5 | G3:0.5 B3:0.5 D4:0.5 B3:0.5 G3:0.5 B3:0.5 D4:0.5 B3:0.5 | C4+E4+G4:4 |',
+      'C3:4 | A2:4 | F2:4 | G2:4 | C3:4 | A2:4 | F2:4 | G2:4 | C3:4 |', { level: 2, drill: true }),
+    piano('dr-alberti', 'Alberti bass', 'The classic left-hand pattern (low, high, middle, high) under a right hand that holds each chord tone.', 88, 4,
+      'E5:4 | C5:4 | D5:4 | C5:4 | E5:4 | C5:4 | D5:4 | C5:4 | C5:4 |',
+      'C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 | C3:0.5 A3:0.5 F3:0.5 A3:0.5 C3:0.5 A3:0.5 F3:0.5 A3:0.5 | B2:0.5 G3:0.5 D3:0.5 G3:0.5 B2:0.5 G3:0.5 D3:0.5 G3:0.5 | C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 | C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 | C3:0.5 A3:0.5 F3:0.5 A3:0.5 C3:0.5 A3:0.5 F3:0.5 A3:0.5 | B2:0.5 G3:0.5 D3:0.5 G3:0.5 B2:0.5 G3:0.5 D3:0.5 G3:0.5 | C3:0.5 G3:0.5 E3:0.5 G3:0.5 C3:0.5 G3:0.5 E3:0.5 G3:0.5 | C3+E3+G3:4 |', { level: 3, drill: true }),
+    piano('dr-arp-r', 'C arpeggio (right)', 'C, E, G up two octaves and back. Thumb passes under after G.', 80, 4,
+      'C4:0.5 E4:0.5 G4:0.5 C5:0.5 E5:0.5 G5:0.5 C6:0.5 G5:0.5 | E5:0.5 C5:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:0.5 C5:0.5 | E5:0.5 G5:0.5 C6:0.5 G5:0.5 E5:0.5 C5:0.5 G4:0.5 E4:0.5 | C4:4 |',
+      'r:4 | r:4 | r:4 | r:4 |', { level: 3, drill: true }),
+    piano('dr-arp-both', 'C arpeggio (both)', 'Hands together, two octaves. Let the arm glide sideways; the fingers just drop in.', 76, 4,
+      'C4:0.5 E4:0.5 G4:0.5 C5:0.5 E5:0.5 G5:0.5 C6:0.5 G5:0.5 | E5:0.5 C5:0.5 G4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:0.5 C5:0.5 | E5:0.5 G5:0.5 C6:0.5 G5:0.5 E5:0.5 C5:0.5 G4:0.5 E4:0.5 | C4:4 |',
+      'C3:0.5 E3:0.5 G3:0.5 C4:0.5 E4:0.5 G4:0.5 C5:0.5 G4:0.5 | E4:0.5 C4:0.5 G3:0.5 E3:0.5 C3:0.5 E3:0.5 G3:0.5 C4:0.5 | E4:0.5 G4:0.5 C5:0.5 G4:0.5 E4:0.5 C4:0.5 G3:0.5 E3:0.5 | C3:4 |', { level: 3, drill: true }),
+    piano('dr-hanon1', 'Finger stretch (Hanon No. 1, short)', 'From The Virtuoso Pianist (C.-L. Hanon, 1873): a stretch then a walk, climbing one key each time, then down. Hands an octave apart.', 96, 4,
+      'C4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 | D4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 A4:0.5 G4:0.5 F4:0.5 | E4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 G4:0.5 | F4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:0.5 | G4:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 D5:0.5 C5:0.5 B4:0.5 | A4:0.5 C5:0.5 D5:0.5 E5:0.5 F5:0.5 E5:0.5 D5:0.5 C5:0.5 | B4:0.5 D5:0.5 E5:0.5 F5:0.5 G5:0.5 F5:0.5 E5:0.5 D5:0.5 | G5:0.5 E5:0.5 D5:0.5 C5:0.5 B4:0.5 C5:0.5 D5:0.5 E5:0.5 | F5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:0.5 B4:0.5 C5:0.5 D5:0.5 | E5:0.5 C5:0.5 B4:0.5 A4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 | D5:0.5 B4:0.5 A4:0.5 G4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 | C5:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 | B4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 | A4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 D4:0.5 E4:0.5 F4:0.5 | C4:4 |',
+      'C3:0.5 E3:0.5 F3:0.5 G3:0.5 A3:0.5 G3:0.5 F3:0.5 E3:0.5 | D3:0.5 F3:0.5 G3:0.5 A3:0.5 B3:0.5 A3:0.5 G3:0.5 F3:0.5 | E3:0.5 G3:0.5 A3:0.5 B3:0.5 C4:0.5 B3:0.5 A3:0.5 G3:0.5 | F3:0.5 A3:0.5 B3:0.5 C4:0.5 D4:0.5 C4:0.5 B3:0.5 A3:0.5 | G3:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 D4:0.5 C4:0.5 B3:0.5 | A3:0.5 C4:0.5 D4:0.5 E4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 | B3:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 | G4:0.5 E4:0.5 D4:0.5 C4:0.5 B3:0.5 C4:0.5 D4:0.5 E4:0.5 | F4:0.5 D4:0.5 C4:0.5 B3:0.5 A3:0.5 B3:0.5 C4:0.5 D4:0.5 | E4:0.5 C4:0.5 B3:0.5 A3:0.5 G3:0.5 A3:0.5 B3:0.5 C4:0.5 | D4:0.5 B3:0.5 A3:0.5 G3:0.5 F3:0.5 G3:0.5 A3:0.5 B3:0.5 | C4:0.5 A3:0.5 G3:0.5 F3:0.5 E3:0.5 F3:0.5 G3:0.5 A3:0.5 | B3:0.5 G3:0.5 F3:0.5 E3:0.5 D3:0.5 E3:0.5 F3:0.5 G3:0.5 | A3:0.5 F3:0.5 E3:0.5 D3:0.5 C3:0.5 D3:0.5 E3:0.5 F3:0.5 | C3:4 |', { level: 3, drill: true }),
+    piano('dr-trill', 'Finger pairs', 'Two fingers take turns fast: 1-2, 2-3, 3-4, 4-5. Keep both notes the same loudness.', 100, 4,
+      'C4:0.5 D4:0.5 C4:0.5 D4:0.5 C4:0.5 D4:0.5 C4:0.5 D4:0.5 | D4:0.5 E4:0.5 D4:0.5 E4:0.5 D4:0.5 E4:0.5 D4:0.5 E4:0.5 | E4:0.5 F4:0.5 E4:0.5 F4:0.5 E4:0.5 F4:0.5 E4:0.5 F4:0.5 | F4:0.5 G4:0.5 F4:0.5 G4:0.5 F4:0.5 G4:0.5 F4:0.5 G4:0.5 | G4:0.5 F4:0.5 G4:0.5 F4:0.5 G4:0.5 F4:0.5 G4:0.5 F4:0.5 | F4:0.5 E4:0.5 F4:0.5 E4:0.5 F4:0.5 E4:0.5 F4:0.5 E4:0.5 | E4:0.5 D4:0.5 E4:0.5 D4:0.5 E4:0.5 D4:0.5 E4:0.5 D4:0.5 | D4:0.5 C4:0.5 D4:0.5 C4:0.5 D4:0.5 C4:0.5 D4:0.5 C4:0.5 | C4:4 |',
+      'C3:4 | C3:4 | C3:4 | C3:4 | C3:4 | C3:4 | C3:4 | C3:4 | C3:4 |', { level: 2, drill: true }),
+    piano('dr-thirds', 'Skips (thirds)', 'Jump over one key each time: C E, D F, E G... up and back. Trains the eye for skips in music.', 84, 4,
+      'C4:0.5 E4:0.5 D4:0.5 F4:0.5 E4:0.5 G4:0.5 F4:0.5 A4:0.5 | G4:0.5 B4:0.5 A4:0.5 C5:0.5 B4:0.5 D5:0.5 C5:0.5 A4:0.5 | B4:0.5 G4:0.5 A4:0.5 F4:0.5 G4:0.5 E4:0.5 F4:0.5 D4:0.5 | E4:0.5 C4:3.5 |',
+      'C3:4 | G2:4 | G2:2 C3:2 | C3:4 |', { level: 2, drill: true }),
+    piano('dr-repeat', 'Quick repeats', 'Each key four times quickly with a light bounce. Try fingers 3 2 1 3 on each key, or stay on one finger.', 84, 4,
+      'C4:0.25 C4:0.25 C4:0.25 C4:0.25 D4:0.25 D4:0.25 D4:0.25 D4:0.25 E4:0.25 E4:0.25 E4:0.25 E4:0.25 F4:0.25 F4:0.25 F4:0.25 F4:0.25 | G4:0.25 G4:0.25 G4:0.25 G4:0.25 F4:0.25 F4:0.25 F4:0.25 F4:0.25 E4:0.25 E4:0.25 E4:0.25 E4:0.25 D4:0.25 D4:0.25 D4:0.25 D4:0.25 | C4:4 |',
+      'C3:4 | G2:4 | C3:4 |', { level: 2, drill: true }),
+    piano('dr-chrom', 'Every key (chromatic)', 'All twelve keys from middle C up an octave and back, black ones too. Fingers 1 and 3 do most of the work.', 80, 4,
+      'C4:0.5 C#4:0.5 D4:0.5 D#4:0.5 E4:0.5 F4:0.5 F#4:0.5 G4:0.5 | G#4:0.5 A4:0.5 A#4:0.5 B4:0.5 C5:0.5 B4:0.5 A#4:0.5 A4:0.5 | G#4:0.5 G4:0.5 F#4:0.5 F4:0.5 E4:0.5 D#4:0.5 D4:0.5 C#4:0.5 | C4:4 |',
+      'C3:1 r:3 | r:4 | r:4 | C3:4 |', { level: 3, drill: true }),
+    piano('dr-leaps', 'Open-hand stretch', 'Low key, middle, high, middle: open the hand for fifths and the octave, then close it. Eyes ahead.', 80, 4,
+      'C4:0.5 G4:0.5 C5:0.5 G4:0.5 D4:0.5 A4:0.5 D5:0.5 A4:0.5 | E4:0.5 B4:0.5 E5:0.5 B4:0.5 F4:0.5 C5:0.5 F5:0.5 C5:0.5 | G4:0.5 D5:0.5 G5:0.5 D5:0.5 F4:0.5 C5:0.5 F5:0.5 C5:0.5 | E4:0.5 B4:0.5 E5:0.5 B4:0.5 D4:0.5 A4:0.5 D5:0.5 A4:0.5 | C4+C5:4 |',
+      'C3:2 D3:2 | E3:2 F3:2 | G3:2 F3:2 | E3:2 D3:2 | C3:4 |', { level: 3, drill: true }),
+    piano('dr-scale-f', 'F major scale (right)', 'One black key, B flat. Fingers 1 2 3 4 on F G A B flat, the thumb tucks under to C, then 2 3 4 up to F.', 76, 4,
+      'F4:0.5 G4:0.5 A4:0.5 Bb4:0.5 C5:0.5 D5:0.5 E5:0.5 F5:0.5 | E5:0.5 D5:0.5 C5:0.5 Bb4:0.5 A4:0.5 G4:0.5 F4:0.5 G4:0.5 | A4:0.5 Bb4:0.5 C5:0.5 D5:0.5 E5:0.5 F5:0.5 E5:0.5 D5:0.5 | C5:0.5 Bb4:0.5 A4:0.5 G4:0.5 F4:2 |',
+      'F3:2 C3:2 | C3:4 | F3:2 C3:2 | C3:2 F3:2 |', { level: 2, drill: true }),
+    piano('dr-slow', 'Slow and singing', 'Slow on purpose. Press each key to the bottom and hold it its full length, so the notes join up with no gaps.', 60, 4,
+      'E4:2 F4:2 | G4:4 | F4:2 E4:2 | D4:4 | E4:2 D4:2 | C4:2 D4:2 | E4:2 D4:2 | C4:4 |',
+      'C3:4 | E3:4 | D3:4 | G2:4 | C3:4 | A2:2 B2:2 | C3:2 G2:2 | C3:4 |', { level: 1, drill: true }),
+    piano('dr-fast', 'Sixteenth sprint', 'The fast one: four notes a beat on the five-finger walk. Stay close to the keys; speed comes from small moves.', 100, 4,
+      'C4:0.25 D4:0.25 E4:0.25 F4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 C4:0.25 D4:0.25 E4:0.25 F4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 | C4:0.25 D4:0.25 E4:0.25 F4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 C4:0.25 D4:0.25 E4:0.25 F4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 | C4:0.25 D4:0.25 E4:0.25 F4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 C4:0.25 D4:0.25 E4:0.25 F4:0.25 G4:0.25 F4:0.25 E4:0.25 D4:0.25 | C4:4 |',
+      'C3:4 | G2:4 | C3:4 | C3:4 |', { level: 3, drill: true }),
+    piano('dr-arp-l', 'C arpeggio (left)', 'Left hand: C, E, G up two octaves and back. Fingers 5 4 2 1, then finger 4 (or 3) crosses over to the next E.', 76, 4,
+      'r:4 | r:4 | r:4 | r:4 |',
+      'C2:0.5 E2:0.5 G2:0.5 C3:0.5 E3:0.5 G3:0.5 C4:0.5 G3:0.5 | E3:0.5 C3:0.5 G2:0.5 E2:0.5 C2:0.5 E2:0.5 G2:0.5 C3:0.5 | E3:0.5 G3:0.5 C4:0.5 G3:0.5 E3:0.5 C3:0.5 G2:0.5 E2:0.5 | C2:4 |', { level: 3, drill: true }),
+    piano('dr-contrary', 'Scales in a mirror', 'Hands start on C an octave apart and move away from each other, then come back. Both thumbs tuck under at the same time.', 72, 4,
+      'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 | B4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 D4:0.5 | E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5 B4:0.5 A4:0.5 | G4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:2 |',
+      'C3:0.5 B2:0.5 A2:0.5 G2:0.5 F2:0.5 E2:0.5 D2:0.5 C2:0.5 | D2:0.5 E2:0.5 F2:0.5 G2:0.5 A2:0.5 B2:0.5 C3:0.5 B2:0.5 | A2:0.5 G2:0.5 F2:0.5 E2:0.5 D2:0.5 C2:0.5 D2:0.5 E2:0.5 | F2:0.5 G2:0.5 A2:0.5 B2:0.5 C3:2 |', { level: 3, drill: true }),
+    piano('dr-reach', 'Reach for A', 'C position, no hand move. On beat 4 the pinky stretches from G up to A, then comes straight back. Keep the thumb on C.', 80, 4,
+      'C4:1 E4:1 G4:1 A4:1 | G4:1 E4:1 C4:2 | D4:1 F4:1 G4:1 A4:1 | G4:1 F4:1 E4:2 | C4:1 E4:1 G4:1 A4:1 | G4:1 E4:1 C4:2 | D4:1 F4:1 G4:1 A4:1 | G4:1 F4:1 E4:2 | C4:4 |',
+      'C3:4 | C3:4 | D3:4 | G2:2 C3:2 | C3:4 | C3:4 | D3:4 | G2:2 C3:2 | C3:4 |', { level: 1, drill: true }),
+  ];
+  SONGS.push(...drills);
 })();
 
 </script>
@@ -1877,7 +2009,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
    In Wait for me the cursor waits with you, because it follows the song's clock. */
 (function () {
   const SRC = 'https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.9.9/build/opensheetmusicdisplay.min.js';
-  let loading = null, osmd = null, shownXml = null, lastW = 0, lastBeat = -1;
+  let loading = null, osmd = null, shownXml = null, lastW = 0, lastBeat = -1, marksOn = true, shownMarks = null;
   function ensure() {
     if (window.opensheetmusicdisplay) return Promise.resolve();
     if (loading) return loading;
@@ -1899,7 +2031,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
   async function show(box, song, xml) {
     await ensure();
     const w = Math.round(box.clientWidth), score = xml || window.Notation.toMusicXML(song), wide = box.closest('.v-sheet') ? 1.25 : 1;
-    if (osmd && shownXml === score && Math.abs(w - lastW) < 40) { reset(); return; }
+    if (osmd && shownXml === score && Math.abs(w - lastW) < 40) { if (shownMarks !== marksOn) annotate(osmd, song); reset(); return; }
     osmd = null; shownXml = null; box.textContent = '';
     const o = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(box, { autoResize: false, backend: 'svg', drawTitle: false, drawSubtitle: false, drawComposer: false, drawPartNames: false,
       drawCredits: false, autoBeam: false, followCursor: true,
@@ -1915,7 +2047,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
         if (used() > paneH * 1.02) { o.zoom = z; o.render(); break; }
       }
     }
-    osmd = o; shownXml = score; lastW = w; legend(box, song);
+    osmd = o; shownXml = score; lastW = w; legend(box, song); annotate(o, song);
     reset();
   }
   const cursors = () => osmd ? (osmd.cursors && osmd.cursors.length ? osmd.cursors : [osmd.cursor]) : [];
@@ -1939,7 +2071,150 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     const o = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(box, { autoResize: false, backend: 'svg', drawTitle: false, drawPartNames: false, drawCredits: false, autoBeam: false });
     await o.load(xml); o.zoom = box.clientWidth < 600 ? 0.7 : 0.9; o.render(); if (song) legend(box, song); return o;
   }
-  window.Sheet = { ensure, show, follow, reset, where, forget, preview, get ready() { return !!osmd; } };
+  // Reading help (Dec 22, 2026): a small mark between two notes says which way the hand moves and how many white keys.
+  // ↑1 = a step up, ↓2 = a skip down, ↑4 = a bigger jump. Right hand reads its top note, left hand its bottom note.
+  const LETTER = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6], SVGNS = 'http://www.w3.org/2000/svg', MCOL = ['', '#0b8f82', '#b86e00', '#c2185b'];
+  function head(gn, top) {
+    const g = gn.getSVGGElement && gn.getSVGGElement(); if (!g) return null;
+    const hs = [...g.querySelectorAll('.vf-notehead')].map(h => ({ svg: h.ownerSVGElement, b: h.getBBox() })).filter(h => h.b.width);
+    return hs.length ? hs.reduce((a, h) => (top ? h.b.y < a.b.y : h.b.y > a.b.y) ? h : a) : null;
+  }
+  let shownSong = null;
+  function annotate(o, song) {
+    if (song !== undefined) shownSong = song; song = shownSong;
+    shownMarks = marksOn;
+    const box = o.container || document; box.querySelectorAll('.rmk').forEach(e => e.remove());
+    if (!marksOn || (song && song.kind === 'drums') || !o.GraphicSheet) return;
+    try { draw(o); } catch (e) { box.querySelectorAll('.rmk').forEach(el => el.remove()); }   // a score OSMD reads oddly just goes without marks
+  }
+  function draw(o) {
+    const small = innerWidth < 500 || innerHeight < 500, prev = [], lastSig = [], out = [], lane = {};
+    let size = 11;
+    for (const row of o.GraphicSheet.MeasureList) (row || []).forEach((gm, si) => {
+      if (!gm || si > 1 || (small && si === 1)) return;       // small screens: right hand only, so nothing is cut off
+      const st = gm.stave, top = st && st.getYForLine ? st.getYForLine(0) : 0, bot = st && st.getYForLine ? st.getYForLine(4) : 0, bar = [];
+      const key = si + ':' + Math.round(top), L = lane[key] || (lane[key] = { lo: top - 6, hi: bot + 13 });
+      for (const se of gm.staffEntries) {
+        let pick = null;
+        for (const gve of se.graphicalVoiceEntries) for (const gn of gve.notes) {
+          const g = gn.getSVGGElement && gn.getSVGGElement();
+          if (g) { const bb = g.getBBox(); if (bb.height) { L.lo = Math.min(L.lo, bb.y - 6); L.hi = Math.max(L.hi, bb.y + bb.height + 12); } }   // stems and flags too: one lane per line of music
+          const sn = gn.sourceNote; if (!sn || !sn.Pitch || (sn.isRest && sn.isRest())) continue;
+          if (sn.NoteTie && sn.NoteTie.StartNote !== sn) continue;     // the held half of a tie is not a new note
+          const d = sn.Pitch.Octave * 7 + LETTER[sn.Pitch.FundamentalNote % 12];
+          if (!pick || (si === 0 ? d > pick.d : d < pick.d)) pick = { d, gn, gm };
+        }
+        if (!pick) continue;
+        const p = prev[si]; prev[si] = pick;
+        if (!p || p.d === pick.d) continue;
+        const a = head(p.gn, si === 0), b = head(pick.gn, si === 0);
+        if (!a || !b || a.svg !== b.svg || b.b.x <= a.b.x) continue;       // a new line of music starts fresh
+        const n = Math.abs(pick.d - p.d), x = p.gm === gm ? (a.b.x + a.b.width + b.b.x) / 2 : b.b.x + b.b.width / 2 + 2;   // across a bar line: over the new note, clear of the line and the bar number
+        bar.push({ svg: a.svg, x, si, L, n, up: pick.d > p.d });
+      }
+      const sig = bar.map(m => (m.up ? '+' : '-') + m.n).join(',');
+      const dim = si === 1 && bar.length > 1 && sig === lastSig[si];   // a bass pattern that repeats bar after bar fades back
+      lastSig[si] = sig;
+      for (const m of bar) out.push(Object.assign(m, { dim }));
+    });
+    if (out.length) { const ctm = out[0].svg.getScreenCTM && out[0].svg.getScreenCTM(); if (ctm && ctm.a) size = Math.max(11, 12 / ctm.a); }
+    const placed = [], hgt = size * 1.45;                               // every mark placed so far, so marks never touch, even from the line above
+    const free = (svg, x0, x1, y) => placed.every(r => r.svg !== svg || x1 + 2 < r.x0 || x0 - 2 > r.x1 || y + 2 < r.y0 || y - hgt - 2 > r.y1);
+    for (const m of out) {
+      const text = (m.up ? '↑' : '↓') + m.n, w = size * 0.7 * text.length;
+      let y = null;
+      for (let tier = 0; tier < 2 && y == null; tier++) { const yy = m.si === 0 ? m.L.lo - tier * size * 1.5 : m.L.hi + tier * size * 1.5; if (free(m.svg, m.x - w / 2, m.x + w / 2, yy)) y = yy; }
+      if (y == null) continue;                                         // no room even one row out: leave this one off
+      placed.push({ svg: m.svg, x0: m.x - w / 2, x1: m.x + w / 2, y0: y - hgt, y1: y });
+      const t = document.createElementNS(SVGNS, 'text');
+      t.setAttribute('class', 'rmk' + (m.dim ? ' dim' : '')); t.setAttribute('x', m.x); t.setAttribute('y', y); t.setAttribute('text-anchor', 'middle'); t.setAttribute('aria-hidden', 'true');
+      t.setAttribute('fill', MCOL[Math.min(3, m.n)]); t.style.fontSize = size.toFixed(1) + 'px';
+      t.textContent = text;
+      m.svg.appendChild(t);
+    }
+  }
+  function setMarks(on) { marksOn = !!on; if (osmd && shownMarks !== marksOn) annotate(osmd); }
+
+  // Symbols (Dec 22, 2026): what a song's sheet music uses, and the beat (in quarter notes) where each first shows up
+  const SYM = {
+    treble: ['Treble clef', 'The curly sign. This staff is for the right hand and the higher notes.'],
+    bass: ['Bass clef', 'The sign with two dots. This staff is for the left hand and the lower notes. The dots hug the F line.'],
+    whole: ['Whole note', 'Hollow, no stem. Hold it for 4 beats.'],
+    half: ['Half note', 'Hollow, with a stem. Hold it for 2 beats.'],
+    dhalf: ['Dotted half note', 'The dot adds half again. Hold it for 3 beats.'],
+    quarter: ['Quarter note', 'Filled in, with a stem. Hold it for 1 beat.'],
+    dquarter: ['Dotted quarter', 'Hold it for 1½ beats. An eighth note usually finishes the beat.'],
+    eighth: ['Eighth notes', 'A flag, or a beam joining them. Two fit in one beat: count 1-and.'],
+    deighth: ['Dotted eighth', '¾ of a beat. A quick sixteenth usually follows it.'],
+    '16th': ['Sixteenth notes', 'Two flags or a double beam. Four fit in one beat: count 1-e-and-a.'],
+    rest: ['Rest', 'A moment of silence. Lift your hand and keep counting.'],
+    chord: ['Chord', 'Notes stacked on top of each other. Press them all at once.'],
+    sharp: ['Sharp ♯', 'Play the very next key to the right, often a black key.'],
+    flat: ['Flat ♭', 'Play the very next key to the left, often a black key.'],
+    natural: ['Natural ♮', 'Cancels a sharp or flat: back to the white key.'],
+    tie: ['Tie', 'A curve joining two of the same note. Play it once and hold through both.'],
+    ledger: ['Ledger lines', 'Short extra lines for notes above or below the staff. Count them like rungs on a ladder.'],
+    time3: ['3/4 time', '3 beats in every bar. Count 1-2-3, like a waltz.'],
+    time68: ['6/8 time', '6 quick eighth notes in a bar, felt as two big beats.'],
+    time38: ['3/8 time', '3 quick eighth notes in a bar, felt as one beat each, or one big beat when it\'s fast.'],
+    keysharp: ['Key signature', 'The sharps at the start of each line count for every note on that line or space, all the way through.'],
+    keyflat: ['Key signature', 'The flats at the start of each line count for every note on that line or space, all the way through.'],
+    staccato: ['Staccato', 'A dot above or below the note. Play it short and bouncy.'],
+    accent: ['Accent >', 'Play this note a little louder.'],
+    fermata: ['Fermata', 'The bird\'s eye: hold this note longer than written, then go on.'],
+    slur: ['Slur', 'A curve over different notes. Play them smoothly, joined together.'],
+    dyn: ['Dynamics', 'How loud to play: p = soft, f = loud, m = medium (mp, mf).'],
+    pedal: ['Pedal', 'Press the sustain pedal here and lift where the mark ends.'],
+    repeat: ['Repeat sign', 'Two dots by a thick line: go back and play that part again.'],
+    octave: ['8va', 'Play these notes one octave higher than written.']
+  };
+  const SHARPS = 'FCGDAEB', STEPS = 'CDEFGAB', TYPES = { whole: ['whole'], half: ['half', 'dhalf'], quarter: ['quarter', 'dquarter'], eighth: ['eighth', 'deighth'], '16th': ['16th', '16th'] };
+  function symbols(xml) {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml'), first = {};
+    const hit = (id, beat) => { if (SYM[id] && !(first[id] <= beat)) first[id] = beat; };
+    const q = (el, s) => el.querySelector(s), num = (el, s, d) => { const e = q(el, s), v = e ? e.textContent.split('+').reduce((a, x) => a + parseFloat(x), 0) : NaN; return isFinite(v) ? v : d; };   // "3+2" beats = 5
+    for (const part of doc.querySelectorAll('part')) {
+      let div = 1, beats = 4, btype = 4, fifths = 0, mStart = 0; const clefs = {};
+      for (const m of part.children) {
+        if (m.tagName !== 'measure') continue;
+        let pos = 0, last = 0, far = 0;
+        for (const el of m.children) {
+          const at = mStart + pos / div;
+          if (el.tagName === 'attributes') {
+            div = num(el, 'divisions', div);
+            const t = q(el, 'time'); if (t) { beats = num(t, 'beats', 4); btype = num(t, 'beat-type', 4); if (beats === 3 && btype === 4) hit('time3', at); if (btype === 8 && beats === 6) hit('time68', at); if (btype === 8 && beats === 3) hit('time38', at); }
+            if (q(el, 'key')) { fifths = num(el, 'key fifths', 0); if (fifths) hit(fifths > 0 ? 'keysharp' : 'keyflat', at); }
+            for (const c of el.querySelectorAll('clef')) { const sign = (q(c, 'sign') || {}).textContent; clefs[c.getAttribute('number') || '1'] = sign; if (sign === 'F' || sign === 'G') hit(sign === 'F' ? 'bass' : 'treble', at); }
+          } else if (el.tagName === 'backup') pos -= num(el, 'duration', 0);
+          else if (el.tagName === 'forward') { pos += num(el, 'duration', 0); far = Math.max(far, pos); }
+          else if (el.tagName === 'direction') { if (q(el, 'dynamics')) hit('dyn', at); if (q(el, 'pedal')) hit('pedal', at); if (q(el, 'octave-shift')) hit('octave', at); }
+          else if (el.tagName === 'barline') { if (q(el, 'repeat')) hit('repeat', at); }
+          else if (el.tagName === 'note') {
+            const chord = !!q(el, 'chord'), start = chord ? last : pos, b = mStart + start / div, dur = num(el, 'duration', 0);
+            if (!chord) { last = pos; pos += dur; far = Math.max(far, pos); }
+            if (q(el, 'grace')) continue;
+            const ty = (q(el, 'type') || {}).textContent, dots = el.querySelectorAll('dot').length;
+            if (q(el, 'rest')) { hit('rest', b); continue; }
+            if (TYPES[ty]) hit(TYPES[ty][dots ? 1 : 0], b);
+            if (chord) hit('chord', b);
+            if (q(el, 'tie[type="start"]')) hit('tie', b);
+            if (q(el, 'staccato')) hit('staccato', b); if (q(el, 'accent')) hit('accent', b); if (q(el, 'fermata')) hit('fermata', b); if (q(el, 'slur')) hit('slur', b);
+            const step = (q(el, 'pitch step') || {}).textContent; if (!step) continue;
+            const alter = num(el, 'pitch alter', 0), inKey = fifths > 0 ? SHARPS.slice(0, fifths).includes(step) && 1 : fifths < 0 ? SHARPS.slice(7 + fifths).includes(step) && -1 : 0;
+            const acc = q(el, 'accidental');
+            if (acc) hit(acc.textContent === 'sharp' ? 'sharp' : acc.textContent === 'flat' ? 'flat' : acc.textContent === 'natural' ? 'natural' : '', b);
+            else if (alter !== (inKey || 0)) hit(alter > 0 ? 'sharp' : alter < 0 ? 'flat' : 'natural', b);
+            const d = num(el, 'pitch octave', 4) * 7 + STEPS.indexOf(step), bassStaff = clefs[String(num(el, 'staff', 1))] === 'F';
+            if (bassStaff ? d <= 16 || d >= 28 : d <= 28 || d >= 40) hit('ledger', b);
+          }
+        }
+        mStart += m.getAttribute('implicit') === 'yes' && far > 0 ? far / div : beats * 4 / btype;   // a pickup bar is only as long as its notes
+      }
+    }
+    return Object.keys(first).map(id => ({ id, beat: first[id], name: SYM[id][0], text: SYM[id][1] })).sort((a, b) => a.beat - b.beat);
+  }
+
+  window.Sheet = { ensure, show, setMarks, symbols, SYM, follow, reset, where, forget, preview, get ready() { return !!osmd; } };
 })();
 
 </script>
@@ -2032,7 +2307,7 @@ Format, one line per hand:
 /* What kind of music each built-in piano song is (Dec 21, 2026). Practice filters by it and the Game's star map has one
    galaxy per kind. The first tag is the song's home; a second tag lets it show up in another galaxy too.
    Everything here is public domain or written for Lightfall: Movie-style and Rock never mean songs from real films or bands.
-   Every new piano song needs a line here (test-run.js checks). 'warmup' is practice only. */
+   Every new piano song needs a line here (test-run.js checks). 'warmup' songs and drills are the Game's Warm-ups track (off the galaxy path). */
 (function () {
 'use strict';
 const names = { kids: 'Kids', holiday: 'Holiday', classical: 'Classical', chill: 'Chill', movie: 'Movie-style', rock: 'Rock', warmup: 'Warm-ups' };
@@ -2042,8 +2317,10 @@ const of = {
   jingle: ['holiday'], silentnight: ['holiday'], wewish: ['holiday'], wenceslas: ['holiday'], joy: ['holiday'], deck: ['holiday'], angels: ['holiday'], auldlang: ['holiday'],
   ode: ['classical', 'rock'], minuet: ['classical'], elise: ['classical'], canon: ['classical', 'movie'], prelude: ['classical'],
   gymnopedie: ['chill'], brahms: ['chill'], grace: ['chill'], westminster: ['chill'], largo: ['chill', 'movie'],
+  ember: ['rock', 'movie'], skyline: ['rock', 'kids'], lantern: ['chill', 'movie'], rainglass: ['chill', 'movie'],
   mountainking: ['movie', 'rock'], greensleeves: ['movie'], korobeiniki: ['movie', 'rock'],
-  saints: ['rock'], yankee: ['rock'], susanna: ['rock']
+  saints: ['rock'], yankee: ['rock'], susanna: ['rock'],
+  'dr-five-r': ['warmup'], 'dr-five-l': ['warmup'], 'dr-five-both': ['warmup'], 'dr-mirror': ['warmup'], 'dr-shift': ['warmup'], 'dr-scale-r': ['warmup'], 'dr-scale-l': ['warmup'], 'dr-scale-c2': ['warmup'], 'dr-scale-g2': ['warmup'], 'dr-scale-am': ['warmup'], 'dr-blocks': ['warmup'], 'dr-broken': ['warmup'], 'dr-alberti': ['warmup'], 'dr-arp-r': ['warmup'], 'dr-arp-both': ['warmup'], 'dr-hanon1': ['warmup'], 'dr-trill': ['warmup'], 'dr-thirds': ['warmup'], 'dr-repeat': ['warmup'], 'dr-chrom': ['warmup'], 'dr-leaps': ['warmup'], 'dr-scale-f': ['warmup'], 'dr-slow': ['warmup'], 'dr-fast': ['warmup'], 'dr-arp-l': ['warmup'], 'dr-contrary': ['warmup'], 'dr-reach': ['warmup']
 };
 // practice copies: in the library and lessons, but never dealt in Game runs (the Game makes its own easy and left-hand parts)
 const practiceOnly = ['mouse-easy', 'twinkle-f', 'mary-left', 'saints-left', 'ode-left', 'joy-left'];
@@ -2061,7 +2338,7 @@ const LG = () => window.LFGame;   // game scoring + badges (game.js, loaded afte
 const RUN = () => window.LFRun;   // the Game door: star map, shuffled runs (run.js); drive.js draws it
 const $ = id => document.getElementById(id);
 const KEY = 'lightfall-v1';
-const DEF = { v: 1, best: {}, settings: { speed: 100, lat: 0, snd: false, vol: 60, names: true, hearOther: true, mode: 'wait', hand: 'R', metro: null, view: 'both' }, mine: [] };
+const DEF = { v: 1, best: {}, settings: { speed: 100, lat: 0, snd: false, vol: 60, names: true, hearOther: true, mode: 'wait', hand: 'R', metro: null, view: 'both', marks: true }, mine: [] };
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign({}, DEF, s, { settings: Object.assign({}, DEF.settings, s.settings || {}) }); } catch (e) {}
   return JSON.parse(JSON.stringify(DEF));
@@ -2078,10 +2355,11 @@ clampSet('speed', 25, 150); clampSet('bandVol', 0, 100); clampSet('lat', -80, 12
 if (S.settings.mode === 'game') S.settings.mode = 'play';   // the game moved from song setup to its own door (Dec 21)
 if (!['wait', 'play', 'listen'].includes(S.settings.mode)) S.settings.mode = 'wait';
 if (!G_DIFFS.includes(S.settings.diff)) S.settings.diff = 'normal';
-for (const k of ['board', 'badges', 'played']) if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {};
+for (const k of ['board', 'badges', 'played', 'seen']) if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {};
 for (const id in S.board) S.board[id] = Array.isArray(S.board[id]) ? S.board[id].filter(r => r && typeof r.pts === 'number' && typeof r.who === 'string' && typeof r.acc === 'number') : [];
 if (!['notes', 'sheet', 'both'].includes(S.settings.view)) S.settings.view = 'both';
 if (!['R', 'L', 'B'].includes(S.settings.hand)) S.settings.hand = 'R';
+if (typeof S.settings.marks !== 'boolean') S.settings.marks = true;
 function save() {   // a lesson may borrow mode/hand/view/speed for one song; the saved copy always keeps your own settings
   const b = window.Lessons && window.Lessons.borrowed, out = b ? Object.assign({}, S, { settings: Object.assign({}, S.settings, b) }) : S;
   try { localStorage.setItem(KEY, JSON.stringify(out)); return true; } catch (e) { toast('Couldn\'t save: storage is full. Remove a song from My songs.'); return false; } }
@@ -2148,7 +2426,7 @@ const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const starHtml = n => '<span class="stars">' + '★'.repeat(n) + '</span><span class="nostar">' + '★'.repeat(3 - n) + '</span>';
 function renderLib() {
   const box = $('cards'); box.textContent = '';
-  let list = tab === 'mine' ? S.mine.map(m => ({ id: m.id, title: m.title, info: (m.kind === 'drums' ? 'Drums' : 'Piano') + ' · ' + (m.xml ? (m.from === 'pdf' ? 'read from a PDF' : 'your sheet music') : 'your MIDI file'), kind: m.kind, mine: m })) : SONGS.filter(s => s.kind === tab && (tab !== 'piano' || !cat || s.cats.includes(cat)) && (!lvl || (lvl === 3 ? s.level >= 3 : s.level === lvl))).map((s, i) => [s, i]).sort((a, b) => a[0].level - b[0].level || a[1] - b[1]).map(x => x[0]);
+  let list = tab === 'mine' ? S.mine.map(m => ({ id: m.id, title: m.title, info: (m.kind === 'drums' ? 'Drums' : 'Piano') + ' · ' + (m.xml ? (m.from === 'pdf' ? 'read from a PDF' : 'your sheet music') : 'your MIDI file'), kind: m.kind, mine: m })) : SONGS.filter(s => s.kind === tab && (tab !== 'piano' || !cat || s.cats.includes(cat)) && (!lvl || (lvl === 3 ? s.level >= 3 : s.level === lvl))).map((s, i) => [s, i]).sort((a, b) => a[0].level - b[0].level || /^dr-/.test(a[0].id) - /^dr-/.test(b[0].id) || a[1] - b[1]).map(x => x[0]);   // drills after the songs of their level
   $('lvl').hidden = tab === 'mine'; $('cats').hidden = tab !== 'piano';
   if (!list.length) { box.innerHTML = tab === 'mine' ? '<p class="muted">No songs here yet. Use <b>Add music</b> on the title screen.</p>' : '<p class="muted">No songs match both filters. Try another level or kind of music.</p>'; return; }
   for (const s of list) {
@@ -2179,11 +2457,11 @@ function openSetup(s) {
   b.value = bars; $('loop-on').checked = false;
   setMode(S.settings.mode); setView(S.settings.view); const hid = s.kind === 'drums' ? $('parts-panel').hidden : $('hands-panel').hidden;
   setHand(hid ? 'B' : s.kind === 'drums' ? (['B', 'H', 'F'].includes(S.settings.part) ? S.settings.part : 'B') : S.settings.hand, hid);   // a one-hand song doesn't change your saved choice
-  $('spd').value = S.settings.speed; $('spd-v').textContent = S.settings.speed + '%'; $('hear-other').checked = S.settings.hearOther;
+  $('spd').value = S.settings.speed; $('spd-v').textContent = S.settings.speed + '%'; $('hear-other').checked = S.settings.hearOther; $('marks').checked = S.settings.marks;
   showBest(); go('setup');
 }
 const VIEW_HELP = { notes: 'Notes fall onto the keys. Easiest to start with.', sheet: 'Read real sheet music. A teal cursor shows the note to play, and the keys light up below.', both: 'Sheet music on top and falling notes below, so you can learn to read while you play.' };
-function setView(v) { S.settings.view = v; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v)); $('view-help').textContent = VIEW_HELP[v]; }
+function setView(v) { S.settings.view = v; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v)); $('view-help').textContent = VIEW_HELP[v]; $('marks-row').hidden = v === 'notes' || !cur || cur.kind === 'drums'; }
 function setMode(m) { S.settings.mode = m; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('mode-help').textContent = MODE_HELP[m]; showBest(); }
 function setHand(h, keep) { if (!keep) { if (cur && cur.kind === 'drums') S.settings.part = h; else S.settings.hand = h; } curHand = h; document.querySelectorAll('[data-hand]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hand === h)); showBest(); }
 let curHand = 'B';
@@ -2194,6 +2472,7 @@ document.querySelectorAll('[data-hand]').forEach(b => b.onclick = () => setHand(
 $('spd').oninput = () => { S.settings.speed = +$('spd').value; $('spd-v').textContent = S.settings.speed + '%'; };
 $('metro').onchange = () => { S.settings.metro = $('metro').checked; };
 $('hear-other').onchange = () => { S.settings.hearOther = $('hear-other').checked; };
+$('marks').onchange = () => { S.settings.marks = $('marks').checked; save(); window.Sheet.setMarks(S.settings.marks); };
 $('loop-a').onchange = () => { if (+$('loop-b').value < +$('loop-a').value) $('loop-b').value = $('loop-a').value; $('loop-on').checked = true; };
 $('loop-b').onchange = () => { if (+$('loop-b').value < +$('loop-a').value) $('loop-a').value = $('loop-b').value; $('loop-on').checked = true; };
 $('b-start').onclick = () => { save(); startWithSheet({ ready: true }); };
@@ -2205,7 +2484,7 @@ async function startWithSheet(opts) {
   const btn = $('b-start'), was = btn.textContent; btn.disabled = true; btn.textContent = 'Getting the sheet music ready…';
   try {
     $('s-play').classList.replace('v-notes', 'v-' + v); go('play'); resize();
-    await window.Sheet.show($('sheet'), cur, cur.xml); sheetFor = cur;
+    window.Sheet.setMarks(S.settings.marks); await window.Sheet.show($('sheet'), cur, cur.xml); sheetFor = cur;
   } catch (e) { sheetFor = null; $('s-play').classList.remove('v-sheet', 'v-both'); toast(e && /timeout|blocked|missing/.test(e.message) ? 'Sheet music needs the internet the first time. Falling notes for now.' : 'Couldn\'t draw this sheet music. Falling notes for now.'); }
   btn.disabled = false; btn.textContent = was;
   start(opts);
@@ -2216,7 +2495,7 @@ const GOOD = 0.14, PERFECT = 0.06, EARLY = 0.35;   // real seconds
 let R = null;
 const keyOf = n => cur.kind === 'drums' ? n.lane : n.n;
 function start(opts) {
-  opts = opts || {}; if (R && R.game && LG()) LG().stop(R);
+  opts = opts || {}; if (R && R.game && LG()) LG().stop(R); $('symtip').hidden = true;
   const s = cur, hand = opts.hand || curHand, speed = (opts.speed || S.settings.speed) / 100, run = opts.run || null, mode = run ? 'play' : opts.mode || S.settings.mode;   // a game run is Play along with points, Nitro and a band
   const notes = s.notes.map(n => Object.assign({}, n, { hit: false, miss: false, played: false }));
   const mine = n => mode !== 'listen' && n.hand !== 'X' && (s.kind === 'drums' ? hand === 'B' || (hand === 'H' ? n.lane !== 'kick' : hand === 'F' ? n.lane === 'kick' : true) : hand === 'B' || n.hand === hand);
@@ -2247,11 +2526,39 @@ function showReady() {
   $('rd-help').textContent = (!sheetOn ? 'Look through the notes first: ' : 'Read through the music first: ') + (matchMedia('(pointer:coarse)').matches ? 'drag to read ahead.' : 'drag, scroll or use ← → to read ahead.') + (R.loop ? ' Play starts at bar ' + Math.round(R.loop.a / barDur(R.s) + 1) + ' (your loop).' : ' Play starts from the top.');
   $('rd-keys').textContent = drums ? 'Enter also starts it.' : 'Space, Enter or the sustain pedal also start it.';
   const sv = S.settings.view === 'sheet' && sheetOn && innerHeight > 500; $('ready').classList.toggle('side', sv); $('ready').style.bottom = (sv ? 162 : (layout ? layout.kh : 100) + 12) + 'px';   // sheet only: tuck it bottom-right, where the last line usually ends
+  const fresh = sheetOn && !drums && !R.run ? songSyms(R.s).filter(x => !S.seen[x.id]) : [], box = $('rd-syms');
+  box.hidden = !fresh.length; box.textContent = '';
+  if (fresh.length) {
+    box.insertAdjacentHTML('beforeend', '<span class="small">New in this song (tap one):</span>');
+    R.shownSyms = box.offsetParent ? fresh.slice(0, 4).map(x => x.id) : [];
+    for (const x of fresh.slice(0, 4)) { const b = document.createElement('button'); b.className = 'chip'; b.textContent = x.name; b.onclick = () => { $('rd-help').innerHTML = '<b>' + esc(x.name) + ':</b> ' + esc(x.text); }; box.appendChild(b); }
+    if (fresh.length > 4) box.insertAdjacentHTML('beforeend', '<span class="small muted">+' + (fresh.length - 4) + ' more, explained as they come up</span>');
+  }
   $('b-pause').textContent = '▶'; $('b-pause').setAttribute('aria-label', 'Play');
   $('rd-play').focus({ preventScroll: true });
 }
+// symbols you haven't met yet get a short "what's this" note the first time they come up (not in the first bar: the Ready card showed those)
+function songSyms(s) { if (!s._syms) { try { s._syms = window.Sheet.symbols(s.xml || window.Notation.toMusicXML(s)); } catch (e) { s._syms = []; } } return s._syms; }
+function symTick(beat, now) {
+  if (!R || !R.syms || !R.syms.length || R.ready || R.paused || R.done || now < R.symAt) return;
+  const due = []; let took = 0;
+  while (R.syms.length && beat >= R.syms[0].beat - R.s.beatsPerBar && due.length < 2) {   // a bar early, so you read it before you play it
+    const y = R.syms.shift(); S.seen[y.id] = 1; took++;
+    if (!(R.shownSyms || []).includes(y.id)) due.push(y);              // the Ready card already explained this one
+    if (due.length && !(beat > y.beat + R.s.beatsPerBar)) break;        // ones already behind you share one note, two at a time
+  }
+  if (took) save();
+  if (!due.length) return;
+  const tip = $('symtip'); tip.innerHTML = due.map(x => '<b>' + esc(x.name) + '</b> ' + esc(x.text)).join('<br>');
+  const sh = $('sheet').getBoundingClientRect(), pl = $('s-play').getBoundingClientRect();
+  tip.style.top = ''; tip.hidden = false;
+  if (sh.height > 120) tip.style.top = Math.max(64, Math.min(sh.bottom, innerHeight) - pl.top - tip.offsetHeight - 10) + 'px';   // bottom of the sheet: the bars you're reading stay clear
+  R.symAt = now + 3200;
+  clearTimeout(symTick.t); symTick.t = setTimeout(() => { tip.hidden = true; }, 4500);
+}
 function beginPlay() {
-  if (!R || !R.ready || R.loadingSheet || R.paused) return; R.ready = false; $('ready').hidden = true; $('b-pause').textContent = '❚❚'; $('b-pause').setAttribute('aria-label', 'Pause');
+  if (!R || !R.ready || R.loadingSheet || R.paused) return; R.ready = false;
+  $('symtip').hidden = true; { const b0 = window.Notation.scoreBeat(R.s, Math.max(0, R.startAt)); R.syms = sheetFor === R.s && R.s.kind !== 'drums' && !R.run ? songSyms(R.s).filter(x => !S.seen[x.id] && x.beat >= b0 - 0.01) : []; R.symAt = 0; } $('ready').hidden = true; $('b-pause').textContent = '❚❚'; $('b-pause').setAttribute('aria-label', 'Pause');
   skipBefore(R.startAt); for (const n of R.auto) n.played = n.t < R.startAt - 1e-6;
   R.pos = null; R.pops = []; R.scrubbed = false; countIn(R.startAt); R.last = performance.now(); R.startReal = performance.now();
   toast(R.mode === 'wait' ? 'Play each note as it reaches the line' : R.mode === 'play' ? 'Count-in…' : 'Listen and watch');
@@ -2911,7 +3218,7 @@ function rain(now) {
   for (const d of drops) { d.y += d.v / 60; if (d.y > h) { d.y = -d.l; d.x = Math.random() * w; } rx.globalAlpha = .35; rx.fillStyle = d.c; rx.fillRect(d.x, d.y, d.w, d.l); }
 }
 
-function loop(now) { requestAnimationFrame(loop); padPause(); step(now); if (R && sheetFor === R.s && screen === 'play') window.Sheet.follow(window.Notation.scoreBeat(R.s, Math.max(0, R.t))); draw(now); rain(now); }   // the next frame is booked first, so one bad frame can't stop the app
+function loop(now) { requestAnimationFrame(loop); padPause(); step(now); if (R && sheetFor === R.s && screen === 'play') { const b = window.Notation.scoreBeat(R.s, Math.max(0, R.t)); window.Sheet.follow(b); symTick(b, now); } draw(now); rain(now); }   // the next frame is booked first, so one bad frame can't stop the app
 requestAnimationFrame(loop);
 M.setVolume(S.settings.vol / 100);
 document.addEventListener('visibilitychange', () => { if (document.hidden && R && screen === 'play' && !R.done) togglePause(true); if (LG() && screen === 'map') LG().menuLoop(!document.hidden); });
@@ -3174,6 +3481,38 @@ add({ id: 'l2-bass', lv: 2, strand: 'read', title: 'Bass clef: C to G (left hand
   why: 'The bass clef is for the left hand and lower notes. Your left hand C position, C to G below middle C, sits in the upper half of the bass staff.',
   see: [{ t: 'C D E F G on the bass staff. F is the landmark line between the dots.', staff: { clef: 'bass', notes: [C3, D3, E3, F3, G3] }, keys: [C3, D3, E3, F3, G3], labels: true }],
   check: { type: 'staff', clef: 'bass', pool: [C3, D3, E3, F3, G3], rounds: 8 } });
+
+add({ id: 'l2-stepstaff', lv: 2, strand: 'read', title: 'Steps and skips on the staff', kidTitle: 'See the steps and skips', needs: ['l2-staff'],
+  why: 'You can see a step or a skip before you play it. A step goes from a line to the very next space, or a space to the next line: one key over. A skip goes line to line, or space to space, jumping over one key. You don\'t need to name the note first.',
+  see: [{ t: 'Step: from a line to the next space. One key over.', staff: { clef: 'treble', notes: [E4, F4] }, demo: [E4, F4], keys: [E4, F4] },
+        { t: 'Skip: from a line to the next line. Jump over one key.', staff: { clef: 'treble', notes: [E4, G4] }, demo: [E4, G4], keys: [E4, G4] },
+        { t: 'Bigger jumps leave more lines and spaces in between. Count them: each line and each space is one more white key.', staff: { clef: 'treble', notes: [E4, C5] }, demo: [E4, C5], keys: [E4, F4, G4, A4, B4, C5] },
+        { t: 'In songs, the sheet music shows little marks between the notes: ↑1 is a step up, ↓2 is a skip down, and a bigger number is a bigger jump. You can turn them off in Setup once you can see it yourself.' }],
+  check: { type: 'pick', items: [
+    { q: 'From the first note to the second is…', staff: { clef: 'treble', notes: [G4, A4] }, opts: ['A step up', 'A skip up', 'A step down'], a: 0 },
+    { q: 'From the first note to the second is…', staff: { clef: 'treble', notes: [F4, D4] }, opts: ['A step down', 'A skip down', 'A skip up'], a: 1 },
+    { q: 'From the first note to the second is…', staff: { clef: 'treble', notes: [D4, F4] }, opts: ['A skip up', 'A step up', 'The same note'], a: 0 },
+    { q: 'From the first note to the second is…', staff: { clef: 'treble', notes: [B4, A4] }, opts: ['A step down', 'A step up', 'A skip down'], a: 0 },
+    { q: 'How far apart are these two notes?', staff: { clef: 'treble', notes: [C4, G4] }, opts: ['A step', 'A skip', 'A bigger jump: 4 keys up'], a: 2 }] } });
+
+add({ id: 'l2-hold', lv: 2, strand: 'read', title: 'How long to hold each note', kidTitle: 'Long notes and short notes', needs: ['l1-qh'],
+  why: 'A note\'s shape tells you how long to keep the key down, not just when to press it. Hold it for its whole count and let go just as the next note comes. In songs, long notes score extra points when you hold them all the way.',
+  see: [{ t: 'Quarter note: filled in, with a stem. Hold it for 1 beat.', rhythm: 'q q q q', time: [4, 4] },
+        { t: 'Half note: hollow, with a stem. Hold it for 2 beats: press on 1, still down on 2.', rhythm: 'h h', time: [4, 4] },
+        { t: 'Dotted half note: the dot adds half again, so 3 beats.', rhythm: 'dh q', time: [4, 4] },
+        { t: 'Whole note: hollow, no stem. Hold it for all 4 beats.', rhythm: 'w', time: [4, 4] },
+        { t: 'Listen and count 1 2 3 4: each note rings for its full length.', beatDemo: { bpm: 72, pattern: 'h q q | dh q | w' } }],
+  check: { type: 'rhythm', say: 'Press and HOLD: half, quarter, quarter | dotted half, quarter | whole', bpm: 72, pattern: 'h q q | dh q | w' } });
+
+add({ id: 'l2-readmove', lv: 2, strand: 'read', title: 'Read the shape, not every note', kidTitle: 'Which way does the tune go?', needs: ['l2-stepstaff', 'l2-treble'],
+  why: 'Good readers don\'t name every note. They read the first one, then follow the shape: up a step, down a skip, the same again. Your hand follows the shape, which is how you read ahead while you play.',
+  see: [{ t: 'Name the first note (C), then follow the shape: step up, step up, skip down.', staff: { clef: 'treble', notes: [C4, D4, E4, C4] }, demo: [C4, D4, E4, C4], keys: [C4, D4, E4] },
+        { t: 'A note on the same line or space again is the same key. Play it again.', staff: { clef: 'treble', notes: [G4, G4, F4] }, demo: [G4, G4, F4], keys: [F4, G4] }],
+  check: { type: 'pick', items: [
+    { q: 'How does this tune move after the first note?', staff: { clef: 'treble', notes: [E4, F4, G4, E4] }, opts: ['Step up, step up, skip down', 'Skip up, step up, step down', 'Step up, skip up, skip down'], a: 0 },
+    { q: 'How does this tune move after the first note?', staff: { clef: 'treble', notes: [G4, F4, F4, D4] }, opts: ['Step down, same, skip down', 'Step down, step down, skip down', 'Skip down, same, step down'], a: 0 },
+    { q: 'How does this tune move after the first note?', staff: { clef: 'treble', notes: [C4, E4, G4, E4] }, opts: ['Skip up, skip up, skip down', 'Step up, skip up, step down', 'Skip up, step up, skip down'], a: 0 },
+    { q: 'How does this tune move after the first note?', staff: { clef: 'treble', notes: [D4, E4, C4, D4] }, opts: ['Step up, skip down, step up', 'Step up, step down, step up', 'Skip up, skip down, step up'], a: 0 }] } });
 
 add({ id: 'l2-rests', lv: 2, strand: 'read', use: ['saints'], title: 'Rests: counting silence', kidTitle: 'Quiet beats', needs: ['l1-qh'],
   why: 'A rest is a beat where you play nothing but keep counting. Silence is part of the rhythm.',
@@ -3618,9 +3957,9 @@ function rhythmSvg(pattern, marks, time) {
     const col = marks && marks[i] === true ? '#0f8a7e' : marks && marks[i] === false ? '#c0392b' : '#141414', y = 46;
     if (t === 'r') s += '<path d="M' + (x + 3) + ' 20 l8 9 l-7 8 l8 10 q-10 -3 -7 7" fill="none" stroke="' + col + '" stroke-width="3.2" stroke-linejoin="round"/>';
     else {
-      s += '<ellipse cx="' + (x + 7) + '" cy="' + y + '" rx="7.6" ry="5.4" transform="rotate(-20 ' + (x + 7) + ' ' + y + ')" fill="' + (t === 'h' || t === 'w' ? 'none' : col) + '" stroke="' + col + '" stroke-width="2.2"/>';
+      s += '<ellipse cx="' + (x + 7) + '" cy="' + y + '" rx="7.6" ry="5.4" transform="rotate(-20 ' + (x + 7) + ' ' + y + ')" fill="' + (t === 'h' || t === 'w' || t === 'dh' ? 'none' : col) + '" stroke="' + col + '" stroke-width="2.2"/>';
       if (t !== 'w') s += '<line x1="' + (x + 14) + '" x2="' + (x + 14) + '" y1="' + y + '" y2="' + (y - 34) + '" stroke="' + col + '" stroke-width="2.2"/>';
-      if (t === 'dq') s += '<circle cx="' + (x + 22) + '" cy="' + (y - 2) + '" r="2.6" fill="' + col + '"/>';
+      if (t === 'dq' || t === 'dh') s += '<circle cx="' + (x + 22) + '" cy="' + (y - 2) + '" r="2.6" fill="' + col + '"/>';
       if (t === 'e') {
         const pairNext = all[j + 1] === 'e' && beamFrom == null, pairPrev = beamFrom != null;
         if (pairNext) beamFrom = x + 14;
@@ -3631,7 +3970,7 @@ function rhythmSvg(pattern, marks, time) {
     x += 22 + TOK[t] * 22; i++;
   });
   if (all[all.length - 1] !== '|') { s += '<line x1="' + x + '" x2="' + x + '" y1="12" y2="56" stroke="#141414" stroke-width="2"/><line x1="' + (x + 5) + '" x2="' + (x + 5) + '" y1="12" y2="56" stroke="#141414" stroke-width="4.5"/>'; x += 10; }
-  return '<svg class="rhy" viewBox="0 0 ' + (x + 4) + ' 64" role="img" aria-label="Rhythm' + (time ? ' in ' + time[0] + '/' + time[1] : '') + ': ' + all.filter(t => t !== '|').map(k => ({ q: 'quarter', h: 'half', w: 'whole', e: 'eighth', r: 'rest', dq: 'dotted quarter' })[k]).join(', ') + '">' + s + '</svg>';
+  return '<svg class="rhy" viewBox="0 0 ' + (x + 4) + ' 64" role="img" aria-label="Rhythm' + (time ? ' in ' + time[0] + '/' + time[1] : '') + ': ' + all.filter(t => t !== '|').map(k => ({ q: 'quarter', h: 'half', w: 'whole', e: 'eighth', r: 'rest', dq: 'dotted quarter', dh: 'dotted half' })[k]).join(', ') + '">' + s + '</svg>';
 }
 
 // ---------- sound helpers ----------
@@ -4380,12 +4719,16 @@ const GALAXIES = [
   { id: 'movie', name: 'Movie-style', road: 'Silver Mesa', need: 30, x: 67, y: 29, col: '#c08bff', sky: ['#05031a', '#2a1266', '#b04ad0'], sun: ['#ffd0f0', '#a04aff'] },
   { id: 'rock', style: 'drive', name: 'Rock', road: 'Thunder Ridge', need: 42, x: 87, y: 27, col: '#ff8a5e', sky: ['#0c0208', '#4a0a1e', '#ff3a2a'], sun: ['#ffc04a', '#ff2a4a'] }
 ];
+// the Warm-ups track: drills, not tunes. Always open, sits off the numbered path. ramp = the speed-up option:
+// a drill with at least `clean` stars makes the next one `up` faster; no star slows it by `down`; never below min or above max (x the level's speed)
+const WARMUP = { id: 'warmup', style: 'soft', name: 'Warm-ups', road: 'Practice Track', need: 0, x: 8, y: 79, col: '#b6ff5e', sky: ['#03140e', '#0d3a2e', '#3fd08a'], sun: ['#f4ffb0', '#5ee0a0'] };
+const RAMP = { clean: 2, up: 0.08, down: 0.08, min: 0.8, max: 1.4 };
 const RUN = { songs: 5, minSecs: 26, maxReps: 3, nextIn: 8 };   // songs in a run; a very short song plays again until it is about this long; seconds before the next song starts by itself
 // songs that need their own pace (% of normal speed) so the tune survives with fewer notes, or so it doesn't drag
 const PACE = { elise: { easy: 59, normal: 80, hard: 92 }, prelude: { hard: 92 }, wewish: { hard: 100 }, gymnopedie: { easy: 100, normal: 100 }, westminster: { easy: 90 } };
 // songs whose pulse isn't "one click per beat": p = beats per pulse, n = pulses in a bar, sub = hi-hats per pulse, h = beats per chord
 const GRID = { elise: { p: 0.5, n: 3, sub: 1, h: 1.5, soft: true }, rowboat: { p: 1.5, n: 2, sub: 3, h: 1.5 } };
-window.RUN_DATA = { GALAXIES, RUN, PACE, GRID };
+window.RUN_DATA = { GALAXIES, WARMUP, RAMP, RUN, PACE, GRID };
 })();
 
 </script>
@@ -4568,7 +4911,7 @@ function hud(c, L, W, H, R, now, o, on) {
     const zx = one ? W * 0.36 : 14, fx = one ? W * 0.475 : W * 0.34, fw = one ? W * 0.13 : W * 0.24, nx = one ? W * 0.62 : W * 0.62, nw = one ? W * 0.17 : W * 0.38 - 12, bh = 11, lab = '700 12px ' + ORB;
     const bar = (bx, bw, v, col) => { box(c, bx, y, bw, bh, 5); c.fillStyle = 'rgba(255,255,255,.18)'; c.fill(); if (v > 0.02) { box(c, bx, y, bw * v, bh, 5); c.fillStyle = col; c.fill(); } };
     c.fillStyle = 'rgba(8,3,20,.72)'; c.fillRect(0, 0, W, h);
-    text(c, R.s.title, x, 27, fit(c, R.s.title, tw, 19, '400', RIG), '#fff'); text(c, songNo + ' · ' + g.d.name.toUpperCase(), x, 45, lab, GOLD);
+    text(c, R.s.title, x, 27, fit(c, R.s.title, tw, 19, '400', RIG), '#fff'); { const rn = window.LFRun && LFRun.run, drill = rn && rn.gal && rn.gal.id === 'warmup'; text(c, (drill ? 'DRILL ' : '') + songNo + ' · ' + g.d.name.toUpperCase() + (drill && rn.ramp ? ' · ' + Math.round(R.speed * 100) + '%' : ''), x, 45, lab, GOLD); }
     text(c, st.pts.toLocaleString(), sx, 28, '900 21px ' + (st.pts ? ORB : RIG), '#fff', 'right'); drawStars(sx, 46, 15);
     text(c, '×' + m, zx + sh, y + 20, '900 28px ' + ORB, on ? '#ff8fbd' : '#fff'); const mw = c.measureText('×' + m).width; if (g.combo) { text(c, String(g.combo), zx + mw + 8, y + 8, '800 14px ' + INT, GOLD); text(c, 'combo', zx + mw + 8, y + 22, '700 12px ' + INT, GOLD); }
     if (fuel) { bar(fx, fw, g.energy / 100, g.energy < 25 ? '#ff5d73' : GOLD); text(c, g.energy < 25 ? 'LOW FUEL' : 'FUEL', fx, y + 27, lab, g.energy < 25 ? '#ff8a99' : GOLD); }
@@ -4579,7 +4922,8 @@ function hud(c, L, W, H, R, now, o, on) {
   }
   // song card (the pause button sits at its left), the route of 5 songs, and the score
   box(c, 24 * U, 22 * U, 404 * U, 76 * U, 14 * U); c.fillStyle = 'rgba(10,2,22,.72)'; c.fill();
-  text(c, 'SONG ' + songNo + ' · ' + g.d.name.toUpperCase(), 92 * U, 50 * U, '700 ' + F(14) + 'px ' + ORB, GOLD); text(c, R.s.title, 92 * U, 82 * U, fit(c, R.s.title, 322 * U, 27 * U, '400', RIG), '#fff');
+  const rn = window.LFRun && LFRun.run, drill = rn && rn.gal && rn.gal.id === 'warmup';
+  text(c, (drill ? 'DRILL ' : 'SONG ') + songNo + ' · ' + g.d.name.toUpperCase() + (drill && rn.ramp ? ' · ' + Math.round(R.speed * 100) + '%' : ''), 92 * U, 50 * U, '700 ' + F(14) + 'px ' + ORB, GOLD); text(c, R.s.title, 92 * U, 82 * U, fit(c, R.s.title, 322 * U, 27 * U, '400', RIG), '#fff');
   const n = run.list.length, rx = W / 2 - 150 * U, ry = 46 * U, gap = 300 * U / (n - 1); c.lineWidth = 3 * U; c.strokeStyle = 'rgba(255,255,255,.25)'; c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + 300 * U, ry); c.stroke(); c.strokeStyle = GOLD; c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + Math.min(300 * U, gap * (run.i + pct)), ry); c.stroke();
   for (let i = 0; i < n; i++) { c.fillStyle = i < run.i ? GOLD : i === run.i ? RIGHT : '#4b3a6b'; c.beginPath(); c.arc(rx + i * gap, ry, (i === run.i ? 10 : 7) * U, 0, TAU); c.fill(); if (i === run.i) { c.strokeStyle = '#fff'; c.lineWidth = 2 * U; c.stroke(); } }
   text(c, run.gal.road, W / 2, ry + 34 * U, '600 ' + F(18) + 'px ' + INT, '#e2d6f7', 'center', 3);
@@ -4621,7 +4965,8 @@ window.LFDrive = { layout, draw, still };
 const D = window.RUN_DATA, G = window.GAME_DATA, LF = window.__lf, TAGS = window.SONG_TAGS, M = window.MidiCore;
 const $ = id => document.getElementById(id), S = LF.S, esc = LF.esc, DIFFS = Object.keys(G.DIFFS);
 const obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
-const GAL = id => D.GALAXIES.find(g => g.id === id);
+const GAL = id => id === D.WARMUP.id ? D.WARMUP : D.GALAXIES.find(g => g.id === id);
+const isDrill = s => (TAGS.of[s.id] || []).includes(D.WARMUP.id);
 const inCat = cat => LF.songs.filter(s => s.kind === 'piano' && !TAGS.practiceOnly.includes(s.id) && (TAGS.of[s.id] || []).includes(cat));
 const paceOf = (id, diff) => (obj(D.PACE[id])[diff] || G.DIFFS[diff].speed);
 const starsAt = (diff, acc) => G.DIFFS[diff].stars.filter(x => acc >= x - 1e-9).length;   // the only place a run's accuracy turns into stars
@@ -4640,6 +4985,7 @@ function person(who) {
   if (!DIFFS.includes(p.diff)) p.diff = isKid(who) ? 'easy' : 'normal';
   if (p.diff === 'hard' && isKid(who)) p.diff = 'normal';     // kid profiles never play Hard
   if (!['L', 'R', 'B'].includes(p.hand)) delete p.hand;
+  if (typeof p.ramp !== 'boolean') p.ramp = false;
   if (!GAL(p.cat)) p.cat = null;
   return p;
 }
@@ -4686,9 +5032,11 @@ function toLeft(notes) {
   return notes.filter(n => tune.includes(n) || !tune.some(q => q.n === n.n && q.t < n.t + n.d && n.t < q.t + q.d)).map(n => tune.includes(n) ? n : Object.assign(n, { hand: 'X' }));   // a backing note on a key you're playing is left out
 }
 function arrange(song, diff, hand) {
-  const d = G.DIFFS[diff], beat = 60 / song.bpm, bd = LF.barDur(song), end = LF.songEnd(song), sp = paceOf(song.id, diff) / 100;
+  const drill = isDrill(song), d0 = G.DIFFS[diff], d = drill ? Object.assign({}, d0, { gap: 0, part: d0.part === 'R' ? 'R' : 'all' }) : d0, beat = 60 / song.bpm, bd = LF.barDur(song), end = LF.songEnd(song), sp = paceOf(song.id, diff) / 100;
   let notes = song.notes.map(n => Object.assign({}, n));
-  const hasR = notes.some(n => n.hand === 'R'), part = !hand || !hasR ? d.part : hand !== 'B' ? 'R' : d.part === 'all' ? 'all' : 'B';
+  const hasR = notes.some(n => n.hand === 'R'), hasL = notes.some(n => n.hand === 'L');
+  const ownL = drill && hand === 'L' && hasL; if (ownL) { for (const n of notes) if (n.hand === 'R') n.hand = 'X'; hand = null; }   // a drill with its own left-hand part: Left plays that part as written
+  const part = ownL ? 'all' : !hand || !hasR ? d.part : hand !== 'B' ? 'R' : d.part === 'all' ? 'all' : 'B';
   if (part !== 'all') {
     const strong = t => { const b = t / beat, near = (x, m) => { const r = ((x % m) + m) % m; return Math.min(r, m - r) < 0.02; }; return near(b, song.beatsPerBar) ? 3 : near(b, 1) ? 2 : near(b, 0.5) ? 1 : 0; };
     const keep = (hand, gap, pick) => {       // one note per moment, the strong beats first, never closer than the gap
@@ -4699,7 +5047,8 @@ function arrange(song, diff, hand) {
     };
     if (part === 'R' && hasR) for (const n of notes) if (n.hand === 'L') n.hand = 'X';
     if (d.gap) keep('R', d.gap, (n, o) => n.n > o.n);
-    if (part === 'B' && hasR) { const seen = new Set(); for (const n of notes) if (n.hand === 'L') { const b = Math.floor(n.t / bd + 1e-3); if (seen.has(b)) n.hand = 'X'; else seen.add(b); } }   // the left hand's first note of each bar
+    if (drill) ;   // drills keep every note of the hands you play: they're about evenness, not the tune
+    else if (part === 'B' && hasR) { const seen = new Set(); for (const n of notes) if (n.hand === 'L') { const b = Math.floor(n.t / bd + 1e-3); if (seen.has(b)) n.hand = 'X'; else seen.add(b); } }   // the left hand's first note of each bar
     else keep('L', d.gap, (n, o) => n.n < o.n);
   }
   if (hand === 'L' && hasR) notes = toLeft(notes);
@@ -4731,21 +5080,28 @@ function route(p) {
   const line = (cls, pts) => '<svg class="route ' + cls + '" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + pts.slice(1).map((q, i) => { const a = pts[i], at = (k, f) => (a[k] + (q[k] - a[k]) * f).toFixed(1); return '<line x1="' + at(0, 0.24) + '" y1="' + at(1, 0.24) + '" x2="' + at(0, 0.76) + '" y2="' + at(1, 0.76) + '"' + (isOpen(p, D.GALAXIES[i + 1]) ? ' class="on"' : '') + '/>'; }).join('') + '</svg>';
   return line('wide', D.GALAXIES.map(g => [g.x, g.y - 5])) + line('grid', D.GALAXIES.map((g, i) => [i % 2 ? 75 : 25, 12 + Math.floor(i / 2) * 34 + (i % 2) * 3]));
 }
+function warmPad(p, who, me) {     // the Warm-ups track: off the numbered path, always open
+  const g = D.WARMUP, here = g === me;
+  return '<button class="gal warm' + (here ? ' here' : '') + '" data-gal="' + g.id + '" style="--x:' + g.x + '%;--y:' + g.y + '%;--gc:' + g.col + '" aria-pressed="' + here + '"><i class="gtag">PRACTICE</i>' + (here ? '<i class="ghere">YOU ARE HERE</i>' : '') + constellation(p, g, 0.5, true) +
+    '<b>' + g.name + '</b><small>' + lit(p, g.id) + ' of ' + inCat(g.id).length + ' <span>drills </span>lit</small></button>';
+}
+const diffFor = (p, who, g) => g === D.WARMUP && isKid(who) ? 'easy' : p.diff;     // kids warm up slow
 function renderMap() {
   const who = LFGame.player(), p = person(who), me = current(p), kid = isKid(who), stars = total(p);
   const sel = $('m-who'); LFGame.fillPlayerSelect(sel); sel.onchange = () => { S.settings.player = sel.value; LF.save(); renderMap(); };
   $('m-gals').innerHTML = route(p) + D.GALAXIES.map((g, i) => { const open = isOpen(p, g), here = g === me, n = inCat(g.id).length;
     return '<button class="gal' + (open ? '' : ' locked') + (fresh.has(who + '|' + g.id) ? ' fresh' : '') + (here ? ' here' : '') + '" data-gal="' + g.id + '" style="--x:' + g.x + '%;--y:' + g.y + '%;--gc:' + g.col + '" aria-pressed="' + here + '"><i class="gno">' + (i + 1) + '</i>' + (here ? '<i class="ghere">YOU ARE HERE</i>' : fresh.has(who + '|' + g.id) ? '<i class="ghere">NEW</i>' : '') + constellation(p, g, i, open) +
-      '<b>' + g.name + '</b><small>' + (open ? lit(p, g.id) + ' of ' + n + ' <span>songs </span>lit' : '🔒 opens at ' + g.need + ' ★') + '</small></button>'; }).join('');
-  $('m-gals').querySelectorAll('.gal').forEach(b => b.onclick = () => { p.cat = b.dataset.gal; fresh.delete(who + '|' + p.cat); LF.save(); renderMap(); const nb = $('m-gals').querySelector('[data-gal="' + p.cat + '"]'); if (nb) nb.focus({ preventScroll: true }); });
+      '<b>' + g.name + '</b><small>' + (open ? lit(p, g.id) + ' of ' + n + ' <span>songs </span>lit' : '🔒 opens at ' + g.need + ' ★') + '</small></button>'; }).join('') + warmPad(p, who, me);
+  $('m-gals').querySelectorAll('.gal').forEach(b => b.onclick = () => { p.cat = b.dataset.gal; fresh.delete(who + '|' + p.cat); LF.save(); renderMap(); const nb = $('m-gals').querySelector('[data-gal="' + p.cat + '"]'); if (nb) nb.focus({ preventScroll: true }); if (innerWidth < 600 || innerWidth <= innerHeight) $('m-panel').scrollIntoView({ behavior: 'smooth', block: 'end' }); });   // phones: the run panel is below the map
   const shut = D.GALAXIES.find(g => !isOpen(p, g)), best = S.game.runs.filter(r => r.who === who).reduce((a, r) => Math.max(a, r.pts), 0);
   $('m-me').textContent = who + ' · ' + stars + ' ★ earned' + (best ? ' · best run ' + best.toLocaleString() : '') + (shut ? ' · ' + (shut.need - stars) + ' more to open ' + shut.name : ' · every galaxy open');
   // the run panel
-  const open = isOpen(p, me); $('m-panel').style.setProperty('--gc', me.col); $('m-ptitle').textContent = me.name + ' · new run';
-  $('m-set').innerHTML = open ? nextRun(p, me.id).slice(0, 2).map(id => '<li>' + esc(SONG(id).title) + '</li>').join('') + '<li class="q">and 3 more, shuffled</li>' : '<li class="lock">Opens at ' + me.need + ' ★. You have ' + stars + '. Play an open galaxy to earn more: each song gives up to 3.</li>';
-  $('m-diffs').querySelectorAll('[data-rdiff]').forEach(b => { b.hidden = kid && b.dataset.rdiff === 'hard'; b.setAttribute('aria-pressed', b.dataset.rdiff === p.diff); b.onclick = () => { p.diff = b.dataset.rdiff; LF.save(); renderMap(); }; });
+  const open = isOpen(p, me), warm = me === D.WARMUP, diff = diffFor(p, who, me); $('m-panel').style.setProperty('--gc', me.col); $('m-ptitle').textContent = me.name + (warm ? ' · ' + G.DIFFS[diff].speed + '% · every note' : ' · new run');
+  $('m-set').innerHTML = open && warm ? '<li class="one">' + nextRun(p, me.id).slice(0, 2).map(id => esc(SONG(id).title)).join(', ') + ' <span class="q">+ 3 more, shuffled</span></li>' : open ? nextRun(p, me.id).slice(0, 2).map(id => '<li>' + esc(SONG(id).title) + '</li>').join('') + '<li class="q">and 3 more, shuffled</li>' : '<li class="lock">Opens at ' + me.need + ' ★. You have ' + stars + '. Play an open galaxy to earn more: each song gives up to 3.</li>';
+  $('m-diffs').querySelectorAll('[data-rdiff]').forEach(b => { b.hidden = kid && (b.dataset.rdiff === 'hard' || warm && b.dataset.rdiff !== 'easy'); b.setAttribute('aria-pressed', b.dataset.rdiff === diff); b.onclick = () => { p.diff = b.dataset.rdiff; LF.save(); renderMap(); }; });
   $('m-hands').querySelectorAll('[data-rhand]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.rhand === handOf(p)); b.onclick = () => { p.hand = b.dataset.rhand; LF.save(); renderMap(); const f = $('m-hands').querySelector('[data-rhand="' + p.hand + '"]'); if (f) f.focus({ preventScroll: true }); }; });
-  const H = G.HANDS[handOf(p)]; $('m-dhelp').textContent = (p.diff === 'hard' && H.hard || H.blurb) + ' ' + G.DIFFS[p.diff].blurb;
+  const H = G.HANDS[handOf(p)]; $('m-dhelp').hidden = warm; $('m-dhelp').textContent = warm ? '' : (diff === 'hard' && H.hard || H.blurb) + ' ' + G.DIFFS[diff].blurb;
+  $('m-rampw').hidden = !warm || kid; $('m-ramp').checked = p.ramp; $('m-ramp').onchange = () => { p.ramp = $('m-ramp').checked; LF.save(); };
   $('m-launch').disabled = !open; $('m-launch').textContent = open ? 'Launch ✦' : 'Locked';
   $('m-band').checked = S.settings.band !== false; $('m-bandvol').value = S.settings.bandVol;
   $('m-runs').innerHTML = runsHtml(null);
@@ -4756,17 +5112,18 @@ $('m-bandvol').onchange = () => LF.save();
 $('m-launch').onclick = () => launch();
 function runsHtml(mark, place) {
   const top = S.game.runs.slice().sort((a, b) => b.pts - a.pts), rows = top.slice(0, 5); if (mark && !rows.includes(mark)) rows.push(mark);
-  return rows.length ? '<ol class="gboard">' + rows.map(r => '<li' + (r === mark ? ' class="me"' : '') + ' value="' + (r === mark && place ? place : top.indexOf(r) + 1) + '"><b>' + esc(r.who) + '</b><span>' + r.pts.toLocaleString() + '</span><small>' + GAL(r.cat).name + ' · ' + esc((G.DIFFS[r.diff] || {}).name || '') + ' · ' + (+r.stars || 0) + ' ★</small></li>').join('') + '</ol>' : '<p class="muted small">No full runs yet. Finish 5 songs to set the first.</p>';
+  return rows.length ? '<ol class="gboard">' + rows.map(r => '<li' + (r === mark ? ' class="me"' : '') + ' value="' + (r === mark && place ? place : top.indexOf(r) + 1) + '"><b>' + esc(r.who) + '</b><span>' + r.pts.toLocaleString() + '</span><small>' + GAL(r.cat).name + ' · ' + esc((G.DIFFS[r.diff] || {}).name || '') + ' · ' + (+r.stars || 0) + ' ★</small></li>').join('') + '</ol>' : '<p class="muted small">No full runs yet. Finish a run of 5 to set the first.</p>';
 }
 
 // ---------- a run ----------
 function launch(keep) {
   const who = LFGame.player(), p = person(who), g = current(p); if (!isOpen(p, g)) return;
   const list = nextRun(p, g.id).slice(); p.next[g.id] = null; p.cat = g.id; LF.save();   // these five are used up now, even if the run stops early
-  run = { who, cat: g.id, gal: g, diff: p.diff, hand: handOf(p), list, i: 0, pts: 0, res: [], before: total(p), trip: keep && run ? run.trip : 0, leg: keep && run ? run.leg + 1 : 1 };
+  const warm = g === D.WARMUP;
+  run = { who, cat: g.id, gal: g, diff: diffFor(p, who, g), hand: handOf(p), ramp: warm && p.ramp && !isKid(who) ? 1 : null, list, i: 0, pts: 0, res: [], before: total(p), trip: keep && run ? run.trip : 0, leg: keep && run ? run.leg + 1 : 1 };
   nextRun(p, g.id); play();
 }
-function play() { clearInterval(timer); timer = 0; const s = arrange(SONG(run.list[run.i]), run.diff, run.hand); LF.startRunSong(s, run, paceOf(s.id, run.diff)); }
+function play() { clearInterval(timer); timer = 0; const s = arrange(SONG(run.list[run.i]), run.diff, run.hand); LF.startRunSong(s, run, Math.round(paceOf(s.id, run.diff) * (run.ramp || 1))); }
 function again() { play(); }                                    // the song you're on, from the top
 function end() { clearInterval(timer); timer = 0; run = null; LF.go('map'); }
 
@@ -4777,6 +5134,7 @@ function songDone(R, x) {
     const old = songStars(p, song.id), row = p.stars[song.id] = obj(p.stars[song.id]); row[run.diff] = Math.max(+row[run.diff] || 0, x.stars); up = songStars(p, song.id) - old;
     run.pts += st.pts; run.res.push({ id: song.id, stars: x.stars, pts: st.pts, acc: x.acc }); rank = LFGame.addScore(R, st.pts, x.acc);
   }
+  if (run.ramp != null && (failed || !x.early)) { const A = D.RAMP, was = run.ramp, st0 = failed ? 0 : x.stars; run.ramp = Math.round(Math.max(A.min, Math.min(A.max, was + (st0 >= A.clean ? A.up : st0 === 0 ? -A.down : 0))) * 100) / 100; run.rampMove = Math.sign(run.ramp - was); }   // out of fuel counts as a rough one
   LF.save(); if (badges.length && M.cheer) M.cheer(0.5, 0.6);
   leg(R, x, song, failed, up, rank, badges);
 }
@@ -4785,15 +5143,16 @@ function dots() { return '<div class="ldrive" aria-hidden="true">' + run.list.ma
 function leg(R, x, song, failed, up, rank, badges) {
   const last = !x.early && run.i + 1 >= run.list.length, st = R.stats, p = person(run.who); clearInterval(timer); timer = 0;
   $('s-leg').style.setProperty('--gc', run.gal.col);
-  $('g-kick').textContent = run.gal.name + ' · ' + G.DIFFS[run.diff].name + ' · ' + G.HANDS[run.hand].name.toLowerCase() + (run.hand === 'B' ? ' hands' : ' hand') + ' · song ' + (run.i + 1) + ' of ' + run.list.length;
+  $('g-kick').textContent = run.gal.name + ' · ' + G.DIFFS[run.diff].name + ' · ' + G.HANDS[run.hand].name.toLowerCase() + (run.hand === 'B' ? ' hands' : ' hand') + ' · ' + (run.gal === D.WARMUP ? 'drill ' : 'song ') + (run.i + 1) + ' of ' + run.list.length;
   $('g-dots').innerHTML = dots();
   $('g-song').textContent = song.title;
   $('g-head').textContent = failed ? 'Out of fuel' : st.pts.toLocaleString() + ' pts';
   $('g-stars').innerHTML = failed ? '' : starRow(x.stars);
-  $('g-line').textContent = failed ? 'Hard stops when the tank runs dry. Hits fill it, misses burn it. Try the song again, or end the run and pick Normal.' :
-    x.stars === 0 ? 'No star this time. ' + Math.round(G.DIFFS[run.diff].stars[0] * 100) + '% lights the first one.' : up > 0 ? '+' + up + ' ★ on the map' + (rank === 0 ? ' and the top score on this song' : '') + '.' : rank === 0 ? 'Top score on this song.' : 'You already had these stars.';
+  $('g-line').textContent = failed ? 'Hard stops when the tank runs dry. Hits fill it, misses burn it. Try the ' + (run.gal === D.WARMUP ? 'drill' : 'song') + ' again, or end the run and pick Normal.' :
+    x.stars === 0 ? 'No star this time. ' + Math.round(G.DIFFS[run.diff].stars[0] * 100) + '% lights the first one.' : up > 0 ? '+' + up + ' ★ on the map' + (rank === 0 ? ' and the top score on this ' + (run.gal === D.WARMUP ? 'drill' : 'song') : '') + '.' : rank === 0 ? 'Top score on this ' + (run.gal === D.WARMUP ? 'drill.' : 'song.') : 'You already had these stars.';
   $('g-stats').innerHTML = failed ? '' : tile(Math.round(x.acc * 100) + '%', 'accuracy') + tile(st.bestCombo || 0, 'best combo') + tile(run.pts.toLocaleString(), 'run total');
   LF.showBadges($('g-badges'), badges);
+  const ramp = run.ramp != null && !last; $('g-ramp').hidden = !ramp; if (ramp) $('g-ramp').textContent = (run.rampMove > 0 ? 'Clean! Next' : run.rampMove < 0 ? 'Easing off. Next' : 'Next') + (failed ? ' try: ' : ' drill: ') + Math.round(G.DIFFS[run.diff].speed * run.ramp) + '% speed';
   $('g-end').innerHTML = ''; $('g-next').hidden = last; $('g-again').hidden = !failed; $('g-keep').hidden = !last; $('g-wait').hidden = failed || last; $('g-map').textContent = last ? 'Star map' : 'End the run';
   if (failed) { $('g-next').hidden = true; }
   else if (last) {
@@ -4801,7 +5160,7 @@ function leg(R, x, song, failed, up, rank, badges) {
     S.game.runs.push(row); S.game.runs.sort((a, b) => b.pts - a.pts); const place = S.game.runs.indexOf(row);
     const best = new Set(); S.game.runs = S.game.runs.filter((r, i) => { const first = !best.has(r.who); best.add(r.who); return i < 20 || first; }); LF.save();   // the top 20, and everyone's own best
     run.trip += run.pts; const opened = D.GALAXIES.filter(g => g.need > run.before && isOpen(p, g));
-    $('g-kick').textContent = run.gal.name + ' · ' + G.DIFFS[run.diff].name + ' · run finished'; $('g-head').textContent = run.pts.toLocaleString() + ' pts'; $('g-song').textContent = 'Your 5 songs'.replace('5', run.list.length);
+    $('g-kick').textContent = run.gal.name + ' · ' + G.DIFFS[run.diff].name + ' · run finished'; $('g-head').textContent = run.pts.toLocaleString() + ' pts'; $('g-song').textContent = 'Your ' + run.list.length + (run.gal === D.WARMUP ? ' drills' : ' songs');
     $('g-stars').innerHTML = '<span class="gtot">' + row.stars + ' of ' + run.list.length * 3 + ' ★</span>'; $('g-stats').innerHTML = '';
     $('g-line').textContent = (place === 0 ? 'Best run on this computer!' : 'Run #' + (place + 1) + ' on this computer.') + (run.leg > 1 ? ' Trip so far: ' + run.trip.toLocaleString() + ' over ' + run.leg + ' runs.' : '');
     $('g-end').innerHTML = opened.map(g => '<p class="gopen" style="--gc:' + g.col + '">✦ New galaxy open: <b>' + g.name + '</b></p>').join('') +
