@@ -69,6 +69,7 @@ table.tr td,table.tr th{padding:6px 8px;border-bottom:1px solid #2a3654;text-ali
 .rd-txt{display:flex;flex-direction:column;gap:2px;font-size:16px;max-width:440px}.rd-txt b{font-size:18px}#pause{z-index:5}
 @media (min-width:1600px){#ready.side{max-width:760px}#ready.side .rd-txt{max-width:420px}#ready #rd-play{min-height:66px;font-size:27px;min-width:180px}.rd-txt{font-size:19px;max-width:520px}.rd-txt b{font-size:21px}.rd-txt .small{font-size:16px}#ready .key{min-height:58px;font-size:20px}}
 #ready .key{white-space:nowrap}
+#b-fam{position:absolute;top:12px;right:12px;z-index:3;border-radius:999px;font-size:15px}#b-fam.on{border-color:#2ed1c0;color:#9ff3ea}#b-fam.bad{border-color:#ffb547;color:#ffd79a}.famdlg{max-width:min(520px,calc(100vw - 24px));background:#0c0a18;color:var(--ivory);border:1px solid #3a4870;border-radius:18px;padding:18px 20px}.famdlg::backdrop{background:rgba(0,0,0,.6)}.famdlg .row{gap:8px;flex-wrap:wrap}.famdlg #fam-code{flex:1;min-width:170px;font-size:18px;letter-spacing:.06em}
 .rd-txt #rd-help b{font-size:inherit;color:#ffb547}.rd-syms{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.rd-syms .chip{font-size:14px;padding:4px 10px;min-height:32px;border-radius:999px;background:rgba(255,181,71,.14);border:1px solid #ffb547;color:#ffd79a;cursor:pointer}
 .symtip{position:absolute;top:64px;left:10px;z-index:4;max-width:min(360px,calc(100% - 20px));padding:10px 14px;border-radius:14px;background:rgba(8,12,24,.92);border:1px solid #ffb547;color:#f4f1ea;font-size:16px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.4)}.symtip b{color:#ffb547;margin-right:4px}
 .rmk{font:700 11px Inter,system-ui,sans-serif}.rmk.dim{opacity:.3}#ready.side #rd-syms{display:none}
@@ -257,6 +258,20 @@ h1,h2,h3,.lttl b,.ltile b,.lprow .lpick b,.ltoday b,.door b,.card h3,.lvh{font-f
 .key:active{transform:translateY(1px);box-shadow:0 0 22px rgba(62,224,245,.55)}
 .key:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
 .key.pri{border-color:var(--cy);box-shadow:0 0 14px rgba(62,224,245,.45),inset 0 0 18px rgba(62,224,245,.12);color:#fff}
+#b-fam{min-height:44px;padding:0 16px;border-radius:14px}
+@media (max-width:560px){#b-fam{top:8px;right:8px;width:44px;padding:0;font-size:0}#b-fam::before{content:"\2601";font-size:20px}}
+.key.pri:disabled{box-shadow:none;border-color:var(--edge)}
+.txt:focus-visible{outline:none;border-color:var(--cy);box-shadow:0 0 12px rgba(62,224,245,.45)}
+#fam-code{height:54px;border-radius:14px}
+#recbox .row{margin:12px 0;align-items:center}
+#rec-name{height:54px;font-size:18px;flex:1;max-width:360px;border-radius:14px;padding:0 14px}
+#rec-time{font-size:18px;font-variant-numeric:tabular-nums}
+#recbox.on{border-color:#ff5a7a;box-shadow:0 0 22px rgba(255,90,122,.25)}
+#recbox.on #rec-time::before{content:"\25CF  ";color:#ff5a7a}
+@media (max-width:560px){#recbox .row{align-items:stretch}#recbox .row .key{flex:1 1 calc(50% - 8px);padding-left:10px;padding-right:10px;font-size:16px}#rec-time{flex-basis:100%}#coach-note{display:block;padding-left:34px}}
+.famdlg #fam-code{padding:0 16px}
+#coach-row{margin:10px 0 14px}
+.key.recon{border-color:#ff5a7a;color:#fff;box-shadow:0 0 16px rgba(255,90,122,.55);animation:recpulse 1.2s ease-in-out infinite}@keyframes recpulse{50%{box-shadow:0 0 4px rgba(255,90,122,.2)}}@media (prefers-reduced-motion:reduce){.key.recon{animation:none}}
 .card.key{font-family:inherit;padding-right:22px}
 .card .meta,.card.key span,.ltoday span,.lprow .lpick span,.lpaths .card span{color:var(--soft)!important}
 .stars{color:var(--warm)}
@@ -486,6 +501,12 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 <canvas id="rain" aria-hidden="true"></canvas>
 
 <section class="scr on" id="s-title" aria-label="Title">
+  <button class="chip fam" id="b-fam" hidden>☁ Family sync</button>
+  <dialog id="famdlg" class="famdlg" aria-labelledby="fam-h"><h2 id="fam-h">Family sync</h2>
+   <p class="small">Type the family code once on each device: the PC, a phone, the Deck. Everyone's profiles, stars, badges and lessons then follow the family. Songs you add under My songs stay on the device they were added on.</p>
+   <div id="fam-in"><div class="row"><input class="txt" id="fam-code" placeholder="MUSIC-123456" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Family code"><button class="key pri" id="fam-go">Sign in</button></div><p class="small" id="fam-msg" role="status"></p></div>
+   <div id="fam-out" hidden><p class="small" id="fam-st" role="status"></p><div class="row"><button class="key" id="fam-now">Sync now</button><button class="key" id="fam-signout">Stop syncing this device</button></div></div>
+   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="key" id="fam-close">Close</button></div></dialog>
   <h1 class="logo">Light<span>fall</span></h1>
   <p class="tag">Practice piano and drums, read the music, play along.</p>
   <div class="doors" role="group" aria-label="Choose a door">
@@ -526,6 +547,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
   <div class="panel"><h3>How to practise</h3>
     <div class="seg" role="group" aria-label="Mode"><button data-mode="wait" aria-pressed="true">Wait for me</button><button data-mode="play" aria-pressed="false">Play along</button><button data-mode="listen" aria-pressed="false">Listen first</button></div>
     <p class="small muted" id="mode-help"></p>
+    <label class="row small" id="coach-row"><input type="checkbox" id="coach" checked> Talking coach: says what to fix out loud <span class="muted" id="coach-note"></span></label>
     <div class="seg" role="group" aria-label="What to look at" style="margin-top:10px"><button data-view="notes" aria-pressed="false">Falling notes</button><button data-view="sheet" aria-pressed="false">Sheet music</button><button data-view="both" aria-pressed="true">Both</button></div>
     <p class="small muted" id="view-help"></p>
     <label class="row small" id="marks-row" style="margin-top:8px"><input type="checkbox" id="marks" checked> Show steps and skips on the sheet: <b style="color:#2ed1c0">↑1</b> step · <b style="color:#ffb547">↑2</b> skip · <b style="color:#ff5fa8">↑3+</b> jump</label>
@@ -676,14 +698,20 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">Add music</h2></div>
   <p class="steps"><span><b>1</b>Add a file or write notes</span><span><b>2</b>Check the notes</span><span><b>3</b>Save to My songs</span></p>
-  <div class="drop" id="drop"><p>Drop a <b>MIDI</b>, <b>MusicXML</b> or <b>PDF</b> sheet-music file here (or an <b>MP3</b> to play along with), or</p><div class="row" style="justify-content:center"><button class="key" id="b-pick">Choose a file</button><button class="key" id="b-write">Write my own</button></div>
-   <input type="file" id="file" accept=".mid,.midi,.musicxml,.xml,.mxl,.pdf,audio/midi,audio/x-midi,application/pdf,audio/*" hidden></div>
+  <div class="drop" id="drop"><p>Drop a <b>MIDI</b>, <b>MusicXML</b> or <b>PDF</b> sheet-music file here (or an <b>MP3</b> to play along with). You can pick several MusicXML files at once. Or</p><div class="row" style="justify-content:center"><button class="key" id="b-pick">Choose a file</button><button class="key" id="b-write">Write my own</button><button class="key" id="b-recopen">● Record a song</button></div>
+   <input type="file" id="file" multiple accept=".mid,.midi,.musicxml,.xml,.mxl,.pdf,audio/midi,audio/x-midi,application/pdf,audio/*" hidden></div>
   <p class="small muted">MIDI and MusicXML (from MuseScore and most notation apps) come in exactly. PDFs are read by Claude page by page, then you check the notes before saving. Songs you add stay on this computer.</p>
   <div class="panel" id="xmlbox" hidden><h3 id="xml-title"></h3>
     <label class="row small">Name <input id="xml-name" class="txt"></label>
     <div class="paper" id="xml-sheet"></div>
     <p class="small muted" id="xml-msg"></p>
     <div class="row"><button class="key pri" id="b-xml-save">Save to My songs</button></div>
+  </div>
+  <div class="panel" id="recbox" hidden><h3>Record your own song</h3>
+    <p class="small muted" id="rec-msg">Press Record, then play on your keyboard. Press Stop when you're done. The clock starts on your first note. Plug in your keyboard first.</p>
+    <div class="row"><button class="key pri" id="b-rec">● Record</button><button class="key" id="b-rec-play" disabled>▶ Listen</button><span class="muted small" id="rec-time" aria-live="polite">0:00 · 0 notes</span></div>
+    <label class="row small">Name <input id="rec-name" class="txt" maxlength="60" placeholder="My song"></label>
+    <div class="row"><button class="key pri" id="b-rec-save" disabled>Save to My songs</button><button class="key" id="b-rec-dl" disabled>Download as MIDI</button><button class="key" id="b-rec-clear" disabled>Start over</button></div>
   </div>
   <div class="panel" id="pdfbox" hidden><h3 id="pdf-title"></h3>
     <div class="pages" id="pdf-pages"></div>
@@ -771,6 +799,12 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 <section class="scr" id="s-news" aria-label="What's new">
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">What's new</h2></div>
+  <div class="panel"><h3>December 22, 2026 — Family accounts, Record and a talking coach</h3>
+   <ul><li><b>Family accounts:</b> tap <b>☁ Family sync</b> (top right of the title screen) and type the family code once on each computer. Everyone's profiles, stars, badges and lessons then follow you to any device. Songs you add yourself stay on the computer you added them on.</li>
+   <li><b>Record a song:</b> in Add music, press <b>● Record a song</b>, then <b>● Record</b>, and play. Listen back, give it a name, save it to My songs, or download it as a MIDI file.</li>
+   <li><b>Talking coach:</b> in Wait for me it tells you the right note and which way to go ("It's E. Go up one step."), cheers long streaks, and says how the song went. In lessons it cheers you on. Turn it off in Setup.</li>
+   <li><b>Add several pieces at once:</b> select all your MusicXML files at once in Add music and they all land in My songs.</li></ul>
+   <p class="small muted"><b>Why:</b> the kids can sign in on any computer and keep their progress, the kids can record their own songs, and a voice that says what to fix helps more than a red key does.</p></div>
   <div class="panel"><h3>December 22, 2026 — Read as you play, and four new songs</h3>
    <ul><li><b>Steps and skips on the sheet:</b> small marks between the notes show which way your hand goes and how many white keys: <b>↑1</b> is a step up, <b>↓2</b> a skip down, a bigger number a bigger jump. Turn them off in Setup once you can see it yourself.</li>
    <li><b>What's this?</b> The Ready card lists the symbols in a song you haven't met yet: tap one to see what it means. The first time a new one comes up while you play (a dotted note, a rest, a sharp, a tie), a short note explains it.</li>
@@ -2330,6 +2364,170 @@ window.SONG_TAGS = { names, of, practiceOnly };
 
 </script>
 <script>
+/* Family voice pack (Dec 22, 2026): plays recorded lines in a family member's cloned voice, for any game.
+   The clips are private. They live behind the sign-in at home.oparahq.com, never on the public site, so a game asks for
+   them only on a device where a grown-up has turned the family voice on. Everywhere else say() returns false and the
+   game uses its usual browser voice.
+
+     const pack = VoicePack.open('lightfall');
+     if (!pack.say('Nice and slow.', { onend })) browserVoice('Nice and slow.');
+
+   Format, collector and packer: tools/voice/README.md. */
+(function (root) {
+'use strict';
+const HOME = 'https://home.oparahq.com/voices/', FLAG = 'fa-family-voice', DEC_MAX = 40, WAIT = 2500;
+const norm = t => String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
+// A line's id comes from its words, so a game only ever passes text. Reworded text has a new id and falls back until it is rendered.
+const id = t => { const s = norm(t); let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return 'v' + h.toString(16).padStart(8, '0'); };
+if (typeof module === 'object' && module.exports) { module.exports = { id, norm }; return; }
+
+const onSite = () => /(^|\.)oparahq\.com$/.test(location.hostname);
+const flag = v => { try { if (v === undefined) return localStorage.getItem(FLAG) === '1'; v ? localStorage.setItem(FLAG, '1') : localStorage.removeItem(FLAG); } catch (e) {} return false; };
+// Back from the sign-in page: remember this device, and take the marker out of the address.
+if (onSite() && location.hash === '#family-voice') { flag(true); history.replaceState(null, '', location.pathname + location.search); }
+
+let ctx = null;
+const audio = () => { const C = root.AudioContext || root.webkitAudioContext; if (!ctx && C) try { ctx = new C(); } catch (e) {} return ctx; };
+
+// opts.base: folder that holds <game>.json (a private artifact that carries its own clips passes 'voices/').
+// opts.context: the game's AudioContext; opts.output: the node to play into (for a game's own volume bus).
+function open(game, opts) {
+  opts = opts || {};
+  const base = opts.base || root.VOICE_PACK_BASE || (onSite() && flag() ? HOME : ''), get = p => fetch(base + p, { signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined, credentials: new URL(base, location.href).origin === location.origin ? 'same-origin' : 'include' })
+    .then(r => r.ok ? r : Promise.reject(new Error('voice ' + r.status)));
+  const files = {}, decoded = new Map(), failed = new Set(); let index = null, now = null;
+  const context = () => opts.context || audio();
+  const clip = t => index && Object.prototype.hasOwnProperty.call(index.clips, id(t)) ? index.clips[id(t)] : null;
+  const load = f => files[f] || (files[f] = get(index.files[f]).then(r => r.arrayBuffer()).catch(e => { delete files[f]; throw e; }));
+  function decode(t) {
+    const k = id(t), c = clip(t); if (!c) return Promise.reject(new Error('no clip'));
+    if (decoded.has(k)) { const p = decoded.get(k); decoded.delete(k); decoded.set(k, p); return p; }
+    const p = load(c[0]).then(b => new Promise((ok, no) => { const broken = () => { failed.add(k); no(new Error('bad clip')); }, q = context().decodeAudioData(b.slice(c[1], c[1] + c[2]), ok, broken); if (q && q.catch) q.catch(broken); }));
+    decoded.set(k, p); if (decoded.size > DEC_MAX) decoded.delete(decoded.keys().next().value);
+    p.then(() => { p.ready = true; }, () => { decoded.delete(k); });
+    return p;
+  }
+  function stop() { const n = now; now = null; if (n) { clearTimeout(n.timer); if (n.off) n.off(); } if (n && n.src) try { n.src.onended = null; n.src.stop(); } catch (e) {} }
+  const pack = {
+    // true once the list of clips is here; false when this device has no family voice (never rejects)
+    ready: base ? get(game + '.json').then(r => r.json()).then(j => { if (!j || !j.clips || !Array.isArray(j.files)) throw new Error('bad index'); index = j; if (context() && j.files.length) load(0).catch(() => {}); return true; }).catch(() => false) : Promise.resolve(false),
+    has: t => !!clip(t) && !failed.has(id(t)),
+    seconds: t => { const c = clip(t); return c ? c[3] / 1000 : 0; },
+    // Get lines ready ahead of time (the next step's words, the coach's quick reactions).
+    warm: list => pack.ready.then(() => Promise.all([].concat(list).filter(pack_has).map(t => decode(t).catch(() => {})))),
+    // Plays a line and returns true, or returns false so the game can use the browser voice.
+    // o.live: a reaction that must land now, so it is false unless the clip is already warm.
+    // o.onfail: the clip was listed but did not start within WAIT ms (no network, or sound still locked by the browser);
+    // speak it with the browser voice. After say() returns true, exactly one of onend / onfail follows unless stop() or a new line cuts in.
+    say(t, o) {
+      o = o || {}; const c = context(), k = id(t); stop(); // whatever comes next, clip or browser voice, never talks over the last clip
+      if (!c || !pack_has(t)) return false;
+      const got = decoded.get(k); if (o.live && !(got && got.ready)) { decode(t).catch(() => {}); return false; }
+      if (c.state !== 'running') try { c.resume().catch(() => {}); } catch (e) {}
+      const me = now = {}, fail = () => { if (now === me) { stop(); if (o.onfail) o.onfail(); } };
+      me.timer = setTimeout(fail, WAIT);
+      decode(t).then(buf => {
+        if (now !== me) return;
+        if (c.state !== 'running') { const go = () => { if (c.state === 'running') { me.off(); begin(buf); } }; me.off = () => c.removeEventListener('statechange', go); c.addEventListener('statechange', go); return; }
+        begin(buf);
+      }).catch(fail); // a lost connection is tried again next time; only a clip that will not decode is given up on
+      const begin = buf => {
+        clearTimeout(me.timer);
+        const src = me.src = c.createBufferSource(), g = c.createGain(); src.buffer = buf; g.gain.value = o.volume == null ? 1 : o.volume;
+        src.connect(g); g.connect(opts.output || c.destination);
+        src.onended = () => { g.disconnect(); if (now !== me) return; now = null; if (o.onend) o.onend(); };
+        src.start(); if (o.onstart) o.onstart(buf.duration);
+      };
+      return true;
+    },
+    stop, get speaking() { return !!now; },
+  };
+  const pack_has = pack.has;
+  return pack;
+}
+root.VoicePack = { open, id, on: () => flag(), off: () => flag(false),
+  // For a "Family voice" button: sign in at home.oparahq.com, then come straight back to this page.
+  signIn: () => { location.href = HOME + 'on.html?back=' + encodeURIComponent(location.origin + location.pathname + location.search); } };
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script>
+<script>
+// Talking coach (Dec 22, 2026): says what to fix out loud while you play.
+// Every sentence it can say is listed by lines() (written to voice/lines.json for the family voice batch). On a device
+// with the family voice turned on, games/shared/voicepack.js plays the family voice clip for those exact words; everywhere else,
+// or when a clip is missing or slow, the device's most natural voice reads the text.
+window.LFCoach = (() => {
+  const NOTES = ['C', 'C sharp', 'D', 'D sharp', 'E', 'F', 'F sharp', 'G', 'G sharp', 'A', 'A sharp', 'B'];
+  const DIRS = { up1: 'Go up one step.', dn1: 'Go down one step.', up2: 'Skip up.', dn2: 'Skip down.', up: 'Go higher.', dn: 'Go lower.', oup: 'Same letter, one octave up.', odn: 'Same letter, one octave down.' };
+  const GROUPS = {
+    start: ['Here we go. Eyes on the music.', 'Ready when you are. Read one bar ahead.', 'Nice and relaxed. Let\'s play.'],
+    praise: ['Nice!', 'That\'s it.', 'Good job.', 'Yes! You got it.', 'Well done.', 'Great reading.'],
+    retry: ['Not quite. Have another look.', 'Close. Try that one again.', 'Look at where the note sits, then try again.'],
+    retryKid: ['Not that one. Try again!', 'Almost! Give it another go.', 'Oops! Look again. You can do it.'],
+    streak10: ['Ten in a row. Nice!'], streak25: ['Twenty-five in a row! You\'re on fire.'], streak50: ['Fifty in a row! Amazing.'],
+    lost: ['Keep going. Catch the next one.', 'Breathe. Find the beat again.', 'Don\'t stop. Jump back in on the next note.'],
+    end3: ['Three stars! That was beautiful.', 'Three stars. You nailed it.'],
+    end2: ['Two stars. Really good. Loop the tricky bars to get three.', 'Two stars! A little cleaner and that\'s three.'],
+    end1: ['One star. Good start. Try it a bit slower next time.', 'You got through it. Slow it down and it will click.'],
+    end0: ['Keep practising. Try a slower speed, or one hand at a time.'],
+    endKid: ['You did it! Great playing.', 'Yay! You finished the song.']
+  };
+  const slug = s => s.toLowerCase().replace(/ /g, '-');
+  const noteText = (n, d) => 'It\'s ' + n + '. ' + DIRS[d];
+  function lines() {   // id -> words; quick reactions first
+    const out = {};
+    for (const n of NOTES) for (const d in DIRS) out['note.' + slug(n) + '.' + d] = noteText(n, d);
+    for (const g in GROUPS) GROUPS[g].forEach((t, i) => { out[g + '.' + (i + 1)] = t; });
+    return out;
+  }
+  const TEXT = lines();
+  const pack = window.VoicePack ? window.VoicePack.open('lightfall') : null;
+  if (pack) pack.warm(Object.keys(GROUPS).filter(g => /^(start|praise|retry)/.test(g)).flatMap(g => GROUPS[g]));   // the first lines of a session are ready
+  let on = true, kid = false, lastAt = -1e9, lastId = '', voice = null;
+  const last = {};
+  function pickVoice() {
+    const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    const score = v => (/^en/i.test(v.lang) ? 10 : -99) + (/natural|neural|premium|enhanced|online/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/en[-_]us/i.test(v.lang) ? 1 : 0) - (/compact|espeak/i.test(v.name) ? 3 : 0);
+    voice = vs.slice().sort((a, b) => score(b) - score(a))[0] || null;
+  }
+  if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function tts(text) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text);
+    if (voice) u.voice = voice; u.rate = kid ? 0.95 : 1.02; u.pitch = 1; u.volume = 0.9; speechSynthesis.speak(u);
+  }
+  function halt() { if (pack) pack.stop(); if (window.speechSynthesis) speechSynthesis.cancel(); }
+  function stop() { halt(); lastAt = -1e9; }   // silence now; the next line may speak at once
+  function say(id, force) {
+    const text = TEXT[id]; if (!on || !text) return false;
+    const now = performance.now(); if (!force && now - lastAt < 2500) return false;   // never talk over itself
+    lastAt = now; lastId = id; halt();
+    if (!pack || !pack.say(text, { onfail: () => { if (on && lastId === id) tts(text); } })) tts(text);
+    return true;
+  }
+  function group(g, force) {   // a random line of the group, never the same one twice running
+    const n = GROUPS[g].length; let i = Math.floor(Math.random() * n); if (n > 1 && i === last[g]) i = (i + 1) % n; last[g] = i;
+    return say(g + '.' + (i + 1), force);
+  }
+  function dirOf(played, need) {
+    const d = need - played, a = Math.abs(d);
+    if (a && a % 12 === 0) return d > 0 ? 'oup' : 'odn';
+    return a <= 2 ? (d > 0 ? 'up1' : 'dn1') : a <= 4 ? (d > 0 ? 'up2' : 'dn2') : d > 0 ? 'up' : 'dn';
+  }
+  return {
+    lines, get last() { return lastId; }, get on() { return on; },
+    setOn(v) { on = !!v; if (!on) halt(); }, setKid(v) { kid = !!v; }, stop,
+    start: () => group('start', true),
+    wrongNote: (played, need) => say('note.' + slug(NOTES[need % 12]) + '.' + dirOf(played, need)),
+    lesson: ok => group(ok ? 'praise' : kid ? 'retryKid' : 'retry'),
+    streak: n => n === 10 || n === 25 || n === 50 ? group('streak' + n) : false,
+    lost: () => group('lost'),
+    end: stars => group(kid ? 'endKid' : 'end' + Math.max(0, Math.min(3, stars)), true)
+  };
+})();
+
+</script>
+<script>
 /* Lightfall app (Dec 20, 2026): screens, song library, practice engine (wait / play along / listen), drawing, saves. */
 (function () {
 'use strict';
@@ -2338,7 +2536,7 @@ const LG = () => window.LFGame;   // game scoring + badges (game.js, loaded afte
 const RUN = () => window.LFRun;   // the Game door: star map, shuffled runs (run.js); drive.js draws it
 const $ = id => document.getElementById(id);
 const KEY = 'lightfall-v1';
-const DEF = { v: 1, best: {}, settings: { speed: 100, lat: 0, snd: false, vol: 60, names: true, hearOther: true, mode: 'wait', hand: 'R', metro: null, view: 'both', marks: true }, mine: [] };
+const DEF = { v: 1, best: {}, settings: { speed: 100, lat: 0, snd: false, vol: 60, names: true, hearOther: true, mode: 'wait', hand: 'R', metro: null, view: 'both', marks: true, coach: true }, mine: [] };
 function load() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign({}, DEF, s, { settings: Object.assign({}, DEF.settings, s.settings || {}) }); } catch (e) {}
   return JSON.parse(JSON.stringify(DEF));
@@ -2347,7 +2545,14 @@ const S = load();
 if (!S.best || typeof S.best !== 'object') S.best = {};
 for (const k in S.best) { const b = S.best[k]; if (!b || typeof b !== 'object' || !isFinite(b.acc)) { delete S.best[k]; continue; } b.acc = Math.max(0, Math.min(1, +b.acc)); b.stars = Math.max(0, Math.min(3, Math.round(+b.stars) || 0)); b.speed = +b.speed || 100; }
 if (!Array.isArray(S.mine)) S.mine = [];
+// My songs live under their own key (Dec 22, 2026): big scores stay off every score save, and they never go to family sync
+const MKEY = 'lightfall-mine-v1';
+let mineOk = false;
+{ let kept = null; try { kept = JSON.parse(localStorage.getItem(MKEY)); } catch (e) {}
+  if (Array.isArray(kept)) { const ids = new Set(kept.map(m => m && m.id)); S.mine = kept.concat(S.mine.filter(m => m && !ids.has(m.id))); mineOk = true; } }
 S.mine = S.mine.filter(m => m && typeof m.id === 'string' && ((typeof m.b64 === 'string' && Array.isArray(m.roles)) || typeof m.xml === 'string'));
+function saveMine() { try { localStorage.setItem(MKEY, JSON.stringify(S.mine)); mineOk = true; return true; } catch (e) { toast('Couldn\'t save: storage is full. Remove a song from My songs.'); return false; } }
+if (!mineOk && S.mine.length) saveMine();   // move songs from an older save; if that fails they stay in the main save
 if (!S.settings || typeof S.settings !== 'object') S.settings = Object.assign({}, DEF.settings);
 const clampSet = (k, lo, hi) => { const v = +S.settings[k]; S.settings[k] = isFinite(v) ? Math.max(lo, Math.min(hi, v)) : DEF.settings[k]; };
 if (typeof S.settings.bandVol !== 'number') S.settings.bandVol = 70;
@@ -2360,8 +2565,12 @@ for (const id in S.board) S.board[id] = Array.isArray(S.board[id]) ? S.board[id]
 if (!['notes', 'sheet', 'both'].includes(S.settings.view)) S.settings.view = 'both';
 if (!['R', 'L', 'B'].includes(S.settings.hand)) S.settings.hand = 'R';
 if (typeof S.settings.marks !== 'boolean') S.settings.marks = true;
-function save() {   // a lesson may borrow mode/hand/view/speed for one song; the saved copy always keeps your own settings
-  const b = window.Lessons && window.Lessons.borrowed, out = b ? Object.assign({}, S, { settings: Object.assign({}, S.settings, b) }) : S;
+if (typeof S.settings.coach !== 'boolean') S.settings.coach = true;
+const CO = window.LFCoach, coachKid = () => { try { const st = window.Lessons.state, p = st.profiles.find(x => x.id === st.cur); return !!(p && p.kid); } catch (e) { return false; } };
+CO.setOn(S.settings.coach);
+function save() { if (window.__lfFrozen) return true;   // family sync is reloading with merged saves
+  // a lesson may borrow mode/hand/view/speed for one song; the saved copy always keeps your own settings
+  const b = window.Lessons && window.Lessons.borrowed, out = Object.assign({}, S, b ? { settings: Object.assign({}, S.settings, b) } : {}, { mine: mineOk ? [] : S.mine });
   try { localStorage.setItem(KEY, JSON.stringify(out)); return true; } catch (e) { toast('Couldn\'t save: storage is full. Remove a song from My songs.'); return false; } }
 
 // ---------- screens ----------
@@ -2369,6 +2578,8 @@ let screen = 'title';
 const rc = $('rain'), rx = rc.getContext('2d');
 function go(id) {
   document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+  if (id !== 'play' && id !== 'res') CO.stop();
+  if (screen === 'load' && id !== 'load') recStop();   // a take or its playback never runs on behind another screen
   screen = id; M.keyboardMode(id === 'play' || id === 'conn' ? (cur && cur.kind) || 'piano' : id === 'lesson' ? 'piano' : null);
   if (id === 'conn') M.keyboardMode(learnKind());
   const f = document.querySelector('#s-' + id + ' .pri, #s-' + id + ' button'); if (f && !(window.HQ_PAD && !HQ_PAD.on)) f.focus({ preventScroll: true });
@@ -2437,7 +2648,7 @@ function renderLib() {
     b.onclick = () => { try { openSetup(s.mine ? songFromMine(s.mine) : s); } catch (e) { toast('That file couldn\'t be read: ' + e.message); } };
     wrap.append(b);
     if (s.mine && s.mine.src) { const e = document.createElement('button'); e.className = 'back small'; e.style.margin = '6px 6px 0 0'; e.textContent = 'Edit notes'; e.onclick = () => editMine(s.mine); wrap.append(e); }
-    if (s.mine) { const r = document.createElement('button'); r.className = 'back small'; r.style.marginTop = '6px'; r.textContent = 'Remove'; r.onclick = () => { if (r.dataset.sure) { S.mine = S.mine.filter(m => m.id !== s.id); save(); renderLib(); } else { r.dataset.sure = 1; r.textContent = 'Press again to remove'; } }; wrap.append(r); }
+    if (s.mine) { const r = document.createElement('button'); r.className = 'back small'; r.style.marginTop = '6px'; r.textContent = 'Remove'; r.onclick = () => { if (r.dataset.sure) { S.mine = S.mine.filter(m => m.id !== s.id); saveMine(); save(); renderLib(); } else { r.dataset.sure = 1; r.textContent = 'Press again to remove'; } }; wrap.append(r); }
     box.append(wrap);
   }
 }
@@ -2457,12 +2668,12 @@ function openSetup(s) {
   b.value = bars; $('loop-on').checked = false;
   setMode(S.settings.mode); setView(S.settings.view); const hid = s.kind === 'drums' ? $('parts-panel').hidden : $('hands-panel').hidden;
   setHand(hid ? 'B' : s.kind === 'drums' ? (['B', 'H', 'F'].includes(S.settings.part) ? S.settings.part : 'B') : S.settings.hand, hid);   // a one-hand song doesn't change your saved choice
-  $('spd').value = S.settings.speed; $('spd-v').textContent = S.settings.speed + '%'; $('hear-other').checked = S.settings.hearOther; $('marks').checked = S.settings.marks;
+  $('spd').value = S.settings.speed; $('spd-v').textContent = S.settings.speed + '%'; $('hear-other').checked = S.settings.hearOther; $('marks').checked = S.settings.marks; $('coach').checked = S.settings.coach;
   showBest(); go('setup');
 }
 const VIEW_HELP = { notes: 'Notes fall onto the keys. Easiest to start with.', sheet: 'Read real sheet music. A teal cursor shows the note to play, and the keys light up below.', both: 'Sheet music on top and falling notes below, so you can learn to read while you play.' };
 function setView(v) { S.settings.view = v; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v)); $('view-help').textContent = VIEW_HELP[v]; $('marks-row').hidden = v === 'notes' || !cur || cur.kind === 'drums'; }
-function setMode(m) { S.settings.mode = m; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('mode-help').textContent = MODE_HELP[m]; showBest(); }
+function setMode(m) { S.settings.mode = m; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('mode-help').textContent = MODE_HELP[m]; $('coach-note').textContent = m === 'wait' ? '(names the right note when you miss)' : m === 'play' ? '(cheers you on; note names in Wait for me)' : '(quiet while you listen)'; showBest(); }
 function setHand(h, keep) { if (!keep) { if (cur && cur.kind === 'drums') S.settings.part = h; else S.settings.hand = h; } curHand = h; document.querySelectorAll('[data-hand]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hand === h)); showBest(); }
 let curHand = 'B';
 function showBest() { if (!cur) return; const b = S.best[cur.id + '|' + S.settings.mode + '|' + curHand]; $('su-best').textContent = b ? 'Your best this way: ' + Math.round(b.acc * 100) + '% ' + starStr(b.stars) + ' at ' + b.speed + '% speed' : ''; }
@@ -2472,6 +2683,7 @@ document.querySelectorAll('[data-hand]').forEach(b => b.onclick = () => setHand(
 $('spd').oninput = () => { S.settings.speed = +$('spd').value; $('spd-v').textContent = S.settings.speed + '%'; };
 $('metro').onchange = () => { S.settings.metro = $('metro').checked; };
 $('hear-other').onchange = () => { S.settings.hearOther = $('hear-other').checked; };
+$('coach').onchange = () => { S.settings.coach = $('coach').checked; save(); CO.setOn(S.settings.coach); if (S.settings.coach) CO.lesson(true); };
 $('marks').onchange = () => { S.settings.marks = $('marks').checked; save(); window.Sheet.setMarks(S.settings.marks); };
 $('loop-a').onchange = () => { if (+$('loop-b').value < +$('loop-a').value) $('loop-b').value = $('loop-a').value; $('loop-on').checked = true; };
 $('loop-b').onchange = () => { if (+$('loop-b').value < +$('loop-a').value) $('loop-a').value = $('loop-b').value; $('loop-on').checked = true; };
@@ -2559,6 +2771,7 @@ function symTick(beat, now) {
 function beginPlay() {
   if (!R || !R.ready || R.loadingSheet || R.paused) return; R.ready = false;
   $('symtip').hidden = true; { const b0 = window.Notation.scoreBeat(R.s, Math.max(0, R.startAt)); R.syms = sheetFor === R.s && R.s.kind !== 'drums' && !R.run ? songSyms(R.s).filter(x => !S.seen[x.id] && x.beat >= b0 - 0.01) : []; R.symAt = 0; } $('ready').hidden = true; $('b-pause').textContent = '❚❚'; $('b-pause').setAttribute('aria-label', 'Pause');
+  if (!R.run && R.mode !== 'listen') { CO.setKid(coachKid()); CO.start(); }
   skipBefore(R.startAt); for (const n of R.auto) n.played = n.t < R.startAt - 1e-6;
   R.pos = null; R.pops = []; R.scrubbed = false; countIn(R.startAt); R.last = performance.now(); R.startReal = performance.now();
   toast(R.mode === 'wait' ? 'Play each note as it reaches the line' : R.mode === 'play' ? 'Count-in…' : 'Listen and watch');
@@ -2591,6 +2804,7 @@ function countIn(at) {
   R.metroBeat = Math.ceil((at - 1e-6) / beat);
 }
 function barOf(t) { return Math.floor((t + 1e-6) / barDur(R.s)) + 1; }
+function coachMiss() { if (!R || R.run) return; const now = performance.now(); R.coachMiss = (R.coachMiss || []).filter(x => now - x < 2500).concat(now); if (R.coachMiss.length >= 4) { R.coachMiss = []; CO.lost(); } }
 function trouble(t) { if (t < 0) return; const b = barOf(t); R.trouble[b] = (R.trouble[b] || 0) + 1; }
 function skipBefore(t0) {
   for (const n of R.notes) if (n.t < t0 - 1e-6) { n.hit = n.target; n.played = true; } else { n.hit = false; n.miss = false; n.played = false; }
@@ -2675,7 +2889,7 @@ function judge(k, ev) {
         c.got.add(k); c.notes.filter(n => keyOf(n) === k).forEach(n => { n.hit = true; scoreHit(n, k, ev, c.wrong ? 0 : 50); });
         R.flash[k] = { col: '#7dffb0', until: performance.now() + 200 }; spark(k, col || '#7dffb0');
         if (c.got.size === c.need.size) {
-          st.chords++; if (!c.wrong) { st.first++; st.streak++; st.best = Math.max(st.best, st.streak); } else st.streak = 0;
+          st.chords++; if (!c.wrong) { st.first++; st.streak++; st.best = Math.max(st.best, st.streak); if (!R.run) CO.streak(st.streak); } else st.streak = 0;
           R.ci++; R.waiting = false;
         }
         return;
@@ -2683,7 +2897,8 @@ function judge(k, ev) {
       if (!c.need.has(k)) { c.wrong++; st.wrong++; st.streak = 0; trouble(c.t); R.flash[k] = { col: '#ff5d73', until: performance.now() + 300 };
         const nm = x => R.s.kind === 'drums' ? 'the ' + ((M.LANES.find(l => l.id === x) || {}).name || x) : M.nameOf(x).replace(/-?\d+$/, '');
         const need = [...c.need].filter(x => !c.got.has(x)).map(nm).join(' + ');
-        R.hint = { text: (R.s.kind === 'drums' ? 'That was ' : 'You played ') + nm(k) + '. This one is ' + need + '.', at: performance.now() }; }
+        R.hint = { text: (R.s.kind === 'drums' ? 'That was ' : 'You played ') + nm(k) + '. This one is ' + need + '.', at: performance.now() };
+        if (R.s.kind === 'piano' && !R.run) { const want = [...c.need].filter(x => !c.got.has(x)).sort((a, b) => Math.abs(a - k) - Math.abs(b - k))[0]; if (want != null) CO.wrongNote(k, want); } }
       return;
     }
     return;
@@ -2694,11 +2909,11 @@ function judge(k, ev) {
   for (const n of R.targets) { if (n.t > tt + gw * R.speed) break; if (n.hit || n.miss || keyOf(n) !== k) continue; const d = Math.abs(n.t - tt); if (d < bd && d <= gw * R.speed) { bd = d; best = n; } }
   if (!best && R.run && R.auto.some(n => n.n === k && tt >= n.t - gw * R.speed && tt <= n.t + Math.max(n.d, gw * R.speed))) { R.keyHand[k] = 'X'; R.flash[k] = { col: '#7dffb0', until: performance.now() + 200 }; return; }   // a note the game plays for you on this level: playing it too is fine
   if (!best && R.run && (R.clicks.length || R.t < R.countEnd)) { R.keyHand[k] = 'X'; R.flash[k] = { col: '#7dffb0', until: performance.now() + 160 }; return; }   // finding your place during the count-in is free
-  if (!best) { if (R.game && R.t >= 0 && !R.clicks.length) { LG().miss(R, true); st.streak = 0; } st.wrong++; trouble(tt); R.flash[k] = { col: '#ff5d73', until: performance.now() + 250 }; return; }
+  if (!best) { if (R.game && R.t >= 0 && !R.clicks.length) { LG().miss(R, true); st.streak = 0; } st.wrong++; coachMiss(); trouble(tt); R.flash[k] = { col: '#ff5d73', until: performance.now() + 250 }; return; }
   const off = (tt - best.t) / R.speed; best.hit = true; st.offs.push(off); const PF = R.game ? R.game.d.perfect : PERFECT;
   best.perfect = Math.abs(off) <= PF; if (best.perfect) { st.perfect++; pop(best, 'Perfect', '#efeaff'); } else { st.good++; pop(best, off < 0 ? 'Good (early)' : 'Good (late)', '#ffe08a'); }
   scoreHit(best, k, ev, Math.abs(off) <= PF ? 50 : 20);
-  st.streak++; st.best = Math.max(st.best, st.streak);
+  st.streak++; st.best = Math.max(st.best, st.streak); if (!R.run) CO.streak(st.streak);
   R.flash[k] = { col: '#7dffb0', until: performance.now() + 200 }; spark(k, col || '#7dffb0');
 }
 // points: 100 for the right note, up to 50 more for timing (or a first try in Wait for me), up to 100 more for holding a long note all the way
@@ -2734,6 +2949,7 @@ function finish() {
   const st = R.stats, early = (!R.natural || R.failed) && R.mode !== 'listen', acc = accuracy(), stars = early ? 0 : R.run ? RUN().starsAt(R.run.diff, acc) : starsFor(acc), secs = (performance.now() - R.startReal) / 1000;
   if (R.game) { LG().stop(R, R.natural ? 0.4 : 0.04); if (R.failed) { if (M.sfx) M.sfx('fail'); } else if (!early && M.cheer) M.cheer(0, 0.4 + 0.3 * stars); }
   if (R.run) { RUN().songDone(R, { acc, stars, early }); return; }
+  if (!early && R.mode !== 'listen') CO.end(stars);
   const part = R.s.kind === 'piano' ? ({ R: 'right hand', L: 'left hand', B: 'both hands' })[R.hand] : ({ B: 'whole kit', H: 'hands only', F: 'kick only' })[R.hand];
   $('r-song').textContent = R.s.title + ' · ' + ({ wait: 'Wait for me', play: 'Play along', listen: 'Listen first' })[R.mode] + (R.mode !== 'listen' ? ' · ' + part : '') + ' · ' + Math.round(R.speed * 100) + '% speed';
   // the two bars in a row with the most misses
@@ -2784,7 +3000,7 @@ function showBadges(box, earned, all) {
 const fmtTime = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 function togglePause(force) {
   if (!R || R.done) return; R.paused = force != null ? force : !R.paused; $('pause').classList.toggle('on', R.paused); if (R.paused && LG()) LG().stop(R);
-  if (R.paused) $('b-resume').focus({ preventScroll: true });
+  if (R.paused) { CO.stop(); $('b-resume').focus({ preventScroll: true }); }
 }
 $('b-pause').onclick = () => { if (R && R.ready && !R.paused) beginPlay(); else togglePause(); }; $('b-resume').onclick = () => togglePause(false);
 $('b-restart').onclick = () => R.run ? RUN().again() : start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
@@ -3014,14 +3230,14 @@ $('vol').onchange = () => save();
 // ---------- MIDI files ----------
 let pending = null;
 $('b-pick').onclick = () => $('file').click();
-$('file').onchange = () => { const f = $('file').files[0]; if (f) readFile(f); $('file').value = ''; };
+$('file').onchange = () => { const fs = [...$('file').files]; if (fs.length > 1) addMany(fs); else if (fs[0]) readFile(fs[0]); $('file').value = ''; };
 const drop = $('drop');
 addEventListener('dragover', e => { e.preventDefault(); if (screen === 'play') return; if (screen !== 'load') go('load'); drop.classList.add('hot'); });
 addEventListener('dragleave', () => drop.classList.remove('hot'));
-addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('hot'); if (screen === 'play') return; const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('hot'); if (screen === 'play') return; const fs = [...e.dataTransfer.files]; if (fs.length > 1) addMany(fs); else if (fs[0]) readFile(fs[0]); });
 function b64(buf) { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
 function unb64(s) { const bin = atob(s), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b.buffer; }
-function hideImports() { ['assign', 'xmlbox', 'pdfbox', 'editor'].forEach(id => $(id).hidden = true); }
+function hideImports() { ['assign', 'xmlbox', 'pdfbox', 'editor', 'recbox'].forEach(id => $(id).hidden = true); recStop(); }
 function readFile(f) {
   const ext = ((f.name.match(/\.([a-z0-9]+)$/i) || [])[1] || '').toLowerCase();
   const known = ['mid', 'midi', 'kar', 'pdf', 'musicxml', 'xml', 'mxl'].includes(ext);   // the name decides first: some systems call .mid files audio/mid
@@ -3031,6 +3247,24 @@ function readFile(f) {
   if (['musicxml', 'xml', 'mxl'].includes(ext)) return readXml(f, ext);
   if (f.size > 600000) { toast('That file is too big for a song (over 600 KB).'); return; }
   const fr = new FileReader(); fr.onload = () => { try { prepare(fr.result, f.name.replace(/\.midi?$/i, '')); } catch (e) { $('assign').hidden = true; toast('Couldn\'t read it: ' + e.message); } }; fr.readAsArrayBuffer(f);
+}
+// several scores at once (Dec 22, 2026): MusicXML and .mxl go straight to My songs; a piece with the same name is updated, not doubled
+async function addMany(files) {
+  const added = [], skipped = [], before = S.mine.slice();
+  for (const [i, f] of files.entries()) {
+    const ext = ((f.name.match(/\.([a-z0-9]+)$/i) || [])[1] || '').toLowerCase();
+    if (!['musicxml', 'xml', 'mxl'].includes(ext) || f.size > 4e6) { skipped.push(f.name); continue; }
+    try {
+      const buf = await f.arrayBuffer(), text = ext === 'mxl' ? await window.Notation.unzipMxl(buf) : new TextDecoder().decode(buf);
+      if (text.length > 6e5) { skipped.push(f.name); continue; }
+      const song = window.Notation.fromMusicXML(text), title = (song.title && song.title !== 'My piece' ? song.title : f.name.replace(/\.[a-z]+$/i, '')).slice(0, 60);
+      const m = { id: 'mine-' + Date.now().toString(36) + i, title, kind: song.kind, xml: text, from: 'xml', added: new Date().toISOString().slice(0, 10) };
+      const imp = t => S.mine.findIndex(x => x.xml && x.from === 'xml' && !x.src && x.title === t), j = imp(title) >= 0 ? imp(title) : imp(title.slice(0, 55) + ' (2)'); if (j >= 0) { m.title = S.mine[j].title; m.id = S.mine[j].id; S.mine[j] = m; } else { if (S.mine.some(x => x.title === title)) m.title = (title.slice(0, 55) + ' (2)'); S.mine.push(m); } added.push(m.title);   // only an imported copy of the same piece is updated; your own edits are never overwritten
+    } catch (e) { skipped.push(f.name); }
+  }
+  if (added.length && !saveMine()) { S.mine = before; return; }
+  hideImports(); tab = 'mine'; setTab('mine'); go('lib');
+  toast(added.length ? 'Added ' + added.length + ' to My songs' + (skipped.length ? ' · ' + skipped.length + ' skipped (one at a time for MIDI, PDF or audio)' : '') : 'Nothing added: pick several MusicXML files, or one file of another kind');
 }
 // ---------- MusicXML ----------
 let pendingXml = null;
@@ -3052,10 +3286,11 @@ $('b-xml-save').onclick = () => {
   addMine({ id: 'mine-' + Date.now().toString(36), title: ($('xml-name').value || pendingXml.song.title).slice(0, 60), kind: pendingXml.song.kind, xml: pendingXml.text, from: 'xml' });
 };
 function addMine(m) {
-  if (m.xml && m.xml.length > 6e5) { toast('That score is too big to keep here (over 600 KB of notes).'); return; }
+  if (m.xml && m.xml.length > 6e5) { toast('That score is too big to keep here (over 600 KB of notes).'); return false; }
   const i = S.mine.findIndex(x => x.id === m.id), old = i >= 0 ? S.mine[i] : null; if (i >= 0) S.mine[i] = m; else S.mine.push(m);
-  if (!save()) { if (i < 0) S.mine.pop(); else S.mine[i] = old; return; }   // nothing half-saved stays in memory
-  hideImports(); tab = 'mine'; setTab('mine'); go('lib'); toast('Saved to My songs');
+  if (!saveMine()) { if (i < 0) S.mine.pop(); else S.mine[i] = old; return false; }   // nothing half-saved stays in memory
+  save();
+  hideImports(); tab = 'mine'; setTab('mine'); go('lib'); toast('Saved to My songs'); return true;
 }
 
 // ---------- PDF ----------
@@ -3141,11 +3376,68 @@ $('b-ed-fix').onclick = async () => {
 function editMine(m) { go('load'); hideImports(); const o = m.src || {}; openEditor({ id: m.id, title: m.title, bpm: o.bpm, time: o.time, key: o.key, pickup: o.pickup, right: o.right, left: o.left, from: m.from }); }
 
 // ---------- save as MIDI ----------
-$('b-mid').onclick = async () => {
-  if (!cur) return;
-  const data = new Blob([window.Notation.toMidi(cur)], { type: 'audio/midi' }), filename = (cur.title || 'song').replace(/[^\w\- ]+/g, '').trim().slice(0, 50) + '.mid';
+$('b-mid').onclick = () => { if (cur) saveMidiFile(cur); };
+async function saveMidiFile(song) {
+  const data = new Blob([window.Notation.toMidi(song)], { type: 'audio/midi' }), filename = (song.title || 'song').replace(/[^\w\- ]+/g, '').trim().slice(0, 50) + '.mid';
   try { const d = window.claude && await window.claude.use('downloads'); if (d) { await d.save({ filename, data }); return; } } catch (e) { if (e && e.code && e.code !== 'unavailable') { toast('Not saved.'); return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+// ---------- record your own song ----------
+const REC_BPM = 120, REC_MAX = 6000;
+let rec = { on: false, t0: 0, notes: [], held: new Map(), timer: 0, play: [] };
+const recNow = () => performance.now() / 1000;
+function recShow() {
+  const n = rec.notes.length, last = n ? Math.max(...rec.notes.map(x => x.t + (x.d || 0))) : 0, sec = rec.on && n ? recNow() - rec.t0 : last;
+  $('rec-time').textContent = (sec < 10 ? sec.toFixed(1) + ' s' : Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0')) + (rec.on || !n ? '' : ' long') + ' · ' + n + (n === 1 ? ' note' : ' notes');
+  const has = !rec.on && n > 0;
+  ['b-rec-play', 'b-rec-save', 'b-rec-dl', 'b-rec-clear'].forEach(id => $(id).disabled = !has);
+  $('b-rec').textContent = rec.on ? '■ Stop' : n ? '● Record again' : '● Record';
+  $('b-rec').classList.toggle('recon', rec.on); $('recbox').classList.toggle('on', rec.on); $('b-rec').classList.toggle('pri', !n || rec.on);
+}
+function recStop() {
+  rec.play.forEach(clearTimeout); rec.play = []; $('b-rec-play').textContent = '▶ Listen';
+  if (!rec.on) return;
+  rec.on = false; clearInterval(rec.timer); if (screen === 'load') M.keyboardMode(null);
+  const end = recNow() - rec.t0; for (const [, x] of rec.held) x.d = Math.max(0.05, end - x.t); rec.held.clear();
+  $('rec-msg').textContent = rec.notes.length ? 'Got it! Listen to it, give it a name, then save it.' : 'No notes heard. Is your keyboard plugged in? Press Record and try again.';
+  recShow();
+}
+M.on(ev => {
+  if (!rec.on || screen !== 'load') return;
+  if (ev.type === 'on') {
+    if (rec.notes.length >= REC_MAX) { recStop(); toast('That\'s a long song! Recording stopped.'); return; }
+    if (!rec.notes.length) rec.t0 = recNow();
+    const x = { t: recNow() - rec.t0, n: ev.note, v: ev.vel || 90 }; rec.notes.push(x);
+    const old = rec.held.get(ev.note); if (old) old.d = Math.max(0.05, x.t - old.t);
+    rec.held.set(ev.note, x);
+  } else if (ev.type === 'off') { const x = rec.held.get(ev.note); if (x) { x.d = Math.max(0.05, recNow() - rec.t0 - x.t); rec.held.delete(ev.note); } }
+});
+function recSong(title) {
+  const k = REC_BPM / 60, notes = rec.notes.map(x => ({ t: x.t, d: x.d || 0.25, n: x.n, v: x.v, hand: x.n >= 60 ? 'R' : 'L', b: x.t * k, bd: Math.max(0.1, (x.d || 0.25) * k) }));
+  return { id: 'rec', title: title || 'My song', info: 'Piano · you recorded it', kind: 'piano', bpm: REC_BPM, beatsPerBar: 4, timeSig: { num: 4, den: 4 }, level: 0, notes };
+}
+$('b-recopen').onclick = () => { hideImports(); $('recbox').hidden = false; recShow(); $('recbox').scrollIntoView({ block: 'nearest' }); };
+$('b-rec').onclick = () => {
+  if (rec.on) { recStop(); return; }
+  recStop(); rec.notes = []; rec.held.clear(); rec.on = true; M.keyboardMode('piano');   // computer keys play notes too
+  $('rec-msg').textContent = 'Recording… play your song. The clock starts on your first note.';
+  rec.timer = setInterval(() => { if (screen !== 'load') recStop(); else recShow(); }, 250); recShow();
+};
+$('b-rec-play').onclick = () => {
+  if (rec.play.length) { recStop(); return; }
+  const last = Math.max(...rec.notes.map(x => x.t + (x.d || 0)));
+  rec.play = rec.notes.map(x => setTimeout(() => M.piano(x.n, x.v, 0, x.d || 0.25), x.t * 1000));
+  rec.play.push(setTimeout(() => { rec.play = []; $('b-rec-play').textContent = '▶ Listen'; }, last * 1000 + 300));
+  $('b-rec-play').textContent = '■ Stop listening';
+};
+$('b-rec-clear').onclick = () => { recStop(); rec.notes = []; $('rec-msg').textContent = 'Press Record, then play on your keyboard.'; recShow(); };
+$('b-rec-dl').onclick = () => saveMidiFile(recSong($('rec-name').value.trim()));
+$('b-rec-save').onclick = () => {
+  const title = $('rec-name').value.trim() || 'My song ' + new Date().toLocaleDateString(), buf = window.Notation.toMidi(recSong(title));
+  const roles = M.readMidi(buf.buffer || buf).tracks.map(t => t.notes.length ? 'S' : 'off');
+  recStop();
+  if (addMine({ id: 'mine-' + Date.now().toString(36), title, kind: 'piano', roles, b64: b64(buf.buffer || buf), from: 'rec', added: new Date().toISOString().slice(0, 10) })) { rec.notes = []; $('rec-name').value = ''; }   // a failed save keeps the take to try again or download
 };
 
 function guess(mid) {
@@ -3205,8 +3497,8 @@ function songFromMine(m) {
 $('b-as-save').onclick = () => {
   const id = 'mine-' + Date.now().toString(36), title = ($('as-name').value || pending.name).slice(0, 60), kind = $('as-kind').value;
   S.mine.unshift({ id, title, kind, roles: pending.roles.slice(), b64: b64(pending.buf), added: new Date().toISOString().slice(0, 10) });
-  if (!save()) { S.mine.shift(); return; }
-  $('assign').hidden = true; tab = 'mine'; setTab('mine'); go('lib'); toast('Saved to My songs');
+  if (!saveMine()) { S.mine.shift(); return; }
+  save(); $('assign').hidden = true; tab = 'mine'; setTab('mine'); go('lib'); toast('Saved to My songs');
 };
 
 // ---------- title rain ----------
@@ -3231,7 +3523,7 @@ window.__lfSongList = () => SONGS.map(s => ({ id: s.id, title: s.title })).conca
 window.__lfSongById = id => { const b = SONGS.find(s => s.id === id); if (b) return b; const m = S.mine.find(x => x.id === id); try { return m ? songFromMine(m) : null; } catch (e) { return null; } };
 
 // test hook for the gate and the tests
-window.__lf = { toast, starsFor, showBadges, startRunSong, songEnd, starHtml, esc, save, barDur, S, get R() { return R; }, get screen() { return screen; }, songs: SONGS, open: id => openSetup(SONGS.find(s => s.id === id)), start, finish, go, prepare, buildSong, guess, songFromMine, openEditor, edSongNow: () => edSong() };
+window.__lf = { toast, starsFor, showBadges, startRunSong, songEnd, starHtml, esc, save, barDur, S, get R() { return R; }, get screen() { return screen; }, songs: SONGS, open: id => openSetup(SONGS.find(s => s.id === id)), start, finish, go, prepare, buildSong, guess, songFromMine, openEditor, edSongNow: () => edSong(), get rec() { return rec; } };
 })();
 
 </script>
@@ -3820,7 +4112,7 @@ function load() {
   return s;
 }
 const ST = load();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); return true; } catch (e) { if (LF.toast) LF.toast('Couldn\'t save your lesson progress: browser storage is full'); return false; } }
+function save() { if (window.__lfFrozen) return true; try { localStorage.setItem(KEY, JSON.stringify(ST)); return true; } catch (e) { if (LF.toast) LF.toast('Couldn\'t save your lesson progress: browser storage is full'); return false; } }
 const me = () => ST.profiles.find(p => p.id === ST.cur) || null;
 
 // ---------- progress logic ----------
@@ -4097,7 +4389,8 @@ function renderProfiles() {
   $('lp-list').innerHTML = h || '<p class="muted">No one has started yet. Add the first person.</p>';
   $('lp-list').querySelectorAll('.lpick').forEach(b => b.onclick = () => { ST.cur = b.dataset.id; save(); LF.go('lessons'); });
   $('lp-list').querySelectorAll('.lrm').forEach(b => b.onclick = () => {
-    if (b.dataset.armed) { ST.profiles = ST.profiles.filter(x => x.id !== b.dataset.id); if (ST.cur === b.dataset.id) ST.cur = ST.profiles[0] ? ST.profiles[0].id : null; save(); renderProfiles(); return; }
+    if (b.dataset.armed) { ST.profiles = ST.profiles.filter(x => x.id !== b.dataset.id); ST.gone = (ST.gone || []).concat(b.dataset.id).slice(-50);   // family sync must not bring them back
+      if (ST.cur === b.dataset.id) ST.cur = ST.profiles[0] ? ST.profiles[0].id : null; save(); renderProfiles(); return; }
     b.dataset.armed = '1'; b.textContent = 'Tap again to remove'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Remove'; } }, 3000);
   });
   $('lp-new').hidden = false; $('lp-name').value = ''; $('lp-kid').checked = false; $('lp-msg').textContent = '';
@@ -4195,7 +4488,7 @@ function finishLesson() {
 
 // ---------- tasks ----------
 function keepFocus() { const a = document.activeElement; if (!a || a === document.body || !a.isConnected) { const c = $('ll-body').querySelector('button:not([disabled])') || $('ll-body'); c.focus({ preventScroll: true }); } }
-function fbSet(txt, cls) { const fb = $('ll-fb'); fb.textContent = txt; fb.className = 'lfb ' + (cls || ''); if (txt) { fb.classList.remove('pop'); void fb.offsetWidth; fb.classList.add('pop'); const k = $('ll-keys').getBoundingClientRect(), r = fb.getBoundingClientRect(), sc = $('s-lesson'); if (k.height && r.bottom > k.top) sc.scrollTop += r.bottom - k.top + 8; } }
+function fbSet(txt, cls) { const fb = $('ll-fb'); fb.textContent = txt; fb.className = 'lfb ' + (cls || ''); if (cls === 'ok' || cls === 'no') { window.LFCoach.setKid(!!(L && L.p.kid)); window.LFCoach.lesson(cls === 'ok'); } if (txt) { fb.classList.remove('pop'); void fb.offsetWidth; fb.classList.add('pop'); const k = $('ll-keys').getBoundingClientRect(), r = fb.getBoundingClientRect(), sc = $('s-lesson'); if (k.height && r.bottom > k.top) sc.scrollTop += r.bottom - k.top + 8; } }
 const oops = (adult, kidHint) => L && L.p.kid ? 'Not that one. Try again!' + (kidHint ? ' ' + kidHint : '') : adult;
 function runTask(t, isCheck, done) {
   const kid = L.p.kid, box = $('ll-body');
@@ -5182,6 +5475,152 @@ $('g-keep').onclick = () => { const g = run.gal; person(run.who).cat = g.id; S.s
 $('g-map').onclick = end;
 
 window.LFRun = { starsAt, paceOf, enter(id) { if (id === 'map') { renderMap(); const b = $('m-launch').disabled ? document.querySelector('.gal.here') : $('m-launch'); if (b && !(window.HQ_PAD && !HQ_PAD.on)) b.focus({ preventScroll: true }); if (window.LFDrive) window.LFDrive.still($('m-sky'), null); } if (id !== 'leg') { clearInterval(timer); timer = 0; } }, songDone, again, end, next, launch, get run() { return run; }, deal, arrange, person, total, songStars, isOpen, nextRun, inCat, renderMap };
+})();
+
+</script>
+<script>
+window.LF_SYNC_URL = "https://script.google.com/macros/s/AKfycbyUpnRGryw-jcP9ccmcw7oDdx93mq_Iw5su-QZsJ2VDD9btLyukvyJdZNz6TnxkGrgTuA/exec";
+/* Lightfall family sync (Dec 22, 2026). One family code (MUSIC-######) and every profile, score, badge and lesson
+   follows the family to any device: the PC, a phone, the Deck. Saves go to Dad's Google Sheet through the same
+   Apps Script web app as the kids' HQs (tools/sync/Code.gs, game 'lightfall'). My songs (scores people add) never
+   leave the device. Nothing is lost: when two devices both changed, the two saves are merged field by field
+   (more stars, more lessons, every badge and board entry kept), and the device's own settings stay its own.
+   Off unless window.LF_SYNC_URL is set; offline or blocked (the claude.ai copy), the app works as before. */
+(function () {
+  'use strict';
+  const URL_ = String(window.LF_SYNC_URL || '').trim(), META = 'lightfall-family', KEYS = ['lightfall-v1', 'lightfall-lessons-v1'], GAME = 'lightfall';
+  const $ = id => document.getElementById(id);
+  const ls = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lset = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+  const meta = () => { try { const m = JSON.parse(ls(META)); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } };
+  const setMeta = p => { const m = Object.assign(meta(), p); lset(META, JSON.stringify(m)); return m; };
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36) + '.' + s.length; };
+  const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const parse = s => { try { const o = JSON.parse(s); return isObj(o) ? o : null; } catch (e) { return null; } };
+
+  // zero-loss merge: objects join, numbers keep the bigger, lists keep every entry (items with an id merge by id), words keep this device's
+  const DAY = /^\d{4}-\d{2}-\d{2}$/;
+  function merge(a, b, top) {
+    if (a === undefined) return b; if (b === undefined) return a;
+    if (isObj(a) && isObj(b)) {
+      if (typeof a.acc === 'number' && typeof b.acc === 'number') return (b.stars || 0) > (a.stars || 0) || ((b.stars || 0) === (a.stars || 0) && b.acc > a.acc) ? b : a;   // a best score stays one run: its stars, accuracy and speed together
+      if (typeof a.date === 'string' && typeof b.date === 'string' && DAY.test(a.date) && DAY.test(b.date) && a.date !== b.date) return a.date > b.date ? a : b;   // today's plan: the newer day wins whole
+      const o = {};
+      for (const k of new Set(Object.keys(b).concat(Object.keys(a)))) o[k] = (top && (k === 'settings' || k === 'mine' || k === 'cur')) || k === 'kid' ? a[k] : merge(a[k], b[k], false);
+      return o;
+    }
+    if (Array.isArray(a) && Array.isArray(b)) {
+      const out = [], at = new Map(), seen = new Set();
+      for (const x of a.concat(b)) {
+        if (isObj(x) && x.id != null) { const k = 'id:' + x.id; if (at.has(k)) out[at.get(k)] = merge(out[at.get(k)], x, false); else { at.set(k, out.length); out.push(x); } continue; }
+        const k = JSON.stringify(x); if (!seen.has(k)) { seen.add(k); out.push(x); }
+      }
+      if (out.length && out.every(x => typeof x === 'string' && DAY.test(x))) out.sort();   // practice days stay in order, so the newest are kept
+      return out.slice(-400);
+    }
+    if (typeof a === 'number' && typeof b === 'number') return Math.max(a, b);
+    if (typeof a === 'boolean' && typeof b === 'boolean') return a || b;   // unlocks and badges only ever turn on
+    return a;
+  }
+  function collect() {
+    const keys = {};
+    for (const k of KEYS) { const v = ls(k); if (v == null) continue; if (k === 'lightfall-v1') { const o = parse(v); if (o) { delete o.mine; keys[k] = JSON.stringify(o); } } else keys[k] = v; }
+    return { v: 1, game: GAME, keys };
+  }
+  const body = p => JSON.stringify(KEYS.map(k => p.keys[k] || ''));
+  // merge what the Sheet holds into this device; true when anything here changed
+  function absorb(remote) {
+    let changed = false;
+    for (const k of KEYS) {
+      const theirs = remote && remote.keys && parse(remote.keys[k]); if (!theirs) continue;
+      const mineS = ls(k), mine = parse(mineS);
+      const next = mine ? merge(mine, theirs, true) : Object.assign({}, theirs, k === 'lightfall-v1' ? { mine: [] } : {});
+      if (Array.isArray(next.gone) && Array.isArray(next.profiles)) { next.profiles = next.profiles.filter(p => !next.gone.includes(p && p.id)); if (next.cur && !next.profiles.some(p => p.id === next.cur)) next.cur = next.profiles[0] ? next.profiles[0].id : null; }   // a removed player stays removed
+      const s = JSON.stringify(next); if (s !== mineS && lset(k, s)) changed = true;
+    }
+    return changed;
+  }
+  async function call(params, post) {
+    const ctl = window.AbortController ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = post ? await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(params), signal: ctl && ctl.signal })
+        : await fetch(URL_ + (URL_.includes('?') ? '&' : '?') + new URLSearchParams(params).toString(), { signal: ctl && ctl.signal });
+      return await r.json();
+    } finally { if (t) clearTimeout(t); }
+  }
+  let busy = false, reloadDue = false, state = 'off', note = '';
+  async function pull() {
+    const m = meta(); if (!m.code) return false;
+    const r = await call({ a: 'get', code: m.code, game: GAME });
+    if (!r || !r.ok) throw new Error(r && r.err || 'server');
+    if (!r.payload || !r.hash || r.hash === m.base) return false;
+    if (!onTitle()) throw new Error('later');                          // never change saves under a song or lesson: wait for the title screen
+    const changed = absorb(r.payload); setMeta({ base: r.hash });
+    if (changed) restart();
+    return changed;
+  }
+  async function push(retry) {
+    const m = meta(); if (!m.code) return;
+    const p = collect(), h = hash(body(p)); if (h === m.last && m.base === m.last) return;
+    const r = await call({ a: 'put', code: m.code, game: GAME, payload: p, hash: h, base: m.base || '', house: m.house || '' }, true);
+    if (r && r.ok) { setMeta({ base: h, last: h, at: Date.now() }); return; }
+    if (r && r.err === 'conflict' && !retry) { await pull(); return push(true); }
+    throw new Error(r && r.err || 'server');
+  }
+  async function sync() {
+    if (busy || !URL_ || !meta().code) return; busy = true;
+    try { await pull(); await push(); state = 'ok'; note = ''; }
+    catch (e) { if (e.message === 'reloading') return; if (e.message === 'later') { busy = false; return; } state = 'err'; note = /code|game/.test(e.message) ? 'That isn\'t a Lightfall family code.' : 'Can\'t reach the family Sheet right now' + (location.hostname.endsWith('claude.ai') || location.protocol === 'file:' ? ' (it works at oparahq.com/music).' : '. Your progress is safe here and goes up next time.'); }
+    busy = false; paint(); maybeReload();
+  }
+  const onTitle = () => !window.__lf || window.__lf.screen === 'title';
+  // the merged saves are on disk: stop the open page saving its older copy over them, and start again from them
+  function restart() { window.__lfFrozen = true; reloadDue = false; location.reload(); throw new Error('reloading'); }
+  function maybeReload() { if (reloadDue && onTitle()) restart(); }
+  function paint() {
+    const b = $('b-fam'); if (!b) return; const m = meta();
+    b.hidden = !URL_;
+    b.textContent = !m.code ? '☁ Family sync' : state === 'err' ? '☁ Not synced' : '☁ Synced';
+    b.classList.toggle('on', !!m.code && state !== 'err'); b.classList.toggle('bad', !!m.code && state === 'err');
+    const st = $('fam-st'); if (!st) return;
+    $('fam-in').hidden = !!m.code; $('fam-out').hidden = !m.code;
+    st.textContent = !m.code ? '' : state === 'err' ? note : m.at ? 'Synced ' + ago(m.at) + '. Everyone\'s progress on this device follows the family code.' : 'Signed in. Syncing…';
+  }
+  const ago = t => { const s = Math.max(0, (Date.now() - t) / 1000); return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : new Date(t).toLocaleDateString(); };
+  async function signIn() {
+    const code = String($('fam-code').value || '').trim().toUpperCase().replace(/\s+/g, '');
+    const msg = $('fam-msg');
+    if (!/^[A-Z]+-?\d{4,8}$/.test(code)) { msg.textContent = 'Family codes look like MUSIC-123456.'; return; }
+    msg.textContent = 'Checking…';
+    try {
+      const r = await call({ a: 'get', code, game: GAME });
+      if (!r || !r.ok) { msg.textContent = r && /code|game/.test(r.err) ? 'That isn\'t a Lightfall family code.' : 'The family Sheet said no. Try again in a minute.'; return; }
+      setMeta({ code, base: '', last: '' });
+      const changed = r.payload && absorb(r.payload);
+      if (r.hash) setMeta({ base: r.hash });
+      if (changed) { setMeta({ fresh: 1 }); restart(); }
+      msg.textContent = ''; await push().catch(() => {}); state = 'ok'; paint(); auto();
+    } catch (e) { if (e.message === 'reloading') return; msg.textContent = 'Can\'t reach the family Sheet' + (location.hostname.endsWith('claude.ai') || location.protocol === 'file:' ? ' from here. Family sync works at oparahq.com/music.' : '. Check the internet and try again.'); }
+  }
+  function signOut() { if (!confirmOut()) return; lset(META, JSON.stringify({})); state = 'off'; paint(); }
+  function confirmOut() { const b = $('fam-signout'); if (b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Stop syncing this device'; return true; } b.dataset.sure = 1; b.textContent = 'Press again: progress stays on this device'; return false; }
+  function init() {
+    if (!$('b-fam')) return;
+    $('b-fam').onclick = () => { paint(); $('famdlg').showModal(); ($('fam-code').offsetParent ? $('fam-code') : $('fam-close')).focus(); };
+    $('fam-go').onclick = signIn; $('fam-code').onkeydown = e => { if (e.key === 'Enter') signIn(); };
+    $('fam-signout').onclick = signOut; $('fam-now').onclick = () => { state = 'busy'; sync(); }; $('fam-close').onclick = () => $('famdlg').close();
+    paint();
+    if (!URL_ || !meta().code) return;
+    sync(); auto();
+  }
+  let autoOn = false;
+  function auto() {   // sync every 30 s and when the tab is hidden; also starts after the first sign-in on a device
+    if (autoOn || !URL_) return; autoOn = true;
+    setInterval(() => { if (!document.hidden) sync(); maybeReload(); }, 30000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) sync(); });
+  }
+  window.LFFamily = { merge, collect, absorb, sync, meta, get state() { return state; }, get auto() { return autoOn; } };
+  init();
 })();
 
 </script>
