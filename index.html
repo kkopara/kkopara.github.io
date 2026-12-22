@@ -127,10 +127,10 @@ body.in #lobby{display:none}body.in #home{display:block}
 'use strict';
 /* Players. Public nicknames only: real names never ship. Each device can put its own name on a door (saved on that device only). */
 const WHO=[
- {id:'captain',name:'Captain',ic:'⛈️',col:'#3aa0e8',sub:'Storm HQ',kid:true,rooms:['storm','music']},
- {id:'star',name:'Star',ic:'🌟',col:'#e86aa8',sub:'Spotlight HQ',kid:true,rooms:['spotlight','music']},
- {id:'mom',name:'Mom',ic:'🌷',col:'#8a6cff',sub:'Family Arcade',rooms:['arcade','storm','spotlight','parent','stars','music']},
- {id:'dad',name:'Dad',ic:'🎮',col:'#2fb7a3',sub:'Family Arcade',rooms:['arcade','storm','spotlight','parent','stars','music']},
+ {id:'captain',name:'Captain',ic:'⛈️',col:'#3aa0e8',sub:'Storm HQ',kid:true,rooms:['storm','stormwatch','music']},
+ {id:'star',name:'Star',ic:'🌟',col:'#e86aa8',sub:'Spotlight HQ',kid:true,rooms:['spotlight','stormwatch','music']},
+ {id:'mom',name:'Mom',ic:'🌷',col:'#8a6cff',sub:'Family Arcade',rooms:['arcade','storm','spotlight','parent','stormwatch','stars','music']},
+ {id:'dad',name:'Dad',ic:'🎮',col:'#2fb7a3',sub:'Family Arcade',rooms:['arcade','storm','spotlight','parent','stormwatch','stars','music']},
  /* Guest (Dec 13, 2026): friends and family who visit. One shared PIN the family hands out; only its hash is here.
     Guests get the arcade games and nothing else. To change the PIN: sha256 of 'fa-home|guest|<pin>'. */
  {id:'guest',name:'Guest',ic:'🎟️',col:'#e8a23a',sub:'Arcade games',guest:true,fixed:'9379cdf8423ef4c938749ae914417b39b48b9015aef12fb8450617b0e59c2406',rooms:['arcade']}
@@ -140,6 +140,7 @@ const ROOMS={
  storm:{name:'Storm HQ',url:'storm/',ic:'⛈️',col:'#3aa0e8',blurb:'Storm missions, labs and the Survival Library.'},
  spotlight:{name:'Spotlight HQ',url:'spotlight/',ic:'🌟',col:'#e86aa8',blurb:'Stage missions, the studio and the journal.'},
  parent:{name:'Parent HQ',url:'parent/',ic:'📋',col:'#a8bccf',blurb:'Both kids\' progress on one page. Needs the parent key.'},
+ stormwatch:{name:'Stormwatch',url:'stormwatch/',ic:'🌪️',col:'#ffcd00',blurb:'Live radar for the TV: warnings, how far the storm is, and spotter cards.'},
  stars:{name:'Star Patrol',url:'stars/',ic:'🔭',col:'#ff6b5e',blurb:'Is tonight clear enough to go out? Live sky, telescope targets and patches.'},
  music:{name:'Lightfall',url:'music/',ic:'🎹',col:'#3ee0f5',blurb:'Plug in the keyboard or drums: lessons, falling notes, sheet music and Thump Parade.'}
 };
