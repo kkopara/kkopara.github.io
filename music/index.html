@@ -64,6 +64,13 @@ table.tr td,table.tr th{padding:6px 8px;border-bottom:1px solid #2a3654;text-ali
 .hud{font-variant-numeric:tabular-nums;font-size:15px}
 .chip{border:1px solid #3a4870;background:transparent;color:var(--ivory);padding:6px 10px;min-height:40px;min-width:40px}
 #banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:clamp(28px,6vw,64px);text-shadow:0 2px 18px #000;pointer-events:none;text-align:center}
+#ready{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:12px;justify-content:center;width:max-content;max-width:calc(100% - 16px);padding:10px 14px;border-radius:16px;background:rgba(8,12,24,.94);border:1px solid rgba(62,224,245,.6);box-shadow:0 0 24px rgba(62,224,245,.25)}#ready[hidden]{display:none}#ready.side{left:auto;right:12px;transform:none;max-width:min(560px,calc(100% - 24px))}#ready.side .rd-txt{max-width:260px}
+#ready #rd-play{font-size:23px;font-weight:800;min-width:150px;min-height:58px;background:#3ee0f5;color:#08101c;border-color:#3ee0f5;box-shadow:0 0 18px rgba(62,224,245,.7)}#ready #rd-play:hover,#ready #rd-play:focus-visible{background:#7befff}
+.rd-txt{display:flex;flex-direction:column;gap:2px;font-size:16px;max-width:440px}.rd-txt b{font-size:18px}#pause{z-index:5}
+@media (min-width:1600px){#ready.side{max-width:760px}#ready.side .rd-txt{max-width:420px}#ready #rd-play{min-height:66px;font-size:27px;min-width:180px}.rd-txt{font-size:19px;max-width:520px}.rd-txt b{font-size:21px}.rd-txt .small{font-size:16px}#ready .key{min-height:58px;font-size:20px}}
+#ready .key{white-space:nowrap}
+@media (max-width:560px){.rd-long{display:none}}
+@media (max-width:900px),(max-height:500px){#ready{gap:8px;padding:6px 8px;flex-wrap:wrap}.rd-txt{display:none}#ready #rd-play{min-width:110px;min-height:48px;font-size:19px}#ready .key{min-height:48px;padding:0 12px}}
 #pause{position:absolute;inset:56px 0 0 0;background:rgba(8,12,24,.86);display:none;align-items:center;justify-content:center}
 #pause.on{display:flex}
 /* results */
@@ -526,6 +533,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
   <div id="sheet" aria-label="Sheet music"></div>
   <canvas id="cv-bg" aria-hidden="true"></canvas><canvas id="cv"></canvas>
   <div id="banner"></div>
+  <div id="ready" hidden><button class="key pri" id="rd-play">▶ Play</button><div class="rd-txt"><b>Ready when you are</b><span id="rd-help"></span><span class="muted small" id="rd-keys"></span></div><button class="key" id="rd-sheet">♪ <span class="rd-long">Show the </span>sheet music</button><button class="key" id="rd-back">◀ Setup</button></div>
   <div id="pause"><div class="menu" style="text-align:center"><h2>Paused</h2><button class="key pri" id="b-resume">Keep going</button><button class="key" id="b-restart">Start over</button><button class="key" id="b-finish">Finish and see my score</button><div id="s-pause-run" hidden><button class="key" id="b-pnames">Note letters</button><button class="key" id="b-pmidi">Reconnect the keyboard</button></div><button class="key" id="b-quit">Back to songs</button></div></div>
 </section>
 
@@ -724,6 +732,13 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 <section class="scr" id="s-news" aria-label="What's new">
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">What's new</h2></div>
+  <div class="panel"><h3>December 21, 2026 — Look before you play</h3>
+   <ul><li>Pressing <b>Start</b> now opens the song and waits on its first bar with a big <b>▶ Play</b> button. Nothing moves until you're ready.</li>
+   <li>Read ahead first: drag the music, scroll, or use ← → to look through the whole song. Play always starts from the top.</li>
+   <li>Watching falling notes? <b>Show the sheet music</b> puts the real music on screen before you start.</li>
+   <li>Space, Enter or the sustain pedal also start the song. Trying keys while you wait doesn't count against you.</li>
+   <li>Start over and Play again still begin right away.</li></ul>
+   <p class="small muted"><b>Why:</b> songs started the moment you opened them, which is hard when you don't know the piece yet. Now you can look it over first.</p></div>
   <div class="panel"><h3>December 21, 2026 — The Game gets its own door</h3>
    <ul><li><b>Game</b> is now a door on the title screen. The Game box inside a song's setup is gone, so there's one place to play for points.</li>
    <li><b>Star map:</b> six galaxies, one for each kind of music (Kids, Holiday, Classical, Chill, Movie-style, Rock). Each song gives up to 3 stars, and stars open the next galaxy.</li>
@@ -2119,7 +2134,7 @@ $('metro').onchange = () => { S.settings.metro = $('metro').checked; };
 $('hear-other').onchange = () => { S.settings.hearOther = $('hear-other').checked; };
 $('loop-a').onchange = () => { if (+$('loop-b').value < +$('loop-a').value) $('loop-b').value = $('loop-a').value; $('loop-on').checked = true; };
 $('loop-b').onchange = () => { if (+$('loop-b').value < +$('loop-a').value) $('loop-a').value = $('loop-b').value; $('loop-on').checked = true; };
-$('b-start').onclick = () => { save(); startWithSheet(); };
+$('b-start').onclick = () => { save(); startWithSheet({ ready: true }); };
 // sheet music needs its drawing library first (loaded once from the internet); if that fails, play with falling notes only
 let sheetFor = null;
 async function startWithSheet(opts) {
@@ -2151,7 +2166,7 @@ function start(opts) {
   const loop = loopOn ? { a: (+$('loop-a').value - 1) * bd, b: Math.min(s.end + 0.01, +$('loop-b').value * bd), passes: 0 } : null;
   const first = notes.length ? Math.min(0, notes[0].t) : 0, startAt = loop ? loop.a : first;
   const metro = opts.metro != null ? opts.metro : $('metro').checked;
-  R = { s, mode, hand, speed, notes, targets, auto, chords, ci: 0, loop, t: 0, last: performance.now(), waiting: false, paused: false, done: false, natural: false, metro,
+  R = { ready: !!opts.ready, startAt, s, mode, hand, speed, notes, targets, auto, chords, ci: 0, loop, t: 0, last: performance.now(), waiting: false, paused: false, done: false, natural: false, metro,
     clicks: [], metroBeat: 0, stats: { perfect: 0, good: 0, miss: 0, wrong: 0, first: 0, chords: 0, streak: 0, best: 0, offs: [], pts: 0, longs: 0, heldFull: 0, holdPts: 0, vels: [] }, holds: [], trouble: {}, hint: null,
     flash: {}, lit: {}, pops: [], sparks: [], startReal: performance.now(), speedMin: speed, lastLane: {}, opts: { mode, hand, speed: speed * 100 }, run, keyHand: {} };
   if (LG()) LG().init(R, { game: !!run, diff: run && run.diff, style: run && run.gal.style, band: S.settings.band !== false });
@@ -2161,8 +2176,31 @@ function start(opts) {
   if (loop) skipBefore(loop.a);
   $('p-title').textContent = s.title; $('pause').classList.remove('on'); updSpd();
   $('b-hand').hidden = s.kind !== 'piano' || mode === 'listen'; $('b-glow').hidden = !run; $('b-hand').textContent = HAND_NAME[hand] || 'Both';
-  go('play'); resize(); if (!run) toast(mode === 'wait' ? 'Play each note as it reaches the line' : mode === 'play' ? 'Count-in…' : 'Listen and watch');
+  go('play'); resize(); showReady(); if (!run && !R.ready) toast(mode === 'wait' ? 'Play each note as it reaches the line' : mode === 'play' ? 'Count-in…' : 'Listen and watch');
 }
+// a song opened from its setup waits on its first bar: read ahead (drag, scroll, arrow keys), then Play starts from the top
+function showReady() {
+  const on = !!(R && R.ready); $('ready').hidden = !on; if (!on) { $('b-pause').textContent = '❚❚'; $('b-pause').setAttribute('aria-label', 'Pause'); return; }
+  const sheetOn = sheetFor === R.s, drums = R.s.kind === 'drums'; $('rd-sheet').hidden = sheetOn;
+  $('rd-help').textContent = (!sheetOn ? 'Look through the notes first: ' : 'Read through the music first: ') + (matchMedia('(pointer:coarse)').matches ? 'drag to read ahead.' : 'drag, scroll or use ← → to read ahead.') + (R.loop ? ' Play starts at bar ' + Math.round(R.loop.a / barDur(R.s) + 1) + ' (your loop).' : ' Play starts from the top.');
+  $('rd-keys').textContent = drums ? 'Enter also starts it.' : 'Space, Enter or the sustain pedal also start it.';
+  const sv = S.settings.view === 'sheet' && sheetOn && innerHeight > 500; $('ready').classList.toggle('side', sv); $('ready').style.bottom = (sv ? 162 : (layout ? layout.kh : 100) + 12) + 'px';   // sheet only: tuck it bottom-right, where the last line usually ends
+  $('b-pause').textContent = '▶'; $('b-pause').setAttribute('aria-label', 'Play');
+  $('rd-play').focus({ preventScroll: true });
+}
+function beginPlay() {
+  if (!R || !R.ready || R.loadingSheet || R.paused) return; R.ready = false; $('ready').hidden = true; $('b-pause').textContent = '❚❚'; $('b-pause').setAttribute('aria-label', 'Pause');
+  skipBefore(R.startAt); for (const n of R.auto) n.played = n.t < R.startAt - 1e-6;
+  R.pos = null; R.pops = []; R.scrubbed = false; countIn(R.startAt); R.last = performance.now(); R.startReal = performance.now();
+  toast(R.mode === 'wait' ? 'Play each note as it reaches the line' : R.mode === 'play' ? 'Count-in…' : 'Listen and watch');
+}
+$('rd-play').onclick = () => beginPlay();
+$('rd-sheet').onclick = () => { S.settings.view = 'both'; save(); R.loadingSheet = true; $('ready').hidden = true; startWithSheet({ ready: true }); };
+$('rd-back').onclick = () => { R.done = true; R.ready = false; if (LG()) LG().stop(R); $('ready').hidden = true; $('b-pause').textContent = '❚❚'; go('setup'); };
+addEventListener('keydown', e => { if (screen !== 'play' || !R || !R.ready || R.paused || (e.key !== ' ' && e.key !== 'Enter')) return;
+  const a = document.activeElement; if (a && a.tagName === 'BUTTON' && a.id !== 'rd-play') return;   // Enter on Setup or the sheet button does that button's job
+  if (e.key === ' ' && R.s.kind === 'drums') return;                                              // Space is a drum key
+  e.preventDefault(); e.stopImmediatePropagation(); beginPlay(); }, true);
 // a song inside a game run: the arranged copy of the song, no sheet music, no loop
 function startRunSong(song, run, speed) { cur = song; song.end = songEnd(song); sheetFor = null; $('s-play').className = 'scr' + (screen === 'play' ? ' on' : '') + ' v-notes drive'; start({ run, hand: 'B', speed, noLoop: true, metro: S.settings.band === false }); }
 // count-in: about one bar of clicks, never more than ~4 s of waiting, with clicks at least every 0.9 s
@@ -2197,11 +2235,12 @@ function seekTo(t, quiet) {
   t = Math.max(lo, Math.min(hi - 0.05, t)); R.pos = t; R.posAt = performance.now();
   skipBefore(t); for (const n of R.auto) n.played = n.t < t - 1e-6;
   R.clicks = []; R.pops = []; R.t = t - (R.mode === 'wait' ? 0.4 : 1) * R.speed; R.metroBeat = Math.ceil((t - 1e-6) / (60 / s.bpm));
-  if (!R.scrubbed) { R.scrubbed = true; if (!quiet) toast('Practice run: jump anywhere'); }
+  if (!R.scrubbed && !R.ready) { R.scrubbed = true; if (!quiet) toast('Practice run: jump anywhere'); }
 }
 const songPos = () => R.pos != null && performance.now() - R.posAt < 600 ? R.pos : Math.max(0, R.t);
 function step(now) {
-  if (!R || R.paused || R.done || R.dragging) { if (R) R.last = now; return; }
+  if (R && R.ready && !R.paused) { const c = R.chords.find(c => c.t >= R.startAt - 1e-6); if (c) for (const n of c.notes) R.flash[keyOf(n)] = { col: n.hand === 'L' ? '#ff5fd2' : '#3ee0f5', until: now + 120 }; }
+  if (!R || R.paused || R.done || R.dragging || R.ready) { if (R) R.last = now; return; }
   const dt = Math.min(0.1, (now - R.last) / 1000); R.last = now;
   if (!R.waiting) R.t += dt * R.speed;
   const t = R.t, s = R.s, beat = 60 / s.bpm;
@@ -2242,7 +2281,7 @@ function spark(k, col) { for (let i = 0; i < 10; i++) R.sparks.push({ k, x: (Mat
 const ringing = new Map();   // note -> release(): keys you hold keep sounding until you let go
 let touchVel = null;         // last key strength from the keyboard (MIDI velocity 1-127)
 M.on(ev => {
-  if (ev.type === 'cc') { if (ev.cc === 64 && ev.value >= 64 && screen === 'play' && R && R.game) LG().glowPress(R); return; }   // sustain pedal = Glow in the game
+  if (ev.type === 'cc') { if (ev.cc === 64 && ev.value >= 64 && screen === 'play' && R) { if (R.ready) beginPlay(); else if (R.game) LG().glowPress(R); } return; }   // sustain pedal = Glow in the game
   if (ev.type === 'off') { const rel = ringing.get(ev.note); if (rel) { rel(); ringing.delete(ev.note); } return; }
   if (ev.type === 'on') {
     lastHeard(ev);
@@ -2254,7 +2293,7 @@ M.on(ev => {
     if (drums) { const lt = R && R.lastLane[k]; if (lt && ev.t - lt < 40 && ev.t >= lt) return; if (R) R.lastLane[k] = ev.t; }   // two pads of one lane fired by one stroke
     if (ev.src !== 'midi' || S.settings.snd) { if (drums) M.drum(lane, ev.vel); else { const old = ringing.get(ev.note); if (old) old(); ringing.set(ev.note, M.pianoHold(ev.note, ev.vel)); } }
     if (!drums && ev.src === 'midi') touchVel = { v: ev.vel, at: performance.now() };
-    if (screen !== 'play' || !R || R.paused || R.done || R.mode === 'listen') { if (R) R.flash[k] = { col: '#3ee0f5', until: performance.now() + 160 }; return; }
+    if (screen !== 'play' || !R || R.paused || R.done || R.ready || R.mode === 'listen') { if (R) R.flash[k] = { col: '#3ee0f5', until: performance.now() + 160 }; return; }
     judge(k, ev);
   }
 });
@@ -2378,7 +2417,7 @@ function togglePause(force) {
   if (!R || R.done) return; R.paused = force != null ? force : !R.paused; $('pause').classList.toggle('on', R.paused); if (R.paused && LG()) LG().stop(R);
   if (R.paused) $('b-resume').focus({ preventScroll: true });
 }
-$('b-pause').onclick = () => togglePause(); $('b-resume').onclick = () => togglePause(false);
+$('b-pause').onclick = () => { if (R && R.ready && !R.paused) beginPlay(); else togglePause(); }; $('b-resume').onclick = () => togglePause(false);
 $('b-restart').onclick = () => R.run ? RUN().again() : start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
 $('b-finish').onclick = () => finish();
 $('b-quit').onclick = () => { R.done = true; if (LG()) LG().stop(R); if (R.run) RUN().end(); else go('lib'); };
@@ -2399,7 +2438,7 @@ $('b-pmidi').onclick = () => $('b-midi').click();
 const HAND_NAME = { R: 'Right', L: 'Left', B: 'Both' };
 $('b-hand').onclick = () => { if (!R || R.s.kind !== 'piano') return; let nx = { R: 'L', L: 'B', B: 'R' }[R.hand]; const at = songPos();
   if (nx !== 'B' && !R.s.notes.some(n => n.hand === nx)) nx = { R: 'L', L: 'B' }[nx];   // skip a hand the song doesn't have
-  setHand(nx, true); start({ mode: R.opts.mode, hand: nx, speed: R.speed * 100, noLoop: !R.loop }); if (at > 0.5) seekTo(Math.floor(at / barDur(R.s)) * barDur(R.s), true); toast(HAND_NAME[nx] + (nx === 'B' ? ' hands' : ' hand only')); };
+  setHand(nx, true); start({ mode: R.opts.mode, hand: nx, speed: R.speed * 100, noLoop: !R.loop, ready: R.ready }); if (at > 0.5) seekTo(Math.floor(at / barDur(R.s)) * barDur(R.s), true); toast(HAND_NAME[nx] + (nx === 'B' ? ' hands' : ' hand only')); };
 function showNames() { $('b-names').setAttribute('aria-pressed', S.settings.names); $('b-pnames').textContent = 'Note letters: ' + (S.settings.names ? 'on' : 'off'); }
 $('b-names').onclick = $('b-pnames').onclick = () => { S.settings.names = !S.settings.names; save(); showNames(); };
 showNames();
