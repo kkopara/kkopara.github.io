@@ -1,29 +1,34 @@
 (function(){
 const A = window.Astronomy;
-// Where the sky is drawn for. Setup's "Use my location" saves a spot on this device only (rounded to about 1 km).
+// Where the sky is drawn for. SKY.setLoc moves it; app.js decides between the backyard, the phone's location and a picked place.
 const HOME_LAT = 29.76, HOME_LON = -95.6;
-let LOC = {lat:HOME_LAT, lon:HOME_LON, own:false};
-try { const l = JSON.parse(localStorage.getItem('starpatrol.loc')||'null'); if (l && isFinite(l.lat) && isFinite(l.lon) && Math.abs(l.lat) <= 90 && Math.abs(l.lon) <= 180) LOC = {lat:+l.lat, lon:+l.lon, own:true}; } catch(e){}
-const OBS = new A.Observer(LOC.lat, LOC.lon, 40);
-const TZ = 'America/Chicago';
+const HOME_TZ = 'America/Chicago';
+let OBS, TZ;
 const SKY = {};
 
-SKY.obs = OBS;
-SKY.loc = LOC;
-SKY.tz = TZ;
+SKY.home = {lat:HOME_LAT, lon:HOME_LON, tz:HOME_TZ};
+SKY.setLoc = function(l){
+  OBS = new A.Observer(l.lat, l.lon, 40);
+  TZ = l.tz || HOME_TZ;
+  SKY.loc = {lat:l.lat, lon:l.lon};
+  SKY.tz = TZ;
+};
+SKY.setLoc(SKY.home);
 
-// "Today" in Houston, as y/m/d numbers
+// "Today" at the spot, as y/m/d numbers
 SKY.katyDate = function(d){
   const p = new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d||new Date());
   const g = t => +p.find(x=>x.type===t).value;
   return {y:g('year'), m:g('month'), d:g('day')};
 };
-// A Date for local clock time h:mm on Houston date (handles CST/CDT)
+// A Date for local clock time h:mm on that date at the spot (any time zone, handles daylight saving)
 SKY.katyTime = function(y,m,d,h,mi){
-  const guess = new Date(Date.UTC(y,m-1,d,h+6,mi||0));
-  const hh = +new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hourCycle:'h23'}).format(guess);
-  let delta = ((hh - h) % 24 + 24) % 24; if (delta > 12) delta -= 24;
-  return new Date(guess.getTime() - delta*3600e3);
+  const want = Date.UTC(y,m-1,d,h,mi||0);
+  const f = new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+  let t = want;
+  for (let i=0;i<2;i++) { const p = f.formatToParts(new Date(t)), g = k => +p.find(x=>x.type===k).value;
+    t += want - Date.UTC(g('year'),g('month')-1,g('day'),g('hour'),g('minute')); }
+  return new Date(t);
 };
 SKY.fmtTime = d => d ? d.toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}) : '';
 SKY.fmtDay = d => d.toLocaleDateString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric'});
@@ -94,7 +99,7 @@ SKY.ok = function(t, date, moonFrac, moonUp){
   return {ok:true, w};
 };
 
-// Plan one evening. date = any Date on that Houston evening
+// Plan one evening. y/m/d = that evening's date at the spot
 SKY.night = function(y,m,d){
   const noon = SKY.katyTime(y,m,d,12,0);
   const set = SKY.sunset(noon) || SKY.katyTime(y,m,d,17,30);
