@@ -146,7 +146,7 @@ const SCH=window.HQ_CLASS&&HQ_CLASS.pure; // games/shared/school.js: the kids' H
 const ASX=window.HQ_ASSESS&&HQ_ASSESS.pure; // games/shared/assess.js (Build 2): tests, self-ratings and help, read from the save
 function load(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
 function store(s){try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}}
-let S=load();S.saves=S.saves||{};S.sync=S.sync||{};S.visits=S.visits||{};
+let S=load();S.saves=S.saves||{};S.sync=S.sync||{};S.visits=S.visits||{};S.answered=S.answered||{};for(const f of['saves','visits','answered'])for(const a of Object.keys(S[f])){if(KIDS[a])continue;const b=a[0]==='z'||a==='captain'?'storm':a[0]==='a'||a==='star'?'spot':null;if(!b)continue;const o=S[f][a],n=S[f][b];if(n===undefined)S[f][b]=o;else if(f==='saves'){if((o.t||o.at||0)>(n.t||n.at||0))S[f][b]=o}else if(f==='visits')S[f][b]=[].concat(n||[],o||[]).sort((x,y)=>y.at-x.at).slice(0,20);else S[f][b]=Object.assign({},o,n);delete S[f][a]}
 /* what this page stored before Dec 14, 2026 was keyed by the old ids: move it over once, losing nothing */
 {const OLD=[['storm',[122,101,107,101]],['spot',[97,114,105,97]]];let ch=false;OLD.forEach(([nw,cs])=>{const od=String.fromCharCode(...cs);
   ['saves','visits','answered','sent'].forEach(f=>{const o=S[f];if(o&&typeof o==='object'&&od in o){if(!(nw in o))o[nw]=o[od];delete o[od];ch=true}})});if(ch)store(S)}

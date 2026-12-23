@@ -595,7 +595,7 @@ document.addEventListener('visibilitychange', () => {
     if (!logSnap.docs.length) Object.keys(local).forEach(id => { merged[id] = local[id]; d.collection('log').doc(id).set(local[id]).catch(()=>{}); });
     store.log = merged;
     if (cfgSnap.exists) { const c = cfgSnap.data(); if (c.name) store.name = c.name; if (c.scope) store.scope = Object.assign({}, window.SCOPE_DEFAULT, c.scope); }
-    if (atHome() && !place.home && !(weather && weather.direct)) try { const ws = await d.collection('weather').doc('katy').get(); if (ws.exists) { const w = ws.data(); if (w && Array.isArray(w.hours)) { weather = {updated:w.updated, spot:spotKey(), hours:w.hours.map(h => Array.isArray(h) ? h : String(h).split(','))}; try { localStorage.setItem(LS+'.wx', JSON.stringify(weather)); } catch(e){} } } } catch(e) {}
+    if (atHome() && !place.home && !(weather && weather.direct)) try { const ws = await d.collection('weather').doc('home').get(); if (ws.exists) { const w = ws.data(); if (w && Array.isArray(w.hours)) { weather = {updated:w.updated, spot:spotKey(), hours:w.hours.map(h => Array.isArray(h) ? h : String(h).split(','))}; try { localStorage.setItem(LS+'.wx', JSON.stringify(weather)); } catch(e){} } } } catch(e) {}
     saveLocal(); rerender();
   } catch(e) { console.warn('cloud save unavailable', e && e.message); }
 })();

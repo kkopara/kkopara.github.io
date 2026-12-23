@@ -499,7 +499,7 @@ const NEWS=`<div class="news" id="news-2026-12-15-signal"><h3>December 15, 2026 
 <li>Don't know a word? Tap it. Glossary words show their meaning, and on claude.ai Claude explains any other word.</li>
 <li>On claude.ai, Claude checks your words (never the answer). If it's not quite right, you get one helpful question and another try. After two tries you see one way to say it, and the answers show.</li>
 <li>It's on every question screen: wing missions, the Bonus round, Tests and practice, readiness checks, and the Quick check at the end of a lesson (no word meanings there, so a meaning can't give the answer away). Storm Facts speed rounds and the Storm Scouts chase don't use it.</li>
-<li>New: a <b>🚩 Flag this question</b> button on every mission and Bonus question. Use it when you got one wrong and don't get why, when you think the question or answer has a mistake, or when you can't tell what it's asking. Add a note if you want. Your grown-ups see it in Parent HQ.</li>
+<li>New: a <b>🚩 Flag this question</b> button on every question screen above. Use it when you got one wrong and don't get why, when you think the question or answer has a mistake, or when you can't tell what it's asking. Add a note if you want. Your grown-ups see it in Parent HQ.</li>
 <li>Fixed the same day: with a keyboard or a controller, a new question starts on the first answer again, not on the How it works button.</li>
 <li>For grown-ups: the Parent corner report has a <b>Question check</b> section with the last explanations, the words looked up most, and an on/off switch, plus a <b>Flagged questions</b> list.</li></ul>
 <p><b>Why:</b> Your grown-ups noticed questions get read fast and answers get hunted for. Saying what a question asks before you answer is how good readers and test takers work, in the Learning Center and on STAAR. The 🚩 flag sends a question you're stuck on, or one that looks wrong, straight to your grown-ups so you can go over it together.</p></div>
@@ -668,7 +668,7 @@ const NEWS=`<div class="news" id="news-2026-12-15-signal"><h3>December 15, 2026 
  <p><b>Why:</b> Captain wanted to see science happen, not just read about it, across physics, chemistry and biology.</p></div>
  <div class="news"><h3>December 3, 2026 — Parent dashboard and a new read-aloud player</h3><ul>
  <li><b>Read-aloud player:</b> every Read aloud and Read it to me button now opens a player at the bottom of the screen with <b>Pause</b>, <b>Stop</b>, volume, speed and a choice of voices. It starts softer than before, and it remembers the voice you pick.</li>
- <li><b>Parent corner dashboard:</b> a quick look at this week vs last week, the skills that need the most work (with a Practice button for each), Storm HQ practice vs his school grades, coins each day and Test Day scores. The full tables are still below it.</li>
+ <li><b>Parent corner dashboard:</b> a quick look at this week vs last week, the skills that need the most work (with a Practice button for each), Storm HQ practice next to school, coins each day and Test Day scores. The full tables are still below it.</li>
  <li><b>◀ HQ</b> is now locked in the top bar next to Storm HQ, so it never scrolls away. In a mission it says <b>◀ Leave mission</b>. Storm Facts keeps its <b>◀ Storm HQ</b> button at the top too.</li></ul>
  <p><b>Why:</b> Dad wanted to see at a glance what is growing and where to focus, and the old read-aloud was too loud with no way to pause it. The back button scrolled out of sight on long pages.</p></div>
  <div class="news"><h3>December 3, 2026 — Focus missions</h3><ul>
@@ -677,7 +677,7 @@ const NEWS=`<div class="news" id="news-2026-12-15-signal"><h3>December 15, 2026 
  <li><b>Verb Tense Lab</b> in Reading: read the time clue (last night, every spring, tomorrow) and pick the verb. Tricky ones like blew, froze, caught and threw.</li>
  <li><b>Test Day</b> in Reading: a full-length practice test with two passages and 12 questions, a stretch break halfway, and no strike-outs. You get a score like school, and 70% or better clears it.</li>
  <li><b>New Texas wing:</b> the four regions of Texas on a map, why people settle where they do, and map skills (compass rose, legend, scale, grid).</li></ul>
- <p><b>Why:</b> Dad looked at Captain's grades. Long reading tests, verb tenses, Texas geography, division and mixtures need the most practice, so Storm HQ now leans on those.</p></div>
+ <p><b>Why:</b> A few skills need the most practice right now, so Storm HQ leans on those.</p></div>
  <div class="news"><h3>December 3, 2026 — Storm Field Guide</h3><ul>
  <li>Every storm card now has its own field guide page. Tap a card in Storm Facts or Storm Scouts to see a real photo, how it works step by step, the big numbers, and how to stay safe.</li>
  <li>16 pages in all, from dust devils to hurricane eyes. Photos come from NOAA scientists and storm photographers.</li>
@@ -725,7 +725,7 @@ function showInfo(v){INFOV=v;
      <tr><td>Locked for a lesson with you (times locked in all)</td><td class="n">${lockedSkills().map(t=>esc(LESSONS[t].title)).join(', ')||'none'} (${Object.values(w.lessons||{}).reduce((a,x)=>a+(x.locks||0),0)})</td></tr>
      <tr><td>Reading: proved it on the first try</td><td class="n">${pf}</td></tr><tr><td>Small hints used</td><td class="n">${w.hints||0}</td></tr></tbody></table></div>
      <p class="dim">Storm Facts and Divide the Storm keep their own detailed reports (Fact Map, Parent corner) inside Storm Facts.</p>
-     <p class="dim">🎯 Focus missions (Dec 3, 2026, picked from his school grades): Verb Tense Lab, Test Day, the Texas wing, Divide the Storm and Rescue Run Problems, and Mixture Lab. Today's plan picks these more often.</p>
+     <p class="dim">🎯 Focus missions are the skills to practice most right now. Today's plan picks these more often.</p>
      <p class="dim">Survival Library shelves: Explorer is about 5th-grade reading, Ranger 5th–6th, Expert 6th–7th. Stories are original and fact-checked. Field trip idea: <b>Fall to Earth</b> (the Spring, Texas meteorite) is free in the Grand Entry Hall of the Houston Museum of Natural Science; Meteorite Hunter and the first Explorer story go with it.</p></details></div>
     <div class="panel"><h3>Learn it first: parent PIN</h3><p>No skipping: if he misses the quick check, the full lesson comes first. If he misses the check again <b>after</b> the full lesson, that skill locks and tells him to find you. Do the lesson with him (the same lesson is a good script), then type the PIN on that screen to open it. Locked skills also show on the home screen.</p>
      <p class="dim">${w.pin?'A PIN is set.':'No PIN yet: set one here so he can\'t set it himself the first time a skill locks.'}</p>

@@ -6,97 +6,120 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Who's playing?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ===== Front Porch look (Dec 13, 2026) =====
-   VOICE: coming home at night: porch light on, four doors, your own key.
-   IDEA: each player is a front door with a lit window; the PIN pad is the doorbell panel.
-   PICTURE: a row of painted doors under a string of porch bulbs, on the same plum night as the Arcade Hall.
-   COLOUR and TYPE: plum night, brass trim, one door colour per player; Bungee signs, Nunito text.
-   LAYOUT: sign, doors in one row (two by two on phones), then the small print. */
-:root{color-scheme:dark;--night:#1a0b22;--night2:#2a1236;--brass:#ffd678;--ink:#fff3dc;--dim:#d7bfd9;--line:#5a3a66}
+/* ===== Editorial look (Dec 15, 2026, picked by Mom and Dad) =====
+   VOICE: a calm magazine page: big serif type, quiet rules, one warm accent.
+   IDEA: the doors are a numbered contents list; the PIN pad is a paper card; rooms are feature stories with a picture.
+   PICTURE: warm sand paper, espresso ink, a terracotta sunset beside the list.
+   COLOUR and TYPE: sand #EFE6DA, paper #FBF7F1, espresso #2A211B, terracotta #B4593A, olive #7A7B5A; Cormorant Garamond headings, Inter text.
+   LAYOUT: wordmark and big title, the door list beside the picture (list alone on phones), then the small print.
+   The games keep their own art; only the house around them is calm. */
+:root{color-scheme:light;--sand:#EFE6DA;--paper:#FBF7F1;--ink:#2A211B;--dim:#6E5F52;--acc:#B4593A;--acc-ink:#9E4A2F;--olive:#7A7B5A;--line:rgba(42,33,27,.18);--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--night);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip;
-  background-image:radial-gradient(circle at 20% 0,rgba(255,214,120,.16),transparent 45%),radial-gradient(circle at 85% 10%,rgba(138,108,255,.14),transparent 40%),linear-gradient(180deg,var(--night2),var(--night) 65%)}
+body{background:var(--sand);color:var(--ink);font:400 17px/1.55 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh;overflow-x:clip}
 button{font:inherit;color:inherit}
-header{text-align:center;padding:26px 14px 6px}
-.sign{display:inline-block;padding:12px 26px 10px;border:4px solid var(--brass);border-radius:10px;background:linear-gradient(#3b1a4a,#2a1036);box-shadow:0 0 0 4px #12060f,0 0 30px rgba(255,214,120,.25),inset 0 0 18px rgba(255,214,120,.18)}
-.sign h1{margin:0;font:400 clamp(28px,6vw,50px)/1.05 Bungee,system-ui,sans-serif;color:var(--brass);text-shadow:0 3px 0 #8a4b1c,0 0 18px rgba(255,214,120,.45)}
-.sign p{margin:4px 0 0;color:var(--dim);font-weight:800}
-.bulbs{display:flex;justify-content:space-between;margin:6px -6px 0}.bulbs i{width:9px;height:9px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px #ffd678;animation:tw 1.8s infinite}
-.bulbs i:nth-child(2n){animation-delay:.9s}
-@keyframes tw{50%{opacity:.35}}
-main{max-width:1100px;margin:0 auto;padding:10px max(4vw,14px) 40px}
-.doors{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:22px}
-.door{position:relative;border:0;background:none;padding:0;cursor:pointer;text-align:center;transition:transform .12s}
-.door .leaf{display:block;aspect-ratio:3/4.4;border-radius:90px 90px 6px 6px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 88%,#fff),var(--c) 30%,color-mix(in srgb,var(--c) 70%,#000));border:4px solid #12060f;box-shadow:inset 0 0 0 5px rgba(255,255,255,.14),inset 0 -14px 0 rgba(0,0,0,.2),0 10px 0 #12060f,0 18px 22px rgba(0,0,0,.5);position:relative}
-.door .win{position:absolute;left:50%;top:13%;transform:translateX(-50%);width:54%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff3c4,#ffc65a 70%);border:4px solid #12060f;display:grid;place-items:center;font-size:clamp(28px,6vw,46px);box-shadow:0 0 24px rgba(255,214,120,.55)}
-.door .knob{position:absolute;right:13%;top:62%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0b8,#c8922c);border:3px solid #12060f}
-.door .slot{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);width:44%;height:6%;border-radius:3px;background:#12060f;opacity:.55}
-.door .nm{display:block;margin-top:18px;font:400 clamp(17px,2.6vw,22px)/1.1 Bungee,system-ui,sans-serif;color:var(--ink)}
-.door .sub{display:block;color:var(--dim);font-size:14px;font-weight:800}
-.door:hover{transform:translateY(-4px)}
-.door:focus-visible,.door.sel{outline:none;transform:translateY(-6px) scale(1.04)}
-.door:focus-visible .nm,.door.sel .nm{color:var(--brass)}
-.door:focus-visible .leaf,.door.sel .leaf{border-color:var(--brass);box-shadow:inset 0 0 0 5px rgba(255,255,255,.14),inset 0 -14px 0 rgba(0,0,0,.2),0 10px 0 #12060f,0 0 0 4px var(--brass),0 0 0 8px #fff3dc,0 0 34px color-mix(in srgb,var(--c) 70%,transparent)}
-.fine{margin:30px auto 0;max-width:62ch;padding:12px 16px;border:2px dashed var(--line);border-radius:8px;color:var(--dim);font-size:15px}
-.fine b{color:var(--ink)}
+header{max-width:1100px;margin:0 auto;padding:30px max(4vw,16px) 0}
+.mark{margin:0 0 30px;font:600 13px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+.sign h1{margin:0;font:500 clamp(42px,7vw,76px)/1 var(--serif);letter-spacing:-.01em}
+.sign p{margin:12px 0 0;color:var(--dim);font-size:16px}
+#tag.note{color:var(--acc-ink);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:10px max(4vw,16px) 48px}
+.lob{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:26px}
+.art{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:linear-gradient(180deg,#E9B98F,#D98C64 60%,#B4593A)}
+.art i{position:absolute;left:50%;top:44%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#F4D9B8}
+.art b{position:absolute;inset:auto 0 0;height:34%;background:#7A7B5A;clip-path:polygon(0 30%,22% 12%,48% 26%,74% 8%,100% 20%,100% 100%,0 100%)}
+.art b+b{height:22%;background:#4E4F38;clip-path:polygon(0 34%,30% 10%,58% 30%,82% 14%,100% 26%,100% 100%,0 100%)}
+.doors{display:grid;counter-reset:d;border-bottom:1px solid var(--line)}
+.door{position:relative;counter-increment:d;display:grid;grid-template-columns:44px minmax(0,1fr) auto 22px;align-items:baseline;gap:0 10px;min-height:68px;padding:16px 10px;border:0;border-top:1px solid var(--line);border-top-style:solid;background:none;cursor:pointer;text-align:left;transition:background .15s,color .15s}
+.door::before{content:counter(d,decimal-leading-zero);color:var(--dim);font:500 13px/1 Inter,sans-serif;letter-spacing:.06em}
+.door::after{content:'→';color:var(--acc);font:600 18px/1 Inter,sans-serif;opacity:0;transition:opacity .15s}
+.door .nm{font:500 clamp(24px,3vw,32px)/1.1 var(--serif)}
+.door .sub{color:var(--dim);font-size:14px;text-align:right}
+.door:focus-visible,.door.sel{outline:none;background:var(--paper);box-shadow:inset 6px 0 0 var(--acc),0 0 0 2px var(--acc);z-index:1}
+.door:focus-visible .nm,.door.sel .nm,.door:focus-visible::before,.door.sel::before,.door:focus-visible .sub,.door.sel .sub{color:var(--acc-ink)}
+.door:focus-visible::after,.door.sel::after{opacity:1}
+/* the house highlight (Dec 15, 2026): a paper card with a terracotta frame; a mouse only underlines, so two things never look picked */
+@media(hover:hover){.door:hover .nm,.room:hover .mq{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
+.fine{margin:34px 0 0;max-width:68ch;padding-top:14px;border-top:1px solid var(--line);}
+#lobby>.fine:first-of-type{border-top:0;padding-top:0}
+.fine{color:var(--dim);font-size:14.5px}
+.fine b{color:var(--ink);font-weight:600}
 details.fine summary{cursor:pointer}
-/* doorbell panel (PIN pad) */
-.veil{position:fixed;inset:0;background:rgba(10,3,14,.82);display:none;align-items:center;justify-content:center;padding:14px;z-index:10;overflow:auto}
+details.fine p b{font-family:var(--serif);font-size:19px;font-weight:600}
+/* PIN pad: a paper card */
+.veil{position:fixed;inset:0;background:rgba(42,33,27,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:14px;z-index:10;overflow:auto}
 .veil.on{display:flex}
-.rooms.one{grid-template-columns:minmax(0,560px)}.rooms.one .mq{font-size:26px;padding:14px 16px 12px}.rooms.one .body{grid-template-columns:84px 1fr;padding:16px}.rooms.one .scr{width:84px;height:74px;font-size:40px}.rooms.one p{font-size:18px}
-.panel{margin:auto;width:min(360px,100%);background:linear-gradient(#3a2044,#26122f);border:4px solid var(--brass);border-radius:14px;padding:18px 18px 14px;text-align:center;box-shadow:0 0 0 4px #12060f,0 20px 40px rgba(0,0,0,.6)}
-.panel h2{margin:0;font:400 22px/1.15 Bungee,system-ui,sans-serif;color:var(--brass)}
-.panel .msg{margin:6px 0 10px;color:var(--dim);font-weight:800;min-height:3em}
-.panel .msg.bad{color:#ff9d9d}
-.dots{display:flex;justify-content:center;gap:12px;margin:4px 0 14px}
-.dots i{width:18px;height:18px;border-radius:50%;border:3px solid var(--brass);background:transparent}.dots i.f{background:var(--brass);box-shadow:0 0 10px var(--brass)}
+.panel{margin:auto;width:min(380px,100%);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 24px 16px;text-align:center;box-shadow:0 24px 60px rgba(42,33,27,.25)}
+.panel h2{margin:0;font:500 34px/1.1 var(--serif)}
+.panel .msg{margin:8px 0 14px;color:var(--dim);font-size:15px;min-height:1.5em}
+.panel .msg.bad{color:#A3311F;font-weight:500}
+.dots{display:flex;justify-content:center;gap:14px;margin:4px 0 18px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);background:transparent}.dots i.f{background:var(--ink)}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.key{min-height:56px;border-radius:8px;border:3px solid #12060f;background:linear-gradient(#5b3a68,#43264f);font:900 24px/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #12060f}
-.key.sm{font-size:15px}
-.key:active{transform:translateY(3px);box-shadow:0 1px 0 #12060f}
-.key:focus-visible,.key.sel{outline:none;border-color:var(--brass);box-shadow:0 4px 0 #12060f,0 0 0 3px var(--brass)}
-.nmrow{margin:0 0 10px;display:none}.nmrow.on{display:block}
-.nmrow label{display:block;color:var(--dim);font-size:14px;font-weight:800;margin-bottom:4px}
-.nmrow input{width:100%;font:800 18px/1.2 Nunito,sans-serif;padding:9px 10px;border-radius:8px;border:3px solid #12060f;background:#1a0b22;color:var(--ink);text-align:center}
-.nmrow input:focus-visible{outline:none;border-color:var(--brass)}
-.link{margin-top:10px;background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font-size:16px;font-weight:800;min-height:44px;padding:0 12px}
-.link:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-/* home (after the PIN) */
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{min-height:56px;border-radius:4px;border:1px solid var(--line);background:#fff;font:500 24px/1 Inter,sans-serif;cursor:pointer;transition:background .1s}
+.key.sm{font-size:16px;color:var(--ink)}.key[data-k=del]{font-size:24px}
+.key:active{background:var(--sand)}
+.key:focus-visible,.key.sel{outline:3px solid var(--acc);outline-offset:2px;border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.nmrow{margin:0 0 12px;display:none}.nmrow.on{display:block}
+.nmrow label{display:block;color:var(--dim);font-size:13.5px;margin-bottom:5px}
+.nmrow input{width:100%;font:500 18px/1.2 Inter,sans-serif;padding:10px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:center}
+.nmrow input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.link{margin-top:10px;background:none;border:0;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px;min-height:44px;padding:0 12px}
+.msg .warn{color:var(--acc-ink)}
+.padhint{display:none;margin:10px 0 0;color:var(--dim);font-size:14px}body.pad .padhint{display:block}
+.link:focus-visible,.link.sel{outline:3px solid var(--acc);outline-offset:2px;color:var(--ink);background:var(--sand)}
+/* home (after the PIN): rooms as feature stories */
 #home{display:none}
 body.in #lobby{display:none}body.in #home{display:block}
-.hi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
-.hi h2{margin:0;font:400 clamp(22px,4vw,30px)/1.1 Bungee,system-ui,sans-serif;color:var(--brass)}
-.sw{min-height:44px;padding:8px 14px;border-radius:8px;border:3px solid var(--brass);background:rgba(26,12,32,.8);cursor:pointer;font-weight:900}
-.sw:focus-visible{outline:none;box-shadow:0 0 0 3px var(--brass)}
-.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
-.room{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:12px 12px 6px 6px;transition:transform .12s}
-.room .mq{background:var(--c);color:#1a0b22;font:400 19px/1.1 Bungee,system-ui,sans-serif;padding:11px 12px 9px;border-radius:12px 12px 0 0;border:3px solid #12060f;border-bottom:0;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35)}
-.room .body{flex:1;background:linear-gradient(#3a2044,#2a1534);border:3px solid #12060f;border-top:0;border-radius:0 0 6px 6px;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:12px;box-shadow:0 8px 0 #12060f,0 14px 18px rgba(0,0,0,.45)}
-.room .scr{width:64px;height:56px;border-radius:8px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 45%,#0d1a22),#0b1219);border:3px solid #120812;display:grid;place-items:center;font-size:30px}
-.room p{margin:0;color:var(--dim);font-size:15px;line-height:1.4}
-.room:hover{transform:translateY(-3px)}
-.room:focus-visible,.room.sel{outline:none;transform:translateY(-4px)}
-.room:focus-visible .body,.room.sel .body{border-color:var(--brass);box-shadow:0 8px 0 #12060f,0 0 0 3px var(--brass)}
-.room:focus-visible .mq,.room.sel .mq{border-color:var(--brass)}
-@media(max-width:640px){.doors{grid-template-columns:repeat(6,1fr);gap:16px 12px}.door{grid-column:span 2}.door:nth-child(4){grid-column:2/span 2}.door .leaf{border-radius:70px 70px 6px 6px}}
-@media(min-width:1600px) and (min-height:900px){body{font-size:22px}main{max-width:1320px}.door .sub,.fine,.room p{font-size:21px}.door .nm{font-size:28px}.room .mq{font-size:24px}.key{min-height:68px;font-size:28px}.panel{width:min(440px,100%)}.panel h2{font-size:28px}.nmrow label,.link,.key.sm{font-size:18px}.sw{font-size:20px}}
-@media(max-height:520px) and (orientation:landscape){header{padding-top:8px}.sign{padding:5px 18px 4px}.sign h1{font-size:24px}.sign p{font-size:14px;margin:0}.bulbs{display:none}.doors{margin-top:8px;max-width:640px;margin-left:auto;margin-right:auto;gap:12px}.door .leaf{aspect-ratio:3/3.3;border-radius:60px 60px 6px 6px}.door .win{top:10%;width:44%;font-size:24px;overflow:hidden}.door .nm{margin-top:13px;font-size:16px}.door .sub{font-size:13px;line-height:1.2}.veil{padding:6px}.key{min-height:38px;font-size:20px}.keys{gap:6px;grid-template-columns:repeat(6,1fr)}.panel{padding:8px 14px;width:min(520px,100%)}.panel h2{font-size:18px}.panel .msg{min-height:1.5em;margin:2px 0 4px;font-size:15px}.dots{margin:2px 0 6px}.dots i{width:14px;height:14px}.nmrow{margin-bottom:4px}.nmrow input{padding:4px 8px;font-size:16px}.link{margin-top:4px;min-height:36px}}
-@media (prefers-reduced-motion:reduce){.bulbs i,.shake{animation:none}.door,.room{transition:none}}
+.hi{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:12px;margin-top:26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.hi h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* the big title says hello; this stays for screen readers */
+.sw{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-weight:500;font-size:15px}
+.sw:focus-visible,.sw.sel{outline:3px solid var(--acc);outline-offset:3px;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px;margin-top:26px}
+.room{display:grid;align-content:start;gap:4px;text-decoration:none;color:inherit;padding:10px 10px 14px;margin:-10px;border-radius:6px;scroll-margin:16px}
+.room .body{display:contents}
+.room .scr{order:1;display:block;aspect-ratio:16/10;border-radius:4px;margin-bottom:12px;overflow:hidden;background:#C9B8A6}
+.room .scr svg{display:block;width:100%;height:100%}
+.room .mq{order:2;font:500 28px/1.1 var(--serif)}
+.room p{order:3;margin:0;color:var(--dim);font-size:15px;line-height:1.5}
+.room:focus-visible,.room.sel{outline:none;background:var(--paper);box-shadow:0 0 0 3px var(--acc)}
+.room:focus-visible .mq,.room.sel .mq{color:var(--acc-ink)}
+.rooms.one{grid-template-columns:minmax(0,560px)}@media(min-width:1000px){.rooms:not(.one){grid-template-columns:repeat(4,minmax(0,1fr))}}.rooms.one .mq{font-size:34px}.rooms.one p{font-size:17px}
+@media(max-width:760px){.lob{grid-template-columns:1fr}.art{display:none}.mark{margin-bottom:20px}}
+@media(max-width:560px){.rooms,.rooms.one{grid-template-columns:1fr;gap:20px}.room{grid-template-columns:6.5rem minmax(0,1fr);column-gap:14px;align-items:center}.room .scr{grid-row:span 2;aspect-ratio:1;margin:0}.room .mq,.rooms.one .mq{font-size:25px;align-self:end}.room p,.rooms.one p{font-size:15px;align-self:start}}
+@media(max-width:420px){.door{grid-template-columns:34px minmax(0,1fr) 18px}.door .sub{grid-column:2;text-align:left}.door::after{grid-row:1;grid-column:3}}
+/* TV (critics, Dec 15, 2026): also a 1280x720 TV or console browser, not only 1600+ */
+@media(min-width:1600px) and (min-height:900px),(min-width:1200px) and (min-aspect-ratio:17/10) and (min-height:650px),(min-width:1200px) and (any-pointer:coarse),(min-width:1200px) and (max-width:1366px) and (min-height:760px) and (max-height:840px){body{font-size:21px}header,main{max-width:1380px}.mark{font-size:16px}.sign p{font-size:21px}.door{min-height:84px}.door::before{font-size:17px}.door .nm{font-size:40px}.door .sub,.fine{font-size:19px}.door:focus-visible,.door.sel{box-shadow:inset 8px 0 0 var(--acc),0 0 0 3px var(--acc)}.room .mq{font-size:36px}.room p{font-size:19px}.room:focus-visible,.room.sel{box-shadow:0 0 0 4px var(--acc)}.key{min-height:68px;font-size:28px}.key.sm{font-size:19px}.key[data-k=del]{font-size:30px}.key:focus-visible,.key.sel{outline-width:4px}.panel{width:min(460px,100%)}.panel h2{font-size:40px}.panel .msg,.padhint{font-size:18px}.nmrow label,.link{font-size:17px}.sw{font-size:19px}}
+@media(min-width:1200px) and (min-aspect-ratio:17/10) and (min-height:650px) and (max-height:899px){header{padding-top:18px}.mark{margin-bottom:14px}.door{min-height:70px;padding:12px 10px}.door .nm{font-size:34px}.lob{margin-top:14px}.art{aspect-ratio:4/4.4}.panel{padding:16px 22px 10px}.key{min-height:58px}.rooms.one{grid-template-columns:minmax(0,760px)}.rooms.one .room{grid-template-columns:1.15fr 1fr;column-gap:28px;align-items:center}.rooms.one .scr{grid-row:span 2;margin:0}.rooms.one .mq{align-self:end}.rooms.one p{align-self:start}}
+@media(max-height:520px) and (orientation:landscape){header{padding-top:12px}.mark{margin-bottom:8px}.sign h1{font-size:34px}.sign p{margin-top:4px;font-size:14px}.lob{margin-top:8px}.art{display:none}.lob{grid-template-columns:1fr}.doors{display:grid;grid-template-columns:repeat(2,1fr);column-gap:24px}.door{min-height:52px;padding:10px 8px}.door .nm{font-size:22px}.veil{padding:6px}.key{min-height:46px;font-size:20px}.key[data-k=back]{order:-1}.keys{gap:6px;grid-template-columns:repeat(6,1fr)}.padhint{margin-top:4px;font-size:13px}.hi{margin-top:8px;padding-bottom:8px}.hi h2{font-size:24px}.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;margin-top:14px}.room{grid-template-columns:7rem minmax(0,1fr);column-gap:12px;align-items:center}.room .scr{grid-row:span 2;aspect-ratio:1;margin:0}.room .mq,.rooms.one .mq{font-size:23px;align-self:end}.room p,.rooms.one p{font-size:14px;align-self:start}.panel{padding:10px 16px;width:min(520px,100%)}.panel h2{font-size:24px}.panel .msg{min-height:1.5em;margin:2px 0 6px;font-size:14px}.dots{margin:2px 0 8px}.nmrow{margin-bottom:4px}.nmrow input{padding:5px 8px;font-size:16px}.link{margin-top:4px;min-height:44px}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.door,.door::after,.key{transition:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="sign"><h1 id="title">Who's playing?</h1><p id="tag">Tap your door, then your PIN</p><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <p class="mark">Family HQ</p>
+  <div class="sign"><h1 id="title">Who's playing?</h1><p id="tag">Tap your door, then your PIN</p></div>
 </header>
 <main>
   <section id="lobby">
-    <div class="doors" id="doors"></div>
+    <div class="lob"><div class="doors" id="doors"></div><div class="art" aria-hidden="true"><i></i><b></b><b></b></div></div>
     <p class="fine"><b>About the PINs:</b> a PIN just keeps everyone in their own space on this device. It is not real security, so nothing private lives on this site. Each device remembers its own PINs, so on a new device the grown-ups pick theirs first. Visiting? Use the Guest door.</p>
     <details class="fine"><summary><b>What's new</b></summary>
+      <p><b>December 23, 2026 — Lightfall, Star Patrol and Stormwatch join the new look</b></p>
+      <ul><li>The three newest rooms are on the calm front door too, each with its own picture. Kids' doors get Stormwatch and Lightfall; grown-ups get all three.</li></ul>
+      <p><b>Why:</b> The new look was drawn before those rooms opened, and nothing on the site should go missing when it goes live.</p>
+      <p><b>December 15, 2026 — A calmer, grown-up look</b></p>
+      <ul><li>The front door now looks like a magazine page: warm paper, big serif letters, and the doors as a numbered list beside a sunset picture.</li><li>The PIN pad is a plain paper card, and your rooms show as feature stories with a picture.</li><li>Each room has its own picture in the same warm colours, and on a phone the rooms sit in a short list.</li><li>What's picked is easy to see from the couch: a paper card with a terracotta frame. A PIN key you're on turns dark.</li><li>Bigger letters on a TV, including smaller TVs.</li><li>With a controller, X or Y backs out of the PIN pad, and the page tells you how to use the D-pad.</li><li>Leaving a game by holding − / Select no longer sends you on from the hall if you keep holding: let go first, then hold again. The way back says “Front door”.</li></ul>
+      <p><b>Why:</b> Mom and Dad picked the Editorial look so the family site feels elegant, while the games keep their own art.</p>
+      <p><b>December 15, 2026 — Safer Start fresh</b></p>
+      <ul><li>Start fresh asks you to type a code it shows, and the highlight starts on ◀ Back, so mashing a button can't clear the PINs.</li><li>After Start fresh, the doors say when the PINs were cleared until a grown-up picks a new one.</li><li>In the Family Arcade, a ring fills while you hold − / Select, the same as leaving a game.</li></ul>
+      <p><b>Why:</b> a kid mashing buttons shouldn't be able to clear everyone's PINs, and a grown-up should always know if it happened.</p>
+      <p><b>December 14, 2026 — Front door fixes</b></p>
+      <ul><li>In the Family Arcade, hold − / Select on a controller (or Esc on a keyboard) to come back to this door.</li><li>Using a keyboard on the PIN pad stays on the pad.</li><li>If both grown-ups forget their PINs, tap “Forgot the PIN?” and then “Both grown-ups forgot? Start fresh”. It clears the PINs and door names on that device only. Games, stars and progress stay.</li><li>A controller that was unplugged has to press a button again before it counts.</li></ul>
+      <p><b>Why:</b> Mom and Dad should never get locked out at the door, and a sleeping controller shouldn't move things by itself.</p>
       <p><b>December 13, 2026 — A Guest door</b></p>
       <ul><li>Friends and family who visit get their own door. It opens the Family Arcade games and nothing else.</li><li>Guests share one PIN. Ask the family for it.</li></ul>
       <p><b>Why:</b> Dad wanted a simple way to let other people play the games.</p>
@@ -107,7 +130,7 @@ body.in #lobby{display:none}body.in #home{display:block}
       <p><b>Why:</b> Mom wanted the family's games in one place, with a PIN for each person.</p></details>
   </section>
   <section id="home">
-    <div class="hi"><h2 id="hello"></h2><button class="sw" id="switch" type="button">◀ Switch player</button></div>
+    <div class="hi"><h2 id="hello"></h2><button class="sw" id="switch" type="button">← Switch player</button></div>
     <div class="rooms" id="rooms"></div>
     <p class="fine" id="homeNote"></p>
   </section>
@@ -119,7 +142,9 @@ body.in #lobby{display:none}body.in #home{display:block}
     <div class="nmrow" id="nmRow"><label for="nm">Name on your door (only saved on this device)</label><input id="nm" maxlength="10" autocomplete="off" spellcheck="false"></div>
     <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="keys" id="keys"></div>
+    <p class="padhint" id="padHint">A types · X or Y goes back</p>
     <button class="link" id="forgot" type="button">Forgot the PIN?</button>
+    <button class="link" id="wipe" type="button">Both grown-ups forgot? <span style="white-space:nowrap">Start fresh</span></button>
   </div>
 </div>
 <script>
@@ -136,13 +161,13 @@ const WHO=[
  {id:'guest',name:'Guest',ic:'🎟️',col:'#e8a23a',sub:'Arcade games',guest:true,fixed:'9379cdf8423ef4c938749ae914417b39b48b9015aef12fb8450617b0e59c2406',rooms:['arcade']}
 ];
 const ROOMS={
- arcade:{name:'Family Arcade',url:'arcade/',ic:'🕹️',col:'#ffd678',blurb:'Every couch game and solo game in one hall. Grab the controllers.'},
- storm:{name:'Storm HQ',url:'storm/',ic:'⛈️',col:'#3aa0e8',blurb:'Storm missions, labs and the Survival Library.'},
- spotlight:{name:'Spotlight HQ',url:'spotlight/',ic:'🌟',col:'#e86aa8',blurb:'Stage missions, the studio and the journal.'},
- parent:{name:'Parent HQ',url:'parent/',ic:'📋',col:'#a8bccf',blurb:'Both kids\' progress on one page. Needs the parent key.'},
- stormwatch:{name:'Stormwatch',url:'stormwatch/',ic:'🌪️',col:'#ffcd00',blurb:'Live radar for the TV: warnings, how far the storm is, and spotter cards.'},
- stars:{name:'Star Patrol',url:'stars/',ic:'🔭',col:'#ff6b5e',blurb:'Is tonight clear enough to go out? Live sky, telescope targets and patches.'},
- music:{name:'Lightfall',url:'music/',ic:'🎹',col:'#3ee0f5',blurb:'Plug in the keyboard or drums: lessons, falling notes, sheet music and Thump Parade.'}
+ arcade:{name:'Family Arcade',url:'arcade/',ic:'🕹️',col:'#B4593A',art:"<svg viewBox=\"0 0 160 100\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"ga\" x1=\"0\" y1=\"0\" x2=\".85\" y2=\"1\"><stop offset=\"0\" stop-color=\"#DDB29B\"/><stop offset=\"1\" stop-color=\"#8E4128\"/></linearGradient></defs><rect width=\"160\" height=\"100\" fill=\"url(#ga)\"/><rect x=\"44\" y=\"32\" width=\"72\" height=\"38\" rx=\"19\" fill=\"#FBF7F1\" opacity=\".8\"/><path d=\"M60 47 h4 v-4 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4z\" fill=\"#2A211B\" opacity=\".55\"/><circle cx=\"95\" cy=\"46\" r=\"3.6\" fill=\"#2A211B\" opacity=\".55\"/><circle cx=\"103\" cy=\"54\" r=\"3.6\" fill=\"#2A211B\" opacity=\".55\"/></svg>",blurb:'Every couch game and solo game in one hall. Grab the controllers.'},
+ storm:{name:'Storm HQ',url:'storm/',ic:'⛈️',col:'#4E6470',art:"<svg viewBox=\"0 0 160 100\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"gs\" x1=\"0\" y1=\"0\" x2=\".85\" y2=\"1\"><stop offset=\"0\" stop-color=\"#B6C1C6\"/><stop offset=\"1\" stop-color=\"#34444D\"/></linearGradient></defs><rect width=\"160\" height=\"100\" fill=\"url(#gs)\"/><path d=\"M50 52 a14 14 0 0 1 22 -14 a18 18 0 0 1 34 6 a12 12 0 0 1 2 24 h-56 a10 10 0 0 1 -2 -16z\" fill=\"#FBF7F1\" opacity=\".82\"/><path d=\"M66 74 l-5 12 M82 74 l-5 12 M98 74 l-5 12\" stroke=\"#FBF7F1\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".7\"/></svg>",blurb:'Storm missions, labs and the Survival Library.'},
+ spotlight:{name:'Spotlight HQ',url:'spotlight/',ic:'🌟',col:'#8A5A5E',art:"<svg viewBox=\"0 0 160 100\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"gp\" x1=\"0\" y1=\"0\" x2=\".85\" y2=\"1\"><stop offset=\"0\" stop-color=\"#D4B3AE\"/><stop offset=\"1\" stop-color=\"#5E3B3F\"/></linearGradient></defs><rect width=\"160\" height=\"100\" fill=\"url(#gp)\"/><path d=\"M104 0 h14 l30 100 h-74z\" fill=\"#FBF7F1\" opacity=\".22\"/><ellipse cx=\"111\" cy=\"88\" rx=\"38\" ry=\"7\" fill=\"#FBF7F1\" opacity=\".45\"/><path d=\"M48 28 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1z\" fill=\"#FBF7F1\" opacity=\".85\"/></svg>",blurb:'Stage missions, the studio and the journal.'},
+ parent:{name:'Parent HQ',url:'parent/',ic:'📋',col:'#7A7B5A',art:"<svg viewBox=\"0 0 160 100\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"gr\" x1=\"0\" y1=\"0\" x2=\".85\" y2=\"1\"><stop offset=\"0\" stop-color=\"#C6C6AC\"/><stop offset=\"1\" stop-color=\"#55563C\"/></linearGradient></defs><rect width=\"160\" height=\"100\" fill=\"url(#gr)\"/><rect x=\"56\" y=\"16\" width=\"52\" height=\"66\" rx=\"3\" fill=\"#FBF7F1\" opacity=\".85\" transform=\"rotate(-4 82 49)\"/><path d=\"M64 34 h32 M64 44 h32 M64 54 h26 M64 64 h30\" stroke=\"#2A211B\" stroke-width=\"1.4\" opacity=\".35\" transform=\"rotate(-4 82 49)\"/></svg>",blurb:'Both kids\' progress on one page. Needs the parent key.'},
+ stormwatch:{name:'Stormwatch',url:'stormwatch/',ic:'🌪️',col:'#6B6A4A',art:"<svg viewBox=\"0 0 160 100\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"gw\" x1=\"0\" y1=\"0\" x2=\".85\" y2=\"1\"><stop offset=\"0\" stop-color=\"#D9C79A\"/><stop offset=\"1\" stop-color=\"#6A5426\"/></linearGradient></defs><rect width=\"160\" height=\"100\" fill=\"url(#gw)\"/><circle cx=\"80\" cy=\"50\" r=\"12\" fill=\"none\" stroke=\"#FBF7F1\" stroke-width=\"1.4\" opacity=\".6\"/><circle cx=\"80\" cy=\"50\" r=\"24\" fill=\"none\" stroke=\"#FBF7F1\" stroke-width=\"1.4\" opacity=\".6\"/><circle cx=\"80\" cy=\"50\" r=\"36\" fill=\"none\" stroke=\"#FBF7F1\" stroke-width=\"1.4\" opacity=\".6\"/><path d=\"M80 50 L80 14 A36 36 0 0 1 111 32 z\" fill=\"#FBF7F1\" opacity=\".4\"/><circle cx=\"96\" cy=\"34\" r=\"4\" fill=\"#FBF7F1\" opacity=\".9\"/><circle cx=\"80\" cy=\"50\" r=\"2.6\" fill=\"#FBF7F1\"/></svg>",blurb:'Live radar for the TV: warnings, how far the storm is, and spotter cards.'},
+ stars:{name:'Star Patrol',url:'stars/',ic:'🔭',col:'#4A4358',art:"<svg viewBox=\"0 0 160 100\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"gt\" x1=\"0\" y1=\"0\" x2=\".85\" y2=\"1\"><stop offset=\"0\" stop-color=\"#A79DB0\"/><stop offset=\"1\" stop-color=\"#352F45\"/></linearGradient></defs><rect width=\"160\" height=\"100\" fill=\"url(#gt)\"/><path d=\"M98 24 a20 20 0 1 0 14 34 a17 17 0 0 1 -14 -34z\" fill=\"#FBF7F1\" opacity=\".85\"/><path d=\"M40 62 L56 40 L74 50 L84 74\" fill=\"none\" stroke=\"#FBF7F1\" stroke-width=\"1.2\" opacity=\".5\"/><circle cx=\"40\" cy=\"62\" r=\"2.4\" fill=\"#FBF7F1\" opacity=\".9\"/><circle cx=\"56\" cy=\"40\" r=\"3\" fill=\"#FBF7F1\" opacity=\".9\"/><circle cx=\"74\" cy=\"50\" r=\"2.2\" fill=\"#FBF7F1\" opacity=\".9\"/><circle cx=\"84\" cy=\"74\" r=\"2.6\" fill=\"#FBF7F1\" opacity=\".9\"/><circle cx=\"130\" cy=\"28\" r=\"1.6\" fill=\"#FBF7F1\" opacity=\".9\"/><circle cx=\"30\" cy=\"26\" r=\"1.6\" fill=\"#FBF7F1\" opacity=\".9\"/></svg>",blurb:'Is tonight clear enough to go out? Live sky, telescope targets and patches.'},
+ music:{name:'Lightfall',url:'music/',ic:'🎹',col:'#3F6B66',art:"<svg viewBox=\"0 0 160 100\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"gm\" x1=\"0\" y1=\"0\" x2=\".85\" y2=\"1\"><stop offset=\"0\" stop-color=\"#A9C4BC\"/><stop offset=\"1\" stop-color=\"#2F524E\"/></linearGradient></defs><rect width=\"160\" height=\"100\" fill=\"url(#gm)\"/><rect x=\"35\" y=\"62\" width=\"13\" height=\"38\" rx=\"1.5\" fill=\"#FBF7F1\" opacity=\".85\"/><rect x=\"50\" y=\"62\" width=\"13\" height=\"38\" rx=\"1.5\" fill=\"#FBF7F1\" opacity=\".85\"/><rect x=\"65\" y=\"62\" width=\"13\" height=\"38\" rx=\"1.5\" fill=\"#FBF7F1\" opacity=\".85\"/><rect x=\"80\" y=\"62\" width=\"13\" height=\"38\" rx=\"1.5\" fill=\"#FBF7F1\" opacity=\".85\"/><rect x=\"95\" y=\"62\" width=\"13\" height=\"38\" rx=\"1.5\" fill=\"#FBF7F1\" opacity=\".85\"/><rect x=\"110\" y=\"62\" width=\"13\" height=\"38\" rx=\"1.5\" fill=\"#FBF7F1\" opacity=\".85\"/><rect x=\"45\" y=\"62\" width=\"8\" height=\"22\" rx=\"1\" fill=\"#2A211B\" opacity=\".7\"/><rect x=\"60\" y=\"62\" width=\"8\" height=\"22\" rx=\"1\" fill=\"#2A211B\" opacity=\".7\"/><rect x=\"90\" y=\"62\" width=\"8\" height=\"22\" rx=\"1\" fill=\"#2A211B\" opacity=\".7\"/><rect x=\"105\" y=\"62\" width=\"8\" height=\"22\" rx=\"1\" fill=\"#2A211B\" opacity=\".7\"/><rect x=\"35\" y=\"22\" width=\"13\" height=\"26\" rx=\"3\" fill=\"#FBF7F1\" opacity=\".6\"/><rect x=\"80\" y=\"10\" width=\"13\" height=\"38\" rx=\"3\" fill=\"#FBF7F1\" opacity=\".45\"/><rect x=\"110\" y=\"32\" width=\"13\" height=\"18\" rx=\"3\" fill=\"#FBF7F1\" opacity=\".7\"/></svg>",blurb:'Plug in the keyboard or drums: lessons, falling notes, sheet music and Thump Parade.'}
 };
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -150,9 +175,10 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 let sess=null;
 function load(){try{const s=JSON.parse(localStorage.getItem('fa-home')||'{}');if(s&&typeof s==='object'&&!Array.isArray(s)&&s.p&&typeof s.p==='object'&&!Array.isArray(s.p))return s}catch(e){}return{v:1,p:{}}}
 let S=load();
-function setRec(id,r){const cur=load();if(Object.keys(cur.p).length||!Object.keys(S.p).length)S=cur; /* storage blocked: keep what this tab knows */
+const newer=cur=>Object.keys(cur.p).length||(cur.wiped||0)>(S.wiped||0);
+function setRec(id,r){const cur=load();if(newer(cur)||!Object.keys(S.p).length)S=cur; /* storage blocked: keep what this tab knows */
   S.p[id]=r;try{localStorage.setItem('fa-home',JSON.stringify(S))}catch(e){}}
-function fresh(){const cur=load();if(Object.keys(cur.p).length)S=cur}
+function fresh(){const cur=load();if(newer(cur))S=cur}
 function getWho(){try{return sessionStorage.getItem('fa-who')}catch(e){return sess}}
 function setWho(id){sess=id;try{if(id)sessionStorage.setItem('fa-who',id);else sessionStorage.removeItem('fa-who')}catch(e){}}
 const rec=id=>{const f=WHO.find(x=>x.id===id);if(f&&f.fixed)return{h:f.fixed};const r=S.p[id];return r&&typeof r==='object'&&typeof r.h==='string'&&r.h?r:null};
@@ -162,24 +188,26 @@ async function hash(id,pin){const t='fa-home|'+id+'|'+pin;
   let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return'x'+h.toString(16)}
 /* lobby */
 function drawDoors(){$('#doors').innerHTML=WHO.map(w=>`<button class="door" type="button" style="--c:${esc(w.col)}" data-id="${esc(w.id)}" aria-label="${esc(label(w))}, ${esc(w.sub)}">
-  <span class="leaf"><span class="win" aria-hidden="true">${esc(w.ic)}</span><span class="knob"></span><span class="slot"></span></span>
   <span class="nm">${esc(label(w))}</span><span class="sub">${esc(w.sub)}</span></button>`).join('')}
 /* doorbell panel */
 let P=null; // {w, mode:'enter'|'new'|'again'|'reset', pin:'', first:'', busy:false}
 const KEYS=['1','2','3','4','5','6','7','8','9','back','0','del'];
-$('#keys').innerHTML=KEYS.map(k=>`<button class="key${k.length>1?' sm':''}" type="button" data-k="${k}"${k==='back'?' aria-label="Back to the doors"':k==='del'?' aria-label="Delete the last number"':''}>${k==='back'?'◀ Back':k==='del'?'⌫':k}</button>`).join('');
+$('#keys').innerHTML=KEYS.map(k=>`<button class="key${k.length>1?' sm':''}" type="button" data-k="${k}"${k==='back'?' aria-label="Back to the doors"':k==='del'?' aria-label="Delete the last number"':''}>${k==='back'?'← Back':k==='del'?'⌫':k}</button>`).join('');
 function show(){const w=P.w,m=P.mode;
   $('#pTitle').textContent=m==='reset'?'Grown-up check':label(w);
-  const msg={enter:w.guest?'Type the guest PIN. The family will tell you what it is.':'Type your PIN.',new:'First time on this device. Pick a 4-digit PIN you will remember.',again:'Type it once more to be sure.',reset:'A grown-up types their own PIN to reset this door.'}[m];
-  if(!P.keep){$('#pMsg').textContent=msg;$('#pMsg').classList.remove('bad')}P.keep=false;
+  const msg={enter:w.guest?'Type the guest PIN. The family will tell you what it is.':'Type your PIN.',new:'First time on this device. Pick a 4-digit PIN you will remember.',again:'Type it once more to be sure.',reset:'A grown-up types their own PIN to reset this door.',wipe:''}[m];
+  if(!P.keep){$('#pMsg').textContent=msg;$('#pMsg').classList.remove('bad');if(m==='wipe')$('#pMsg').innerHTML='Start fresh clears every PIN and door name on this device. Games, stars and progress stay. <b class="warn">Type '+P.code.split('').join(' ')+' to confirm</b>, or ← Back.'}P.keep=false;
   $('#nmRow').classList.toggle('on',m==='new');
   $('#forgot').style.display=m==='enter'?'':'none';
+  $('#wipe').style.display=m==='reset'&&!w.guest&&!w.kid?'':'none'; /* only from a grown-up's own door */
+  $('#pTitle').textContent=m==='wipe'?'Start fresh':$('#pTitle').textContent;
   dots()}
 function dots(){[...$('#dots').children].forEach((d,i)=>d.classList.toggle('f',i<P.pin.length))}
 function openPanel(id){const w=WHO.find(x=>x.id===id);if(!w)return;
   fresh();P={w,mode:rec(id)?'enter':'new',pin:'',first:''};$('#nm').value=label(w)===w.name?'':label(w);
-  $('#veil').classList.add('on');show();focusKey('5')}
-function closePanel(){const id=P&&P.w.id;P=null;$('#veil').classList.remove('on');const d=document.querySelector(`.door[data-id="${id}"]`);if(d)focusEl(d)}
+  $('#veil').classList.add('on');trap(true);show();focusKey('5')}
+function trap(on){for(const el of[document.querySelector('header'),document.querySelector('main')])if(el)el.inert=!!on}
+function closePanel(){const id=P&&P.w.id;P=null;$('#veil').classList.remove('on');trap(false);const d=document.querySelector(`.door[data-id="${id}"]`);if(d)focusEl(d)}
 function bad(t){P.pin='';P.keep=true;$('#pMsg').textContent=t;$('#pMsg').classList.add('bad');const el=$('#panel');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');show()}
 const Q=[];let running=false;
 function press(k){if(!P)return;
@@ -198,6 +226,9 @@ async function step(k){const st=P,w=st.w;
       fresh();if(rec(w.id)&&!st.reset){st.mode='enter';st.first='';bad('This door already has a PIN. Type it.');return} /* set in another tab meanwhile: never overwrite it */
       setRec(w.id,{h,n});enter(w.id)}}
   else if(st.mode==='enter'){const r=rec(w.id),h=await hash(w.id,pin);if(!live())return;if(r&&h===r.h)enter(w.id);else bad('Not that one. Try again.')}
+  else if(st.mode==='wipe'){if(pin!==st.code){bad('Not that code.');$('#pMsg').innerHTML='Not that code. <b class="warn">Type '+st.code.split('').join(' ')+'</b> to start fresh, or ← Back to keep everything.';return}
+    S={v:1,p:{},wiped:Date.now()};try{localStorage.setItem('fa-home',JSON.stringify(S))}catch(e){}setWho(null);P=null;$('#veil').classList.remove('on');trap(false);drawHome();
+    const d=document.querySelector(`.door[data-id="${w.id}"]`)||document.querySelector('.door');if(d)focusEl(d);return}
   else if(st.mode==='reset'){let ok=false;for(const g of WHO){const r=rec(g.id);if(g.kid||g.guest||g.id===w.id||!r)continue;if(await hash(g.id,pin)===r.h)ok=true}
     if(!live())return;
     if(ok){st.reset=true;st.mode='new';st.pin='';st.first='';show()} /* the old PIN stays until the new one is confirmed */else bad('That is not a grown-up PIN from this device.')}}
@@ -207,29 +238,43 @@ $('#forgot').addEventListener('click',()=>{if(!P)return;
   const helpers=WHO.filter(g=>!g.kid&&!g.guest&&g.id!==P.w.id&&rec(g.id));
   if(!helpers.length){P.keep=true;$('#pMsg').textContent=(P.w.kid?'A grown-up':'The other grown-up')+' taps their own door and picks a PIN first. Then come back here and tap Forgot the PIN.';$('#pMsg').classList.add('bad');show();return}
   P.mode='reset';P.pin='';show();focusKey('5')});
+function wipeCode(){let c;do{c=String(1000+Math.floor(Math.random()*9000))}while(new Set(c).size<3);return c}
+$('#wipe').addEventListener('click',()=>{if(!P||P.w.guest||P.w.kid)return;P.mode='wipe';P.pin='';P.code=wipeCode();show();focusKey('back')}); /* a code you can't get by mashing one button */
 $('#veil').addEventListener('click',e=>{if(e.target===$('#veil'))closePanel()});
 $('#doors').addEventListener('click',e=>{const b=e.target.closest('.door');if(b)openPanel(b.dataset.id)});
 /* home */
-function enter(id){setWho(id);P=null;$('#veil').classList.remove('on');drawHome();const f=document.querySelector('.room');if(f)focusEl(f);window.scrollTo(0,0)}
+function enter(id){setWho(id);P=null;$('#veil').classList.remove('on');trap(false);drawHome();const f=document.querySelector('.room');if(f)focusEl(f);window.scrollTo(0,0)}
+const tagWord=()=>document.body.classList.contains('pad')?'D-pad to move, A to pick your door':'Tap your door, then your PIN';
+function tagText(){if(!getWho()&&!$('#tag').classList.contains('note'))$('#tag').textContent=tagWord()}
 function drawHome(){const w=WHO.find(x=>x.id===getWho());
-  if(!w){document.body.classList.remove('in');$('#title').textContent="Who's playing?";$('#tag').textContent='Tap your door, then your PIN';drawDoors();return}
-  document.body.classList.add('in');$('#title').textContent=w.guest?'Welcome in':'Welcome home';$('#tag').textContent='Pick where to go';
+  if(!w){document.body.classList.remove('in');$('#title').textContent="Who's playing?";
+    const grown=WHO.some(g=>!g.kid&&!g.guest&&S.p[g.id]); /* the note stays until a grown-up picks a new PIN */
+    const wd=S.wiped&&!grown&&Date.now()-S.wiped<14*864e5?new Date(S.wiped).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
+    $('#tag').textContent=wd?'PINs cleared '+wd+'. Tap your door for a new one.':tagWord();$('#tag').classList.toggle('note',!!wd);drawDoors();return}
+  document.body.classList.add('in');$('#tag').classList.remove('note');$('#title').textContent=(w.guest?'Welcome in, ':'Hi, ')+label(w)+(w.guest?'':'!'); /* one greeting, not three headings (critics, Dec 15, 2026) */$('#tag').textContent='Pick where to go';
   $('#hello').textContent='Hi, '+label(w)+'!';
-  $('#rooms').classList.toggle('one',w.rooms.length===1);$('#rooms').innerHTML=w.rooms.map(k=>{const r=ROOMS[k];return`<a class="room" href="${esc(r.url)}" style="--c:${esc(r.col)}" data-room="${esc(k)}"><span class="mq">${esc(r.name)}</span><span class="body"><span class="scr" aria-hidden="true">${esc(r.ic)}</span><p>${esc(r.blurb)}</p></span></a>`}).join('');
+  $('#rooms').classList.toggle('one',w.rooms.length===1);$('#rooms').innerHTML=w.rooms.map(k=>{const r=ROOMS[k];return`<a class="room" href="${esc(r.url)}" style="--c:${esc(r.col)}" data-room="${esc(k)}"><span class="mq">${esc(r.name)}</span><span class="body"><span class="scr" aria-hidden="true">${r.art}</span><p>${esc(r.blurb)}</p></span></a>`}).join('');
   $('#homeNote').innerHTML=w.kid?'<b>New device?</b> 1. Open your HQ. 2. Tap the ☁ cloud and type your player code. Your coins and badges come back. For game night games, ask Mom or Dad to open the Family Arcade.'
     :w.guest?'<b>Welcome!</b> Pick a game in the Family Arcade. For couch games, press a button on each controller once so the browser sees it. In a game, hold − / Select (or Esc) to come back to the arcade.'
     :'<b>Good to know:</b> each game keeps its own stars on this device. For couch games, press a button on each controller once so the browser sees it. In a game, hold − / Select (or Esc) to come back to the arcade.'}
-$('#switch').addEventListener('click',()=>{setWho(null);drawHome();const d=document.querySelector('.door');if(d)focusEl(d)});
+$('#switch').addEventListener('click',()=>{setWho(null);drawHome();window.scrollTo(0,0);const d=document.querySelector('.door');if(d)focusEl(d)});
 /* keyboard: numbers type the PIN, arrows move, Enter presses, Esc backs out */
-function focusEl(b){document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));if(!b)return;b.classList.add('sel');b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}
+let touch=false; /* last input was a finger: focus still moves (screen readers) but no highlight is drawn (critics, Dec 15, 2026) */
+addEventListener('pointerdown',e=>{touch=e.pointerType==='touch'},true);addEventListener('keydown',()=>{touch=false},true);
+function focusEl(b){document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));if(!b)return;if(!touch)b.classList.add('sel');b.focus({preventScroll:true});if(b.id==='switch'||b===document.querySelector('.door')){window.scrollTo(0,0);return}b.scrollIntoView({block:'nearest'})} /* back at the top: show the title too */
 function focusKey(k){focusEl(document.querySelector(`.key[data-k="${k}"]`))}
-const items=()=>P?[...document.querySelectorAll('.key')].concat($('#forgot').style.display==='none'?[]:[$('#forgot')]):document.body.classList.contains('in')?[$('#switch'),...document.querySelectorAll('.room')]:[...document.querySelectorAll('.door')];
+const items=()=>P?[...document.querySelectorAll('.key')].concat([$('#forgot'),$('#wipe')].filter(b=>b.style.display!=='none')):document.body.classList.contains('in')?[...document.querySelectorAll('.room'),$('#switch')]:[...document.querySelectorAll('.door')];
 function move(dx,dy){const all=items(),cur=all.includes(document.activeElement)?document.activeElement:null;
   if(!cur){focusEl(all[0]);return}
   const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bd=1e9;
-  for(const b of all){if(b===cur)continue;const q=b.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy,along=x*dx+y*dy;if(along<=4)continue;const d=along+Math.abs(x*dy-y*dx)*2.2;if(d<bd){bd=d;best=b}}
+  const home=!P&&document.body.classList.contains('in');
+  for(const b of all){if(b===cur)continue;const q=b.getBoundingClientRect();if(home&&dx&&(q.bottom<=r.top+4||q.top>=r.bottom-4))continue; /* left/right stay in the row: Switch player is up, never right (critics, Dec 15, 2026) */
+    const x=q.left+q.width/2-cx,y=q.top+q.height/2-cy,along=x*dx+y*dy;if(along<=4)continue;const d=along+Math.abs(x*dy-y*dx)*2.2;if(d<bd){bd=d;best=b}}
+  if(!best&&dx&&cur.classList.contains('door')){const i=all.indexOf(cur);best=all[i+dx]||null} /* the doors are one list on most screens: right and left step down and up it too */
   if(best)focusEl(best)}
-document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='nm'){if(e.key==='Enter'){e.preventDefault();focusKey('5')}return}
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='nm'&&e.key!=='Tab'&&e.key!=='Escape'){if(e.key==='Enter'){e.preventDefault();focusKey('5')}return}
+  if(P&&e.key==='Tab'){const f=[$('#nmRow').classList.contains('on')?$('#nm'):null,...items()].filter(Boolean),i=f.indexOf(document.activeElement);
+    e.preventDefault();const n=f[(i<0?0:i+(e.shiftKey?f.length-1:1))%f.length];if(n===$('#nm'))n.focus();else focusEl(n);return}
   if(P){if(/^\d$/.test(e.key)){e.preventDefault();press(e.key);return}
     if(e.key==='Backspace'){e.preventDefault();press('del');return}
     if(e.key==='Escape'){e.preventDefault();closePanel();return}}
@@ -241,16 +286,19 @@ const OK=new Set(),prev={},rep={};let lastT=performance.now();
 const vid=id=>{const m=/Vendor:\s*([0-9a-f]{4}).*Product:\s*([0-9a-f]{4})/i.exec(id||'')||/^([0-9a-f]{4})-([0-9a-f]{4})-/i.exec(id||'');return m?(m[1]+m[2]).toLowerCase():''};
 function poll(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;let pads=[];
   try{pads=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(p=>p&&p.connected)}catch(e){}
+  const here=new Set(pads.map(p=>p.index+'|'+p.id));
+  for(const k of[...OK])if(!here.has(k)){OK.delete(k);delete prev[k];delete rep[k]} // ticket 61: a pad that disconnects must press again
   for(const p of pads){const key=p.index+'|'+p.id,btn=p.buttons.map(b=>!!(b&&(b.pressed||b.value>.5)));
+    if(p.mapping!=='standard'){const v=vid(p.id);if(v&&pads.some(q=>q!==p&&q.mapping==='standard'&&vid(q.id)===v)){OK.delete(key);continue}} // one controller listed twice: only its standard twin counts, every frame
     if(!OK.has(key)){if(!btn.some(Boolean)){prev[key]=btn;continue}
-      if(p.mapping!=='standard'){const v=vid(p.id);if(v&&pads.some(q=>q!==p&&q.mapping==='standard'&&vid(q.id)===v&&q.buttons.some(b=>b&&(b.pressed||b.value>.5)))){prev[key]=btn;continue}} // one controller listed twice: only its standard twin counts
-      OK.add(key);prev[key]=btn;if(!items().includes(document.activeElement))move(0,0);continue}
+      OK.add(key);prev[key]=btn;touch=false;document.body.classList.add('pad');tagText();if(!items().includes(document.activeElement))move(0,0);continue}
     const was=prev[key]||[],edge=i=>btn[i]&&!was[i];
     const ax=p.axes[0]||0,ay=p.axes[1]||0;let dx=0,dy=0;
     if(btn[14]||ax<-.5)dx=-1;else if(btn[15]||ax>.5)dx=1;if(btn[12]||ay<-.5)dy=-1;else if(btn[13]||ay>.5)dy=1;
     if(dx&&dy){if(Math.abs(ax)>Math.abs(ay))dy=0;else dx=0}
     const k=dx+','+dy,r=rep[key]||(rep[key]={k:'0,0',t:0});
     if(k!=='0,0'){if(r.k!==k){move(dx,dy);r.t=.38}else{r.t-=dt;if(r.t<=0){move(dx,dy);r.t=.16}}}r.k=k;
+    if(P&&(edge(2)||edge(3))){press('back');prev[key]=btn;continue} /* X or Y backs out of the PIN pad; A and B still type (Switch Pro's A is the browser's B) */
     if(edge(0)||edge(1)||edge(9)){const a=document.activeElement;if(a&&items().includes(a))a.click();else move(0,0)}
     prev[key]=btn}
   requestAnimationFrame(poll)}
