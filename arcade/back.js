@@ -5,7 +5,8 @@ var HOLD=1.2,held=0,last=performance.now(),escDown=false,ring=null,btn=null,fade
 try{var s=JSON.parse(localStorage.getItem('fa-night')||'{}');if(!s||typeof s!=='object'||Array.isArray(s))s={};
   if(typeof s.played!=='object'||!s.played||Array.isArray(s.played))s.played={};
   s.last=ID;s.played[ID]=(+s.played[ID]||0)+1;s.at=Date.now();localStorage.setItem('fa-night',JSON.stringify(s))}catch(e){}
-function home(){if(gone)return;gone=true;try{location.href='../index.html'}catch(e){}}
+function home(){if(gone)return;gone=true;try{if(held>=HOLD)sessionStorage.setItem('fa-held',String(Date.now()))}catch(e){}try{location.href='../index.html'}catch(e){}
+  setTimeout(function again(){if(document.visibilityState!=='visible'){setTimeout(again,1000);return}gone=false;held=0;escDown=false;if(ring)ring.style.display='none';last=performance.now();requestAnimationFrame(loop)},2500)} /* still here: start again. The stamp tells the hall's front-door hold to wait for a release (Dec 15, 2026) */
 var FONT='font:800 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;';
 function make(){
   btn=document.createElement('button');btn.type='button';btn.id='faNightBack';btn.textContent='◀ Arcade';btn.setAttribute('aria-label','Back to the Family Arcade');
@@ -17,7 +18,7 @@ function make(){
   document.body.appendChild(btn);document.body.appendChild(ring);
   ['mousemove','pointerdown','touchstart'].forEach(function(t){window.addEventListener(t,function(){fade=0;btn.style.opacity='.85'},{passive:true})});
 }
-window.addEventListener('keydown',function(e){if(e.key==='Escape')escDown=true},true);
+window.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(gone){e.preventDefault();return}escDown=true},true); /* a repeating Esc must not stop the move */
 window.addEventListener('keyup',function(e){if(e.key==='Escape')escDown=false},true);
 window.addEventListener('blur',function(){escDown=false});
 function loop(now){
@@ -31,6 +32,7 @@ function loop(now){
   if(held>=HOLD){home();return}
   requestAnimationFrame(loop)}
 function start(){make();requestAnimationFrame(loop)}
+window.addEventListener('pageshow',function(e){if(!e.persisted||!gone)return;gone=false;held=0;escDown=false;last=performance.now();if(ring)ring.style.display='none';requestAnimationFrame(loop)});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 window.__faNight={home:home,get held(){return held}};
 })();
