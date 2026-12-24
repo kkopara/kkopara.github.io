@@ -546,6 +546,21 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 #pg-fuel{background:linear-gradient(90deg,#ffb547,#ff8a4c)!important}#pg-pts{font-family:Inter,sans-serif;font-weight:800}#page.ready #pg-nit{background:#ffcf6b;box-shadow:0 0 14px #ffcf6b;animation:pgw .6s ease-in-out infinite alternate}#page.ready #pg-nitl,#page.ready #pg-combo{color:#ffcf6b}#s-play.page #pg-thread{z-index:2}
 #pg-paper::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:linear-gradient(#fffaf0 35%,transparent);pointer-events:none;z-index:2;opacity:0}#pg-paper.on::before{opacity:1}
 @media (prefers-reduced-motion:reduce){#page.ready #pg-nit{animation:none}#pg-score{transition:none}#pg-cur.wait{animation:none}}
+/* demos (Dec 24, 2026): a small moving picture of each mode, before you go in */
+.demo{display:block;width:100%;pointer-events:none}.demo canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#0a0814}.demo .dcap{display:block;margin-top:6px;font:600 13px/1.35 Inter,"Segoe UI",system-ui,sans-serif;color:#c2baea}.doors .dcap{display:none}
+.doors{grid-template-columns:repeat(4,1fr);max-width:1120px;gap:14px}.door{padding:12px 12px 14px;min-height:0;gap:6px}.door b{font-size:23px;margin-top:4px}.door>span:not(.demo){font-size:14px;line-height:1.35}
+.door.lessons{border-color:#8f7bff;box-shadow:0 0 18px rgba(143,123,255,.45),inset 0 0 24px rgba(143,123,255,.1)}
+@media (min-width:761px){#s-title .menu{width:min(1120px,94vw);max-width:1120px;grid-template-columns:repeat(6,1fr)}#s-title .menu .key{grid-column:span 2}}
+@media (max-width:760px){.doors{grid-template-columns:1fr 1fr;gap:10px}.door{padding:8px 8px 12px;border-radius:16px}.door b{font-size:19px}.door>span:not(.demo){font-size:13px}}
+@media (max-height:520px) and (min-width:600px){.doors{grid-template-columns:repeat(4,1fr);max-width:min(860px,94vw);gap:8px}.door{padding:8px}.door b{font-size:16px;margin-top:0}.door>span:not(.demo){display:none}}
+#names-row{margin-top:8px}.lpathc .demo{margin-bottom:4px}.lpathc .dcap{min-height:1.35em;color:#9ff3ff}
+#how-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:0 28px;align-items:start}#how-panel>*{grid-column:1}#how-panel>h3{grid-row:1}#how-panel>#su-demo{grid-column:2;grid-row:1/9}
+#how-panel>.seg{justify-self:start}
+@media (max-width:760px){#how-panel{grid-template-columns:minmax(0,1fr)}#how-panel>#su-demo{grid-column:1;grid-row:auto;margin-bottom:12px}}
+@media (min-width:1000px) and (min-height:521px) and (min-aspect-ratio:1/1){#m-panel,#m-panel.sheet{width:440px;max-height:64%!important;padding:12px 16px!important;display:grid;grid-template-columns:196px minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;gap:0 14px;align-items:start}#m-panel>*{grid-column:2}#m-panel>#m-ptitle,#m-panel>#m-launch,#m-panel>details,#m-panel #m-help{grid-column:1/-1}#m-panel>#m-demo{grid-column:1;grid-row:2/5}#m-panel>#m-set{grid-column:1;grid-row:5/9;margin:6px 0 8px;font-size:14px}#m-panel>#m-style{grid-row:2;margin-top:0!important}#m-panel>#m-diffs{grid-row:3}#m-panel>#m-hands{grid-row:4}#m-panel>#m-rampw{grid-row:5}#m-panel>#m-dhelp{grid-row:6;margin:6px 0;font-size:13px}#m-panel>#m-sheet:not([hidden]){display:contents}#m-panel #m-pace{grid-row:5;margin:8px 0}#m-panel #m-help{grid-row:9;margin-bottom:8px}#m-panel>#m-launch{grid-row:10}#m-panel>details{grid-row:11}#m-panel>details summary{margin-top:2px}#m-panel>#m-launch{margin-top:0}#m-style button,#m-pace button{padding:4px 6px;font-size:12px}#m-diffs button,#m-hands button{padding:4px 2px;font-size:11.5px;min-width:0}#m-diffs button{flex:1 1 auto}#m-demo .dcap{font-size:12px;white-space:nowrap}#m-panel.sheet #m-set{margin:6px 0 0;padding-left:0}#m-panel.sheet #m-set li.one{margin-left:0}#m-panel.sheet #m-set li.one{white-space:normal;font-size:13px;line-height:1.3}}
+@media (max-height:520px) and (min-width:560px) and (min-aspect-ratio:1/1){#m-panel>#m-demo{float:left;width:112px;margin:0 10px 4px 0}#m-demo .dcap{display:none}#m-panel:not(.sheet)>#m-set{overflow:hidden;padding-left:0;list-style-position:inside}#m-panel:not(.sheet)>#m-set li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#m-panel:not(.sheet)>#m-style{clear:both}#m-panel.sheet>#m-demo{float:none;grid-column:1;grid-row:1/3;width:72px;margin:0!important}#m-panel.sheet{grid-template-columns:72px minmax(0,1fr)!important}#m-panel.sheet>details summary{margin-top:0;min-height:30px;line-height:30px}#m-panel.sheet>#m-set{padding-left:0}#m-panel.sheet #m-set li.one{margin-left:0}#m-panel.sheet>#m-ptitle{grid-column:2;grid-row:1}#m-panel.sheet>#m-set{grid-column:2;grid-row:2}#how-panel{grid-template-columns:minmax(0,1fr) minmax(0,300px)}}
+@media (max-width:599px),(max-aspect-ratio:1/1){#m-panel.sheet{max-height:none!important}#m-demo{margin-bottom:10px}#lh-paths{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 10px;margin:0 -4px 8px}#lh-paths .lpathc{flex:0 0 min(82%,330px);scroll-snap-align:start}}
+@media (max-height:520px) and (max-width:760px) and (min-aspect-ratio:1/1){#m-panel:not(.sheet)>#m-demo{width:78px}}
 </style>
 
 </head>
@@ -562,12 +577,12 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
   <h1 class="logo">Light<span>fall</span></h1>
   <p class="tag">Practice piano and drums, read the music, play along.</p>
   <div class="doors" role="group" aria-label="Choose a door">
-    <button class="door practice" id="b-play"><b>Practice</b><span>Learn songs on the piano or drum kit, with sheet music</span></button>
-    <button class="door game" id="b-game"><b>Game</b><span>Drive the piano road: shuffled songs, stars and new galaxies</span></button>
-    <a class="door kids" id="b-kids" href="play.html"><b>Drums</b><span>Thump Parade drum games</span></a>
+    <button class="door practice" id="b-play"><span class="demo" id="d-practice"></span><b>Practice</b><span>Learn songs on the piano or drum kit, with sheet music</span></button>
+    <button class="door game" id="b-game"><span class="demo" id="d-game"></span><b>Game</b><span>Drive the piano road: shuffled songs, stars and new galaxies</span></button>
+    <button class="door lessons qt-first" id="b-lessons"><span class="demo" id="d-lessons"></span><b>Piano lessons</b><span>Short lessons: play songs, read music, how music works</span></button>
+    <a class="door kids" id="b-kids" href="play.html"><span class="demo" id="d-drums"></span><b>Drums</b><span>Thump Parade drum games</span></a>
   </div>
   <div class="menu">
-    <button class="key pri" id="b-lessons">Piano lessons <small class="newtag">new</small></button>
     <button class="key" id="b-load">Add music</button>
     <button class="key" id="b-along">Play along with a recording</button>
     <button class="key" id="b-connect">Connect my instrument</button>
@@ -599,7 +614,8 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
  <div class="wrap">
   <div class="row"><button class="back" data-go="lib">◀ Songs</button><h2 id="su-title" style="margin-left:8px"></h2></div>
   <p class="muted" id="su-info"></p>
-  <div class="panel"><h3>How to practise</h3>
+  <div class="panel" id="how-panel"><h3>How to practise</h3>
+    <span class="demo" id="su-demo"></span>
     <div class="seg" role="group" aria-label="Mode"><button data-mode="wait" aria-pressed="true">Wait for me</button><button data-mode="play" aria-pressed="false">Play along</button><button data-mode="listen" aria-pressed="false">Listen first</button></div>
     <p class="small muted" id="mode-help"></p>
     <label class="row small" id="coach-row"><input type="checkbox" id="coach" checked> Talking coach: says what to fix out loud <span class="muted" id="coach-note"></span></label>
@@ -667,6 +683,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
  <p id="m-me"></p>
  <div id="m-panel" role="group" aria-label="New run">
   <h3 id="m-ptitle"></h3>
+  <span class="demo" id="m-demo"></span>
   <ol id="m-set"></ol>
   <div id="m-style" role="group" aria-label="How to play"><button data-rstyle="lights">Falling lights</button><button data-rstyle="sheet">Sheet music</button></div>
   <div id="m-diffs" role="group" aria-label="Difficulty"><button data-rdiff="easy">Easy</button><button data-rdiff="normal">Normal</button><button data-rdiff="hard">Hard</button></div>
@@ -866,6 +883,13 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 <section class="scr" id="s-news" aria-label="What's new">
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">What's new</h2></div>
+  <div class="panel"><h3>December 24, 2026 — See it before you play it</h3>
+   <ul><li><b>Small moving screens:</b> each door on the front page now shows what's behind it: Practice, Game, Piano lessons and Drums.</li>
+   <li><b>In the Game,</b> the star map shows your next run and changes as you pick the style, level, hands and helpers.</li>
+   <li><b>In Practice,</b> the setup page shows Wait for me, Play along or Listen first, with falling notes, sheet music or both.</li>
+   <li><b>In Piano lessons,</b> each path shows three short scenes from its lessons.</li>
+   <li>Piano lessons now has its own door. The small screens are silent and stop while you play.</li></ul>
+   <p class="small muted"><b>Why:</b> names like "Play along" or "Read music" don't tell you what you'll see. Now you can look first, then choose.</p></div>
   <div class="panel"><h3>December 24, 2026 — Play the Game on sheet music, and 73 new songs</h3>
    <ul><li><b>Two styles of Game:</b> on the star map pick <b>Falling lights</b> (the road you know) or <b>Sheet music</b>. In Sheet music the song is a real page: a light sits on the note to play, and right notes light up as you go. Each player keeps their own pick.</li>
    <li><b>The page waits for you,</b> so you can think. When you're ready, switch to <b>Keep time</b> and the music rolls on.</li>
@@ -2925,10 +2949,11 @@ function go(id) {
   if (screen === 'load' && id !== 'load') recStop();   // a take or its playback never runs on behind another screen
   screen = id; M.keyboardMode(id === 'play' || id === 'conn' ? (cur && cur.kind) || 'piano' : id === 'lesson' ? 'piano' : null);
   if (id === 'conn') M.keyboardMode(learnKind());
-  const f = document.querySelector('#s-' + id + ' .pri, #s-' + id + ' button'); if (f && !(window.HQ_PAD && !HQ_PAD.on)) f.focus({ preventScroll: true });
+  const f = document.querySelector('#s-' + id + ' .qt-first') || document.querySelector('#s-' + id + ' .pri, #s-' + id + ' button'); if (f && !(window.HQ_PAD && !HQ_PAD.on)) f.focus({ preventScroll: true });
   if (id === 'lib') { renderLib(); $('s-lib').scrollTop = libAt; const c = libSong && document.querySelector('#cards [data-song="' + CSS.escape(libSong) + '"]'); if (c && !(window.HQ_PAD && !HQ_PAD.on)) c.focus({ preventScroll: true }); }   // back to where you were in the list
   if (id === 'along' && window.Along) window.Along.enter();
   if (id === 'conn') renderConn();
+  if (window.LFDemo) window.LFDemo.wake();
   rainOn = id === 'title'; if (!rainOn) rx.clearRect(0, 0, rc.width, rc.height);
   if (window.Lessons) window.Lessons.enter(id);
   if (RUN()) RUN().enter(id);
@@ -3021,10 +3046,14 @@ function openSetup(s) {
   showBest(); go('setup');
 }
 const VIEW_HELP = { notes: 'Notes fall onto the keys. Easiest to start with.', sheet: 'Read real sheet music. A teal cursor shows the note to play, and the keys light up below.', both: 'Sheet music on top and falling notes below, so you can learn to read while you play.' };
-function setView(v) { S.settings.view = v; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v)); $('view-help').textContent = VIEW_HELP[v]; $('marks-row').hidden = v === 'notes' || !cur || cur.kind === 'drums'; }
-function setMode(m) { S.settings.mode = m; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('mode-help').textContent = MODE_HELP[m]; $('coach-note').textContent = m === 'wait' ? '(names the right note when you miss)' : m === 'play' ? '(cheers you on; note names in Wait for me)' : '(quiet while you listen)'; showBest(); }
-function setHand(h, keep) { if (!keep) { if (cur && cur.kind === 'drums') S.settings.part = h; else S.settings.hand = h; } curHand = h; document.querySelectorAll('[data-hand]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hand === h)); showBest(); }
+function setView(v) { S.settings.view = v; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v)); $('view-help').textContent = VIEW_HELP[v]; demo(); $('marks-row').hidden = v === 'notes' || !cur || cur.kind === 'drums'; }
+function setMode(m) { S.settings.mode = m; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('mode-help').textContent = MODE_HELP[m]; demo(); $('coach-note').textContent = m === 'wait' ? '(names the right note when you miss)' : m === 'play' ? '(cheers you on; note names in Wait for me)' : '(quiet while you listen)'; showBest(); }
+function setHand(h, keep) { if (!keep) { if (cur && cur.kind === 'drums') S.settings.part = h; else S.settings.hand = h; } curHand = h; demo(); document.querySelectorAll('[data-hand]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hand === h)); showBest(); }
 let curHand = 'B';
+function demo() {     // the small screen that shows this way of practising
+  if (!window.LFDemo || !cur) return; const has = h => cur.notes.some(n => n.hand === h), only = cur.kind === 'drums' || (has('L') && has('R')) ? '' : has('L') ? 'L' : 'R';     // a one-hand song has a one-hand page
+  window.LFDemo.set('su-demo', cur.kind === 'drums' ? 'drums' : 'practice', { mode: S.settings.mode, view: S.settings.view, hand: only || curHand, only, names: S.settings.sheetNames, marks: S.settings.marks });
+}
 function showBest() { if (!cur) return; const b = S.best[cur.id + '|' + S.settings.mode + '|' + curHand]; $('su-best').textContent = b ? 'Your best this way: ' + Math.round(b.acc * 100) + '% ' + starStr(b.stars) + ' at ' + b.speed + '% speed' : ''; }
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
@@ -3033,8 +3062,8 @@ $('spd').oninput = () => { S.settings.speed = +$('spd').value; $('spd-v').textCo
 $('metro').onchange = () => { S.settings.metro = $('metro').checked; };
 $('hear-other').onchange = () => { S.settings.hearOther = $('hear-other').checked; };
 $('coach').onchange = () => { S.settings.coach = $('coach').checked; save(); CO.setOn(S.settings.coach); if (S.settings.coach) CO.lesson(true); };
-$('sheet-names').onchange = () => { S.settings.sheetNames = $('sheet-names').checked; save(); window.Sheet.setNames(S.settings.sheetNames); };
-$('marks').onchange = () => { S.settings.marks = $('marks').checked; save(); window.Sheet.setMarks(S.settings.marks); };
+$('sheet-names').onchange = () => { S.settings.sheetNames = $('sheet-names').checked; save(); demo(); window.Sheet.setNames(S.settings.sheetNames); };
+$('marks').onchange = () => { S.settings.marks = $('marks').checked; save(); demo(); window.Sheet.setMarks(S.settings.marks); };
 $('loop-a').onchange = () => { if (+$('loop-b').value < +$('loop-a').value) $('loop-b').value = $('loop-a').value; $('loop-on').checked = true; };
 $('loop-b').onchange = () => { if (+$('loop-b').value < +$('loop-a').value) $('loop-a').value = $('loop-b').value; $('loop-on').checked = true; };
 $('b-start').onclick = () => { save(); startWithSheet({ ready: true }); };
@@ -3383,7 +3412,7 @@ const HAND_NAME = { R: 'Right', L: 'Left', B: 'Both' };
 $('b-hand').onclick = () => { if (!R || R.s.kind !== 'piano') return; let nx = { R: 'L', L: 'B', B: 'R' }[R.hand]; const at = songPos();
   if (nx !== 'B' && !R.s.notes.some(n => n.hand === nx)) nx = { R: 'L', L: 'B' }[nx];   // skip a hand the song doesn't have
   setHand(nx, true); start({ mode: R.opts.mode, hand: nx, speed: R.speed * 100, noLoop: !R.loop, ready: R.ready }); if (at > 0.5) seekTo(Math.floor(at / barDur(R.s)) * barDur(R.s), true); toast(HAND_NAME[nx] + (nx === 'B' ? ' hands' : ' hand only')); };
-function showNames() { $('b-names').setAttribute('aria-pressed', S.settings.names); $('b-pnames').textContent = 'Note letters: ' + (S.settings.names ? 'on' : 'off'); }
+function showNames() { if (window.LFDemo) window.LFDemo.fresh(); $('b-names').setAttribute('aria-pressed', S.settings.names); $('b-pnames').textContent = 'Note letters: ' + (S.settings.names ? 'on' : 'off'); }
 $('b-names').onclick = $('b-pnames').onclick = () => { S.settings.names = !S.settings.names; save(); showNames(); };
 showNames();
 addEventListener('keydown', e => { if (screen === 'play' && (e.key === 'p' || e.key === 'P') && cur && cur.kind === 'drums') togglePause(); });
@@ -3399,7 +3428,7 @@ function padPause() {
 }
 
 // ---------- drawing ----------
-const cv = $('cv'), cx = cv.getContext('2d'); let W = 0, H = 0, DPR = 1, layout = null;
+const cv = $('cv'); let cx = cv.getContext('2d'), mini = false; let W = 0, H = 0, DPR = 1, layout = null;
 function resize() {
   const r = cv.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
   if (R && R.run) DPR = Math.min(DPR, Math.max(1, Math.sqrt(1.6e6 / Math.max(1, W * H))));   // the road repaints every frame: cap the pixels so a TV browser or an old phone keeps up
@@ -3409,7 +3438,7 @@ addEventListener('resize', () => { if (screen === 'play') resize(); });
 const DRUM_ORDER = ['crash', 'hihat', 'snare', 'tom1', 'tom2', 'tom3', 'ride'];   // left to right as the kit sits in front of you
 const SHORT = { crash: 'Crash', hihat: 'Hat', snare: 'Snare', tom1: 'Tom 1', tom2: 'Tom 2', tom3: 'Floor', ride: 'Ride' };
 function makeLayout() {
-  const kh = Math.max(84, Math.min(170, H * 0.22)), hitY = H - kh;
+  const kh = mini ? Math.max(48, H * (cur.kind === 'drums' ? 0.42 : 0.3)) : Math.max(84, Math.min(170, H * 0.22)), hitY = H - kh;
   if (cur.kind === 'drums') {
     const lw = W / DRUM_ORDER.length, lanes = {}; DRUM_ORDER.forEach((id, i) => lanes[id] = { x: i * lw, w: lw });
     lanes.kick = { x: 0, w: W, kick: true };
@@ -3430,7 +3459,7 @@ function makeLayout() {
 function noteRect(n, pps) {
   const L = layout, k = L.keyX(keyOf(n)); if (!k) return null;
   const y = L.hitY - (n.t - R.t) * pps;
-  if (L.drums) { if (k.kick) return { x: 6, w: W - 12, y: y - 7, h: 14 }; return { x: k.x + k.w * 0.12, w: k.w * 0.76, y: y - 10, h: 20 }; }
+  if (L.drums) { if (k.kick) return { x: 6, w: W - 12, y: y - (mini ? 4 : 7), h: mini ? 8 : 14 }; return { x: k.x + k.w * 0.12, w: k.w * 0.76, y: y - (mini ? 6 : 10), h: mini ? 12 : 20 }; }
   const h = Math.max(10, n.d * pps); const inset = k.black ? 1 : k.w * 0.08;
   return { x: k.x + inset, w: k.w - inset * 2, y: y - h, h };
 }
@@ -3478,16 +3507,16 @@ function draw(now) {
   cx.shadowColor = R.waiting ? '#ff5fd2' : '#3ee0f5'; cx.shadowBlur = 12; cx.fillStyle = R.waiting ? 'rgba(255,95,210,.95)' : 'rgba(62,224,245,.9)'; cx.fillRect(0, L.hitY - 2, W, 3); cx.shadowBlur = 0;
   // keyboard / pads
   const tnow = performance.now();
-  const litCol = k => { const f = R.flash[k]; if (f && f.until > tnow) return f.col; if (M.held.size) for (const [note, h] of M.held) { const kk = L.drums ? M.laneOf(note) : note; if (kk === k && (!L.drums || tnow - h.t < 140)) return '#3ee0f5'; } if (R.lit[k] && R.lit[k] > tnow) return 'rgba(255,95,210,.85)'; return null; };
+  const litCol = k => { const f = R.flash[k]; if (f && f.until > tnow) return f.col; if (M.held.size && !mini) for (const [note, h] of M.held) { const kk = L.drums ? M.laneOf(note) : note; if (kk === k && (!L.drums || tnow - h.t < 140)) return '#3ee0f5'; } if (R.lit[k] && R.lit[k] > tnow) return 'rgba(255,95,210,.85)'; return null; };
   if (L.drums) {
     cx.fillStyle = '#07060e'; cx.fillRect(0, L.hitY, W, L.kh);
-    const kickH = Math.min(26, L.kh * 0.24);
+    const kickH = mini ? 18 : Math.min(26, L.kh * 0.24);
     DRUM_ORDER.forEach(id => {
       const ln = L.lanes[id], lane = M.LANES.find(l => l.id === id), c = litCol(id), r = Math.min(ln.w * 0.4, (L.kh - kickH) * 0.38), cxp = ln.x + ln.w / 2, cyp = L.hitY + (L.kh - kickH) / 2;
       cx.beginPath(); cx.arc(cxp, cyp, r, 0, 7); cx.fillStyle = c || '#1a1430'; cx.fill(); cx.lineWidth = 4; cx.strokeStyle = lane.col; cx.stroke();
-      let fs = Math.max(10, Math.min(17 * U, ln.w / 8, r * 0.5)), label = r < 44 ? SHORT[id] : lane.name;
+      let fs = Math.max(mini ? 7 : 10, Math.min(17 * U, ln.w / 8, r * 0.5)), label = r < 44 ? SHORT[id] : lane.name;
       cx.font = 'bold ' + fs + 'px system-ui'; if (cx.measureText(label).width > r * 1.7) { label = SHORT[id]; }
-      while (fs > 9 && cx.measureText(label).width > r * 1.7) { fs--; cx.font = 'bold ' + fs + 'px system-ui'; }   // the name always fits inside its pad
+      while (fs > (mini ? 5 : 9) && cx.measureText(label).width > r * 1.7) { fs--; cx.font = 'bold ' + fs + 'px system-ui'; }   // the name always fits inside its pad
       cx.fillStyle = c ? '#0d1424' : '#f3ead8'; cx.fillText(label, cxp, cyp + fs * 0.35);
       if (!M.st.heard) { const below = cyp + r + 13 <= H - kickH; cx.fillStyle = below ? '#9aa6c2' : (c ? '#0d1424' : '#9aa6c2'); cx.font = Math.min(11 * U, below ? 99 : r * 0.38) + 'px system-ui'; cx.fillText(lane.key.toUpperCase(), cxp, below ? cyp + r + 13 : cyp - r * 0.42); }
     });
@@ -3503,11 +3532,12 @@ function draw(now) {
   cx.globalAlpha = 1;
   R.pops = R.pops.filter(p => tnow - p.at < 700);
   cx.font = 'bold ' + 16 * U + 'px Inter, "Segoe UI", system-ui, sans-serif';
-  cx.font = '800 ' + 18 * U + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.lineWidth = 4; cx.strokeStyle = 'rgba(8,7,15,.85)'; cx.lineJoin = 'round';
-  for (const p of R.pops) { const k = L.keyX(p.k); if (!k) continue; const a = (tnow - p.at) / 700; cx.globalAlpha = a < 0.55 ? 1 : (1 - a) / 0.45; cx.fillStyle = p.col; const px = k.kick ? W / 2 : Math.min(W - 50, Math.max(50, k.x + k.w / 2)), py = L.hitY - 18 - a * 30 - (k.kick ? 24 : 0) - p.dy * U; cx.strokeText(p.text, px, py); cx.fillText(p.text, px, py); }
+  cx.font = '800 ' + (mini ? 11 : 18 * U) + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.lineWidth = 4; cx.strokeStyle = 'rgba(8,7,15,.85)'; cx.lineJoin = 'round';
+  for (const p of R.pops) { const k = L.keyX(p.k); if (!k) continue; const a = (tnow - p.at) / 700; cx.globalAlpha = a < 0.55 ? 1 : (1 - a) / 0.45; cx.fillStyle = p.col; const px = k.kick ? W / 2 : Math.min(W - 50, Math.max(50, k.x + k.w / 2 + (mini && !L.drums ? k.w / 2 + 28 : 0))), py = mini ? L.hitY - 6 : L.hitY - 18 - a * 30 - (k.kick ? 24 : 0) - p.dy * U; cx.strokeText(p.text, px, py); cx.fillText(p.text, px, py); }
   cx.globalAlpha = 1;
   cx.globalAlpha = 1; cx.textAlign = 'left';
-  if (R.hint && tnow - R.hint.at < 2200) { cx.globalAlpha = Math.min(1, (2200 - (tnow - R.hint.at)) / 500); cx.font = 'bold ' + Math.min(22 * U, W / 30) + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.textAlign = 'center'; cx.fillStyle = '#ffe08a'; cx.fillText(R.hint.text, W / 2, Math.max(40, L.hitY - 70)); cx.textAlign = 'left'; cx.globalAlpha = 1; }
+  if (R.hint && tnow - R.hint.at < 2200) { cx.globalAlpha = Math.min(1, (2200 - (tnow - R.hint.at)) / 500); cx.font = 'bold ' + Math.min(22 * U, W / 30) + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.textAlign = 'center'; let hx = W / 2; const hy = Math.max(40, L.hitY - 70); if (mini) { const w = cx.measureText(R.hint.text).width + 18; hx = w / 2 + 6; cx.fillStyle = 'rgba(8,7,15,.92)'; rr(6, hy - 16, w, 23, 8); cx.fill(); } cx.fillStyle = '#ffe08a'; cx.fillText(R.hint.text, hx, hy); cx.textAlign = 'left'; cx.globalAlpha = 1; }
+  if (mini) return;
   // HUD
   const st = R.stats; $('p-prog').style.width = Math.max(0, Math.min(100, (R.t / Math.max(0.1, R.s.end)) * 100)) + '%';
   $('p-hud').textContent = R.mode === 'listen' ? 'Listening' : (R.mode === 'wait' ? st.first + '/' + st.chords + (W < 600 ? '' : ' first try' + (st.streak > 2 ? ' · ' + st.streak + ' in a row' : '')) : Math.round(accuracy() * 100) + '%' + (W < 600 ? '' : ' · streak ' + st.streak)) + ' · ' + st.pts.toLocaleString() + ' pts';
@@ -3518,6 +3548,13 @@ function draw(now) {
     cx.fillStyle = f < 0.43 ? '#7dffb0' : f < 0.71 ? '#3ee0f5' : '#ff5fd2'; rr(mx, my + mh * (1 - f), 10 * U, mh * f, 5); cx.fill();
     cx.fillStyle = '#c2baea'; cx.font = 11 * U + 'px system-ui'; cx.textAlign = 'right'; cx.fillText(f < 0.43 ? 'soft' : f < 0.71 ? 'medium' : 'strong', mx - 4, my + 10 * U); cx.textAlign = 'left'; cx.globalAlpha = 1;
   }
+}
+
+// a small practice screen for the demos (demo.js): the real drawing, on another canvas, with a pretend player. Everything is put back before the next frame.
+function drawMini(c, w, h, RR, now) {
+  const was = [cx, W, H, layout, cur, R, screen];
+  try { mini = true; cx = c; W = w; H = h; cur = RR.s; R = RR; screen = 'play'; layout = RR.lay || (RR.lay = makeLayout()); draw(now); }
+  finally { mini = false; [cx, W, H, layout, cur, R, screen] = was; }
 }
 
 // rewind: drag the progress bar, drag the falling notes, scroll, or use the arrow keys
@@ -3882,7 +3919,7 @@ window.__lfSongList = () => SONGS.map(s => ({ id: s.id, title: s.title })).conca
 window.__lfSongById = id => { const b = SONGS.find(s => s.id === id); if (b) return b; const m = S.mine.find(x => x.id === id); try { return m ? songFromMine(m) : null; } catch (e) { return null; } };
 
 // test hook for the gate and the tests
-window.__lf = { toast, starsFor, showBadges, startRunSong, songEnd, starHtml, esc, save, barDur, S, get R() { return R; }, get screen() { return screen; }, songs: SONGS, open: id => openSetup(SONGS.find(s => s.id === id)), start, finish, go, prepare, buildSong, guess, songFromMine, openEditor, edSongNow: () => edSong(), get rec() { return rec; } };
+window.__lf = { drawMini, toast, starsFor, showBadges, startRunSong, songEnd, starHtml, esc, save, barDur, S, get R() { return R; }, get screen() { return screen; }, songs: SONGS, open: id => openSetup(SONGS.find(s => s.id === id)), start, finish, go, prepare, buildSong, guess, songFromMine, openEditor, edSongNow: () => edSong(), get rec() { return rec; } };
 })();
 
 </script>
@@ -4695,8 +4732,9 @@ function renderHome() {
 function renderPaths(p) {
   $('lh-paths').innerHTML = Object.entries(D.PATHS).map(([k, v]) => { const list = pathFor(p, k), n = list.filter(l => p.done[l.id] && p.done[l.id].stars >= NEED_STARS(p)).length;
     const go = nextLesson(Object.assign({}, p, { path: k })), nx = list.includes(go) && go, on = p.path === k;
-    return '<button class="key card lpathc' + (on ? ' on' : '') + '" data-p="' + k + '" aria-pressed="' + on + '"><b>' + (on ? '▶ ' : '') + esc(v.name) + '</b><span>' + esc(v.blurb) + '</span>' +
+    return '<button class="key card lpathc' + (on ? ' on' : '') + '" data-p="' + k + '" aria-pressed="' + on + '"><span class="demo" id="lp-demo-' + k + '"></span><b>' + (on ? '▶ ' : '') + esc(v.name) + '</b><span>' + esc(v.blurb) + '</span>' +
       '<span class="lprog"><i style="width:' + Math.round(n / list.length * 100) + '%"></i></span><small>' + n + ' of ' + list.length + ' mini lessons' + (n === list.length ? ' · done!' : nx ? ' · next: ' + esc(p.kid && nx.kidTitle || nx.title) : '') + '</small></button>'; }).join('');
+  if (window.LFDemo) for (const k in D.PATHS) LFDemo.set('lp-demo-' + k, 'lesson', { path: k });
   $('lh-paths').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { if (p.path === b.dataset.p) return; p.path = b.dataset.p; save(); renderHome(); LF.toast && LF.toast('Now following: ' + D.PATHS[p.path].name); });
 }
 function act(a) {
@@ -5396,7 +5434,7 @@ const handCol = h => h === 'L' ? LEFT : RIGHT;
 const calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
 // ---------- layout: keys from the notes you play, wide enough to read ----------
-function layout(W, H, R) {
+function layout(W, H, R, mini) {      // mini: a small demo picture (demo.js), so the page's own buttons stay where they are
   const side = H < 480 && W > H, tall = !side && (W < 700 || H > W), U = side ? Math.max(0.62, H / 560) : tall ? Math.min(1.3, Math.max(0.72, W / 520)) : Math.min(W / 1280, H / 720);
   let lo = 127, hi = 0; for (const n of R.targets) { lo = Math.min(lo, n.n); hi = Math.max(hi, n.n); }
   if (lo > hi) { lo = 60; hi = 72; }
@@ -5405,7 +5443,7 @@ function layout(W, H, R) {
   const least = tall ? 8 : 11;
   for (let up = true; count(lo, hi) < least; up = !up) { if (up) { hi++; if (!isW(hi)) hi++; } else { lo--; if (!isW(lo)) lo--; } }
   const nW = count(lo, hi), roadW = Math.min(nW * (side ? 70 : 62) * U, W * (tall ? 0.96 : side ? 0.9 : 0.92)), ww = (side || tall ? W * (tall ? 0.96 : 0.9) : roadW) / nW, rw = ww * nW, x0 = (W - rw) / 2;
-  const foot = (side ? 16 : 34) * U, kh = Math.max(side ? 78 : 96, H * (side ? 0.23 : tall ? 0.15 : 0.178)), hitY = H - foot - kh, hor = H * (side ? 0.27 : tall ? 0.27 : 0.33);
+  const foot = (side ? 16 : 34) * U, kh = mini ? 52 : Math.max(side ? 78 : 96, H * (side ? 0.23 : tall ? 0.15 : 0.178)), hitY = H - foot - kh, hor = H * (mini ? 0.36 : side ? 0.27 : tall ? 0.27 : 0.33);
   const keys = {}; let i = 0;
   for (let n = lo; n <= hi; n++) if (isW(n)) keys[n] = { x: x0 + i++ * ww, w: ww, black: false };
   for (let n = lo; n <= hi; n++) if (!isW(n)) keys[n] = { x: keys[n - 1].x + ww * 0.7, w: ww * 0.6, black: true };
@@ -5413,6 +5451,7 @@ function layout(W, H, R) {
   const L = { drums: false, U, side, tall, wide, keys, lo, hi, ww, x0, rw, kh, foot, hitY, hor, cx: W / 2, keyX: k => keys[k] };
   L.gx = 142 * U; L.gy = wide ? 236 * U : hitY - 82 * U; L.gr = (wide ? 74 : 92) * U;
   L.nx = W - 142 * U; L.nh = (wide ? 130 : 190) * U; L.ny = wide ? 146 * U : hitY - 150 * U;
+  if (mini) { L.strip = 54; return L; }
   const g = document.getElementById('b-glow'), top = side || tall, pb = document.getElementById('b-pause'), ps = top ? 44 : Math.max(44, 48 * U);
   pb.style.cssText = 'left:' + (top ? 8 : 34 * U) + 'px;top:' + (top ? 6 : 36 * U) + 'px;width:' + ps + 'px;height:' + ps + 'px';
   if (top) { L.strip = side ? 54 : 106; g.style.cssText = 'left:' + (W * 0.61) + 'px;top:' + (side ? 4 : 58) + 'px;width:' + (W * (side ? 0.19 : 0.38)) + 'px;height:46px'; }
@@ -5424,9 +5463,9 @@ function layout(W, H, R) {
 // The sky, sun and road are painted once on their own canvas behind the notes, so a frame only draws what moves.
 let bgKey = '';
 const scene = () => document.getElementById('cv-bg');
-function backdrop(W, H, DPR, L, gal, on) {
-  const key = [W, H, DPR, gal.id, L.hor, L.x0, L.lo, L.hi, on].join(), el = scene(); if (key === bgKey) return;
-  bgKey = key; el.width = Math.round(W * DPR); el.height = Math.round(H * DPR);
+function backdrop(W, H, DPR, L, gal, on, own) {      // own: a demo's private canvas and key
+  const key = [W, H, DPR, gal.id, L.hor, L.x0, L.lo, L.hi, on].join(), el = own ? own.el : scene(); if (key === (own ? own.key : bgKey)) return;
+  if (own) own.key = key; else bgKey = key; el.width = Math.round(W * DPR); el.height = Math.round(H * DPR);
   const x = el.getContext('2d'); x.scale(DPR, DPR); sky(x, W, H, L.hor, gal, L.strip || 0); road(x, W, L, on);
 }
 // a still of the same place for the star map (no galaxy: just stars) and the score screens
@@ -5442,7 +5481,7 @@ function sky(x, W, H, h, gal, top) {
   const sk = x.createLinearGradient(0, 0, 0, h); sk.addColorStop(0, gal.sky[0]); sk.addColorStop(0.55, gal.sky[1]); sk.addColorStop(1, gal.sky[2]); x.fillStyle = sk; x.fillRect(0, 0, W, h);
   for (let i = 0; i < 150; i++) { x.fillStyle = 'rgba(255,255,255,' + (rnd() * 0.7).toFixed(2) + ')'; x.fillRect(rnd() * W, rnd() * h * 0.62, 1.6, 1.6); }
   // the sun, drawn as one octave of piano keys
-  const r0 = 120 * u * (W < 700 ? 1.4 : 1), sy = h - (top ? 30 : 44) * u, r = top ? Math.min(r0 * 1.25, sy - top - 10) : r0, cx = W / 2, sg = x.createLinearGradient(0, sy - r, 0, sy); sg.addColorStop(0, gal.sun[0]); sg.addColorStop(1, gal.sun[1]);
+  const r0 = 120 * u * (W < 700 ? 1.4 : 1), sy = h - (top ? 30 : 44) * u, r = top ? Math.max(4, Math.min(r0 * 1.25, sy - top - 10)) : r0, cx = W / 2, sg = x.createLinearGradient(0, sy - r, 0, sy); sg.addColorStop(0, gal.sun[0]); sg.addColorStop(1, gal.sun[1]);
   x.save(); x.fillStyle = sg; x.shadowColor = gal.sun[1]; x.shadowBlur = 60; x.beginPath(); x.arc(cx, sy, r, Math.PI, 0); x.fill(); x.shadowBlur = 0; x.clip(); x.fillStyle = gal.sky[1];
   const kw = r * 2 / 7; for (let i = 1; i < 7; i++) x.fillRect(cx - r + i * kw - 1.5, sy - r, 3, r); for (const b of [0, 1, 3, 4, 5]) x.fillRect(cx - r + (b + 0.7) * kw, sy - r, kw * 0.6, r * 0.52); x.restore();
   x.fillStyle = '#140526'; x.beginPath(); x.moveTo(0, h); for (let X = 0; X <= W + 40; X += 40) x.lineTo(X, h - (44 - Math.sin(X * 0.013 + 1) * 28 - Math.sin(X * 0.05) * 10) * u); x.lineTo(W, h); x.fill();
@@ -5468,7 +5507,7 @@ function draw(c, L, W, H, DPR, R, now, o) {
   const g = R.game, run = R.run, U = L.U, on = LFGame.glowing(R), look = (R.s.look || 2.8) * R.speed, y0 = L.hitY, vy = L.hor, cx = L.cx, beat = 60 / R.s.bpm;
   const px = (x, s) => cx + (x - cx) * s, py = s => vy + (y0 - vy) * s, D = t => (t - R.t) / look;
   const quad = (xa, xb, d0, d1) => { const a = S(d0), b = S(d1); c.beginPath(); c.moveTo(px(xa, a), py(a)); c.lineTo(px(xb, a), py(a)); c.lineTo(px(xb, b), py(b)); c.lineTo(px(xa, b), py(b)); c.closePath(); };
-  c.globalAlpha = 1; c.shadowBlur = 0; backdrop(W, H, DPR, L, run.gal, on); c.clearRect(0, 0, W, H);
+  c.globalAlpha = 1; c.shadowBlur = 0; backdrop(W, H, DPR, L, run.gal, on, o.bg); c.clearRect(0, 0, W, H); if (o.bg) c.drawImage(o.bg.el, 0, 0, W, H);
   const xl = L.x0, xr = L.x0 + L.rw;
   if (g.d.fail && g.energy < 25) { c.strokeStyle = '#ff3b55'; c.lineWidth = 7 * U; c.globalAlpha = calm.matches ? 0.7 : 0.45 + 0.4 * Math.sin(now / 260); for (const x of [xl, xr]) { c.beginPath(); c.moveTo(x, y0); c.lineTo(px(x, S(9)), py(S(9))); c.stroke(); } c.globalAlpha = 1; }     // nearly out of fuel: the road edges pulse red
   // ground lines roll toward you with the song, one per half beat
@@ -5512,7 +5551,7 @@ function draw(c, L, W, H, DPR, R, now, o) {
   c.globalAlpha = 1;
 
   // ---------- keyboard: the hit line. A pressed key sinks and takes the colour of the hand that played it ----------
-  const litKey = {}; for (const [n] of M.held) litKey[n] = 1; for (const n in R.flash) if (R.flash[n].until > now) litKey[n] = R.flash[n].col === '#ff5d73' ? 2 : 1;
+  const litKey = {}; if (!o.bg) for (const [n] of M.held) litKey[n] = 1; for (const n in R.flash) if (R.flash[n].until > now) litKey[n] = R.flash[n].col === '#ff5d73' ? 2 : 1;
   const colOf = n => litKey[n] === 2 ? '#ff5d73' : R.keyHand[n] === 'L' ? LEFT : R.keyHand[n] === 'R' ? RIGHT : '#b9a8ff';
   c.fillStyle = '#05030c'; c.fillRect(xl - 12 * U, y0 - 3 * U, L.rw + 24 * U, L.kh + 9 * U);
   for (const [w, a] of [[12, 0.2], [3, 1]]) { c.globalAlpha = a; c.strokeStyle = edge; c.lineWidth = w * U; c.beginPath(); c.moveTo(xl - 4 * U, y0); c.lineTo(xr + 4 * U, y0); c.stroke(); } c.globalAlpha = 1;
@@ -5539,38 +5578,38 @@ function draw(c, L, W, H, DPR, R, now, o) {
     const t = String(R.clicks.length), f = (L.side ? 64 : 96) * U, y = L.side || L.tall ? vy * 0.5 + L.strip * 0.5 : vy * 0.6; text(c, t, cx,     /* in the sky: the first notes stay readable */
       y + f * 0.36, '900 ' + f + 'px ' + ORB, '#fff', 'center', 10 * U); text(c, 'GET READY', cx, y + f * 0.36 + 30 * U, '700 ' + Math.max(12, 18 * U) + 'px ' + ORB, GOLD, 'center', 4 * U);
   }
-  hud(c, L, W, H, R, now, o, on);
+  if (!o.bare) hud(c, L, W, H, R, now, o, on);     // bare: a demo too small for words
 }
 
 // ---------- dashboard ----------
 function hud(c, L, W, H, R, now, o, on) {
   const g = R.game, st = R.stats, run = R.run, U = L.U, m = LFGame.mult(R), ready = g.glow >= 100 && !on, fuel = g.d.fail, F = px => Math.max(11, px * U);
   const judged = st.perfect + st.good + st.miss, stars = judged < 4 ? 0 : o.starsFor(o.acc()), pct = Math.max(0, Math.min(1, R.t / R.s.end)), sh = !calm.matches && now - g.shakeAt < 220 ? Math.sin((now - g.shakeAt) / 18) * 5 * U : 0;
-  const btn = document.getElementById('b-glow'), gs = on ? 'on' : ready ? 'ready' : 'empty'; if (btn.dataset.state !== gs) btn.dataset.state = gs;
+  if (!o.bg) { const btn = document.getElementById('b-glow'), gs = on ? 'on' : ready ? 'ready' : 'empty'; if (btn.dataset.state !== gs) btn.dataset.state = gs; }
   // what just happened: the newest judgement, never over the notes
   R.pops = R.pops.filter(p => now - p.at < 700); const last = R.pops[R.pops.length - 1], held = last && /^(Held|Let go)/.test(last.text);
   const nit = on ? g.glowLeft / 8 : g.glow / 100, starTxt = '★'.repeat(stars), rest = '★'.repeat(3 - stars);
   const drawStars = (x, y, f) => { const ft = '700 ' + f + 'px ' + INT; c.font = ft; const w = c.measureText('★').width; text(c, rest, x, y, ft, 'rgba(255,255,255,.3)', 'right', 3); text(c, starTxt, x - w * (3 - stars), y, ft, GOLD, 'right', 3); return w * 3; };
   const grad = (x0, y0, x1, y1) => { const q = c.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, RIGHT); q.addColorStop(1, PINK); return q; };
   if (last) {     // the word lands on the key you played, where your eyes are, and never covers a note still coming
-    const k = L.keys[last.k], a = (now - last.at) / 700, t = held ? last.text : last.text.toUpperCase().replace(/ \(.*/, ''), sub = /early|late/.exec(last.text), f = L.side || L.tall ? 17 : 25 * U;
+    const k = L.keys[last.k], a = (now - last.at) / 700, t = held ? last.text : last.text.toUpperCase().replace(/ \(.*/, ''), sub = /early|late/.exec(last.text), f = o.bg ? 11 : L.side || L.tall ? 17 : 25 * U;
     if (k) { c.font = '900 ' + f + 'px ' + ORB; const w = c.measureText(t).width / 2 + 8, x = Math.max(w, Math.min(W - w, k.x + k.w / 2)), y = L.hitY + L.kh * 0.36 - (calm.matches ? 0 : Math.max(0, 1 - a * 6) * -8 * U), col = last.text === 'Miss' ? '#ff8a99' : last.text === 'Perfect' || t[0] === 'H' ? '#fff' : GOLD;
       c.globalAlpha = a < 0.6 ? 1 : (1 - a) / 0.4; box(c, x - w, y - f * 1.02, w * 2, f * (sub ? 2.15 : 1.36), 8 * U); c.fillStyle = 'rgba(8,3,20,.86)'; c.fill(); text(c, t, x, y, '900 ' + f + 'px ' + ORB, col, 'center'); if (sub) text(c, 'a bit ' + sub[0], x, y + f * 0.85, '700 ' + Math.max(12, f * 0.66) + 'px ' + INT, '#fff', 'center'); c.globalAlpha = 1; }
   }
   const songNo = (run.i + 1) + ' / ' + run.list.length;
 
   if (L.side || L.tall) {     // phones: everything in strips above the road. Sideways = one row, upright = two.
-    const h = L.strip, x = 60, one = L.side, y = one ? 14 : 68, sx = W - 12, tw = one ? W * 0.27 : W - 60 - 130;
-    const zx = one ? W * 0.36 : 14, fx = one ? W * 0.475 : W * 0.34, fw = one ? W * 0.13 : W * 0.24, nx = one ? W * 0.62 : W * 0.62, nw = one ? W * 0.17 : W * 0.38 - 12, bh = 11, lab = '700 12px ' + ORB;
+    const h = L.strip, x = 60, one = L.side, y = one ? 14 : 68, sx = W - 12, tw = one ? Math.min(W * 0.27, W * 0.36 - 68) : W - 60 - 130;
+    const zx = one ? W * 0.36 : 14, fx = one ? W * 0.475 : W * 0.34, fw = one ? W * 0.13 : W * 0.24, nx = one ? W * 0.62 : W * 0.62, nw = o.bg ? W * 0.13 : one ? W * 0.17 : W * 0.38 - 12, bh = 11, lab = '700 12px ' + ORB;
     const bar = (bx, bw, v, col) => { box(c, bx, y, bw, bh, 5); c.fillStyle = 'rgba(255,255,255,.18)'; c.fill(); if (v > 0.02) { box(c, bx, y, bw * v, bh, 5); c.fillStyle = col; c.fill(); } };
     c.fillStyle = 'rgba(8,3,20,.72)'; c.fillRect(0, 0, W, h);
-    text(c, R.s.title, x, 27, fit(c, R.s.title, tw, 19, '400', RIG), '#fff'); { const rn = window.LFRun && LFRun.run, drill = rn && rn.gal && rn.gal.id === 'warmup'; text(c, (drill ? 'DRILL ' : '') + songNo + ' · ' + g.d.name.toUpperCase() + (drill && rn.ramp ? ' · ' + Math.round(R.speed * 100) + '%' : ''), x, 45, lab, GOLD); }
+    text(c, R.s.title, x, 27, fit(c, R.s.title, tw, 19, '400', RIG), '#fff'); { const rn = !o.bg && window.LFRun && LFRun.run, drill = rn && rn.gal && rn.gal.id === 'warmup'; text(c, o.bg ? g.d.name.toUpperCase() : (drill ? 'DRILL ' : '') + songNo + ' · ' + g.d.name.toUpperCase() + (drill && rn.ramp ? ' · ' + Math.round(R.speed * 100) + '%' : ''), x, 45, lab, GOLD); }
     text(c, st.pts.toLocaleString(), sx, 28, '900 21px ' + (st.pts ? ORB : RIG), '#fff', 'right'); drawStars(sx, 46, 15);
-    text(c, '×' + m, zx + sh, y + 20, '900 28px ' + ORB, on ? '#ff8fbd' : '#fff'); const mw = c.measureText('×' + m).width; if (g.combo) { text(c, String(g.combo), zx + mw + 8, y + 8, '800 14px ' + INT, GOLD); text(c, 'combo', zx + mw + 8, y + 22, '700 12px ' + INT, GOLD); }
+    text(c, '×' + m, zx + sh, y + 20, '900 28px ' + ORB, on ? '#ff8fbd' : '#fff'); const mw = c.measureText('×' + m).width; if (g.combo && !(o.bg && fuel)) { text(c, String(g.combo), zx + mw + 8, y + 8, '800 14px ' + INT, GOLD); text(c, 'combo', zx + mw + 8, y + 22, '700 12px ' + INT, GOLD); }
     if (fuel) { bar(fx, fw, g.energy / 100, g.energy < 25 ? '#ff5d73' : GOLD); text(c, g.energy < 25 ? 'LOW FUEL' : 'FUEL', fx, y + 27, lab, g.energy < 25 ? '#ff8a99' : GOLD); }
     bar(nx, nw, nit, ready ? '#fff' : grad(nx, 0, nx + nw, 0)); text(c, on ? 'NITRO ×2' : ready ? 'TAP: NITRO' : 'NITRO', nx, y + 27, lab, on || ready ? '#fff' : RIGHT);
     c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(0, h, W, 3); c.fillStyle = GOLD; c.fillRect(0, h, W * pct, 3);
-    legend(c, W - 12, h + 14, U, R, true);
+    if (!o.bg) legend(c, W - 12, h + 14, U, R, true);
     return;
   }
   // song card (the pause button sits at its left), the route of 5 songs, and the score
@@ -5635,7 +5674,7 @@ function help(p) {
 function cycle(k) { const h = help(), v = HELP[k]; h[k] = v[(v.indexOf(h[k]) + 1) % v.length]; window.__lf.save(); showHelp(); return h[k]; }
 function chips(box, short) {
   const h = help(); box.innerHTML = Object.keys(HELP).map(k => '<button data-help="' + k + '" aria-pressed="' + (h[k] !== 'off' && h[k] !== false) + '" aria-label="' + LABEL[k][h[k]] + '">' + (short ? SHORT : LABEL)[k][h[k]] + '</button>').join('');
-  box.querySelectorAll('button').forEach(b => b.onclick = () => { const k = b.dataset.help; cycle(k); chips(box, short); const f = box.querySelector('[data-help=' + k + ']'); if (f && box !== $('pg-help')) f.focus({ preventScroll: true }); else if (f) f.blur(); });
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { const k = b.dataset.help; cycle(k); chips(box, short); if (window.LFDemo) LFDemo.set('m-demo', null, { help: help() }); const f = box.querySelector('[data-help=' + k + ']'); if (f && box !== $('pg-help')) f.focus({ preventScroll: true }); else if (f) f.blur(); });
 }
 const idOf = (midi, hand) => (hand === 'L' ? 'L' : 'R') + midi;            // the same key looks different on each staff
 const known = (n) => (+(person().read || {})[idOf(n.n, n.hand)] || 0) >= KNOWN;
@@ -5932,6 +5971,7 @@ function renderMap() {
   if (page) { $('m-pace').querySelectorAll('[data-rpace]').forEach(b => { b.setAttribute('aria-pressed', (b.dataset.rpace === 'wait') === p.wait); b.onclick = () => { p.wait = b.dataset.rpace === 'wait'; LF.save(); renderMap(); $('m-pace').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); }; });
     LFPage.chips($('m-help'), true); if (window.Sheet) Sheet.ensure().catch(() => {}); }
   const H = G.HANDS[handOf(p)]; $('m-dhelp').hidden = warm; $('m-dhelp').textContent = warm ? '' : (diff === 'hard' && H.hard || H.blurb) + ' ' + G.DIFFS[diff].blurb;
+  if (window.LFDemo) LFDemo.set('m-demo', page ? 'page' : 'drive', { gal: me, diff, hand: handOf(p), wait: p.wait, help: page ? LFPage.help() : null });
   $('m-rampw').hidden = !warm || kid; $('m-ramp').checked = p.ramp; $('m-ramp').onchange = () => { p.ramp = $('m-ramp').checked; LF.save(); };
   $('m-launch').disabled = !open; $('m-launch').textContent = open ? 'Launch ✦' : 'Locked';
   $('m-band').checked = S.settings.band !== false; $('m-bandvol').value = S.settings.bandVol;
@@ -6015,6 +6055,248 @@ $('g-keep').onclick = () => { const g = run.gal; person(run.who).cat = g.id; S.s
 $('g-map').onclick = end;
 
 window.LFRun = { forPage, starsAt, paceOf, enter(id) { if (id === 'map') { renderMap(); const b = $('m-launch').disabled ? document.querySelector('.gal.here') : $('m-launch'); if (b && !(window.HQ_PAD && !HQ_PAD.on)) b.focus({ preventScroll: true }); if (window.LFDrive) window.LFDrive.still($('m-sky'), null); } if (id !== 'leg') { clearInterval(timer); timer = 0; } }, songDone, again, end, next, launch, get run() { return run; }, deal, arrange, person, total, songStars, isOpen, nextRun, inCat, renderMap };
+})();
+
+</script>
+<script>
+/* Demos (Dec 24, 2026): the small silent screens that show what a mode looks like before you go in. A pretend player plays a few
+   bars of Ode to Joy. The Game's road and the Practice screen are the real drawing code at a small size (drive.js, app.js), so a
+   demo can't drift away from the real thing; the sheet page, the lessons and the drums are drawn here to match theirs.
+   They never make a sound, read a key, save anything, or run while you can't see them. */
+(function () {
+'use strict';
+const $ = id => document.getElementById(id), M = window.MidiCore, LF = window.__lf, calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+const INT = 'Inter, "Segoe UI", system-ui, sans-serif', ORB = 'Orbitron, Inter, system-ui, sans-serif', TAU = Math.PI * 2;
+const CY = '#3ee0f5', PK = '#ff5fd2', GOLD = '#ffcf6b', RED = '#ff5d73', INK = '#1b1626';
+// the two clefs, in staff spaces from the top line (outlines from VexFlow's open Gonville set, the same ones the sheet view draws)
+const CLEF = { treble: new Path2D('M0.5 3M1.91 -1.32C1.91 -1.32,1.92 -1.32,1.93 -1.32C1.96 -1.32,2 -1.29,2.06 -1.22C2.29 -0.95,2.46 -0.48,2.46 -0.1C2.46 -0.08,2.45 -0.05,2.45 -0.02C2.42 0.43,2.24 0.8,1.87 1.15L1.78 1.25L1.74 1.28L1.74 1.3L1.76 1.38L1.79 1.54L1.82 1.68C1.87 1.88,1.89 1.98,1.89 1.98C1.89 1.98,1.89 1.98,1.89 1.98C1.89 1.98,1.9 1.98,1.91 1.97C1.93 1.97,1.97 1.97,2.02 1.97C2.06 1.97,2.09 1.97,2.11 1.97C2.51 2.03,2.83 2.32,2.92 2.73C2.93 2.79,2.94 2.86,2.94 2.94C2.94 3.33,2.71 3.7,2.32 3.87C2.29 3.89,2.29 3.89,2.29 3.89L2.29 3.89C2.29 3.89,2.3 3.96,2.32 4.03L2.36 4.25L2.4 4.43C2.42 4.54,2.44 4.62,2.44 4.69C2.44 4.76,2.43 4.81,2.41 4.88C2.31 5.28,1.97 5.52,1.6 5.52C1.42 5.52,1.24 5.46,1.08 5.33C0.93 5.21,0.87 5.1,0.87 4.96C0.87 4.7,1.08 4.53,1.29 4.53C1.36 4.53,1.44 4.55,1.51 4.59C1.63 4.68,1.69 4.8,1.69 4.93C1.69 5.12,1.55 5.3,1.33 5.32L1.3 5.32L1.32 5.33C1.42 5.37,1.51 5.39,1.6 5.39C1.84 5.39,2.06 5.27,2.19 5.07C2.26 4.95,2.3 4.82,2.3 4.68C2.3 4.63,2.29 4.58,2.28 4.52C2.28 4.51,2.27 4.47,2.26 4.43C2.2 4.11,2.16 3.93,2.16 3.93C2.16 3.93,2.16 3.93,2.16 3.93C2.16 3.93,2.14 3.93,2.14 3.94C2.11 3.94,2.05 3.96,2.02 3.96C1.96 3.97,1.9 3.97,1.84 3.97C1.27 3.97,0.75 3.59,0.57 3.03C0.52 2.88,0.5 2.73,0.5 2.58C0.5 2.28,0.59 1.99,0.78 1.73C0.98 1.44,1.18 1.2,1.43 0.94L1.51 0.85L1.49 0.75L1.46 0.57L1.41 0.35C1.39 0.26,1.38 0.18,1.37 0.17C1.36 0.07,1.35 -0.02,1.35 -0.12C1.35 -0.48,1.47 -0.83,1.69 -1.11C1.76 -1.19,1.87 -1.31,1.91 -1.32M2.08 -0.75C2.08 -0.75,2.07 -0.75,2.06 -0.75C1.94 -0.75,1.79 -0.64,1.68 -0.48C1.58 -0.32,1.52 -0.11,1.52 0.11C1.52 0.17,1.53 0.23,1.53 0.29C1.54 0.33,1.55 0.36,1.57 0.46L1.61 0.64C1.62 0.7,1.63 0.74,1.63 0.75L1.63 0.75C1.63 0.75,1.72 0.65,1.75 0.62C2.04 0.29,2.21 -0.05,2.25 -0.36C2.25 -0.38,2.25 -0.41,2.25 -0.44C2.25 -0.53,2.24 -0.61,2.22 -0.66C2.2 -0.7,2.14 -0.74,2.08 -0.75M1.65 1.48C1.64 1.44,1.63 1.41,1.63 1.4C1.63 1.4,1.63 1.4,1.63 1.4C1.62 1.4,1.5 1.55,1.41 1.65C1.27 1.82,1.11 2.04,1.05 2.14C0.93 2.35,0.87 2.57,0.87 2.8C0.87 2.95,0.89 3.09,0.95 3.22C1.1 3.62,1.46 3.87,1.85 3.87C1.89 3.87,1.95 3.87,1.99 3.86C2.06 3.85,2.14 3.83,2.14 3.82L2.14 3.82C2.14 3.82,2.13 3.79,2.12 3.76L2.04 3.35L1.97 3.04L1.93 2.82L1.88 2.62C1.86 2.49,1.85 2.46,1.85 2.46C1.85 2.46,1.85 2.46,1.85 2.46C1.83 2.46,1.74 2.5,1.7 2.53C1.55 2.64,1.47 2.8,1.47 2.96C1.47 3.12,1.55 3.27,1.69 3.36C1.72 3.38,1.73 3.39,1.73 3.41C1.73 3.42,1.73 3.43,1.73 3.43C1.73 3.46,1.71 3.48,1.68 3.48C1.67 3.48,1.65 3.48,1.63 3.47C1.37 3.35,1.19 3.08,1.19 2.78L1.19 2.78C1.19 2.43,1.41 2.13,1.74 2.02L1.76 2.01L1.73 1.87L1.65 1.48M2.08 2.44C2.06 2.44,2.03 2.44,2.01 2.44C2.01 2.44,2 2.44,1.99 2.44L1.98 2.44L1.99 2.49L2.05 2.77L2.09 2.96L2.13 3.14L2.21 3.54L2.24 3.69C2.25 3.73,2.26 3.77,2.26 3.77C2.26 3.77,2.26 3.77,2.26 3.77C2.27 3.77,2.31 3.74,2.35 3.71C2.49 3.61,2.6 3.45,2.64 3.28C2.66 3.23,2.66 3.17,2.66 3.12C2.66 2.78,2.42 2.48,2.08 2.44'), bass: new Path2D('M0.5 1M1.38 -0.01C1.41 -0.01,1.43 -0.01,1.46 -0.01C1.56 -0.01,1.68 0,1.78 0.02C2.25 0.12,2.57 0.44,2.63 0.86C2.64 0.91,2.64 0.95,2.64 1C2.64 1.26,2.55 1.59,2.4 1.87C2.04 2.53,1.38 3,0.58 3.17C0.57 3.17,0.55 3.18,0.54 3.18C0.51 3.18,0.5 3.16,0.5 3.13C0.5 3.11,0.5 3.1,0.56 3.07C1.47 2.73,2.08 1.99,2.13 1.16C2.14 1.12,2.14 1.07,2.14 1.03C2.14 0.63,2.01 0.33,1.77 0.18C1.67 0.11,1.56 0.08,1.44 0.08C1.17 0.08,0.89 0.23,0.77 0.49C0.76 0.51,0.74 0.55,0.74 0.56C0.74 0.56,0.74 0.56,0.74 0.56C0.74 0.56,0.74 0.55,0.75 0.55C0.82 0.51,0.89 0.49,0.96 0.49C1.06 0.49,1.17 0.53,1.24 0.61C1.31 0.69,1.35 0.79,1.35 0.88C1.35 1.07,1.21 1.26,0.99 1.28C0.98 1.28,0.96 1.28,0.95 1.28C0.71 1.28,0.52 1.06,0.52 0.79C0.52 0.78,0.52 0.77,0.52 0.77C0.53 0.36,0.91 0.02,1.38 -0.01M2.92 0.38C2.92 0.38,2.92 0.38,2.93 0.38C2.95 0.38,2.98 0.38,2.98 0.39C3.05 0.41,3.09 0.47,3.09 0.53C3.09 0.58,3.06 0.63,3.01 0.66C2.99 0.68,2.97 0.68,2.94 0.68C2.9 0.68,2.86 0.66,2.83 0.63C2.8 0.6,2.79 0.57,2.79 0.53C2.79 0.46,2.84 0.39,2.92 0.38M2.92 1.32C2.92 1.32,2.92 1.32,2.93 1.32C2.95 1.32,2.98 1.33,2.98 1.33C3.05 1.35,3.09 1.41,3.09 1.48C3.09 1.53,3.06 1.58,3.01 1.6C2.99 1.62,2.97 1.62,2.94 1.62C2.9 1.62,2.86 1.6,2.83 1.57C2.8 1.54,2.79 1.51,2.79 1.48C2.79 1.4,2.84 1.33,2.92 1.32') };
+
+// ---------- the tune: Ode to Joy, four bars, both hands ----------
+const BPM = 96, B = 60 / BPM, BEATS = 16;
+const RH = [[0, 1, 64], [1, 1, 64], [2, 1, 65], [3, 1, 67], [4, 1, 67], [5, 1, 65], [6, 1, 64], [7, 1, 62], [8, 1, 60], [9, 1, 60], [10, 1, 62], [11, 1, 64], [12, 1.5, 64], [13.5, 0.5, 62], [14, 2, 62]];
+const LH = [[0, 4, 48], [4, 4, 43], [8, 4, 48], [12, 4, 43]];
+const LH_ALL = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [i * 2, 2, i % 2 ? 55 : i % 4 ? 43 : 48]);      // Hard plays every note, so the left hand is busier
+const BEAT = []; for (let i = 0; i < BEATS; i++) BEAT.push([i, 'hihat'], [i, i % 2 ? 'snare' : 'kick']);
+const mk = (list, hand, d) => list.map(([b, len, n]) => ({ b, len, t: b * B, d: len * B * 0.94, n: n + (d || 0), hand, target: true }));
+
+// a pretend run: the same shape of data the real screens read
+function player(o) {
+  const drums = o.kind === 'drums', hand = o.hand || 'B';
+  const pick = o.only || (o.game && hand), g = o.game && (window.GAME_DATA.DIFFS[o.diff] || window.GAME_DATA.DIFFS.normal), both = mk(RH, 'R').concat(mk(o.diff === 'hard' ? LH_ALL : LH, 'L'));
+  let notes = drums ? BEAT.map(([b, lane]) => ({ b, len: 0.5, t: b * B, d: 0.1, lane, n: M.LANE_NOTE[lane], hand: 'R', target: o.hand === 'H' ? lane !== 'kick' : o.hand === 'F' ? lane === 'kick' : true })) :
+    pick === 'R' ? mk(RH, 'R') : pick === 'L' ? mk(RH, 'L', -12) : both;
+  if (!drums && !pick) notes.forEach(n => n.target = hand === 'B' || n.hand === hand);     // Practice keeps both staves on the page and asks for the hand you picked
+  notes.sort((a, b) => a.t - b.t || a.n - b.n); const listen = o.mode === 'listen'; if (listen) notes.forEach(n => n.target = false);
+  const targets = notes.filter(n => n.target), chords = []; for (const n of targets) { const c = chords[chords.length - 1]; if (c && Math.abs(c.t - n.t) < 0.02) c.notes.push(n); else chords.push({ t: n.t, notes: [n] }); }
+  const s = { id: 'demo', title: 'Ode to Joy', kind: drums ? 'drums' : 'piano', bpm: BPM, beatsPerBar: 4, notes, end: BEATS * B, look: g ? g.look : 2.6 };
+  const R = { s, notes, targets, chords, ci: 0, t: -1.1, speed: g ? g.speed / 100 : 1, mode: o.mode || 'play', hand, flash: {}, lit: {}, keyHand: {}, sparks: [], pops: [], clicks: [], stats: { perfect: 40, good: 3, miss: 0, wrong: 0, first: 0, chords: 0, streak: 0, pts: 1200 } };
+  if (g) { R.game = { d: g, energy: 82, glow: 58, glowLeft: 0, glowAt: -1e9, shakeAt: -1e9, combo: 14, mult: 2 }; R.run = { gal: o.gal || window.RUN_DATA.GALAXIES[3], list: [1, 2, 3, 4, 5], i: 0, pts: 0, diff: o.diff || 'normal' }; }
+  return R;
+}
+const keyOf = n => n.lane || n.n;
+function hit(R, n, now, quiet) {
+  const k = keyOf(n), long = !n.lane && n.d >= 90 / BPM; n.hit = true; n.hitAt = now; n.perfect = true; if (long) n.holding = true;
+  R.keyHand[k] = n.hand; R.flash[k] = { col: '#7dffb0', until: now + (n.lane ? 140 : Math.max(200, n.d / R.speed * 1000 * 0.9)) };
+  for (let i = 0; i < 8; i++) R.sparks.push({ k, x: (Math.random() - 0.5) * 30, y: 0, vx: (Math.random() - 0.5) * 3, vy: -2.5 - Math.random() * 3, col: '#7dffb0', at: now });
+  if (!quiet && (!n.lane || !R.pops.length)) R.pops.push({ k, text: R.mode === 'wait' ? 'Yes!' : 'Perfect', col: '#7dffb0', dy: 0, at: now });
+}
+function reward(R) {
+  const g = R.game; R.stats.perfect++; R.stats.pts += 100 * (g ? window.LFGame.mult(R) : 1); if (!g) return;
+  g.combo++; g.mult = Math.min(4, 1 + Math.floor(g.combo / 10)); g.energy = Math.min(100, g.energy + 1.5); if (g.glowLeft <= 0) g.glow = Math.min(100, g.glow + 6);
+}
+// one step of the pretend player. Returns true when the four bars are over.
+const SLIP = 4;                                      // in "wait" the fifth note (the second, when there are only a few) is played wrong first, so you see what a slip looks like
+function step(R, dt, now) {
+  R.pops = R.pops.filter(p => now - p.at < 420);      // short, so the words don't sit on the next note
+  const wait = R.mode === 'wait', c = R.chords[R.ci];
+  if (wait && c && R.t + dt >= c.t) {                // the song stands still until the right key
+    if (!R.waiting) { R.t = c.t; R.waiting = true; R.waitFor = 0; R.slipped = false; }
+    R.waitFor += dt; const slip = R.ci === (R.chords.length > SLIP ? SLIP : 1) && c.notes.length && !c.notes[0].lane;
+    if (slip && !R.slipped && R.waitFor > 0.5) { R.slipped = true; const want = c.notes[c.notes.length - 1], bad = want.n + 2; R.oops = now + 900; R.flash[bad] = { col: RED, until: now + 900 }; R.hint = { text: 'You played ' + M.nameOf(bad).replace(/-?\d+$/, '') + '. This one is ' + M.nameOf(want.n).replace(/-?\d+$/, '') + '.', at: now - 700 }; }
+    if (R.waitFor < (slip ? 1.9 : 0.42)) return false;
+    R.waiting = false; c.notes.forEach((n, i) => hit(R, n, now, i > 0)); reward(R); R.ci++;
+  } else {
+    R.t += dt * R.speed;
+    if (R.mode === 'listen') { for (const n of R.notes) if (!n.heard && R.t >= n.t) { n.heard = true; R.lit[keyOf(n)] = now + Math.max(140, n.d * 900); } }
+    else if (!wait) while (R.chords[R.ci] && R.t >= R.chords[R.ci].t) { R.chords[R.ci].notes.forEach((n, i) => hit(R, n, now, i > 0)); reward(R); R.ci++; }
+  }
+  for (const n of R.targets) if (n.holding && R.t >= n.t + n.d) { n.holding = false; n.held = 1; }
+  const g = R.game; if (g) { if (g.glow >= 100 && g.glowLeft <= 0) { g.readyFor = (g.readyFor || 0) + dt; if (g.readyFor > 1) { g.glowLeft = 8; g.glow = 0; g.glowAt = now; } } else if (g.glowLeft > 0) g.glowLeft -= dt; }
+  return R.t > R.s.end + 0.5;
+}
+
+// ---------- small drawing helpers ----------
+const box = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); };
+const text = (c, s, x, y, font, col, al) => { c.font = font; c.textAlign = al || 'left'; c.fillStyle = col; c.fillText(s, x, y); };
+const name = n => M.nameOf(n).replace(/-?\d+$/, '').replace('#', '♯'), whites = (a, b) => { const o = []; for (let n = a; n <= b; n++) if (!M.isBlack(n)) o.push(n); return o; };
+const pace = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+// a keyboard. lit: {key: colour}; want: {key: colour} softly marked; tag: {key: text} in a circle
+function keys(c, x, y, w, h, lo, hi, o) {
+  const ws = whites(lo, hi), kw = w / ws.length, at = {}, lit = o.lit || {}, want = o.want || {}, tag = o.tag || {}, light = o.light; ws.forEach((n, i) => at[n] = x + i * kw);
+  ws.forEach(n => { const q = lit[n]; box(c, at[n] + 0.7, y + (q ? 1.5 : 0), kw - 1.4, h - (q ? 1.5 : 0), [0, 0, 4, 4]); c.fillStyle = q || (light ? '#fbf7ee' : '#241c42'); c.fill(); if (want[n] && !q) { c.globalAlpha = 0.45; c.fillStyle = want[n]; c.fill(); c.globalAlpha = 1; c.strokeStyle = want[n]; c.lineWidth = 2; c.stroke(); }
+    if (o.names !== false) text(c, name(n), at[n] + kw / 2, y + h - 5, '700 ' + Math.min(12, kw * 0.5) + 'px ' + INT, q || want[n] ? (light && !q ? INK : '#0b0716') : light ? '#8a7f78' : '#c2baea', 'center'); });
+  for (let n = lo; n <= hi; n++) if (M.isBlack(n) && at[n - 1] != null && n < hi) { const q = lit[n]; box(c, at[n - 1] + kw * 0.68, y, kw * 0.64, h * 0.58, [0, 0, 3, 3]); c.fillStyle = q || (light ? '#17131a' : '#07050d'); c.fill(); }
+  for (const n in tag) { const X = at[n] + kw / 2, r = Math.min(11, kw * 0.42), Y = y + h - 24 - r * 0.6; c.fillStyle = lit[n] ? '#0b0716' : GOLD; c.beginPath(); c.arc(X, Y, r, 0, TAU); c.fill(); text(c, tag[n], X, Y + r * 0.45, '800 ' + r * 1.25 + 'px ' + INT, lit[n] ? '#fff' : INK, 'center'); }
+  return n => at[n] + kw / 2;
+}
+const deg = n => { const pc = ((n % 12) + 12) % 12, i = [0, 2, 4, 5, 7, 9, 11].indexOf(pc); return (Math.floor(n / 12) - 1) * 7 + (i < 0 ? 0 : i); };     // the tunes here use white keys only
+const TOP = { treble: 38, bass: 26 };                // which note sits on the top line: F5, A3
+function staff(c, x, y, w, sp, clef) {
+  c.strokeStyle = '#2a2430'; c.lineWidth = Math.max(0.7, sp * 0.1); c.beginPath(); for (let i = 0; i < 5; i++) { c.moveTo(x, y + i * sp); c.lineTo(x + w, y + i * sp); } c.stroke();
+  if (CLEF[clef]) { c.save(); c.translate(x, y); c.scale(sp, sp); c.fillStyle = INK; c.fill(CLEF[clef]); c.restore(); }
+}
+function note(c, x, y0, sp, n, clef, o) {            // a note head with its letter inside, like the real page
+  const i = TOP[clef] - deg(n), y = y0 + i * sp / 2, col = o.col || INK, up = i >= 4, open = o.len >= 2; c.strokeStyle = '#2a2430'; c.lineWidth = Math.max(0.7, sp * 0.1);
+  for (let k = 10; k <= i; k += 2) { c.beginPath(); c.moveTo(x - sp * 1.1, y0 + k * sp / 2); c.lineTo(x + sp * 1.1, y0 + k * sp / 2); c.stroke(); }
+  c.strokeStyle = col; c.lineWidth = sp * 0.14;
+  if (o.len < 4) { const X = x + (up ? 1 : -1) * sp * 0.62, e = y + (up ? -1 : 1) * sp * 3.3; c.beginPath(); c.moveTo(X, y); c.lineTo(X, e); if (o.len < 1) { c.moveTo(X, e); c.quadraticCurveTo(X + sp * 1.1, e + (up ? 1 : -1) * sp * 0.9, X + sp * 0.8, e + (up ? 1 : -1) * sp * 2); } c.stroke(); }
+  c.save(); c.translate(x, y); c.rotate(-0.25); c.beginPath(); c.ellipse(0, 0, sp * 0.72, sp * 0.54, 0, 0, TAU); c.fillStyle = open ? '#fffaf0' : col; c.fill(); c.lineWidth = sp * 0.16; c.stroke(); c.restore();
+  if (o.len === 1.5) { c.fillStyle = col; c.beginPath(); c.arc(x + sp * 1.15, y - sp * 0.25, sp * 0.16, 0, TAU); c.fill(); }
+  if (o.name) text(c, name(n), x, y + sp * 0.3, '800 ' + sp * 0.86 + 'px ' + INT, open ? INK : '#fff', 'center');
+  return y;
+}
+// two bars of the tune at a time on cream paper, with the light on the note to play
+function page(c, x, y, w, h, R, o) {
+  const drums = R.s.kind === 'drums', L = R.notes.some(n => n.hand === 'L'), Rt = R.notes.some(n => n.hand === 'R'), two = L && Rt, sp = Math.min(h / (two ? 17 : 9.5), w / 40), y1 = y + (h - sp * (two ? 11.5 : 4)) / 2 + sp * (two ? 0.1 : drums ? 1.1 : 0.3), y2 = y1 + sp * 7.5, x0 = x + sp * 1.6, wd = w - sp * 3.2, nx = x0 + sp * 6.6, bw = (wd - sp * 7.4) / 8;
+  const b = Math.max(0, Math.min(BEATS - 0.01, R.t / B)), pg = Math.floor(b / 8), X = q => { const k = q - pg * 8; return nx + (!drums && pg && k > 5.5 ? 5.5 + (k < 6 ? (k - 5.5) * 1.9 : 0.95 + (k - 6) * 0.775) : k) * bw; },      /* the quick note near the end gets room for its flag */ end = y1 + sp * (two ? 11.5 : 4), one = drums ? '' : Rt ? 'treble' : 'bass';
+  c.save(); box(c, x, y, w, h, o.game ? 5 : 0); c.fillStyle = o.game ? '#fffaf0' : '#f6eedf'; c.fill(); c.clip();
+  // the light: gliding with the beat in the Game, on the current note in Practice (with its bar tinted green)
+  let at = b; if (!o.game) { for (const n of R.notes) if (n.b <= b + 0.01) at = Math.max(at === b ? 0 : at, n.b); const bar = Math.floor(b / 4) * 4; c.fillStyle = 'rgba(80,200,140,.2)'; c.fillRect(X(bar) - sp * 1.2, y1 - sp, bw * 4, end - y1 + sp * 2); }
+  const no = R.oops > o.now, lc = no ? '216,52,79' : o.game ? '255,190,70' : '46,170,160', lg = c.createLinearGradient(0, y1 - sp * 2.6, 0, end + sp * 2.6); [[0, 0], [0.18, 0.55], [0.82, 0.55], [1, 0]].forEach(q => lg.addColorStop(q[0], 'rgba(' + lc + ',' + q[1] + ')')); c.fillStyle = lg; c.fillRect(X(at) - sp * 1.4, y1 - sp * 2.6, sp * 2.8, end - y1 + sp * 5.2);
+  staff(c, x0, y1, wd, sp, one); if (two) staff(c, x0, y2, wd, sp, 'bass'); if (drums) { c.fillStyle = INK; c.fillRect(x0 + sp, y1 + sp, sp * 0.4, sp * 2); c.fillRect(x0 + sp * 1.8, y1 + sp, sp * 0.4, sp * 2); }
+  if (!drums) for (const sy of two ? [y1, y2] : [y1]) for (const q of [1.95, 3.95]) text(c, '4', x0 + sp * 3.9, sy + sp * q, '900 ' + sp * 2.6 + 'px Georgia, "Times New Roman", serif', INK, 'center');
+  c.strokeStyle = '#2a2430'; c.lineWidth = Math.max(0.8, sp * 0.14); c.beginPath(); for (const q of [x0, X(pg * 8 + 4) - sp * 1.2, x0 + wd]) { c.moveTo(q, y1); c.lineTo(q, end); } c.stroke();
+  let last = {};
+  for (const n of R.notes) {
+    const was = last[n.hand]; if (!drums) last[n.hand] = n; if (n.b < pg * 8 || n.b >= pg * 8 + 8) continue; const nX = X(n.b);
+    if (drums) { const i = { hihat: -1, snare: 3, kick: 7 }[n.lane], yy = y1 + i * sp / 2; c.strokeStyle = c.fillStyle = INK; c.globalAlpha = n.target || R.mode === 'listen' ? 1 : 0.3; c.lineWidth = sp * 0.18; c.beginPath(); if (n.lane === 'hihat') { const r = sp * 0.45; c.moveTo(nX - r, yy - r); c.lineTo(nX + r, yy + r); c.moveTo(nX - r, yy + r); c.lineTo(nX + r, yy - r); c.moveTo(nX + r, yy); c.lineTo(nX + r, yy - sp * 2.6); c.stroke(); } else { c.ellipse(nX, yy, sp * 0.66, sp * 0.5, -0.25, 0, TAU); c.fill(); c.beginPath(); c.moveTo(nX + sp * 0.6, yy); c.lineTo(nX + sp * 0.6, y1 - sp * 1.8); c.stroke(); } c.globalAlpha = 1; continue; }
+    const bass = n.hand === 'L' && (two || one === 'bass') , clef = bass ? 'bass' : 'treble', sy = bass && two ? y2 : y1, col = o.game && n.hit ? (n.perfect ? '#c98200' : '#0c8f86') : INK; note(c, nX, sy, sp, n.n, clef, { len: n.len, col, name: o.names });
+    if (o.marks && was) { const d = deg(n.n) - deg(was.n); if (d) text(c, (d > 0 ? '↑' : '↓') + Math.abs(d), nX - bw * (n.len > 2 ? 0 : 0.35), bass && two ? y2 + sp * 5.9 : y1 - sp * 1.5, '700 ' + sp * 1.05 + 'px ' + INT, o.game ? '#6a5f86' : Math.abs(d) === 1 ? '#0c8f86' : Math.abs(d) === 2 ? '#b06a00' : '#c81e45', 'center'); }
+    if (o.game && n.hitAt && o.now - n.hitAt < 500 && !calm.matches) { const a = (o.now - n.hitAt) / 500; c.globalAlpha = 1 - a; c.strokeStyle = '#ffb52e'; c.lineWidth = 2; c.beginPath(); c.arc(nX, sy + (TOP[clef] - deg(n.n)) * sp / 2, sp * (0.6 + a * 1.6), 0, TAU); c.stroke(); c.globalAlpha = 1; }
+  }
+  c.restore();
+}
+
+// ---------- the pictures ----------
+const V = { W: 400, H: 225 }, LV = { W: 320, H: 180 };
+const songDemo = draw => ({ v: V, make: o => ({ R: player(o) }), draw, song: true });
+const starsAt = (R, a) => window.LFRun.starsAt(R.run.diff, a);
+const KIND = {
+  // the Game, Falling lights: the real road
+  drive: Object.assign(songDemo((c, d, now) => { const R = d.R, L = R.lay || (R.lay = window.LFDrive.layout(V.W, V.H, R, true)); d.bg = d.bg || { el: document.createElement('canvas'), key: '' };
+    window.LFDrive.draw(c, L, V.W, V.H, d.scale, R, now, { names: LF.S.settings.names, acc: () => 0.97, starsFor: a => starsAt(R, a), bg: d.bg, bare: d.cv.clientWidth < 160 }); if (d.cv.clientWidth < 160) return;
+    box(c, 10, 9, 36, 36, 9); c.fillStyle = 'rgba(16,10,34,.9)'; c.fill(); c.strokeStyle = '#8f86c0'; c.lineWidth = 1.4; c.stroke(); c.fillStyle = '#fff'; c.fillRect(22, 20, 4.5, 14); c.fillRect(30, 20, 4.5, 14); }), { game: true, say: () => 'Hit each key as its light lands' }),
+  // the Game, Sheet music
+  page: Object.assign(songDemo((c, d, now) => { const R = d.R, g = R.game, o = d.o, h = o.help || { names: 'on', marks: true, keys: true }, m = window.LFGame.mult(R), on = g.glowLeft > 0;
+    const bg = c.createRadialGradient(V.W / 2, 90, 0, V.W / 2, 90, V.W * 0.7); bg.addColorStop(0, '#35246e'); bg.addColorStop(0.5, '#191242'); bg.addColorStop(1, '#07060f'); c.fillStyle = bg; c.fillRect(0, 0, V.W, V.H);
+    const tiny = d.cv.clientWidth < 160, py = tiny ? 8 : 40, ph = 162 - py; if (!tiny) {      // too small for words: just the page and the keys
+    text(c, R.s.title, 12, 17, '400 15px Righteous, ' + INT, '#fff'); text(c, g.d.name + (R.mode === 'wait' ? ' · waits for you' : ' · keep time'), 12, 31, '600 10.5px ' + INT, '#c2baea');
+    text(c, '×' + m, 196, 27, '900 21px ' + ORB, on ? '#ff8fbd' : GOLD, 'right'); box(c, 204, 13, 96, 6, 3); c.fillStyle = 'rgba(255,255,255,.2)'; c.fill(); const nit = on ? g.glowLeft / 8 : g.glow / 100; if (nit > 0.04) { box(c, 204, 13, 96 * nit, 6, 3); c.fillStyle = CY; c.fill(); } text(c, on ? 'NITRO ×2!' : 'NITRO', 204, 30, '700 9.5px ' + ORB, on ? '#fff' : CY);
+    text(c, R.stats.pts.toLocaleString(), V.W - 12, 18, '900 15px ' + ORB, '#fff', 'right'); text(c, '★★★', V.W - 12, 32, '700 12px ' + INT, GOLD, 'right'); }
+    c.shadowColor = on ? GOLD : CY; c.shadowBlur = 12; box(c, 10, py, V.W - 20, ph, 5); c.fillStyle = '#fffaf0'; c.fill(); c.shadowBlur = 0; c.strokeStyle = on ? GOLD : CY; c.lineWidth = 1.5; c.stroke();
+    page(c, 11, py + 1, V.W - 22, ph - 2, R, { game: true, names: !tiny && h.names !== 'off', marks: !tiny && h.marks, now });
+    const lit = {}, want = {}, nx = R.chords[R.ci]; for (const k in R.flash) if (R.flash[k].until > now) lit[k] = R.flash[k].col === RED ? RED : R.keyHand[k] === 'L' ? '#f08a3c' : '#27b8ab'; if (h.keys && nx && (R.waiting || nx.t - R.t < B)) for (const n of nx.notes) want[n.n] = n.hand === 'L' ? '#ff9a3d' : '#2ecfc0';
+    const lo = R.hand === 'R' ? 53 : R.hand === 'L' ? 41 : 41, hi = R.hand === 'L' ? 64 : 71; c.fillStyle = '#5b4f96'; c.fillRect(8, 170, V.W - 16, 3); keys(c, 10, 173, V.W - 20, 48, lo, hi, { lit, want, light: true, names: !tiny && h.names !== 'off' }); }), { game: true, say: o => o.wait === false ? 'Keep up with the light' : 'It waits for the right key' }),
+  // Practice: the real practice screen, falling notes and/or the sheet
+  practice: Object.assign(songDemo((c, d, now) => { const R = d.R, v = d.o.view || 'both', S = LF.S.settings, tub = R.s.kind === 'drums', ph = v === 'notes' ? 0 : V.H * (v === 'sheet' ? 0.64 : tub ? 0.36 : 0.45);
+    if (v === 'sheet') { c.fillStyle = '#07060f'; c.fillRect(0, 0, V.W, V.H); }
+    if (ph) page(c, 0, 0, V.W, ph, R, { names: d.o.names == null ? S.sheetNames : d.o.names, marks: d.o.marks == null ? S.marks : d.o.marks, now });
+    c.save(); c.translate(0, ph); c.beginPath(); c.rect(0, 0, V.W, V.H - ph); c.clip(); LF.drawMini(c, V.W, V.H - ph, R, now); c.restore();
+    if (ph) { c.fillStyle = CY; c.fillRect(0, ph - 1, V.W, 2); } }), { say: o => o.mode === 'listen' ? 'It plays itself, so you hear the song first' : o.mode === 'play' ? 'The song keeps going and marks your timing' : 'It waits, and names a wrong key' }),
+  drums: null,
+  lesson: { v: LV, make: () => ({}), draw: lesson, say: o => scenes(o)[0].cap },
+  thump: { v: LV, make: () => ({}), draw: thump, dur: 6 }
+};
+KIND.drums = Object.assign({}, KIND.practice, { make: o => ({ R: player(Object.assign({ kind: 'drums' }, o)) }), say: o => o.mode === 'listen' ? 'It plays itself, so you hear the beat first' : o.mode === 'play' ? 'The beat keeps going and marks your timing' : 'It waits until you hit the right drum' });
+
+// ---------- lessons: three short scenes for each path, taken from its own lessons ----------
+const LO = 60, HI = 77, five = [60, 62, 64, 65, 67];
+function wave(c, x, y, w, h, n, t, col) { c.strokeStyle = col; c.lineWidth = 2.4; c.beginPath(); for (let i = 0; i <= 90; i++) { const X = x + w * i / 90, Y = y + Math.sin(i / 90 * TAU * n - t * 3 * n) * h; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); }
+const card = (c, x, y, w, h) => { box(c, x, y, w, h, 10); c.fillStyle = 'rgba(24,18,44,.95)'; c.fill(); c.strokeStyle = '#3a2f63'; c.lineWidth = 1.4; c.stroke(); };
+const paper = (c, x, y, w, h) => { box(c, x, y, w, h, 8); c.fillStyle = '#fffaf0'; c.fill(); };
+function answers(c, y, list, right, t, when) { const w = 280 / list.length; list.forEach((s, i) => { const X = 20 + i * w + 4, good = i === right && t > when; box(c, X, y, w - 8, 32, 10); c.fillStyle = good ? '#1c6f55' : 'rgba(48,38,84,.95)'; c.fill(); c.strokeStyle = good ? '#7dffb0' : '#5a4b90'; c.lineWidth = 1.6; c.stroke(); text(c, (good ? '✓ ' : '') + s, X + (w - 8) / 2, y + 21.5, '700 15px ' + INT, '#fff', 'center'); }); }
+const SCENES = {
+  songs: [
+    { cap: 'Which finger, which key', dur: 4.2, draw(c, t) { const i = Math.min(4, Math.floor(pace(t, 0.4, 3.6) * 5)), on = t > 0.4 && t < 3.6; card(c, 34, 30, 252, 38); text(c, on ? ['Thumb', 'Pointer', 'Middle', 'Ring', 'Pinky'][i] + ' = ' + (i + 1) : 'Your five fingers', 160, 55, '700 17px ' + INT, '#fff', 'center'); keys(c, 12, 82, 296, 88, LO, HI, { lit: on ? { [five[i]]: CY } : {}, tag: { 60: 1, 62: 2, 64: 3, 65: 4, 67: 5 } }); } },
+    { cap: 'Then you try it, with no rush', dur: 5, draw(c, t) { const seq = [0, 1, 2, 3, 4], T = [0.5, 1.1, 2.9, 3.5, 4.1], n = T.filter(q => t >= q).length, bad = t > 1.7 && t < 2.2, lit = {}; if (n && t - T[n - 1] < 0.45) lit[five[n - 1]] = '#7dffb0'; if (bad) lit[69] = RED;
+      seq.forEach(i => { const X = 160 + (i - 2) * 40, done = i < n; box(c, X - 16, 40, 32, 20, 6); c.fillStyle = i === n ? 'rgba(62,224,245,.28)' : 'rgba(24,18,44,.95)'; c.fill(); c.strokeStyle = done || i === n ? CY : '#4a3f75'; c.lineWidth = 1.6; c.stroke(); text(c, name(five[i]), X, 55, '700 13px ' + INT, '#fff', 'center'); if (done) { c.fillStyle = CY; c.beginPath(); c.arc(X + 15, 41, 6, 0, TAU); c.fill(); text(c, '✓', X + 15, 44.5, '800 9px ' + INT, INK, 'center'); } });
+      text(c, t > 1.7 && t < 2.9 ? 'That was A. Find E: finger 3.' : n === 5 ? 'Well done!' : 'Play fingers 1 to 5', 160, 76, '700 13px ' + INT, t > 1.7 && t < 2.9 ? '#ffb3be' : '#c2baea', 'center'); keys(c, 12, 84, 296, 86, LO, HI, { lit, want: n < 5 && !lit[five[n]] ? { [five[n]]: CY } : {} }); } },
+    { cap: 'Then you play a real song', dur: 6.4, draw(c, t, d, now, dt) { if (t < d.was || !d.R) d.R = player({ mode: 'play', hand: 'R', only: 'R' }); step(d.R, dt, now); LF.drawMini(c, LV.W, LV.H, d.R, now); if (t > 5.3) { c.fillStyle = 'rgba(8,7,15,.72)'; c.fillRect(0, 0, LV.W, LV.H); [0, 1, 2].forEach(i => { if (t > 5.4 + i * 0.18) text(c, '★', 160 + (i - 1) * 46, 106, '700 46px ' + INT, GOLD, 'center'); }); } } }
+  ],
+  read: [
+    { cap: 'Each line and space is a key', dur: 5.1, draw(c, t) { const i = Math.min(2, Math.floor(t / 1.7)), n = [64, 67, 65][i], k = t - i * 1.7; paper(c, 12, 28, 296, 70); staff(c, 24, 42, 272, 9.5, 'treble'); note(c, 170, 42, 9.5, n, 'treble', { len: 1 }); if (k > 0.5) { box(c, 192, 48, 94, 26, 6); c.fillStyle = '#d5f3ec'; c.fill(); text(c, 'This is ' + name(n), 239, 67, '800 17px ' + INT, '#0a5f59', 'center'); } const kx = keys(c, 12, 106, 296, 66, LO, HI, { lit: k > 0.9 ? { [n]: CY } : {} });
+      if (k > 0.75) { c.strokeStyle = CY; c.lineWidth = 2.4; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(170, 42 + (38 - deg(n)) * 4.75 + 8); c.lineTo(kx(n), 112); c.stroke(); c.setLineDash([]); } } },
+    { cap: 'Quick checks: name the note', dur: 4.4, draw(c, t) { const two = t > 2.2, n = two ? 60 : 67, k = two ? t - 2.2 : t; text(c, 'Which note is this?', 160, 40, '800 15px ' + INT, '#fff', 'center'); paper(c, 70, 50, 180, 74); staff(c, 82, 63, 156, 9.5, 'treble'); note(c, 176, 63, 9.5, n, 'treble', { len: 1 }); answers(c, 136, ['C', 'E', 'G'], two ? 0 : 2, k, 1.2); } },
+    { cap: 'Then you play from the page', dur: 6.4, draw(c, t, d, now, dt) { if (t < d.was || !d.R) d.R = player({ mode: 'play', hand: 'R', only: 'R' }); step(d.R, dt, now); page(c, 0, 0, LV.W, 112, d.R, { names: false, marks: true, now }); const lit = {}; for (const k in d.R.flash) if (d.R.flash[k].until > now) lit[k] = '#7dffb0'; c.fillStyle = CY; c.fillRect(0, 111, LV.W, 2); keys(c, 0, 113, LV.W, 67, 60, 77, { lit }); } }
+  ],
+  why: [
+    { cap: 'Why some notes sound higher', dur: 4.6, draw(c, t) { const hi = t > 2.2; box(c, 12, 28, 296, 66, 10); c.fillStyle = 'rgba(38,28,72,.8)'; c.fill(); wave(c, 20, 52, 280, 15, hi ? 6 : 3, calm.matches ? 0 : t, hi ? PK : CY); text(c, hi ? 'C5 shakes 523 times a second' : 'C4 shakes 262 times a second', 160, 87, '700 13px ' + INT, '#fff', 'center'); keys(c, 12, 102, 296, 70, LO, HI, { lit: hi ? { 72: PK } : { 60: CY } }); } },
+    { cap: 'How three notes make a chord', dur: 4.4, draw(c, t) { const n = t < 0.5 ? 0 : t < 1.1 ? 1 : t < 1.7 ? 2 : 3, lit = {}; [60, 64, 67].slice(0, n).forEach(k => lit[k] = CY); text(c, n < 3 ? ['Start on C', 'C', 'C + E'][n] : 'C + E + G', 160, 54, '800 22px ' + INT, '#fff', 'center'); text(c, n < 3 ? 'then skip a key' : 'together: a C major chord', 160, 74, '700 13px ' + INT, n < 3 ? '#c2baea' : '#9ff3ff', 'center'); keys(c, 12, 88, 296, 84, LO, HI, { lit }); } },
+    { cap: 'Train your ear: up or down?', dur: 4.4, draw(c, t) { text(c, 'Did the sound go up or down?', 160, 40, '800 15px ' + INT, '#fff', 'center'); [[0.3, 100], [1, 72]].forEach(([at, y], i) => { const X = 122 + i * 76, a = pace(t, at, at + 0.2); if (!a) return; c.globalAlpha = a; c.fillStyle = i ? PK : CY; c.beginPath(); c.arc(X, y, 15, 0, TAU); c.fill(); text(c, '♪', X, y + 7, '700 21px ' + INT, INK, 'center'); const p = t - at; if (p < 0.8 && !calm.matches) { c.globalAlpha = 1 - p / 0.8; c.strokeStyle = i ? PK : CY; c.lineWidth = 2; c.beginPath(); c.arc(X, y, 15 + p * 18, 0, TAU); c.stroke(); } c.globalAlpha = 1; }); answers(c, 132, ['Up', 'Down'], 0, t, 2.3); } }
+  ]
+};
+SCENES.all = [SCENES.songs[1], SCENES.read[0], SCENES.why[0]];
+const scenes = o => SCENES[o.path] || SCENES.all;
+function lesson(c, d, now, dt) {
+  const list = scenes(d.o), all = list.reduce((a, s) => a + s.dur, 0); let t = d.t % all, i = 0; while (t >= list[i].dur) t -= list[i++].dur;
+  if (d.scene !== i) { d.scene = i; d.was = 1e9; d.say(list[i].cap); }
+  const bg = c.createRadialGradient(160, 200, 0, 160, 200, 260); bg.addColorStop(0, '#1d0f3a'); bg.addColorStop(1, '#0a0814'); c.fillStyle = bg; c.fillRect(0, 0, LV.W, LV.H);
+  list[i].draw(c, t, d, now, dt); d.was = t;
+  const full = d.R && list[i].cap.startsWith('Then you play'); if (!full) list.forEach((s, k) => { c.fillStyle = k === i ? PK : '#4a3f75'; c.beginPath(); c.arc(160 + (k - 1) * 14, 15, 4, 0, TAU); c.fill(); });     // the lesson's step dots
+}
+
+// ---------- Drums: Thump Parade's critters popping bubbles ----------
+function thump(c, d) {
+  const t = d.t % 6; const bg = c.createLinearGradient(0, 0, 0, 180); bg.addColorStop(0, '#231653'); bg.addColorStop(1, '#4a2d8a'); c.fillStyle = bg; c.fillRect(0, 0, 320, 180);
+  for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? '#e63946' : '#ffd166'; c.beginPath(); c.moveTo(i * 36, 0); c.lineTo(i * 36 + 36, 0); c.lineTo(i * 36 + 18, 15); c.fill(); }
+  const who = [['#ffcb3d', 'Crash'], ['#5fd0ff', 'Hi-hat'], ['#ff5d73', 'Snare'], ['#ff7ad9', 'Kick']], pops = [[0.9, 1], [1.8, 3], [2.6, 0], [3.4, 2], [4.2, 1], [5, 3]]; let score = pops.filter(p => t >= p[0]).length;
+  text(c, score * 10, 16, 44, '900 24px ' + INT, GOLD);
+  who.forEach(([col, nm], i) => { const X = 40 + i * 80, h = pops.find(p => p[1] === i && t >= p[0] && t < p[0] + 0.3), y = 134 - (h && !calm.matches ? Math.sin((t - h[0]) / 0.3 * Math.PI) * 8 : 0); c.fillStyle = 'rgba(20,10,50,.5)'; c.beginPath(); c.ellipse(X, 155, 24, 5, 0, 0, TAU); c.fill();
+    c.fillStyle = col; c.strokeStyle = '#1b1040'; c.lineWidth = 2.5; c.beginPath(); if (i === 0) for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 13 : 25; c[k ? 'lineTo' : 'moveTo'](X + Math.cos(a) * r, y + Math.sin(a) * r); } else if (i === 2) { for (const q of [-1, 1]) { c.beginPath(); c.arc(X + q * 25, y - 5, 7, 0, TAU); c.fill(); c.stroke(); } c.beginPath(); c.ellipse(X, y + 2, 27, 16, 0, 0, TAU); } else c.arc(X, y, 20, 0, TAU); c.closePath(); c.fill(); c.stroke();
+    if (i === 3) for (const q of [-1, 1]) { c.beginPath(); c.arc(X + q * 14, y - 17, 6.5, 0, TAU); c.fill(); c.stroke(); } if (i === 1) { c.fillStyle = '#ffb547'; c.beginPath(); c.moveTo(X + 18, y - 2); c.lineTo(X + 29, y + 3); c.lineTo(X + 18, y + 7); c.fill(); }
+    for (const q of [-1, 1]) { c.fillStyle = '#fff'; c.beginPath(); c.arc(X + q * 6, y - 1, 4, 0, TAU); c.fill(); c.fillStyle = '#1b1040'; c.beginPath(); c.arc(X + q * 6, y - 1, 2, 0, TAU); c.fill(); } c.strokeStyle = '#1b1040'; c.lineWidth = 2; c.beginPath(); c.arc(X, y + 4, 4.5, 0.2, Math.PI - 0.2); c.stroke();
+    text(c, nm, X, 172, '700 12px ' + INT, '#fff', 'center'); });
+  for (const [at, i] of pops) { const X = 40 + i * 80, a = t - (at - 1.5), k = who[i][0]; if (a < 0 || t > at + 0.35) continue; if (t < at) { const y = 106 - a * 34 + 6; c.strokeStyle = k; c.lineWidth = 3; c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.arc(X, y, 14, 0, TAU); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.arc(X - 4, y - 5, 2.6, 0, TAU); c.fill(); } else { const p = (t - at) / 0.35; c.globalAlpha = 1 - p; c.fillStyle = k; for (let j = 0; j < 8; j++) { const q = j * TAU / 8; c.beginPath(); c.arc(X + Math.cos(q) * (14 + p * 16), 61 + Math.sin(q) * (14 + p * 16), 3.5, 0, TAU); c.fill(); } c.globalAlpha = 1; } }
+}
+
+// ---------- running them: only the ones on screen, about 30 pictures a second ----------
+const all = new Map(); let raf = 0, last = 0;
+function restart(d) { Object.assign(d, { t: 0, scene: -1, was: 1e9, R: null }, d.k.make(d.o)); }
+function paint(d, now, dt) {
+  const cv = d.cv, w = cv.clientWidth; if (!w) return; const want = Math.round(w * Math.min(2, devicePixelRatio || 1)), h = Math.round(want * d.k.v.H / d.k.v.W); if (cv.width !== want || cv.height !== h) { cv.width = want; cv.height = h; }
+  const c = cv.getContext('2d'); d.scale = want / d.k.v.W; c.setTransform(d.scale, 0, 0, d.scale, 0, 0); c.globalAlpha = 1; c.shadowBlur = 0; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.lineCap = 'butt';
+  d.k.draw(c, d, now, dt);
+}
+function tick(d, dt, now) { d.t += dt; if (d.k.song && step(d.R, dt, now)) restart(d); }
+// one good moment, for people who ask their device for less motion
+function still(d) { const now = performance.now(), T = d.k.song ? 6.2 : 1.6; restart(d); for (let t = 0; t < T; t += 0.04) tick(d, 0.04, now - (T - t) * 1000); d.scene = -1; paint(d, now, 0); d.still = d.cv.clientWidth > 0; }
+function frame(now) {
+  raf = 0; const on = [...all.values()].filter(d => d.seen); if (!on.length || document.hidden || quiet()) { last = 0; return; }
+  raf = requestAnimationFrame(frame); if (last && now - last < 30) return; const dt = last ? Math.min(0.1, (now - last) / 1000) : 0.033; last = now;
+  for (const d of on) { tick(d, dt, now); paint(d, now, dt); }
+}
+const quiet = () => calm.matches || !eye;            // a very old browser can't say what is on screen: it gets still pictures too
+function wake() { if (quiet()) { for (const d of all.values()) if (d.seen && !d.still) still(d); } else if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+const eye = 'IntersectionObserver' in window ? new IntersectionObserver(es => { for (const e of es) { const d = [...all.values()].find(d => d.cv === e.target); if (d) d.seen = e.isIntersecting; } wake(); }) : null;
+// put a demo in a place, or change what it shows. kind null = keep the kind. The same settings again change nothing, so it doesn't jump back to the start.
+const SOFT = ['names', 'marks', 'help'];      // switches that change the picture at once, without starting it over
+const NAMES = { drive: 'Demo of the Game with falling lights', page: 'Demo of the Game on sheet music', practice: 'Demo of practising a song', drums: 'Demo of practising drums', lesson: 'Demo of the piano lessons', thump: 'Demo of the drum games' };
+function set(id, kind, o) {
+  const host = $(id); if (!host) return; let d = all.get(id); if (d && d.host !== host) { if (eye) eye.unobserve(d.cv); all.delete(id); d = null; }
+  if (!d) { if (!kind) return; const cv = document.createElement('canvas'), cap = document.createElement('small'); cap.className = 'dcap'; cap.setAttribute('aria-hidden', 'true'); host.textContent = ''; host.append(cv, cap); d = { id, host, cv, cap, o: {}, kind: '', seen: !eye }; d.say = s => { if (cap.textContent !== s) cap.textContent = s; }; all.set(id, d); if (eye) eye.observe(cv); }
+  const hard = () => d.kind + JSON.stringify(d.o, (k, v) => SOFT.includes(k) ? undefined : v), was = hard(), old = JSON.stringify(d.o); d.kind = kind || d.kind; d.k = KIND[d.kind]; d.o = Object.assign({}, kind ? {} : d.o, o); if (d.k.game) { d.o.game = true; d.o.mode = d.kind === 'page' && d.o.wait !== false ? 'wait' : 'play'; }
+  d.o = JSON.parse(JSON.stringify(d.o)); if (was === hard() && old === JSON.stringify(d.o)) return;
+  if (was !== hard()) restart(d);
+  const cv = d.cv; d.still = false; const cap = d.k.say ? d.k.say(d.o) : ''; d.say(cap); wake();
+  if (host.closest('button,a')) cv.setAttribute('aria-hidden', 'true'); else { cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', NAMES[d.kind] + (cap ? ': ' + cap : '')); }     // inside a button, the button's own words say what it is
+}
+document.addEventListener('visibilitychange', wake);
+addEventListener('resize', () => { for (const d of all.values()) d.still = false; wake(); }); if (calm.addEventListener) calm.addEventListener('change', () => { for (const d of all.values()) d.still = false; wake(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const d of all.values()) { d.still = false; if (d.bg) d.bg.key = ''; } wake(); });
+
+// the front page: one small screen on each door
+set('d-practice', 'practice', { mode: 'play', view: 'both', hand: 'R' }); set('d-game', 'drive', { diff: 'normal', hand: 'B' }); set('d-lessons', 'lesson', { path: 'all' }); set('d-drums', 'thump', {});
+window.LFDemo = { set, wake, fresh() { for (const d of all.values()) d.still = false; wake(); }, all, get running() { return !!raf; } };
 })();
 
 </script>
