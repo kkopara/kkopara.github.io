@@ -35,14 +35,19 @@ nav .scroll{display:flex;gap:2px;justify-content:space-between;overflow-x:auto;s
 nav a{flex:none;text-decoration:none;color:var(--soft);font-weight:700;font-size:15px;padding:11px 9px;border-radius:22px;min-height:44px}
 nav a[aria-current=page]{background:var(--card);color:var(--ink)}
 section{display:none;padding:14px 0 40px}section.on{display:block}
-.fig{position:relative;height:clamp(280px,62vw,430px);border-radius:48% 48% 14px 14px / 30% 30% 14px 14px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+.fig{position:relative;height:max(250px,min(clamp(320px,84vw,460px),72vh));border-radius:48% 48% 14px 14px / 30% 30% 14px 14px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#skyfig.near{border-radius:14px}.chips.strip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px 0;padding:2px 22px 2px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.chips.strip button{flex:none}
+.zoomers{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}.zoomers button{min-width:48px;min-height:48px;padding:4px 14px;border-radius:14px;background:var(--bg);font-size:18px;line-height:1}.zoomers #zall{font-size:15px}
+.face{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 0}.face button{padding:4px 0;border-width:1px;border-color:var(--line);border-radius:14px}
+.hint{text-align:center;margin:8px 0 0}.rowhead{margin:14px 0 0;font-size:16px}#jumplow{margin:4px 0 0}
+#pickinfo{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:12px 14px;margin-top:10px}#pickinfo p{margin:4px 0 0}#pickinfo button{margin-top:10px}
+details{background:var(--card);border-radius:14px;margin-top:8px;padding:0 14px}details[open]{padding-bottom:14px}summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}details p{margin:0}#aiming ol{padding-left:22px;margin:6px 0 16px}#aiming li{margin:0 0 8px}
 #skyfig{touch-action:pan-y;cursor:grab;user-select:none}#skyfig.drag{cursor:grabbing}
-.facing{position:absolute;top:12px;left:50%;transform:translateX(-50%);font:700 13px 'Space Grotesk';color:var(--soft);background:var(--bg);padding:3px 10px;border-radius:10px;border:1px solid var(--line);pointer-events:none}
+.facing{white-space:nowrap;position:absolute;top:12px;left:50%;transform:translateX(-50%);font:700 13px 'Space Grotesk';color:var(--soft);background:var(--bg);padding:3px 10px;border-radius:10px;border:1px solid var(--line);pointer-events:none}
 .turn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.turn .sub{text-align:center;font-size:13px}.turn button{min-width:84px;white-space:nowrap}
 .spot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;margin-top:10px}.spot b{display:block;font:700 17px/1.2 'Space Grotesk'}.spot span{display:block;font-size:14px;line-height:1.35;color:var(--soft)}
 #psheet select{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:44px;width:100%;font-size:16px}#psheet .box>button,#psheet .box>a{margin-top:10px;width:100%;display:block}#psheet [hidden]{display:none!important}#psheet label{margin-top:16px}
-.chips.face{margin:6px 0 0}
 .verdict{border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:4px 0 14px;background:var(--card)}
 .verdict.go{border-color:var(--acc)}.verdict.stay{border-style:dashed}
 .vbig{font:700 clamp(28px,7vw,40px)/1.05 'Space Grotesk'}
@@ -52,7 +57,7 @@ section{display:none;padding:14px 0 40px}section.on{display:block}
 .hr b{display:block;font:700 15px 'Space Grotesk';color:var(--ink)}.hr.clear{border-color:var(--acc)}.hr.cloudy{opacity:.6}
 .tag.wx{border:1px solid var(--line)}.tag.wx.ok{border-color:var(--acc)}.tag.wx.bad{opacity:.75}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.chips button{min-height:40px;padding:4px 12px;border-width:1px;border-color:var(--line);font-weight:700}
+.chips button{min-height:44px;padding:4px 12px;border-width:1px;border-color:var(--line);font-weight:700}
 .chips button[aria-pressed=true]{background:var(--card);border-color:var(--acc)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 16px}
 .fact{background:var(--card);border-radius:14px;padding:10px 12px}
@@ -98,7 +103,7 @@ body:not(.indoor) .pics img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(
 .log li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .log time{color:var(--soft);font-size:13px;display:block}
 .check{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
-.check input{width:28px;height:28px;margin:8px;accent-color:var(--acc)}
+.check input{width:28px;height:28px;margin:8px;appearance:none;-webkit-appearance:none;border:2px solid var(--acc);border-radius:7px;background:var(--deep)}.check input:checked{background:var(--acc);box-shadow:inset 0 0 0 5px var(--deep)}
 .check p{margin:2px 0 0;font-size:14px;color:var(--soft);font-weight:400}
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
 label{font-weight:800;font-size:14px;display:grid;gap:4px}
@@ -121,8 +126,8 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
     <div><div class="sub" id="today">Tonight</div><h1>Star Patrol</h1></div>
     <button class="redbtn" id="red" aria-pressed="false">Indoor colors</button>
   </div>
+  <a href="../stormwatch/" style="display:inline-block;color:inherit;font-weight:700;padding:10px 0;min-height:44px">Cloudy or stormy? Open Stormwatch</a>
   <div class="spot" id="spot"><div aria-live="polite"><b id="spotname">Sky for your backyard</b><span id="spotsub"></span></div><button id="spotbtn">Change</button></div>
-<a href="../stormwatch/" style="display:inline-block;color:inherit;font-weight:700;padding:10px 0;min-height:44px">Cloudy or stormy? Open Stormwatch</a>
 </header>
 <nav><div class="scroll">
   <a href="#tonight">Tonight</a><a href="#nights">Nights</a><a href="#targets">Targets</a><a href="#patches">Patches</a><a href="#setup">Setup</a>
@@ -130,15 +135,22 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
 
 <section id="v-tonight">
   <div class="verdict unknown" id="verdict" aria-live="polite"></div>
-  <div class="fig" id="skyfig" tabindex="0" aria-label="Sky drawing. Drag, scroll or use the arrow keys to turn around."><svg id="sky" role="img" aria-label="Drawing of the sky around the backyard"></svg><span class="facing" id="facing">Facing south</span></div>
-  <div class="turn"><button id="turnl" aria-label="Turn left">&lsaquo; Left</button><span class="sub">Drag or scroll the sky to spin around</span><button id="turnr" aria-label="Turn right">Right &rsaquo;</button></div>
-  <div class="chips face"><button data-face="0">North</button><button data-face="90">East</button><button data-face="180">South</button><button data-face="270">West</button></div>
-  <div class="chips" id="times" aria-label="Pick a time"></div>
+  <div class="fig" id="skyfig" tabindex="0" aria-label="Sky drawing. Drag or use the arrow keys to turn, plus and minus to zoom, tap a star to see what it is."><svg id="sky" role="img" aria-label="Drawing of the sky around the backyard"></svg><span class="facing" id="facing">Facing south</span><div class="zoomers"><button id="zall" hidden>Whole sky</button><button id="zout" aria-label="Zoom out" hidden>&minus;</button><button id="zin" aria-label="Zoom in">+</button></div></div>
+  <p class="sub hint">Drag to turn. Pinch or tap + to zoom. Tap a star to see what it is.</p>
+  <div class="face"><button id="turnl" aria-label="Turn left">&lsaquo;</button><button data-face="0" aria-label="Face north">N</button><button data-face="90" aria-label="Face east">E</button><button data-face="180" aria-label="Face south">S</button><button data-face="270" aria-label="Face west">W</button><button id="turnr" aria-label="Turn right">&rsaquo;</button></div>
+  <h3 class="rowhead">Fly to</h3>
+  <div class="chips strip" id="jumps" aria-label="Fly to"></div>
+  <div id="pickinfo" aria-live="polite" hidden></div>
+  <p class="sub" id="jumplow"></p>
+  <h3 class="rowhead">What time?</h3>
+  <div class="chips strip" id="times" aria-label="Pick a time"></div>
   <div class="facts" id="facts"></div>
   <h2 id="uphead">Up now</h2>
   <p class="sub" id="upsub">Missions you can try at this time. Tap one for how to find it.</p>
   <div class="list" id="uplist"></div>
   <div class="note" id="tonightnote"></div>
+  <h2 style="margin-top:22px">Good questions</h2>
+  <div id="questions"></div>
 </section>
 
 <section id="v-nights">
@@ -174,6 +186,9 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
   <h2>Before you go out</h2>
   <div id="checks"></div>
   <button id="resetchecks" style="margin-top:10px">Clear the ticks</button>
+  <h2 id="aimhead" style="margin-top:28px">Aiming the telescope</h2>
+  <p class="sub">If the crosshairs are on it but the eyepiece shows nothing, the finder and the telescope point in slightly different directions. Fix that in daylight.</p>
+  <div id="aiming"></div>
   <h2 style="margin-top:28px">Your telescope</h2>
   <p class="sub">The "670x" on the box is the most it could ever magnify with every lens stacked, and the picture is a blur up there. A small scope shows the most at about 2 times its width in millimeters. Fill in what's printed on yours.</p>
   <div class="calc">
@@ -187,6 +202,7 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
   <p class="sub">The app follows your phone: it asks for your location when you open it and works out the sky, the clouds and the advice for that spot. Your spot is saved on this phone only, rounded to about half a mile. The rounded spot is also sent to the weather service to get the cloud forecast.</p>
   <button id="locopen">Change where I look from</button>
   <h2 style="margin-top:28px">What's new</h2>
+  <div class="note"><b>December 24, 2026 — Zoom in on the stars</b><br>Pinch, double-tap or press + to zoom into the sky, and tap a name like Orion's Belt or Pleiades to fly there. Zoomed in, the map shows more than 1,600 real stars in their true shapes, with their names. Tap any star or planet to see what it is, its color and how long its light took to get here. New on Tonight: Good questions, with where the Moon was on other nights. New in Setup: steps to line up the finder.<br><b>Why:</b> a night out with the telescope brought a pile of good questions, and the map could only turn left and right.</div>
   <div class="note"><b>December 23, 2026 — The sky wherever you are</b><br>The app now picks up your location when you open it and draws the sky, picks the missions and checks the clouds for that spot. The bar at the top always says which spot you're seeing. Tap Change to go back to the backyard, pick a town or park by hand, or tell the app where your backyard is. Away from home the fence and house disappear, and driving advice is measured from where you are.<br><b>Why:</b> it only showed the view from the backyard, even when we were out somewhere else.</div>
   <div class="note"><b>December 20, 2026 — Fresh clouds when you open it</b><br>The cloud forecast now comes straight from the weather service each time you open the app (at most once an hour), instead of being saved in the background a few times a day. New in Setup: Use my location, which keeps your spot on this phone only.<br><b>Why:</b> no background work on nights nobody looks, and the forecast is never hours old.</div>
   <div class="note"><b>December 19, 2026 — Clouds, 360° sky, pictures, where to go</b><br>Tonight now says Go out, Try a certain hour, or Stay in from the cloud forecast, hour by hour. Drag or scroll the sky to turn all the way around (North Star, Big Dipper, Cassiopeia added). Every object has a NASA photo and a drawing of what your telescope really shows. Tap any night to see if your backyard is enough or which darker park is worth the drive. Best nights skip cloudy ones.<br><b>Why:</b> we went out on a cloudy night and saw nothing; the app should have said so.</div>
@@ -195,7 +211,7 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
   <p class="small">Focal length and lens width are usually printed on a sticker near the eyepiece end or on the front ring, like "D=70mm F=700mm". Each eyepiece has its mm on the side.</p>
 </section>
 
-<footer>Positions are computed live on your phone with the open-source Astronomy Engine, for <span id="footspot">your backyard</span>. Meteor shower dates checked Dec 2026.</footer>
+<footer>Positions are computed live on your phone with the open-source Astronomy Engine, for <span id="footspot">your backyard</span>. Meteor shower dates checked Dec 2026. Stars from the HYG Database 4.1 (CC BY-SA 4.0); constellation figures from d3-celestial. <a href="catalog-license.txt">Credits and licenses</a>.</footer>
 </div>
 
 <div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="box">
@@ -220,6 +236,7 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
 <div class="sheet" id="nsheet" role="dialog" aria-modal="true" aria-labelledby="ntitle"><div class="box"><div id="nbody"></div><div class="btnrow"><button id="nclose">Close</button></div></div></div>
 <script src="astronomy.js"></script>
 <script src="data.js"></script>
+<script src="catalog.js"></script>
 <script src="sky.js"></script>
 <script src="app.js"></script>
 </body></html>

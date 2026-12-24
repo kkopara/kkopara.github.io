@@ -156,3 +156,37 @@ window.TOWNS = [
   ['New York',40.71,-74.01,'America/New_York'], ['Chicago',41.88,-87.63], ['Denver',39.74,-104.99,'America/Denver'],
   ['Los Angeles',34.05,-118.24,'America/Los_Angeles']
 ].map(([name,lat,lon,tz]) => ({name, lat, lon, tz: tz || 'America/Chicago'}));
+
+// Places to fly to on the sky map: [button, ra hours, dec, zoom, about] or [button, body, zoom]. Only the ones that are up are offered.
+window.JUMPS = [
+  ['Moon','Moon',5], ['Saturn','Saturn',5], ['Jupiter','Jupiter',5], ['Mars','Mars',5], ['Venus','Venus',5],
+  ['Orion',5.58,0.5,3,'Three stars make his belt. The two brightest are Betelgeuse, his shoulder, and Rigel, his foot.'], ['Orion\u2019s Belt',5.6,-2.4,9,'Three bright stars in a row. The fuzzy sword hangs below them.'], ['Pleiades',3.783,24.1,40,'A family of young stars born together. Most people count six with just their eyes.'], ['Big Dipper',12.3,56,2.6,'Seven stars shaped like a big spoon. The two at the end of the bowl point to the North Star.'], ['Little Dipper',15.6,79,3.2,'The North Star is the tip of its handle.'],
+  ['Cassiopeia',1.0,60.5,4.5,'Five stars in a W or an M, across from the Big Dipper.'], ['Taurus',4.6,19,3,'The Bull. Orange Aldebaran is his eye.'], ['Gemini',7.1,24,3,'The Twins. Castor and Pollux are their heads.'], ['Capella',5.6,40,3,'One of the brightest stars. It is really two yellow stars circling each other, with two tiny ones far off.'], ['Sirius',6.9,-22,3.2,'The brightest star in the whole night sky.'], ['Leo',10.6,17,2.6,'The Lion. His mane looks like a backward question mark.'], ['Great Square',23.6,22,2.8,'Four stars that make the body of Pegasus, the Winged Horse.']
+];
+// Kid names where the catalog's English name just repeats the Latin one, or names only part of the picture
+window.CONST_KID = {Ori:'the Hunter', UMa:'the Great Bear (Big Dipper)', UMi:'the Little Bear (Little Dipper)', And:'the Princess', Cas:'the Queen', Cep:'the King', Per:'the Hero', Peg:'the Winged Horse', Eri:'the River', Mon:'the Unicorn', CMa:'the Big Dog', Gem:'the Twins', Her:'the Strong Man', Oph:'the Snake Holder', Aqr:'the Water Carrier'};
+window.CONST_SHORT = {UMa:'Big Dipper', UMi:'Little Dipper', CMa:'Big Dog', CMi:'Little Dog'}; // labels on the map
+window.PLANET_FACTS = {
+  Moon:'The Moon is about 2,160 miles wide. It looks big because it is close, not because it is large.',
+  Venus:'The brightest planet. Its thick clouds bounce sunlight back at us.',
+  Mars:'The red one. The color is rust in its dust.',
+  Jupiter:'The biggest planet. Look for up to four tiny moons in a line beside it.',
+  Saturn:'The one with rings. They are mostly chunks of ice, from dust size to house size.',
+  Mercury:'The smallest planet, and the closest to the Sun.'
+};
+
+// Aiming help (Setup). Plain steps, in order.
+window.AIMING = [
+  ['In daylight, once', [
+    'Put in the 20 or 25 mm eyepiece and leave the Barlow out.',
+    'Point the main telescope at something still and a few hundred yards away, like the top of a pole. Center it in the eyepiece. Never point near the Sun.',
+    'Lock the telescope so it can\u2019t move. Now look through the finder without touching the tube.',
+    'Turn the finder\u2019s little screws until its crosshairs sit on that same pole. Look in the main eyepiece again and repeat until both agree.'
+  ]],
+  ['At night', [
+    'Check it on the Moon first, because a bump or a car ride can move the finder. Fix the screws if it\u2019s off.',
+    'Put the crosshairs on your target. It should be in the low-power eyepiece.',
+    'The eyepiece view can be flipped, so things may drift the opposite way from your push. Nudge a little, wait, then nudge again.',
+    'If it slips while you look, tighten the finder and the tripod, and make the legs shorter.'
+  ]]
+];
