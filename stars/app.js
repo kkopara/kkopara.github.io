@@ -57,6 +57,11 @@ function defaultTime(){
 }
 let selTime = defaultTime();
 let viewAz = 180; // which way you face; 180 = south
+let zoom = 1, viewAlt = 0; // zoom 1 = the whole sky; viewAlt only counts when zoomed in
+const ZMAX = 45, ZOOMED = 1.15;
+const RAD = Math.PI/180;
+let hits = [], named = [], picked = null, jumpAt = -1, follow = false; // follow = keep the last thing tapped in the middle when the time changes
+// what is drawn where, for tapping; picked = {kind, id}; jumpAt = the fly-to button in use
 const DIRS = ['north','northeast','east','southeast','south','southwest','west','northwest'];
 // ---------- clouds (straight from Open-Meteo where allowed, else the db copy) ----------
 let weather = null; // {updated, spot, hours:[[localISO, cloud, low, mid, high, rainPct], ...]}
@@ -157,7 +162,7 @@ function status(t, date){
   const r = S.ok(t, date, m.frac, moonUp);
   if (!moonOkFor(t, m)) return {ok:false, w:r.w, why:'needs a crescent, half or gibbous moon'};
   if (r.moonWash) return {ok:false, w:r.w, why:'too much moonlight tonight'};
-  const where = `${S.compass(r.w.az)}, ${S.height(r.w.alt)} (${S.fists(r.w.alt)} fists up)`;
+  const where = `${S.compass(r.w.az)}, ${S.height(r.w.alt)} (${S.fistsUp(r.w.alt)})`;
   let why = '';
   if (r.w.alt < (t.minAlt||15)) {
     const rise = t.body ? S.riseSet(t.body, +1, date, 0.6) : null;
@@ -170,45 +175,49 @@ function status(t, date){
 function drawSky(){
   const svg = $('sky'), W = svg.clientWidth || 360, H = svg.clientHeight || 300;
   const date = selTime;
-  const ground = H*0.84, top = 12;
-  const span = W < 600 ? 150 : 200; // degrees of horizon shown
+  const g = geo(W, H), {ground, span} = g;
+  const near = zoom > ZOOMED; // zoomed in: every star in the catalog, true shapes, no scenery
   const rel = az => ((az - viewAz + 540) % 360) - 180;
   const X = az => W/2 + rel(az) / span * W;
-  const Y = alt => ground - alt/90 * (ground - top);
-  const vis = (h) => h.alt > -1 && Math.abs(rel(h.az)) < span/2 + 4;
+  const Y = alt => ground - alt/90 * (ground - g.top);
+  const at = p => near ? project(g, p) : [X(p.az), Y(p.alt)];
+  const vis = (h) => { if (!near) return h.alt > -1 && Math.abs(rel(h.az)) < span/2 + 4; const q = project(g, h); return h.alt > -1 && !!q && q[0] > -20 && q[0] < W+20 && q[1] > -20 && q[1] < H+20; };
+  hits = []; named = [];
   const labels = [];
   // (facing badge at top centre is an obstacle)
   // placed last, most important first, never overlapping
-  const dots = [{x0:W/2-70, y0:0, x1:W/2+70, y1:40}]; const dot = (x, y, r) => dots.push({x0:x-r-1, y0:y-r-1, x1:x+r+1, y1:y+r+1});
-  const lab = (x, y, text, pri, o) => labels.push(Object.assign({x, y, text, pri, size:11, fill:'var(--soft)', weight:400, font:''}, o||{}));
+  const dots = [near ? {x0:W/2-105, y0:0, x1:W/2+105, y1:40} : {x0:W/2-70, y0:0, x1:W/2+70, y1:40}];
+  if (!near) for (let i=0;i<6;i++) { const y0 = H*.3*i/6, y1 = H*.3*(i+1)/6, w = W*.48*(1 - Math.sqrt(1 - (1 - i/6)**2)); dots.push({x0:0, y0, x1:w, y1}, {x0:W-w, y0, x1:W, y1}); } // the dome's rounded corners hide labels
+  dots.push({x0:W-(near ? 235 : 64), y0:H-64, x1:W, y1:H}); // the zoom buttons
+  const dot = (x, y, r) => dots.push({x0:x-r-1, y0:y-r-1, x1:x+r+1, y1:y+r+1, r});
+  const lab = (x, y, text, pri, o) => labels.push(Object.assign({x, y, text, pri, size:12, fill:'var(--soft)', weight:400, font:''}, o||{}));
   let o = '';
   let s = 11; const rnd = () => (s = s*16807 % 2147483647) / 2147483647;
-  for (let i=0;i<240;i++) { const az = rnd()*360, al = rnd()*88, r = rnd()*.8+.3, op = .15+rnd()*.3; if (Math.abs(rel(az)) < span/2) o += `<circle cx="${X(az).toFixed(1)}" cy="${Y(al).toFixed(1)}" r="${r.toFixed(2)}" fill="var(--star)" opacity="${op.toFixed(2)}"/>`; }
-  [30,60].forEach(a => { o += `<line x1="0" x2="${W}" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--line)" stroke-dasharray="2 6"/>`; lab(6, Y(a)-4, `${a/10} fists up`, -1, {fill:'var(--dim)', anchor:'start', guide:true}); });
+  if (!near) for (let i=0;i<240;i++) { const az = rnd()*360, al = rnd()*88, r = rnd()*.8+.3, op = .15+rnd()*.3; if (Math.abs(rel(az)) < span/2) o += `<circle cx="${X(az).toFixed(1)}" cy="${Y(al).toFixed(1)}" r="${r.toFixed(2)}" fill="var(--star)" opacity="${op.toFixed(2)}"/>`; }
+  if (!near) [30,60].forEach(a => { o += `<line x1="0" x2="${W}" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--line)" stroke-dasharray="2 6"/>`; lab(6, Y(a)-4, `${a/10} fists up`, -1, { anchor:'start', guide:true}); });
+  const seg = (p, q) => { const u = at(p), v = at(q); if (!u || !v || Math.max(Math.abs(u[0]), Math.abs(v[0]), Math.abs(u[1]), Math.abs(v[1])) > 4000) return ''; return `M${u[0].toFixed(1)} ${u[1].toFixed(1)}L${v[0].toFixed(1)} ${v[1].toFixed(1)}`; };
+  if (near) for (let f = 1; f <= 8; f++) { let path = ''; for (let k = -180; k < 180; k += 5) path += seg({az:viewAz+k, alt:f*10}, {az:viewAz+k+5, alt:f*10}); // fist lines, curved like the real sky
+    if (path) o += `<path d="${path}" fill="none" stroke="var(--line)" stroke-dasharray="2 6"/>`; const e = at({az:viewAz, alt:f*10}); if (e && e[1] > 44 && e[1] < H-10) lab(6, e[1]-4, `${f} fist${f>1?'s':''} up`, 9, { anchor:'start', guide:true}); }
   const pos = {};
   window.STARS.forEach(([n,ra,dec,mag]) => { pos[n] = Object.assign(S.horizFixed(ra,dec,date), {mag}); });
-  window.LINES.forEach(([a,b]) => { const p=pos[a], q=pos[b]; if (p && q && vis(p) && vis(q) && p.alt>0 && q.alt>0) o += `<line x1="${X(p.az)}" y1="${Y(p.alt)}" x2="${X(q.az)}" y2="${Y(q.alt)}" stroke="var(--soft)" stroke-opacity=".35" stroke-width="1.2"/>`; });
-  window.CONST_LABELS.forEach(([n,ra,dec]) => { const p = S.horizFixed(ra,dec,date); if (vis(p) && p.alt>8) lab(X(p.az), Y(p.alt), n, 6, {fill:'var(--dim)', italic:true, anchor:'middle'}); });
-  const named = ['Polaris','Betelgeuse','Rigel','Aldebaran','Fomalhaut','Canopus','Procyon','Pollux','Capella'];
-  window.STARS.forEach(([n,,,mag]) => { const p = pos[n]; if (!vis(p) || p.alt < 0) return;
+  if (!near) window.LINES.forEach(([a,b]) => { const p=pos[a], q=pos[b]; if (p && q && vis(p) && vis(q) && p.alt>0 && q.alt>0) o += `<line x1="${X(p.az)}" y1="${Y(p.alt)}" x2="${X(q.az)}" y2="${Y(q.alt)}" stroke="var(--soft)" stroke-opacity=".35" stroke-width="1.2"/>`; });
+  if (!near) window.CONST_LABELS.forEach(([n,ra,dec]) => { const p = S.horizFixed(ra,dec,date); if (vis(p) && p.alt>8) lab(X(p.az), Y(p.alt), n, n === 'Orion' ? 2.5 : 6, {size:13, italic:true, anchor:'middle', id: constCode(n) ? {kind:'const', id:constCode(n)} : {kind:'jump', id:window.JUMPS.findIndex(j => j[0] === n)}}); });
+  const show = ['Polaris','Betelgeuse','Rigel','Aldebaran','Fomalhaut','Canopus','Procyon','Pollux','Capella'];
+  if (near) o += drawCatalog(date, {at, vis, seg, dot, lab, W, H});
+  else window.STARS.forEach(([n,ra,dec,mag]) => { const p = pos[n]; if (!vis(p) || p.alt < 0 || (atHome() && Y(p.alt) > ground-16)) return;
     const r = Math.max(1, 3.4 - mag*0.9), x = X(p.az), y = Y(p.alt);
     o += `<circle cx="${x}" cy="${y}" r="${r.toFixed(2)}" fill="var(--star)"/>`; if (r >= 1.4) dot(x, y, r);
-    if (named.includes(n)) lab(x, y, n==='Polaris' ? 'North Star' : n, n==='Polaris' ? 2 : 5, {dx:6, dy:12}); });
+    hits.push({x, y, kind:'star', id:nearestStar(ra, dec)});
+    if (show.includes(n)) lab(x, y, n==='Polaris' ? 'North Star' : n, n==='Polaris' ? 2 : 5, {dx:6, dy:12, id:{kind:'star', id:nearestStar(ra, dec)}}); });
   T.filter(t => t.ra && !t.eyesOnly).forEach(t => { const p = S.horizFixed(t.ra,t.dec,date); if (!vis(p) || p.alt < 2) return;
-    const x = X(p.az), y = Y(p.alt);
+    if (near && zoom > 7 && t.id === 'pleiades') return; // close up, the cluster's own stars say it better
+    const [x, y] = at(p); if (near && t.icon === 'star') return; // it is in the star catalog already
+    if (t.icon !== 'star') hits.push({x, y, kind:'target', id:t.id});
     o += `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="3 2"/>`; dot(x, y, 8);
-    lab(x, y, t.name.split(',')[0].replace('The ',''), 3, {fill:'var(--acc)', anchor:'middle', dy:-11}); });
-  window.SKY.planets.forEach(n => { const p = S.horizBody(n, date); if (!vis(p) || p.alt < 1) return;
-    const x = Math.max(9, Math.min(W-9, X(p.az))), y = Y(p.alt); dot(x, y, n==='Saturn' ? 11 : 7);
-    if (n==='Saturn') o += `<ellipse cx="${x}" cy="${y}" rx="11" ry="3" fill="none" stroke="var(--gold)" stroke-width="1.6" transform="rotate(-15 ${x} ${y})"/>`;
-    o += `<circle cx="${x}" cy="${y}" r="${n==='Venus'||n==='Jupiter'?6:5}" fill="var(--gold)"/>`;
-    lab(x, y, n, 1, {fill:'var(--gold)', size:14, weight:700, font:'Space Grotesk', dx:14, dy:5}); });
-  const mp = S.horizBody('Moon', date), mo = S.moon(date);
-  if (vis(mp) && mp.alt > 1) { const x = Math.max(14, Math.min(W-14, X(mp.az))), y = Y(mp.alt), R = 13; dot(x, y, R); const k = Math.cos(mo.phase*Math.PI/180);
-    const lit = mo.waxing ? 1 : -1;
-    o += `<circle cx="${x}" cy="${y}" r="${R}" fill="var(--sky2)" stroke="var(--dim)" stroke-width=".6"/>`;
-    o += `<path d="M${x} ${y-R} A${R} ${R} 0 0 ${lit>0?1:0} ${x} ${y+R} A${Math.abs(k*R).toFixed(2)} ${R} 0 0 ${(k>0)===(lit>0)?0:1} ${x} ${y-R}Z" fill="var(--gold)"/>`;
-    lab(x, y, 'Moon', 0, {fill:'var(--gold)', size:14, weight:700, font:'Space Grotesk', dx:18, dy:5}); }
+    lab(x, y, t.name.split(',')[0].replace('The ',''), 3, {fill:'var(--acc)', anchor:'middle', dy:-11, line:true, id: t.icon === 'star' ? {kind:'star', id:nearestStar(t.ra, t.dec)} : {kind:'target', id:t.id}}); });
+  // scenery first, so a tree never covers a planet or the Moon
+  if (near) o += drawHorizon(at, W, H);
+  else {
   o += `<path d="M0 ${ground} Q${W*.25} ${ground-6} ${W*.5} ${ground-2} T${W} ${ground} V${H} H0Z" fill="var(--ground)"/>`;
   if (atHome()) { // the fence, trees and house belong to the backyard; anywhere else gets a plain horizon
   let fence = ''; for (let x=0; x<W; x+=14) fence += `<rect x="${x}" y="${ground-16}" width="10" height="20" rx="2" fill="var(--ground)"/>`;
@@ -221,21 +230,166 @@ function drawSky(){
   }
   const tx = W*.5, ty = ground+8;
   o += `<g fill="var(--acc)"><rect x="${tx-2}" y="${ty-4}" width="4" height="22" transform="rotate(20 ${tx} ${ty})"/><rect x="${tx-2}" y="${ty-4}" width="4" height="22" transform="rotate(-20 ${tx} ${ty})"/><rect x="${tx-5}" y="${ty-30}" width="10" height="30" rx="3" transform="rotate(35 ${tx} ${ty})"/></g>`;
-  [['N',0],['NE',45],['E',90],['SE',135],['S',180],['SW',225],['W',270],['NW',315]].forEach(([l,az]) => { if (Math.abs(rel(az)) < span/2 - 3) o += `<text x="${X(az)}" y="${H-8}" fill="var(--soft)" font-size="13" font-weight="800" text-anchor="middle">${l}</text>`; });
+  [['N',0],['NE',45],['E',90],['SE',135],['S',180],['SW',225],['W',270],['NW',315]].forEach(([l,az]) => { if (Math.abs(rel(az)) < span/2 - 3 && X(az) < W-72) o += `<text x="${X(az)}" y="${H-8}" fill="var(--soft)" font-size="13" font-weight="800" text-anchor="middle">${l}</text>`; });
+  }
+  window.SKY.planets.forEach(n => { const p = S.horizBody(n, date); if (!vis(p) || p.alt < 1) return;
+    if (!near && atHome() && Y(p.alt) > ground-22) return; // behind the fence
+    let [x, y] = at(p); if (!near) x = Math.max(9, Math.min(W-9, x)); hits.push({x, y, kind:'body', id:n}); dot(x, y, n==='Saturn' ? 11 : 7);
+    if (n==='Saturn') o += `<ellipse cx="${x}" cy="${y}" rx="11" ry="3" fill="none" stroke="var(--gold)" stroke-width="1.6" transform="rotate(-15 ${x} ${y})"/>`;
+    o += `<circle cx="${x}" cy="${y}" r="${n==='Venus'||n==='Jupiter'?6:5}" fill="var(--gold)"/>`;
+    lab(x, y, n, 1, {id:{kind:'body', id:n}, fill:'var(--gold)', size:15, weight:700, font:'Space Grotesk', dx:14, dy:5}); });
+  const mp = S.horizBody('Moon', date), mo = S.moon(date);
+  if (vis(mp) && mp.alt > 1) { let [x, y] = at(mp); if (!near) x = Math.max(14, Math.min(W-14, x)); const R = near ? 16 : 13; hits.push({x, y, kind:'body', id:'Moon'}); dot(x, y, R); const k = Math.cos(mo.phase*Math.PI/180);
+    const lit = mo.waxing ? 1 : -1;
+    o += `<circle cx="${x}" cy="${y}" r="${R}" fill="var(--sky2)" stroke="var(--dim)" stroke-width=".6"/>`;
+    o += `<path d="M${x} ${y-R} A${R} ${R} 0 0 ${lit>0?1:0} ${x} ${y+R} A${Math.abs(k*R).toFixed(2)} ${R} 0 0 ${(k>0)===(lit>0)?0:1} ${x} ${y-R}Z" fill="var(--gold)"/>`;
+    lab(x, y, 'Moon', 0, {id:{kind:'body', id:'Moon'}, fill:'var(--gold)', line:true, size:15, weight:700, font:'Space Grotesk', dx:near ? 25 : 18, dy:5}); }
+  const sel = picked && hits.find(h => h.kind === picked.kind && h.id === picked.id);
+  if (sel) o += `<circle cx="${sel.x.toFixed(1)}" cy="${sel.y.toFixed(1)}" r="21" fill="none" stroke="var(--gold)" stroke-width="2.5"/>`;
   // place labels: try a few spots around each point, skip if nothing fits
   const placed = dots.slice();
   const box = (x, y, L, anchor) => { const w = L.text.length * L.size * (L.weight>600?.64:.6), h = L.size*1.15;
     const x0 = anchor==='middle' ? x - w/2 : anchor==='end' ? x - w : x; return {x0, y0:y - h*.85, x1:x0 + w, y1:y + h*.2}; };
-  const hit = (b) => b.x0 < 10 || b.x1 > W-10 || b.y0 < 2 || b.y1 > ground-4 || placed.some(p => b.x0 < p.x1 && p.x0 < b.x1 && b.y0 < p.y1 && p.y0 < b.y1);
+  const hit = (b, L) => b.x0 < 10 || b.x1 > W-10 || b.y0 < 2 || b.y1 > (near ? H-4 : ground-4) || placed.some(p => !(L && L.strong && p.r < 2.6) && b.x0 < p.x1 && p.x0 < b.x1 && b.y0 < p.y1 && p.y0 < b.y1);
+  // a name must clearly belong to its own star: no other one nearly as close, and no faint one right at either end
+  const astray = (b, L, loose) => { if (!L.id) return false; const gap = q => Math.hypot(Math.max(b.x0-q.x, 0, q.x-b.x1), Math.max(b.y0-q.y, 0, q.y-b.y1)), own = gap(L);
+    if (L.id.kind === 'const' || L.id.kind === 'jump') return !loose && hits.some(q => q.r > 3 && gap(q) < 13); // leave room to tap the bright stars
+    return hits.some(q => { if (q.x === L.x && q.y === L.y || (L.id.kind === 'target' && Math.hypot(q.x-L.x, q.y-L.y) < 18)) return false;
+      return (q.r || 5) > 1.8 ? gap(q) < (loose ? own + .5 : Math.max(own*1.4, 4)) : gap(q) < (loose ? own*.6 : own) && (q.x < b.x0 || q.x > b.x1); }); };
+  const touches = b => hits.some(q => (q.r || 5) > 1.8 && Math.hypot(Math.max(b.x0-q.x, 0, q.x-b.x1), Math.max(b.y0-q.y, 0, q.y-b.y1)) < 10);
+  // a pointer line must not run through another star
+  const crosses = (ex, ey, L) => hits.some(q => { if ((q.r || 5) <= 1.8 || Math.hypot(q.x-L.x, q.y-L.y) < 10) return false; const vx = ex-L.x, vy = ey-L.y, t = Math.max(0, Math.min(1, ((q.x-L.x)*vx + (q.y-L.y)*vy)/(vx*vx+vy*vy || 1))); return Math.hypot(L.x+t*vx-q.x, L.y+t*vy-q.y) < 7; });
   labels.sort((a,b) => a.pri - b.pri).forEach(L => {
     const a0 = L.anchor || 'start', dx = L.dx||0, dy = L.dy||0;
-    const tries = L.guide ? [[6, L.y, 'start'], [W-6, L.y, 'end'], [W*.5, L.y, 'middle']] : [[L.x+dx, L.y+dy, a0], [L.x-Math.abs(dx||8), L.y+dy, 'end'], [L.x, L.y-14, 'middle'], [L.x, L.y+20, 'middle'], [L.x+Math.abs(dx||8), L.y-10, 'start'], [L.x-Math.abs(dx||8), L.y-10, 'end'], [L.x, L.y+28, 'middle'], [L.x, L.y-26, 'middle'], [L.x+12, L.y+4, 'start'], [L.x-12, L.y+4, 'end']];
-    if (L.pri <= 3) for (let r = 34; r <= 70; r += 12) for (let k = 0; k < 8; k++) { const an = k*Math.PI/4; tries.push([L.x + Math.cos(an)*r, L.y + Math.sin(an)*r*.7 + 4, Math.cos(an) > .3 ? 'start' : Math.cos(an) < -.3 ? 'end' : 'middle']); }
-    for (const [x, y, an] of tries) { const b = box(x, y, L, an); if (!hit(b)) { placed.push(b);
-      o += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${L.fill}" font-size="${L.size}" font-weight="${L.weight}"${L.font?` font-family="${L.font}"`:''}${L.italic?' font-style="italic"':''} text-anchor="${an}">${esc(L.text)}</text>`; return; } }
+    const tries = L.guide ? [[11, L.y, 'start'], [W-11, L.y, 'end']].concat(near ? [] : [[W*.5, L.y, 'middle']]) : [[L.x+dx, L.y+dy, a0], [L.x-Math.abs(dx||8), L.y+dy, 'end'], [L.x, L.y-14, 'middle'], [L.x, L.y+20, 'middle'], [L.x+Math.abs(dx||8), L.y-10, 'start'], [L.x-Math.abs(dx||8), L.y-10, 'end'], [L.x, L.y+28, 'middle'], [L.x, L.y-26, 'middle'], [L.x+12, L.y+4, 'start'], [L.x-12, L.y+4, 'end']];
+  if (L.line || (L.pri <= 3 && !near)) for (let r = 34; r <= 70; r += 12) for (let k = 0; k < 8; k++) { const an = k*Math.PI/4; tries.push([L.x + Math.cos(an)*r, L.y + Math.sin(an)*r*.7 + 4, Math.cos(an) > .3 ? 'start' : Math.cos(an) < -.3 ? 'end' : 'middle']); }
+    if (L.id && (L.x < 0 || L.x > W || L.y < 0 || L.y > H)) return; // its star is off the picture
+    const far = tries.map(([x, y]) => Math.hypot(x-L.x, y-L.y) > 30);
+    for (const loose of L.id && L.id.kind === 'target' ? [false] : [false, true]) for (const [i, [x, y, an]] of tries.entries()) { // the clearest spot first, then any fair one
+      if (near && L.id && L.id.kind === 'star' && Math.abs(y - L.y) > 20 && !(L.line && far[i])) continue;
+      const b = box(x, y, L, an), tied = L.line && far[i]; const ex = Math.max(b.x0, Math.min(b.x1, L.x)), ey = Math.max(b.y0, Math.min(b.y1, L.y)); if (!hit(b, L) && (tied ? !crosses(ex, ey, L) && !touches(b) : !astray(b, L, loose))) { placed.push(b); if (L.guide) named.push(Object.assign({kind:'guide'}, b)); if (L.id) named.push(Object.assign({}, L.id, b));
+      if (tied) { o += `<line x1="${L.x.toFixed(1)}" y1="${L.y.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${L.fill}" stroke-opacity=".5"/>`; }
+      o += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${L.fill}" font-size="${L.size}" font-weight="${L.weight}"${L.font?` font-family="${L.font}"`:''}${L.italic?' font-style="italic"':''} text-anchor="${an}" paint-order="stroke" stroke="var(--sky2)" stroke-width="3" stroke-linejoin="round">${esc(L.text)}</text>`; return; } }
   });
   svg.innerHTML = o;
-  const f = $('facing'); if (f) f.textContent = 'Facing ' + DIRS[Math.round(((viewAz%360)+360)%360/45)%8];
+  const f = $('facing'); if (f) f.textContent = 'Facing ' + DIRS[Math.round(((viewAz%360)+360)%360/45)%8] + (near ? `, ${S.fistsUp(viewAlt)}` : '');
+  $('skyfig').classList.toggle('near', near);
+  $('zout').hidden = $('zall').hidden = !near; $('zin').disabled = zoom >= ZMAX;
+}
+// ---------- zoom: from the flat whole-sky strip to a true-shape view of one patch ----------
+function geo(W, H){ const ground = H*0.84, top = 44, k = (ground-top)/90; return {W, H, ground, top, k, span: W < 600 ? 150 : 200, alt0: (ground - H/2)/k}; }
+// Stereographic, so constellations keep their real shape; eased in from the strip so zooming doesn't jump
+function project(g, p){
+  const s = g.k*zoom, d = (((p.az - viewAz + 540) % 360) - 180), a0 = viewAlt*RAD, a = p.alt*RAD, z = d*RAD;
+  const c = Math.sin(a0)*Math.sin(a) + Math.cos(a0)*Math.cos(a)*Math.cos(z); if (c < -.2) return null;
+  const f = 2/(1+c)/RAD*s, t = Math.min(1, (zoom-1)/.6);
+  const x1 = f*Math.cos(a)*Math.sin(z), y1 = f*(Math.cos(a0)*Math.sin(a) - Math.sin(a0)*Math.cos(a)*Math.cos(z));
+  return [g.W/2 + t*x1 + (1-t)*d/g.span*g.W*zoom, g.H/2 - t*y1 - (1-t)*(p.alt - viewAlt)*s];
+}
+const figGeo = () => { const f = $('sky'); return geo(f.clientWidth || 360, f.clientHeight || 300); };
+function clampView(g){
+  zoom = Math.max(1, Math.min(ZMAX, zoom));
+  const t = Math.min(1, (zoom-1)/.6), lo = g.alt0/zoom;
+  viewAlt = Math.max(lo, Math.min(g.alt0 + t*(89 - g.alt0), viewAlt)); viewAz = ((viewAz % 360) + 360) % 360;
+}
+// move the view by screen pixels
+function pan(dx, dy){
+  const g = figGeo(); if (zoom === 1) viewAlt = g.alt0;
+  viewAz -= zoom > ZOOMED ? dx/(g.k*zoom*Math.max(.2, Math.cos(viewAlt*RAD))) : dx/g.W*g.span/zoom;
+  if (zoom > 1) viewAlt += dy/(g.k*zoom); clampView(g);
+}
+// zoom by a factor and keep the spot under (px, py) where it is
+function zoomBy(f, px, py){
+  const g = figGeo(); if (zoom === 1) viewAlt = g.alt0;
+  const z0 = zoom, x = px == null ? 0 : px - g.W/2, y = py == null ? 0 : py - g.H/2;
+  zoom = Math.max(1, Math.min(ZMAX, zoom*f)); const q = 1 - z0/zoom; pan(-x*q*zoom/z0, -y*q*zoom/z0); clampView(g);
+}
+function flyTo(p, z){ zoom = z; viewAz = p.az; viewAlt = p.alt; clampView(figGeo()); drawSky(); }
+const CAT = window.CATALOG.stars;
+const nearestStar = (ra, dec) => { let b = -1, m = .5; CAT.forEach((s, i) => { if (s[2] > 3.6) return; const e = Math.hypot((s[0]-ra)*15*Math.cos(dec*RAD), s[1]-dec); if (e < m) { m = e; b = i; } }); return b; };
+const constName = c => { const n = window.CATALOG.names[c]; if (!n) return ''; const kid = window.CONST_KID[c] || (n[1] !== n[0] ? 'the ' + n[1] : ''); return kid ? `${n[0]}, ${kid}` : n[0]; };
+function drawCatalog(date, h){
+  let o = '', path = ''; const mid = {};
+  const cat = window.CATALOG, H2 = (ra, dec) => S.horizFixed(ra, dec, date);
+  Object.keys(cat.lines).forEach(c => { const n = cat.names[c]; if (n) { const m = H2(n[2], n[3]); if (!h.at(m)) return; }
+    cat.lines[c].forEach(seg => { let prev = null; for (let i = 0; i < seg.length; i += 2) { const p = H2(seg[i], seg[i+1]); if (h.vis(p) && p.alt > 0) (mid[c] = mid[c] || []).push(h.at(p));
+      if (prev && p.alt > 0 && prev.alt > 0) { const u = h.at(p), v = h.at(prev); if (u && v && Math.min(u[0], v[0]) < h.W && Math.max(u[0], v[0]) > 0 && Math.min(u[1], v[1]) < h.H && Math.max(u[1], v[1]) > 0) path += h.seg(prev, p); } prev = p; } }); });
+  o += `<path d="${path}" fill="none" stroke="var(--soft)" stroke-opacity=".4" stroke-width="1.3"/>`;
+  Object.keys(mid).forEach(c => { let q = mid[c]; if (q.length < 3) return; // name it only when a good part of the figure shows
+    let x = q.reduce((s, v) => s + v[0], 0)/q.length, y = q.reduce((s, v) => s + v[1], 0)/q.length;
+    if (c === 'UMa') { const b = H2(11.55, 58.2); if (!h.vis(b)) return; [x, y] = h.at(b); } // the bowl, not the bear's legs
+    h.lab(x, y, window.CONST_SHORT[c] || cat.names[c][0], 5.3, {italic:true, anchor:'middle', size:14, id:{kind:'const', id:c}}); });
+  const lim = 2.6 + 1.5*Math.log2(zoom), nameLim = 1.2 + 1.3*Math.log2(zoom); // the closer you look, the fainter the stars
+  CAT.forEach((s, i) => { if (s[2] > lim) return; const p = H2(s[0], s[1]); if (p.alt < 0 || !h.vis(p)) return;
+    const [x, y] = h.at(p), r = Math.max(1, Math.min(7, (3.6 - s[2]*.55) * (1 + Math.log2(zoom)*.12)));
+    o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="var(--star)"/>`; if (r >= 1.4) h.dot(x, y, r); hits.push({x, y, r, kind:'star', id:i});
+    if (s[6] && s[2] <= nameLim) h.lab(x, y, s[6] === 'Polaris' ? 'North Star' : s[6], 5 + s[2]/10, {size:14, fill:'var(--ink)', dx:r+5, dy:4, strong:s[2] < 2.3, line: zoom > 15 && s[2] < 3, id:{kind:'star', id:i}}); });
+  return o;
+}
+function drawHorizon(at, W, H){
+  let d = '', seen = false, o = '';
+  for (let k = -80; k <= 80; k += 4) { const q = at({az:viewAz+k, alt:0}); if (!q) continue; if (q[0] > -W && q[0] < 2*W) { d += (d ? 'L' : 'M') + q[0].toFixed(1) + ' ' + Math.min(q[1], H+400).toFixed(1); if (q[1] < H) seen = true; } }
+  if (seen) o += `<path d="${d}L${2*W} ${H+400}L${-W} ${H+400}Z" fill="var(--ground)" stroke="var(--line)"/>`;
+  [['N',0],['NE',45],['E',90],['SE',135],['S',180],['SW',225],['W',270],['NW',315]].forEach(([l,az]) => { const q = at({az, alt:-20/zoom/2}); if (q && q[0] > 8 && q[0] < W-8 && q[1] < H-2 && q[1] > 0) o += `<text x="${q[0]}" y="${q[1]}" fill="var(--soft)" font-size="13" font-weight="800" text-anchor="middle">${l}</text>`; });
+  return o;
+}
+
+// ---------- tap a dot: what is it? ----------
+const about = n => n >= 1000 ? (Math.round(n/100)*100).toLocaleString('en-US') : n >= 100 ? Math.round(n/10)*10 : Math.round(n);
+function starColor(c){ return c == null ? '' : c < 0 ? 'Blue-white, much hotter than our Sun.' : c < .3 ? 'White, hotter than our Sun.' : c < .58 ? 'Yellow-white, a little hotter than our Sun.' : c < .85 ? 'Yellow, about like our Sun.' : c < 1.4 ? 'Orange, cooler than our Sun.' : 'Red-orange, much cooler than our Sun.'; }
+function describe(k){
+  if (k.kind === 'jump') { const j = window.JUMPS[k.id]; return {name:j[0], where:`${S.compass(whereIs(k).az)}, ${S.fistsUp(whereIs(k).alt)}`, lines:[j[4], 'Tap a star to see what it is.']}; }
+  const up = p => p.alt < 0 ? 'Below the horizon now' : `${S.compass(p.az)}, ${S.fistsUp(p.alt)}`;
+  if (k.kind === 'const') { const j = window.JUMPS[constJump(k.id)]; return {name:constName(k.id), where:up(constSpot(k.id)), lines:[j ? j[4] : 'A constellation: a picture people made by joining stars.', 'Tap a star to see what it is.']}; }
+  if (k.kind === 'star') { const s = CAT[k.id]; if (!s) return null; const p = S.horizFixed(s[0], s[1], selTime);
+    return {name: s[6] ? (s[6] === 'Polaris' ? 'Polaris, the North Star' : s[6]) : 'A star with no nickname', where: up(p),
+      lines: [`In ${constName(s[5])}.`, starColor(s[3]), s[4] ? `Its light left ${s[4] >= 1000 ? 'roughly' : 'about'} ${about(s[4])} years ago to reach your eye tonight.` : '', s[2] <= 3.3 ? 'Bright enough to see from the city.' : s[2] <= 4.6 ? 'Hard to see from the city. Easier somewhere dark.' : 'Too faint for city eyes. The telescope can show it.']}; }
+  if (k.kind === 'body') { const m = S.lightMin(k.id, selTime);
+    return {scope:true, name: k.id === 'Moon' ? 'The Moon' : k.id, where: up(S.horizBody(k.id, selTime)), lines: [window.PLANET_FACTS[k.id], k.id === 'Moon' ? 'Its light takes a bit more than 1 second to get here. It\u2019s drawn bigger than life here so you can spot it.' : `A planet, not a star. Its light takes about ${Math.round(m)} minutes to get here.`]}; }
+  const t = T.find(x => x.id === k.id); return t && {scope:true, name:t.name, where: up(S.where(t, selTime)), lines:[t.see, t.fact], open:t.id};
+}
+function showPick(){
+  const b = $('pickinfo'), i = picked && describe(picked); b.hidden = !i; if (!i) { b.innerHTML = ''; return; }
+  b.innerHTML = `<h3>${esc(i.name)}</h3><p class="sub">${esc(i.where)}</p><p>${i.lines.filter(Boolean).map(esc).join(' ')}</p>${i.open ? `<button data-open="${i.open}">How to find it</button>` : ''}${i.scope ? '<p><a href="#setup" data-aim>Can\u2019t find it in the telescope?</a></p>' : ''}`;
+}
+function tapSky(x, y){
+  const off = h => Math.hypot(h.x-x, h.y-y), inBox = (p, g) => named.find(b => (g || b.kind !== 'guide') && x >= b.x0-p && x <= b.x1+p && y >= b.y0-p && y <= b.y1+p);
+  // right on a planet, the Moon or a bright star; a planet wins over a star beside it
+  const dot = hits.filter(h => off(h) < 14 && (h.kind === 'body' || (h.kind === 'star' && CAT[h.id] && CAT[h.id][2] < 2.5))).sort((p, q) => (q.kind === 'body') - (p.kind === 'body') || off(p) - off(q))[0];
+  let best = dot && off(dot) < 6 ? dot : inBox(0) || dot || inBox(5, true) || null, m = Infinity;
+  if (!best) hits.forEach(h => { const d = off(h); if (d > 28) return; const e = d + (h.kind === 'star' ? 5*Math.max(0, CAT[h.id] ? CAT[h.id][2] : 0) : h.kind === 'body' ? -8 : 4); if (e < m) { m = e; best = h; } });
+  picked = best && best.kind !== 'guide' && best.id !== -1 ? {kind:best.kind, id:best.id} : null; follow = !!picked; showPick(); drawSky();
+}
+// where + goes from the whole sky: what is picked, else the nearest fly-to place in view
+function aimPoint(){
+  if (picked && picked.kind === 'const') return whereIs(picked);
+  if (picked && picked.kind !== 'jump') { const h = hits.find(h => h.kind === picked.kind && h.id === picked.id); if (h) return whereIs(picked); }
+  const g = figGeo(); viewAlt = g.alt0; let best = null, m = 1e9;
+  window.JUMPS.forEach(j => { const p = jumpSpot(j).p, d = Math.abs(((p.az - viewAz + 540) % 360) - 180); if (p.alt < 12 || d > g.span/2 - 8) return; const e = d + Math.abs(p.alt - viewAlt)*.7 - (j[0] === 'Orion' ? 25 : 0); if (e < m) { m = e; best = p; } });
+  return best;
+}
+const constCode = n => Object.keys(window.CATALOG.names).find(c => window.CONST_SHORT[c] === n || window.CATALOG.names[c][0] === n);
+const constJump = c => window.JUMPS.findIndex(j => j[0] === (window.CONST_SHORT[c] || window.CATALOG.names[c][0]));
+const constSpot = c => { const j = constJump(c), n = window.CATALOG.names[c]; return j >= 0 ? jumpSpot(window.JUMPS[j]).p : S.horizFixed(n[2], n[3], selTime); };
+const whereIs = k => k.kind === 'const' ? constSpot(k.id) : k.kind === 'star' ? S.horizFixed(CAT[k.id][0], CAT[k.id][1], selTime) : k.kind === 'body' ? S.horizBody(k.id, selTime) : k.kind === 'jump' ? jumpSpot(window.JUMPS[k.id]).p : S.where(T.find(t => t.id === k.id), selTime);
+function jumpSpot(j){ return typeof j[1] === 'string' ? {p:S.horizBody(j[1], selTime), z:j[2]} : {p:S.horizFixed(j[1], j[2], selTime), z:j[3]}; }
+function renderJumps(){
+  const up = j => jumpSpot(j).p.alt > 8, low = window.JUMPS.filter(j => !up(j)).map(j => j[0]);
+  $('jumps').innerHTML = window.JUMPS.map((j, i) => up(j) ? `<button data-jump="${i}" aria-pressed="${i === jumpAt}">${esc(j[0])}</button>` : '').join('');
+  $('jumplow').textContent = low.length ? `Too low or not up at ${S.fmtTime(selTime)}: ${low.join(', ')}.` : '';
+}
+
+// ---------- good questions, answered for tonight ----------
+function renderQuestions(){
+  const say = days => { const d = new Date(selTime.getTime() - days*864e5), p = S.horizBody('Moon', d); return p.alt < 0 ? 'not up yet, or already set' : `${S.compass(p.az)}, ${S.fistsUp(p.alt)}`; };
+  const star = n => about(CAT.find(s => s[6] === n)[4]);
+  const Q = [
+    ['Why did the Moon move since last time?', `At ${S.fmtTime(selTime)} tonight the Moon is <b>${esc(say(0))}</b>. At the same time 3 nights ago it was <b>${esc(say(3))}</b>, and a week ago <b>${esc(say(7))}</b>. The Moon goes around Earth about once a month, so each night it slides a bit more than one fist to the east and comes up about 50 minutes later.`],
+    ['Why does the Moon look bigger than the stars?', `It\u2019s close. The Moon is about 239,000 miles away and its light gets here in about 1 second. Stars are suns, far bigger than the Moon, but even Sirius is so far that its light takes about 9 years. Things look smaller the farther away they are. Try this: your pinky at arm\u2019s length covers the whole Moon.`],
+    ['Are the stars in Orion\u2019s Belt close together?', `They only look that way. They line up from where we stand, like a near street light and a far one. Mintaka is about ${star('Mintaka')} light-years away, Alnitak about ${star('Alnitak')}, and the middle one, Alnilam, is much farther: roughly ${star('Alnilam')}, though it\u2019s so far that it\u2019s hard to measure.`],
+    ['How does the fist trick work?', 'Hold your fist straight out. It covers about 10 degrees of sky, and 9 fists go from the horizon to straight overhead. Three middle fingers cover about 5 degrees and a pinky about 1. It works for kids and grown-ups, because small hands come with short arms.']
+  ];
+  $('questions').innerHTML = Q.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('');
 }
 const ro = new ResizeObserver(() => drawSky());
 
@@ -249,6 +403,7 @@ function timeChips(){
   [7,8,9,10,11].forEach(h => opts.push([h+' PM', S.katyTime(eve.y,eve.m,eve.d,h+12,0)]));
   $('times').innerHTML = opts.map(([l,d],i) => `<button data-t="${d.getTime()}" aria-pressed="${Math.abs(d-selTime)<60e3}">${l}</button>`).join('');
 }
+let drawnFor = '';
 function renderTonight(){
   timeChips();
   const noon = S.katyTime(eve.y,eve.m,eve.d,12,0);
@@ -269,6 +424,9 @@ function renderTonight(){
   note += 'Not now: ' + esc(later.join(', ')) + '.';
   $('tonightnote').innerHTML = note;
   renderVerdict(n);
+  const now = [+selTime, S.loc.lat, S.loc.lon].join();
+  if (now !== drawnFor && follow && zoom > ZOOMED && picked) { const p = whereIs(picked); if (p.alt > 0) { viewAz = p.az; viewAlt = p.alt; clampView(figGeo()); } }
+  drawnFor = now; renderJumps(); renderQuestions(); showPick();
   drawSky();
 }
 
@@ -388,6 +546,7 @@ function renderPatches(){
 // ---------- setup ----------
 function renderSetup(){
   $('checks').innerHTML = window.CHECKLIST.map((c,i) => `<label class="check"><input type="checkbox" data-ck="${i}" ${store.checks[i]?'checked':''}><span><span style="font-weight:800">${esc(c.t)}</span><p>${esc(c.d)}</p></span></label>`).join('');
+  $('aiming').innerHTML = window.AIMING.map(([h, steps]) => `<h3>${esc(h)}</h3><ol>${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`).join('');
   const sc = store.scope;
   $('focal').value = sc.focal; $('aper').value = sc.aperture; $('eps').value = sc.eyepieces.join(', '); $('barlow').value = sc.barlow;
   renderCalc();
@@ -497,6 +656,7 @@ function rerender(){ route(); }
 
 // ---------- events ----------
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-aim]')) { e.preventDefault(); location.hash = '#setup'; setTimeout(() => $('aimhead').scrollIntoView(), 60); return; }
   const o = e.target.closest('[data-open]'); if (o) { openSheet(o.dataset.open); return; }
   const nb = e.target.closest('[data-night]'); if (nb) { openNight(nb.dataset.night); return; }
   const tb = e.target.closest('#times button'); if (tb) { selTime = new Date(+tb.dataset.t); renderTonight(); return; }
@@ -529,16 +689,27 @@ $('resetchecks').onclick = () => { store.checks = {}; saveLocal(); renderSetup()
 window.addEventListener('hashchange', route);
 // ---------- spin the sky ----------
 {
-  const fig = $('skyfig'); let drag = null, raf = 0;
-  const spin = d => { viewAz = ((viewAz + d) % 360 + 360) % 360; if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawSky(); }); };
-  fig.addEventListener('pointerdown', e => { drag = {x:e.clientX, id:e.pointerId}; fig.setPointerCapture(e.pointerId); fig.classList.add('drag'); });
-  fig.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const W = fig.clientWidth, span = W < 600 ? 150 : 200; spin(-(e.clientX - drag.x) / W * span); drag.x = e.clientX; });
-  const end = () => { drag = null; fig.classList.remove('drag'); };
+  const fig = $('skyfig'); let raf = 0, moved = 0, pinch = 0; const pts = new Map();
+  const draw = () => { fig.style.touchAction = zoom > ZOOMED ? 'none' : ''; if (!raf) raf = requestAnimationFrame(() => { raf = 0; drawSky(); }); };
+  const loose = () => { follow = false; if (jumpAt >= 0) { jumpAt = -1; renderJumps(); } }; // the person moved the sky themselves
+  const spin = d => { loose(); viewAz = ((viewAz + d) % 360 + 360) % 360; draw(); };
+  const local = e => { const b = fig.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  // almost zoomed out counts as zoomed out, so the page scrolls again
+  const settle = () => { if (zoom <= ZOOMED && !pts.size) { zoom = 1; clampView(figGeo()); draw(); } };
+  let wheelT = 0, tapAt = 0, tapXY = [0, 0];
+  const step = f => { if (f > 1 && zoom === 1) { const p = aimPoint(); if (p) { viewAz = p.az; zoom = 1.001; viewAlt = p.alt; } } zoomBy(f); if (f > 1 && zoom < 1.6) viewAlt = Math.max(viewAlt, 0); draw(); settle(); };
+  fig.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; if (!pts.size) moved = 0; pts.set(e.pointerId, local(e)); fig.setPointerCapture(e.pointerId); fig.classList.add('drag'); pinch = 0; });
+  fig.addEventListener('pointermove', e => { const was = pts.get(e.pointerId); if (!was) return; const q = local(e); pts.set(e.pointerId, q);
+    if (pts.size >= 2) { moved = 99; const [a, b] = [...pts.values()], d = Math.max(20, Math.hypot(a[0]-b[0], a[1]-b[1])); if (pinch) { loose(); zoomBy(d/pinch, (a[0]+b[0])/2, (a[1]+b[1])/2); } pinch = d; draw(); return; }
+    moved += Math.hypot(q[0]-was[0], q[1]-was[1]); if (moved > 6) { loose(); pan(q[0]-was[0], q[1]-was[1]); draw(); } });
+  const end = e => { const q = pts.get(e.pointerId); if (!q) return; pts.delete(e.pointerId); pinch = 0; if (!pts.size) { fig.classList.remove('drag'); settle(); if (e.type === 'pointerup' && moved <= 6) { if (Date.now() - tapAt < 320 && Math.hypot(q[0]-tapXY[0], q[1]-tapXY[1]) < 30) { tapAt = 0; if (picked) { if (jumpAt >= 0 && picked.kind !== 'jump') { jumpAt = -1; renderJumps(); } } if (picked) flyTo(whereIs(picked), zoom*2); else zoomBy(2, q[0], q[1]); draw(); } else { tapAt = Date.now(); tapXY = q; tapSky(q[0], q[1]); } } } };
   fig.addEventListener('pointerup', end); fig.addEventListener('pointercancel', end);
-  fig.addEventListener('wheel', e => { e.preventDefault(); spin((Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.25); }, {passive:false});
-  fig.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { spin(-15); e.preventDefault(); } if (e.key === 'ArrowRight') { spin(15); e.preventDefault(); } });
-  document.querySelectorAll('[data-face]').forEach(b => b.addEventListener('click', () => { viewAz = +b.dataset.face; drawSky(); }));
-  $('turnl').onclick = () => spin(-45); $('turnr').onclick = () => spin(45);
+  fig.addEventListener('wheel', e => { e.preventDefault(); if (e.ctrlKey) { const q = local(e); zoomBy(Math.exp(-e.deltaY*.01), q[0], q[1]); draw(); clearTimeout(wheelT); wheelT = setTimeout(settle, 250); } else spin((Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.25 / zoom); }, {passive:false});
+  fig.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = {ArrowLeft:() => spin(-15/zoom), ArrowRight:() => spin(15/zoom), ArrowUp:() => { if (zoom > 1) { pan(0, 40); draw(); } }, ArrowDown:() => { if (zoom > 1) { pan(0, -40); draw(); } }, '+':() => step(1.6), '=':() => step(1.6), '-':() => step(1/1.6), '0':() => step(1/ZMAX)}[e.key]; if (k) { k(); e.preventDefault(); } });
+  $('zin').onclick = () => step(1.6); $('zout').onclick = () => step(1/1.6); $('zall').onclick = () => { picked = null; jumpAt = -1; showPick(); renderJumps(); step(1/ZMAX); };
+  $('jumps').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (!b) return; jumpAt = +b.dataset.jump; follow = true; const j = window.JUMPS[jumpAt], s = jumpSpot(j); picked = typeof j[1] === 'string' ? {kind:'body', id:j[1]} : {kind:'jump', id:jumpAt}; showPick(); flyTo(s.p, s.z); document.querySelectorAll('#jumps button').forEach(x => x.setAttribute('aria-pressed', x === b)); fig.style.touchAction = 'none'; });
+  document.querySelectorAll('[data-face]').forEach(b => b.addEventListener('click', () => { loose(); picked = null; showPick(); viewAz = +b.dataset.face; zoom = 1; clampView(figGeo()); fig.style.touchAction = ''; drawSky(); }));
+  $('turnl').onclick = () => spin(-45/zoom); $('turnr').onclick = () => spin(45/zoom);
 }
 
 
@@ -567,7 +738,7 @@ applyMode();
 ro.observe($('sky'));
 route();
 // test hook for the critic
-window.__sp = {store, get eve(){ return eve; }, get spot(){ return spot; }, get weather(){ return weather; }, setTime: d => { selTime = d; renderTonight(); }, face: az => { viewAz = az; drawSky(); }, setWeather: w => { weather = w; rerender(); }, status, T};
+window.__sp = {store, tap:tapSky, get eve(){ return eve; }, get spot(){ return spot; }, get weather(){ return weather; }, setTime: d => { selTime = d; renderTonight(); }, face: az => { viewAz = az; drawSky(); }, get zoom(){ return zoom; }, get hits(){ return hits; }, get named(){ return named; }, get picked(){ return picked; }, setWeather: w => { weather = w; rerender(); }, status, T};
 
 fetchWeather();
 if (place.mode === 'auto') locate();

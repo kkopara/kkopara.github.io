@@ -42,6 +42,8 @@ SKY.horizBody = function(name, date){
   const h = A.Horizon(date, OBS, eq.ra, eq.dec, 'normal');
   return {alt:h.altitude, az:h.azimuth};
 };
+// How long light takes to get here from a planet or the Moon, in minutes
+SKY.lightMin = (name, date) => A.GeoVector(BODY[name], date, true).Length() * 8.3168;
 SKY.horizFixed = function(raH, dec, date){
   const h = A.Horizon(date, OBS, raH, dec, 'normal');
   return {alt:h.altitude, az:h.azimuth};
@@ -83,6 +85,7 @@ SKY.height = function(alt){
 };
 // a fist at arm's length is about 10 degrees
 SKY.fists = alt => Math.max(0, Math.round(alt/10));
+SKY.fistsUp = alt => { const n = SKY.fists(alt); return `${n} fist${n === 1 ? '' : 's'} up`; };
 
 // Where a target is at a time: {alt, az}
 SKY.where = function(t, date){
