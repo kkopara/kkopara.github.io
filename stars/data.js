@@ -77,7 +77,8 @@ window.TARGETS = [
   {id:'andromeda', photo:'img/andromeda.jpg', credit:'NASA/JPL-Caltech (GALEX)', cap:'Space-telescope view; through a backyard scope it is a soft gray smudge', name:'Andromeda Galaxy', ra:0.71, dec:41.27, lvl:3, icon:'galaxy', needsDark:true, minAlt:30,
    eye:'Lowest power. It is big and faint.',
    see:'A faint, long smudge of light. It is a whole galaxy of about a trillion stars.',
-   tip:'Hard from the city. Try on a dark-sky night, high in the northwest after dark. Your south-facing yard may need you to step out from the house.',
+   tip:'Hard from the city. Try on a dark-sky night, high in the northwest after dark.',
+   yardTip:'Your south-facing yard may need you to step out from the house.',
    fact:'It is about 2.5 million light-years away, the farthest thing you can see with your own eyes.',
    ask:'Can you see it better by looking a little to the side of it?'},
   {id:'meteor', photo:'img/meteor.jpg', credit:'NASA/Bill Ingalls', cap:'A Perseid shooting star over the trees', name:'A shooting star', lvl:1, icon:'meteor', eyesOnly:true, anyTime:true,
@@ -134,13 +135,24 @@ window.SCOPE_DEFAULT = {focal:700, aperture:70, eyepieces:[25,20,10,4], barlow:3
 // Drive times are rough, from Houston.
 window.HOME = {name:'Your backyard', bortle:7, note:'Suburban Houston sky: about 7 on the 1-to-9 Bortle darkness scale (9 is downtown).'};
 window.PLACES = [
-  {id:'sfa', name:'Stephen F. Austin State Park', town:'San Felipe', drive:'about 30 min west on I-10', bortle:5,
+  {id:'sfa', name:'Stephen F. Austin State Park', town:'San Felipe', lat:29.81, lon:-96.11, drive:'about 30 min west on I-10', bortle:5,
    note:'The closest noticeably darker sky. Day-use areas close in the evening, so check park hours or book a campsite to stay after dark. Park entry fee; reserve online.',
    url:'https://tpwd.texas.gov/state-parks/stephen-f-austin'},
-  {id:'george', name:'George Observatory, Brazos Bend State Park', town:'Needville', drive:'about 50 min south', bortle:5,
+  {id:'george', name:'George Observatory, Brazos Bend State Park', town:'Needville', lat:29.38, lon:-95.59, drive:'about 50 min south', bortle:5,
    note:'Saturday Stargazing with big telescopes and astronomers (timed entry 7, 8 or 9 PM). Buy tickets ahead, they are not sold at the door and slots sell out; the state park entry needs its own reservation. Bring your own scope too.',
    url:'https://www.hmns.org/george-observatory/', saturday:true},
-  {id:'somerville', name:'Lake Somerville State Park (Birch Creek)', town:'Somerville', drive:'about 1 hr 30 min northwest', bortle:4.5,
+  {id:'somerville', name:'Lake Somerville State Park (Birch Creek)', town:'Somerville', lat:30.31, lon:-96.63, drive:'about 1 hr 30 min northwest', bortle:4.5,
    note:'The darkest of the three. Worth it for a camping trip on a moonless weekend.',
    url:'https://tpwd.texas.gov/state-parks/lake-somerville'}
 ];
+
+// Towns: used to say roughly where you are ("3 miles west of downtown Houston") and to pick a spot by hand
+// when the phone can't share its location. No address lookup, so nothing extra leaves the phone.
+window.TOWNS = [
+  ['Downtown Houston',29.76,-95.37], ['Sugar Land',29.62,-95.63], ['The Woodlands',30.17,-95.50], ['Galveston',29.30,-94.80],
+  ['Corpus Christi',27.80,-97.40], ['San Antonio',29.42,-98.49], ['Austin',30.27,-97.74], ['Waco',31.55,-97.15],
+  ['Dallas',32.78,-96.80], ['Big Bend',29.27,-103.30], ['El Paso',31.76,-106.49,'America/Denver'],
+  ['New Orleans',29.95,-90.07], ['Atlanta',33.75,-84.39,'America/New_York'], ['Orlando',28.54,-81.38,'America/New_York'],
+  ['New York',40.71,-74.01,'America/New_York'], ['Chicago',41.88,-87.63], ['Denver',39.74,-104.99,'America/Denver'],
+  ['Los Angeles',34.05,-118.24,'America/Los_Angeles']
+].map(([name,lat,lon,tz]) => ({name, lat, lon, tz: tz || 'America/Chicago'}));

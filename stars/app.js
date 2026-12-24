@@ -10,9 +10,45 @@ try { const s = JSON.parse(localStorage.getItem(LS)||'null'); if (s && typeof s 
 const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch(e){} };
 let db = null, justWon = null;
 
-// "Tonight" = the evening date in Houston (after midnight still counts as last night until 6 AM)
-const now = new Date();
-const eve = S.katyDate(new Date(now.getTime() - 6*3600e3));
+// ---------- where the sky is drawn for: this phone's location, the backyard, or a picked place ----------
+// Saved on this device only. mode auto = follow the phone. home = the backyard, if it was set on this device.
+const LSP = 'starpatrol.place', FIX_MAX = 6*3600e3, NEAR_KM = 2;
+let place = {mode:'auto', town:'', fix:null, home:null};
+const okSpot = l => l && Number.isFinite(l.lat) && Number.isFinite(l.lon) && Math.abs(l.lat) <= 90 && Math.abs(l.lon) <= 180;
+try {
+  const s = JSON.parse(localStorage.getItem(LSP)||'null');
+  if (s && typeof s === 'object') { if (['auto','home','town'].includes(s.mode)) place.mode = s.mode; if (typeof s.town === 'string') place.town = s.town; if (okSpot(s.fix) && s.fix.at > 0) place.fix = s.fix; if (okSpot(s.home)) place.home = s.home; }
+  else { const old = JSON.parse(localStorage.getItem('starpatrol.loc')||'null'); if (okSpot(old)) place.home = {lat:old.lat, lon:old.lon}; } // the spot saved in Setup before Dec 23
+} catch(e){}
+const savePlace = () => { try { localStorage.setItem(LSP, JSON.stringify(place)); } catch(e){} };
+const km = (a,b) => { const r = Math.PI/180, h = Math.sin((b.lat-a.lat)*r/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2; return 12742*Math.asin(Math.sqrt(Math.min(1,h))); };
+const bearing = (a,b) => { const r = Math.PI/180, y = Math.sin((b.lon-a.lon)*r)*Math.cos(b.lat*r), x = Math.cos(a.lat*r)*Math.sin(b.lat*r) - Math.sin(a.lat*r)*Math.cos(b.lat*r)*Math.cos((b.lon-a.lon)*r); return (Math.atan2(y,x)/r + 360) % 360; };
+const way = (a,b) => S.compass(Math.round(bearing(a,b)/45)*45);
+const miles = k => Math.round(k*0.621371);
+const homeSpot = () => Object.assign({}, S.home, place.home || {});
+const PICKS = window.TOWNS.concat(window.PLACES.map(p => ({name:p.name, lat:p.lat, lon:p.lon, tz:'America/Chicago'})));
+let spot = null;      // {kind:'home'|'here'|'town', name, lat, lon, tz}
+let finding = '';     // '', 'asking', 'off', 'lost'
+// A page inside claude.ai is not allowed to ask for a location, so don't try there
+const canLocate = () => { const fp = document.featurePolicy; return !!navigator.geolocation && !window.claude && !(fp && fp.allowsFeature && !fp.allowsFeature('geolocation')); };
+function nearName(l){
+  const t = window.TOWNS.slice().sort((a,b) => km(l,a) - km(l,b))[0], mi = miles(km(l,t)), nm = t.name.replace('Downtown','downtown');
+  return mi <= 2 ? nm : mi <= 150 ? `${mi} miles ${way(t,l)} of ${nm}` : `${Math.abs(l.lat).toFixed(1)}°${l.lat<0?'S':'N'}, ${Math.abs(l.lon).toFixed(1)}°${l.lon<0?'W':'E'}`;
+}
+function pickSpot(){
+  const home = Object.assign({kind:'home', name:'your backyard'}, homeSpot());
+  if (place.mode === 'home') return home;
+  if (place.mode === 'town') { const t = PICKS.find(x => x.name === place.town); return t ? Object.assign({kind:'town'}, t) : home; }
+  const f = place.fix;
+  if (!f || Date.now() - f.at > FIX_MAX || km(f, home) <= NEAR_KM) return home;
+  return {kind:'here', name:nearName(f), lat:f.lat, lon:f.lon, tz:Intl.DateTimeFormat().resolvedOptions().timeZone};
+}
+const atHome = () => spot.kind === 'home';
+spot = pickSpot(); S.setLoc(spot);
+
+// "Tonight" = the evening date at that spot (after midnight still counts as last night until 6 AM)
+const evening = () => S.katyDate(new Date(Date.now() - 6*3600e3));
+let eve = evening();
 function defaultTime(){
   const n = new Date();
   const set = S.sunset(S.katyTime(eve.y,eve.m,eve.d,12,0));
@@ -23,11 +59,13 @@ let selTime = defaultTime();
 let viewAz = 180; // which way you face; 180 = south
 const DIRS = ['north','northeast','east','southeast','south','southwest','west','northwest'];
 // ---------- clouds (straight from Open-Meteo where allowed, else the db copy) ----------
-let weather = null; // {updated, hours:[[localISO, cloud, low, mid, high, rainPct], ...]}
-try { const w = JSON.parse(localStorage.getItem(LS+'.wx')||'null'); if (w && Array.isArray(w.hours)) weather = w; } catch(e){}
+let weather = null; // {updated, spot, hours:[[localISO, cloud, low, mid, high, rainPct], ...]}
+const spotKey = () => S.loc.lat.toFixed(2)+','+S.loc.lon.toFixed(2);
+function cachedWeather(){ try { const w = JSON.parse(localStorage.getItem(LS+'.wx')||'null'); if (w && Array.isArray(w.hours) && w.spot === spotKey()) return w; } catch(e){} return null; }
+weather = cachedWeather();
 const wxFresh = () => weather && (Date.now() - Date.parse(weather.updated) < 14*3600e3);
 const pad2 = n => String(n).padStart(2,'0');
-function wxHours(y,m,d){ // 6 PM to midnight on that Houston evening
+function wxHours(y,m,d){ // 6 PM to midnight on that evening
   if (!weather) return [];
   const key = `${y}-${pad2(m)}-${pad2(d)}T`;
   return weather.hours.filter(h => h[0].startsWith(key) && +h[0].slice(11,13) >= 18).map(h => ({h:+h[0].slice(11,13), c:+h[1], low:+h[2], mid:+h[3], high:+h[4], rain:+h[5]||0}));
@@ -172,6 +210,7 @@ function drawSky(){
     o += `<path d="M${x} ${y-R} A${R} ${R} 0 0 ${lit>0?1:0} ${x} ${y+R} A${Math.abs(k*R).toFixed(2)} ${R} 0 0 ${(k>0)===(lit>0)?0:1} ${x} ${y-R}Z" fill="var(--gold)"/>`;
     lab(x, y, 'Moon', 0, {fill:'var(--gold)', size:14, weight:700, font:'Space Grotesk', dx:18, dy:5}); }
   o += `<path d="M0 ${ground} Q${W*.25} ${ground-6} ${W*.5} ${ground-2} T${W} ${ground} V${H} H0Z" fill="var(--ground)"/>`;
+  if (atHome()) { // the fence, trees and house belong to the backyard; anywhere else gets a plain horizon
   let fence = ''; for (let x=0; x<W; x+=14) fence += `<rect x="${x}" y="${ground-16}" width="10" height="20" rx="2" fill="var(--ground)"/>`;
   o += fence;
   // a tree and the house roof sit at fixed directions, so they turn with the sky
@@ -179,6 +218,7 @@ function drawSky(){
     o += `<circle cx="${x}" cy="${ground-38*s}" r="${26*s}" fill="var(--ground)"/><circle cx="${x+18*s}" cy="${ground-52*s}" r="${20*s}" fill="var(--ground)"/><rect x="${x}" y="${ground-20}" width="6" height="22" fill="var(--ground)"/>`;
     dots.push({x0:x-28*s, y0:ground-74*s, x1:x+40*s, y1:ground}); });
   if (Math.abs(rel(0)) < span/2 + 30) { const x = X(0); o += `<path d="M${x-70} ${ground} L${x-70} ${ground-30} L${x} ${ground-62} L${x+70} ${ground-30} L${x+70} ${ground}Z" fill="var(--ground)"/>`; dots.push({x0:x-72, y0:ground-64, x1:x+72, y1:ground}); }
+  }
   const tx = W*.5, ty = ground+8;
   o += `<g fill="var(--acc)"><rect x="${tx-2}" y="${ty-4}" width="4" height="22" transform="rotate(20 ${tx} ${ty})"/><rect x="${tx-2}" y="${ty-4}" width="4" height="22" transform="rotate(-20 ${tx} ${ty})"/><rect x="${tx-5}" y="${ty-30}" width="10" height="30" rx="3" transform="rotate(35 ${tx} ${ty})"/></g>`;
   [['N',0],['NE',45],['E',90],['SE',135],['S',180],['SW',225],['W',270],['NW',315]].forEach(([l,az]) => { if (Math.abs(rel(az)) < span/2 - 3) o += `<text x="${X(az)}" y="${H-8}" fill="var(--soft)" font-size="13" font-weight="800" text-anchor="middle">${l}</text>`; });
@@ -214,7 +254,7 @@ function renderTonight(){
   const noon = S.katyTime(eve.y,eve.m,eve.d,12,0);
   const n = S.night(eve.y,eve.m,eve.d);
   const mo = S.moon(selTime), mAlt = S.horizBody('Moon', selTime).alt;
-  $('today').textContent = S.fmtLong(noon) + ' · Houston backyard, facing south';
+  $('today').textContent = S.fmtLong(noon);
   const nextRise = S.riseSet('Moon', +1, selTime, 1), nextSet = S.riseSet('Moon', -1, selTime, 1);
   const moonLine = mAlt > 0 ? (nextSet ? 'up, sets '+S.fmtTime(nextSet) : 'up all night')
     : (n.moonSet && n.moonSet < selTime && n.moonSet > n.set ? 'set at '+S.fmtTime(n.moonSet) : nextRise && nextRise - selTime < 9*3600e3 ? 'rises '+S.fmtTime(nextRise) : 'down tonight');
@@ -291,14 +331,15 @@ function whereToGo(n){
   const faint = n.tags.includes('dark') || (n.shower && n.shower.strength >= 2);
   const brightMoon = n.moon.frac > .6 && (n.moonEvening || n.moonAlt11 > 0);
   const cl = clouds(n.y, n.m, n.d);
-  const out = {home:'', go:[], why:''};
-  if (cl && !cl.good && !cl.okHour) { out.home = 'Stay home: the cloud forecast says no.'; out.why = 'The parks nearby are under the same clouds, so driving won\u2019t help.'; return out; }
-  if (brightMoon) { out.home = 'Your backyard is the best spot tonight.'; out.why = `A ${Math.round(n.moon.frac*100)}% moon lights up the sky everywhere, even at dark parks, so driving buys almost nothing. Enjoy the Moon and planets from home.`; return out; }
-  if (!faint) { out.home = 'Your backyard is the best spot tonight.'; out.why = 'Tonight\u2019s best targets (the Moon, Saturn, Jupiter, bright stars) look the same from the city as from a dark park.'; return out; }
-  out.home = 'Your backyard works, but a darker sky is a lot better tonight.';
+  const out = {home:'', go:[], why:''}, yard = atHome();
+  if (cl && !cl.good && !cl.okHour) { out.home = `${yard?'Stay home':'Skip it'}: the cloud forecast says no.`; out.why = 'The parks nearby are under the same clouds, so driving won\u2019t help.'; return out; }
+  if (brightMoon) { out.home = yard ? 'Your backyard is the best spot tonight.' : 'No need to drive: this spot is fine tonight.'; out.why = `A ${Math.round(n.moon.frac*100)}% moon lights up the sky everywhere, even at dark parks, so driving buys almost nothing. Enjoy the Moon and planets from ${yard?'home':'here'}.`; return out; }
+  if (!faint) { out.home = yard ? 'Your backyard is the best spot tonight.' : 'No need to drive: this spot is fine tonight.'; out.why = 'Tonight\u2019s best targets (the Moon, Saturn, Jupiter, bright stars) look the same from the city as from a dark park.'; return out; }
+  if (!yard && window.PLACES.some(p => km(S.loc, p) < 8)) { out.home = 'You\u2019re already at a dark spot.'; out.why = 'This is one of the darker skies around Houston, and there\u2019s no bright Moon. Give your eyes 20 minutes and go for the faint ones.'; return out; }
+  out.home = `${yard?'Your backyard':'This spot'} works, but a darker sky is a lot better tonight.`;
   out.why = n.shower ? `Away from city lights you can see 2 to 3 times as many ${n.shower.name}.` : 'With no Moon, a darker park shows the Orion Nebula\u2019s glow, the Andromeda Galaxy and the Milky Way, which city light hides.';
   const sat = n.dow === 6;
-  out.go = window.PLACES.filter(p => !p.saturday || sat);
+  out.go = window.PLACES.filter(p => (!p.saturday || sat) && (yard || km(S.loc, p) < 200));
   return out;
 }
 function openNight(key){
@@ -308,9 +349,9 @@ function openNight(key){
   let h = `<h3 id="ntitle">${esc(S.fmtLong(S.katyTime(y,m,dd,12,0)))}</h3><p class="sub">Sunset ${esc(S.fmtTime(n.set))} · dark by ${esc(S.fmtTime(n.dark))} · ${esc(S.moonName(n.moon))} ${Math.round(n.moon.frac*100)}%</p>`;
   h += `<div class="verdict ${v.k}" style="margin-top:10px"><div class="vbig" style="font-size:24px">${esc(v.big)}</div><p>${esc(cl ? v.line : (weather && weather.hours.length && key > weather.hours[weather.hours.length-1][0].slice(0,10).replace(/-0/g,'-')) ? 'Too far out for a cloud forecast. The app knows about 7 days ahead.' : 'No cloud forecast for this night yet. Check the weather service link before you go.')}</p></div>`;
   h += `<h3>What\u2019s up</h3><ul class="nup">${up.map(x => `<li>${esc(x)}</li>`).join('') || '<li>Bright stars and Orion.</li>'}</ul>`;
-  h += `<h3>Backyard or drive?</h3><p><b>${esc(w.home)}</b> ${esc(w.why)}</p>`;
-  if (w.go.length) h += w.go.map(p => `<div class="place"><b>${esc(p.name)}</b> <span class="small">${esc(p.town)} · ${esc(p.drive)} · darkness ${p.bortle} vs your yard ${window.HOME.bortle}</span><p>${esc(p.note)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener">Park or event page</a></div>`).join('');
-  if (n.dow === 6 && !w.go.some(p => p.saturday)) { const g = window.PLACES.find(p => p.saturday); h += `<p class="small">It\u2019s a Saturday: <a href="${esc(g.url)}" target="_blank" rel="noopener">George Observatory</a> has public stargazing with big telescopes (tickets ahead).</p>`; }
+  h += `<h3>${atHome()?'Backyard':'Stay here'} or drive?</h3><p><b>${esc(w.home)}</b> ${esc(w.why)}</p>`;
+  if (w.go.length) h += w.go.map(p => `<div class="place"><b>${esc(p.name)}</b> <span class="small">${esc(p.town)} · ${atHome() ? esc(p.drive)+` · darkness ${p.bortle} vs your yard ${window.HOME.bortle}` : `about ${miles(km(S.loc,p))} miles ${way(S.loc,p)} of here · darkness ${p.bortle} (1 darkest, 9 city)`}</span><p>${esc(p.note)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener">Park or event page</a></div>`).join('');
+  if (n.dow === 6 && (atHome() || km(S.loc, window.PLACES.find(p => p.saturday)) < 200) && !w.go.some(p => p.saturday)) { const g = window.PLACES.find(p => p.saturday); h += `<p class="small">It\u2019s a Saturday: <a href="${esc(g.url)}" target="_blank" rel="noopener">George Observatory</a> has public stargazing with big telescopes (tickets ahead).</p>`; }
   $('nbody').innerHTML = h;
   $('nsheet').classList.add('on'); $('nsheet').querySelector('.box').scrollTop = 0; $('nclose').focus({preventScroll:true});
 }
@@ -321,7 +362,7 @@ function targetCard(t, full){
   const got = store.log[t.id];
   return `<div class="hd"><span>${icon(t.icon, !!got, 64)}</span><div><h3 id="${full?'shtitle':''}">${esc(t.name)}</h3><div class="lvl">Level ${t.lvl}${t.eyesOnly?' · eyes only':''} · ${st.ok ? 'Up at '+S.fmtTime(selTime)+': '+esc(st.where) : 'Not at '+S.fmtTime(selTime)+': '+esc(st.why||'not up')}</div>${got?`<span class="got" style="color:var(--good);font-weight:800;font-size:13px">Patch earned ${esc(new Date(got.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span>`:''}</div></div>
   <div class="pics">${t.photo ? `<figure><img src="${esc(t.photo)}" alt="Photo of ${esc(t.name)}" loading="lazy"><figcaption>${esc(t.cap||'')}. Photo: ${esc(t.credit||'NASA')}.</figcaption></figure>` : ''}<figure>${eyeView(t.icon)}<figcaption>${t.eyesOnly ? 'With your eyes' : 'In your telescope (about what a 70 mm scope shows)'}</figcaption></figure></div>
-  <dl><dt>How to find it</dt><dd>${esc(t.tip)}</dd><dt>Eyepiece</dt><dd>${esc(t.eye)}</dd><dt>What you'll see</dt><dd>${esc(t.see)}</dd><dt>Cool fact</dt><dd>${esc(t.fact)}</dd><dt>Mission question</dt><dd>${esc(t.ask)}</dd></dl>`;
+  <dl><dt>How to find it</dt><dd>${esc(t.tip)}${t.yardTip && atHome() ? ' '+esc(t.yardTip) : ''}</dd><dt>Eyepiece</dt><dd>${esc(t.eye)}</dd><dt>What you'll see</dt><dd>${esc(t.see)}</dd><dt>Cool fact</dt><dd>${esc(t.fact)}</dd><dt>Mission question</dt><dd>${esc(t.ask)}</dd></dl>`;
 }
 function renderTargets(){
   $('tlist').innerHTML = T.map(t => `<div class="tcard">${targetCard(t)}<div class="btnrow"><button data-open="${t.id}">${store.log[t.id]?'Open':'Found it?'}</button></div></div>`).join('');
@@ -350,19 +391,64 @@ function renderSetup(){
   const sc = store.scope;
   $('focal').value = sc.focal; $('aper').value = sc.aperture; $('eps').value = sc.eyepieces.join(', '); $('barlow').value = sc.barlow;
   renderCalc();
-  $('locnow').textContent = S.loc.own ? 'Using the spot saved on this device.' : 'Using the default spot for the area.';
-  $('locclear').hidden = !S.loc.own;
 }
-$('locuse').onclick = () => {
-  const say = m => { $('locnow').textContent = m; };
-  if (!navigator.geolocation) return say('This browser can\u2019t share a location here.');
-  say('Asking for your location\u2026');
+// ---------- the "Sky for..." bar and the place picker ----------
+function renderSpot(){
+  $('spotname').textContent = 'Sky for ' + (spot.kind === 'here' ? 'where you are' : spot.name.replace('Downtown','downtown'));
+  const at = place.fix ? S.fmtTime(new Date(place.fix.at)) : '';
+  const back = atHome() ? 'Showing your backyard.' : '';
+  $('spotsub').textContent = place.mode === 'town' ? 'You picked this place.' : place.mode === 'home' ? 'You picked your backyard.'
+    : !canLocate() ? 'This copy can\u2019t see your location. Tap Change.'
+    : finding === 'asking' ? 'Finding you\u2026 tap Allow if your phone asks.'
+    : finding === 'off' ? `Location is off. ${back} Tap Change.`
+    : finding === 'lost' ? (spot.kind === 'here' ? `Near ${spot.name}, last found ${at}.` : `Couldn\u2019t find you. ${back} Tap Change.`)
+    : spot.kind === 'here' ? `Near ${spot.name}, found ${at}.` : 'You\u2019re home.';
+  const c = S.loc.lat.toFixed(2)+','+S.loc.lon.toFixed(2), us = S.loc.lat > 18 && S.loc.lat < 72 && S.loc.lon > -180 && S.loc.lon < -65;
+  const nm = atHome() ? 'your backyard' : spot.kind === 'here' ? 'where you are' : spot.name;
+  $('nightsub').textContent = `Picked from real Moon and planet positions for ${nm}, checked at 8 PM and 9:30 PM. The next 7 nights also use the cloud forecast, fetched fresh when you open the app.`;
+  $('nlistsub').textContent = `Tap a night: is it worth going out, and is ${atHome() ? 'your backyard' : 'this'} the best spot?`;
+  $('wxnote').innerHTML = 'Cloud check: ' + (us ? `<a href="https://forecast.weather.gov/MapClick.php?lat=${S.loc.lat.toFixed(2)}&amp;lon=${S.loc.lon.toFixed(2)}&amp;FcstType=graphical" target="_blank" rel="noopener">National Weather Service hourly sky cover for this spot</a>. ` : '') + `Under about 30% sky cover after dark is a go. <a href="https://clearoutside.com/forecast/${c.replace(',','/')}" target="_blank" rel="noopener">Clear Outside</a> shows low, middle and high clouds by the hour.`;
+  $('footspot').textContent = nm;
+}
+function renderPicker(msg){
+  $('pwhere').textContent = $('spotname').textContent + '. ' + $('spotsub').textContent;
+  $('phere').hidden = !canLocate();
+  $('psite').hidden = canLocate();
+  $('pmine').hidden = spot.kind !== 'here';
+  $('pforget').hidden = !place.home;
+  $('pmsg').textContent = msg || (finding === 'off' && place.mode === 'auto' ? 'Your phone is blocking location for this page. In Chrome, tap the icon to the left of the web address, then Permissions, and turn Location on. Then tap Use where I am.' : '');
+  $('ptown').value = place.mode === 'town' ? place.town : '';
+}
+// Redraw everything for the spot that applies now. fresh = also jump back to the current time.
+function applySpot(fresh){
+  const oldTz = S.tz, oldKey = spotKey();
+  spot = pickSpot(); S.setLoc(spot);
+  if (fresh || S.tz !== oldTz) { eve = evening(); selTime = defaultTime(); }
+  if (spotKey() !== oldKey) { weather = cachedWeather(); $('nsheet').classList.remove('on'); fetchWeather(); }
+  rerender();
+}
+function locate(){
+  if (!canLocate()) { renderSpot(); return; }
+  finding = 'asking'; renderSpot(); renderPicker();
   navigator.geolocation.getCurrentPosition(p => {
-    try { localStorage.setItem('starpatrol.loc', JSON.stringify({lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2)})); localStorage.removeItem(LS+'.wx'); } catch(e){}
-    location.reload();
-  }, () => say('Location wasn\u2019t shared, so the default spot stays. On the claude.ai copy this button can\u2019t work.'), {timeout:15000, maximumAge:600000});
-};
-$('locclear').onclick = () => { try { localStorage.removeItem('starpatrol.loc'); localStorage.removeItem(LS+'.wx'); } catch(e){} location.reload(); };
+    const l = {lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2), at:Date.now()};
+    finding = '';
+    // small wobbles keep the same spot, so the forecast isn't fetched again for every block walked
+    place.fix = okSpot(place.fix) && km(place.fix, l) < 1.5 ? Object.assign({}, place.fix, {at:l.at}) : l;
+    savePlace(); if (place.mode === 'auto') applySpot(); renderPicker();
+  }, e => { finding = e && e.code === 1 ? 'off' : 'lost'; if (place.mode === 'auto') applySpot(); renderPicker(); }, {timeout:20000, maximumAge:0});
+}
+function setMode(mode, town){ place.mode = mode; place.town = town || ''; savePlace(); applySpot(); renderPicker(); }
+$('ptown').innerHTML = '<option value="">Choose a place</option>' + PICKS.map(t => `<option>${esc(t.name)}</option>`).join('');
+const closePicker = () => { if (!$('psheet').classList.contains('on')) return; $('psheet').classList.remove('on'); $('spotbtn').focus({preventScroll:true}); };
+const openPicker = () => { renderPicker(); $('psheet').classList.add('on'); $('pclose').focus({preventScroll:true}); };
+$('spotbtn').onclick = openPicker; $('locopen').onclick = openPicker; $('pclose').onclick = closePicker;
+$('psheet').addEventListener('click', e => { if (e.target === $('psheet')) closePicker(); });
+$('phere').onclick = () => { setMode('auto'); locate(); };
+$('phome').onclick = () => { setMode('home'); closePicker(); };
+$('ptown').onchange = () => { if ($('ptown').value) { setMode('town', $('ptown').value); closePicker(); } };
+$('pmine').onclick = () => { place.home = {lat:spot.lat, lon:spot.lon}; savePlace(); applySpot(); renderPicker('Saved. When you\u2019re here, the app shows your backyard.'); };
+$('pforget').onclick = () => { place.home = null; savePlace(); applySpot(); renderPicker('Forgotten. The backyard is back to the built-in spot.'); };
 function renderCalc(){
   const sc = store.scope, max = sc.aperture*2;
   const rows = [];
@@ -401,6 +487,7 @@ async function persist(id){
 // ---------- routing ----------
 const VIEWS = ['tonight','nights','targets','patches','setup'];
 function route(){
+  renderSpot();
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tonight';
   VIEWS.forEach(x => $('v-'+x).classList.toggle('on', x===v));
   document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href')==='#'+v ? 'page' : 'false'));
@@ -416,7 +503,7 @@ document.addEventListener('click', e => {
 });
 $('shclose').onclick = closeSheet;
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSheet(); });
-document.addEventListener('keydown', e => { if (e.key==='Escape') { if (openId) closeSheet(); $('nsheet').classList.remove('on'); } if ((e.key==='Enter'||e.key===' ') && e.target.dataset && e.target.dataset.night && e.target.tagName!=='BUTTON') { e.preventDefault(); openNight(e.target.dataset.night); } });
+document.addEventListener('keydown', e => { if (e.key==='Escape') { if (openId) closeSheet(); $('nsheet').classList.remove('on'); closePicker(); } if ((e.key==='Enter'||e.key===' ') && e.target.dataset && e.target.dataset.night && e.target.tagName!=='BUTTON') { e.preventDefault(); openNight(e.target.dataset.night); } });
 $('nclose').onclick = () => $('nsheet').classList.remove('on');
 $('nsheet').addEventListener('click', e => { if (e.target === $('nsheet')) $('nsheet').classList.remove('on'); });
 $('shfound').onclick = () => {
@@ -458,17 +545,18 @@ window.addEventListener('hashchange', route);
 // ---------- clouds straight from Open-Meteo (free, no key) when the page is allowed to reach it ----------
 // The family website can; a claude.ai page can't, so there the forecast comes from the db copy below.
 async function fetchWeather(){
+  const key = spotKey();
   if (weather && weather.direct && Date.now() - Date.parse(weather.updated) < 3600e3) return; // fetched in the last hour
   try {
     const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + S.loc.lat.toFixed(2) + '&longitude=' + S.loc.lon.toFixed(2) +
-      '&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability&forecast_days=8&timezone=America%2FChicago';
+      '&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability&forecast_days=8&timezone=' + encodeURIComponent(S.tz);
     const r = await fetch(u, {cache:'no-store'}); if (!r.ok) return;
     const d = (await r.json()).hourly; if (!d || !Array.isArray(d.time)) return;
     const K = ['cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','precipitation_probability'];
     const hours = [];
     d.time.forEach((t, i) => { if (+t.slice(11,13) >= 17) hours.push([t].concat(K.map(k => String(Math.round((d[k]||[])[i]||0))))); });
-    if (hours.length < 3) return;
-    weather = {updated:new Date().toISOString(), hours, direct:true};
+    if (hours.length < 3 || key !== spotKey()) return; // moved to another spot while this was loading
+    weather = {updated:new Date().toISOString(), spot:key, hours, direct:true};
     try { localStorage.setItem(LS+'.wx', JSON.stringify(weather)); } catch(e){}
     rerender();
   } catch(e) { /* blocked or offline: keep the last forecast */ }
@@ -479,10 +567,17 @@ applyMode();
 ro.observe($('sky'));
 route();
 // test hook for the critic
-window.__sp = {store, eve, setTime: d => { selTime = d; renderTonight(); }, face: az => { viewAz = az; drawSky(); }, setWeather: w => { weather = w; rerender(); }, status, T};
+window.__sp = {store, get eve(){ return eve; }, get spot(){ return spot; }, get weather(){ return weather; }, setTime: d => { selTime = d; renderTonight(); }, face: az => { viewAz = az; drawSky(); }, setWeather: w => { weather = w; rerender(); }, status, T};
 
 fetchWeather();
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchWeather(); });
+if (place.mode === 'auto') locate();
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') { hiddenAt = Date.now(); return; }
+  // back after a while (say, opened at home and looked at again downtown): move to now, and find the phone again
+  if (hiddenAt && Date.now() - hiddenAt > 10*60e3) { applySpot(true); if (place.mode === 'auto' && finding !== 'off') locate(); }
+  fetchWeather();
+});
 
 // cloud save (Claude account) when available
 (async () => {
@@ -500,7 +595,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
     if (!logSnap.docs.length) Object.keys(local).forEach(id => { merged[id] = local[id]; d.collection('log').doc(id).set(local[id]).catch(()=>{}); });
     store.log = merged;
     if (cfgSnap.exists) { const c = cfgSnap.data(); if (c.name) store.name = c.name; if (c.scope) store.scope = Object.assign({}, window.SCOPE_DEFAULT, c.scope); }
-    if (!(weather && weather.direct)) try { const ws = await d.collection('weather').doc('katy').get(); if (ws.exists) { const w = ws.data(); if (w && Array.isArray(w.hours)) { weather = {updated:w.updated, hours:w.hours.map(h => Array.isArray(h) ? h : String(h).split(','))}; try { localStorage.setItem(LS+'.wx', JSON.stringify(weather)); } catch(e){} } } } catch(e) {}
+    if (atHome() && !place.home && !(weather && weather.direct)) try { const ws = await d.collection('weather').doc('home').get(); if (ws.exists) { const w = ws.data(); if (w && Array.isArray(w.hours)) { weather = {updated:w.updated, spot:spotKey(), hours:w.hours.map(h => Array.isArray(h) ? h : String(h).split(','))}; try { localStorage.setItem(LS+'.wx', JSON.stringify(weather)); } catch(e){} } } } catch(e) {}
     saveLocal(); rerender();
   } catch(e) { console.warn('cloud save unavailable', e && e.message); }
 })();

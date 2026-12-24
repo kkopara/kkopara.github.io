@@ -498,8 +498,15 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function askQ(){hidePanels();const Q=P.v.check[P.q.i],ord=P.q.order[P.q.i];const d=document.createElement('div');d.className='hv-q';d.setAttribute('data-hv-check','1');
   d.innerHTML=`<h3>Did you catch it? <span style="opacity:.75;font-size:.8em">${P.q.i+1} of ${P.v.check.length}</span></h3><p tabindex="-1" data-hv-qtext>${esc(Q.q)}</p><div class="ch">${ord.map((ci,j)=>`<button type="button" data-hv="ans" data-j="${j}"${j===0?' class="qt-first"':''}>${esc(Q.c[ci])}</button>`).join('')}</div><p class="fb" role="status" data-hv-fb></p>`;
   P.wrap.querySelector('[data-hv-stage]').appendChild(d);
-  try{(window.HQ_PAD&&HQ_PAD.on?d.querySelector('[data-hv="ans"]'):d.querySelector('[data-hv-qtext]')).focus({preventScroll:true})}catch(e){}}
-function answer(j){const Q=P.v.check[P.q.i],ord=P.q.order[P.q.i];const box=P.wrap.querySelector('.hv-q');if(!box||box.dataset.done)return;box.dataset.done='1';const ok=ord[j]===0;if(ok)P.q.right++;
+  try{(window.HQ_PAD&&HQ_PAD.on?d.querySelector('[data-hv="ans"]'):d.querySelector('[data-hv-qtext]')).focus({preventScroll:true})}catch(e){}
+  askVid(d,Q,ord)}
+function askVid(d,Q,ord){const A=window.HQ_ASK,v=P.v,qi=P.q.i,p0=P;if(!A||!A.hasWallet||!A.hasWallet())return;
+  if(window.HQ_FLAG)try{HQ_FLAG.button(d,()=>{const w=d.querySelector('[data-hv="ans"].wrong'),r=d.querySelector('[data-hv="ans"].right'),done=!!d.dataset.done;
+    return{sub:v.sub,teks:v.teks,where:'Video: '+(v.title||''),q:Q.q,c:Q.c.slice(),right:Q.c[0],pick:done?((w||r)||{}).textContent||'':'',ok:done?!w:null}})}catch(e){}
+  if(!A.on())return;d.dataset.asking='1';
+  A.gate({host:d,before:d.querySelector('[data-hv-qtext]'),hide:[d.querySelector('[data-hv-qtext]'),d.querySelector('.ch'),d.querySelector('[data-hv-fb]')],q:Q.q,sub:v.sub,kind:'video check, multiple choice',words:false,
+    onDone:()=>{delete d.dataset.asking;if(P!==p0||P.q.i!==qi)return;const b=d.querySelector('[data-hv="ans"]');if(b)try{b.focus({preventScroll:true})}catch(e){}}})}
+function answer(j){const Q=P.v.check[P.q.i],ord=P.q.order[P.q.i];const box=P.wrap.querySelector('.hv-q');if(!box||box.dataset.done||box.dataset.asking)return;box.dataset.done='1';const ok=ord[j]===0;if(ok)P.q.right++;
   box.querySelectorAll('[data-hv="ans"]').forEach((b,k)=>{b.disabled=true;if(ord[k]===0)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
   const fb=box.querySelector('[data-hv-fb]');fb.innerHTML=`<b>${ok?'Yes!':'Not quite.'}</b> ${esc(Q.why)}`;
   const nb=document.createElement('button');nb.type='button';nb.dataset.hv='qnext';nb.className='pri';nb.textContent=P.q.i<P.v.check.length-1?'Next question ▶':'Finish ▶';nb.style.cssText='align-self:flex-start;background:var(--hv-acc);border-color:var(--hv-acc);color:#1a1200';box.appendChild(nb);try{nb.focus({preventScroll:true})}catch(e){}}
@@ -524,7 +531,7 @@ function onClick(e){const b=e.target.closest('[data-hv]');if(!b||!P)return;const
   if(a==='again')return replay();
   if(a==='lesson'){const f=P.les;close();if(f)f();return}}
 function onInput(e){if(!P||e.target.dataset.hv!=='seek')return;const B=P.comp.beats,b=B[clamp(Math.round(+e.target.value)||0,0,B.length-1)];if(b&&Math.abs(b.g0-P.t)>1e-6)seek(b.g0);P.ctl.sk=null}
-function onKey(e){if(!P)return;const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'&&e.target.type==='range'&&/Arrow/.test(e.key))return;
+function onKey(e){if(!P)return;const tag=(e.target.tagName||'').toLowerCase();if(tag==='textarea'||e.target.isContentEditable||(tag==='input'&&e.target.type!=='range'))return; /* typing in the question check */if(tag==='input'&&e.target.type==='range'&&/Arrow/.test(e.key))return;
   if(e.key===' '||e.key==='k'){if(tag==='button'&&e.key===' ')return;e.preventDefault();toggle()}else if(e.key==='ArrowRight'||e.key==='l'){if(tag!=='button'||e.key==='l'){e.preventDefault();next()}}
   else if(e.key==='ArrowLeft'||e.key==='j'){if(tag!=='button'||e.key==='j'){e.preventDefault();back10()}}else if(e.key==='c')setCC(!P.cc);else if(e.key==='f')setTheater(!P.th);else if(e.key==='Escape')close()}
 function setSpeed(x){if(!P)return;P.speed=x;const b=P.wrap.querySelector('[data-hv="speed"]');if(b)b.textContent=(x===1?'1':String(x))+'×';if(P.playing&&P.voice.on){const bt=beatAt(P.t);speakFrom(bt,P.voice.sent)}}

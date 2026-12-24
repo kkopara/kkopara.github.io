@@ -40,6 +40,8 @@ section{display:none;padding:14px 0 40px}section.on{display:block}
 #skyfig{touch-action:pan-y;cursor:grab;user-select:none}#skyfig.drag{cursor:grabbing}
 .facing{position:absolute;top:12px;left:50%;transform:translateX(-50%);font:700 13px 'Space Grotesk';color:var(--soft);background:var(--bg);padding:3px 10px;border-radius:10px;border:1px solid var(--line);pointer-events:none}
 .turn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.turn .sub{text-align:center;font-size:13px}.turn button{min-width:84px;white-space:nowrap}
+.spot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;margin-top:10px}.spot b{display:block;font:700 17px/1.2 'Space Grotesk'}.spot span{display:block;font-size:14px;line-height:1.35;color:var(--soft)}
+#psheet select{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:44px;width:100%;font-size:16px}#psheet .box>button,#psheet .box>a{margin-top:10px;width:100%;display:block}#psheet [hidden]{display:none!important}#psheet label{margin-top:16px}
 .chips.face{margin:6px 0 0}
 .verdict{border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:4px 0 14px;background:var(--card)}
 .verdict.go{border-color:var(--acc)}.verdict.stay{border-style:dashed}
@@ -116,9 +118,10 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
 <div class="wrap">
 <header>
   <div class="hrow">
-    <div><div class="sub" id="today">Houston backyard, facing south</div><h1>Star Patrol</h1></div>
+    <div><div class="sub" id="today">Tonight</div><h1>Star Patrol</h1></div>
     <button class="redbtn" id="red" aria-pressed="false">Indoor colors</button>
   </div>
+  <div class="spot" id="spot"><div aria-live="polite"><b id="spotname">Sky for your backyard</b><span id="spotsub"></span></div><button id="spotbtn">Change</button></div>
 <a href="../stormwatch/" style="display:inline-block;color:inherit;font-weight:700;padding:10px 0;min-height:44px">Cloudy or stormy? Open Stormwatch</a>
 </header>
 <nav><div class="scroll">
@@ -140,11 +143,11 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
 
 <section id="v-nights">
   <h2>Best nights coming up</h2>
-  <p class="sub">Picked from real Moon and planet positions for Houston, checked at 8 PM and 9:30 PM. The next 7 nights also use the cloud forecast, fetched fresh when you open the app.</p>
+  <p class="sub" id="nightsub"></p>
   <div class="picks" id="picks"></div>
-  <div class="note">Cloud check: <a href="https://forecast.weather.gov/MapClick.php?lat=29.76&amp;lon=-95.6&amp;FcstType=graphical" target="_blank" rel="noopener">National Weather Service hourly sky cover for Houston</a>. Under about 30% sky cover after dark is a go. <a href="https://clearoutside.com/forecast/29.76/-95.6" target="_blank" rel="noopener">Clear Outside</a> shows low, middle and high clouds by the hour.</div>
+  <div class="note" id="wxnote"></div>
   <h3>Every night, next 6 weeks</h3>
-  <p class="sub">Tap a night: is it worth going out, and is your backyard the best spot?</p>
+  <p class="sub" id="nlistsub"></p>
   <div id="nlist"></div>
 </section>
 
@@ -181,10 +184,10 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
   </div>
   <div class="scroll"><table id="eptable"></table></div>
   <h2 style="margin-top:28px">Where you look from</h2>
-  <p class="sub">The sky and the cloud forecast are worked out for one spot. Save your own and it stays on this phone only, rounded to about a kilometer.</p>
-  <p class="small" id="locnow"></p>
-  <button id="locuse">Use my location</button> <button id="locclear" hidden>Go back to the default spot</button>
+  <p class="sub">The app follows your phone: it asks for your location when you open it and works out the sky, the clouds and the advice for that spot. Your spot is saved on this phone only, rounded to about half a mile. The rounded spot is also sent to the weather service to get the cloud forecast.</p>
+  <button id="locopen">Change where I look from</button>
   <h2 style="margin-top:28px">What's new</h2>
+  <div class="note"><b>December 23, 2026 — The sky wherever you are</b><br>The app now picks up your location when you open it and draws the sky, picks the missions and checks the clouds for that spot. The bar at the top always says which spot you're seeing. Tap Change to go back to the backyard, pick a town or park by hand, or tell the app where your backyard is. Away from home the fence and house disappear, and driving advice is measured from where you are.<br><b>Why:</b> it only showed the view from the backyard, even when we were out somewhere else.</div>
   <div class="note"><b>December 20, 2026 — Fresh clouds when you open it</b><br>The cloud forecast now comes straight from the weather service each time you open the app (at most once an hour), instead of being saved in the background a few times a day. New in Setup: Use my location, which keeps your spot on this phone only.<br><b>Why:</b> no background work on nights nobody looks, and the forecast is never hours old.</div>
   <div class="note"><b>December 19, 2026 — Clouds, 360° sky, pictures, where to go</b><br>Tonight now says Go out, Try a certain hour, or Stay in from the cloud forecast, hour by hour. Drag or scroll the sky to turn all the way around (North Star, Big Dipper, Cassiopeia added). Every object has a NASA photo and a drawing of what your telescope really shows. Tap any night to see if your backyard is enough or which darker park is worth the drive. Best nights skip cloudy ones.<br><b>Why:</b> we went out on a cloudy night and saw nothing; the app should have said so.</div>
   <div class="note"><b>December 10, 2026 — First build</b><br>Tonight's south sky drawn live for the backyard, the best nights for the next 6 weeks (Geminids, half-moon crater nights, dark-sky nights), 12 targets with eyepiece tips, a setup checklist, an eyepiece calculator and 12 mission patches.<br><b>Why:</b> so picking a night and finding things takes one look at the phone, and every new object earns a patch.</div>
@@ -192,8 +195,21 @@ footer{padding:20px 0 40px;color:var(--dim);font-size:13px}
   <p class="small">Focal length and lens width are usually printed on a sticker near the eyepiece end or on the front ring, like "D=70mm F=700mm". Each eyepiece has its mm on the side.</p>
 </section>
 
-<footer>Positions are computed live on your phone with the open-source Astronomy Engine, for the backyard in Houston, Texas. Meteor shower dates checked Dec 2026.</footer>
+<footer>Positions are computed live on your phone with the open-source Astronomy Engine, for <span id="footspot">your backyard</span>. Meteor shower dates checked Dec 2026.</footer>
 </div>
+
+<div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="ptitle"><div class="box">
+  <h3 id="ptitle">Where are you looking from?</h3>
+  <p class="sub" id="pwhere"></p>
+  <button class="solid" id="phere">Use where I am</button>
+  <a id="psite" href="https://oparahq.com/stars/" target="_blank" rel="noopener" hidden>This copy can’t read your phone’s location. Open oparahq.com/stars, which can.</a>
+  <button id="phome">Use my backyard</button>
+  <button id="pmine" hidden>This spot is my backyard</button>
+  <p class="sub" id="pmsg" aria-live="polite"></p>
+  <label>Or pick a town or park<select id="ptown"></select></label>
+  <button id="pforget" hidden>Forget my saved backyard</button>
+  <button id="pclose">Close</button>
+</div></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shtitle"><div class="box">
   <div class="tcard" style="background:none;padding:0;margin:0" id="shbody"></div>
