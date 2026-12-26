@@ -12,10 +12,10 @@
    IDEA: each game is a cabinet with its own lit marquee; the hall is the menu.
    PICTURE: rows of cabinets (marquee, screen, coin slot) standing on patterned carpet.
    COLOUR and TYPE: plum carpet, brass trim, each cabinet's own marquee colour; Bungee signs, Nunito text.
-   LAYOUT: marquee sign, then "Play together" cabinets first and big, then solo, big games, tools. */
+   LAYOUT: marquee sign, then a shelf per kind of game (Dec 23), couch shelves big, phone games and tools last. */
 :root{color-scheme:dark;--carpet:#21102b;--carpet2:#2c1638;--brass:#ffd678;--ink:#fff3dc;--dim:#d7bfd9;--line:#5a3a66}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0}html{scroll-padding:70px 0 92px}
 body{background:var(--carpet);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
   background-image:radial-gradient(circle at 12px 12px,rgba(255,214,120,.09) 2.5px,transparent 3px),radial-gradient(circle at 36px 36px,rgba(47,183,163,.10) 3px,transparent 3.5px),linear-gradient(180deg,#2a1236,#1a0b22 60%);background-size:48px 48px,48px 48px,100% 100%}
 header{padding:22px max(4vw,14px) 8px;text-align:center}
@@ -45,10 +45,24 @@ h2 small{font:800 14px/1 Nunito,sans-serif;color:var(--dim)}
 .last{position:absolute;top:-10px;right:10px;background:var(--brass);color:#1a0b22;font:900 11px/1 Nunito,sans-serif;padding:5px 7px;border-radius:4px;box-shadow:0 2px 0 #8a4b1c}
 .note{margin:22px 0 0;padding:14px 16px;border:2px dashed var(--line);border-radius:8px;color:var(--dim);max-width:70ch}
 .note b{color:var(--ink)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(18,6,15,.94);border-top:3px solid var(--brass);padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-weight:800;color:var(--dim);font-size:14px;z-index:5}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#12060f;border-top:3px solid var(--brass);padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-weight:800;color:var(--dim);font-size:14px;z-index:5}
 .bar b{color:var(--brass)}
+.shelf h2{position:relative;z-index:1}
 .pad{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5a3a66;margin-right:6px;vertical-align:middle}.pad.on{background:#7cf29b;box-shadow:0 0 8px #7cf29b}
 @media(max-width:600px){.row,.row.big{grid-template-columns:minmax(0,1fr)}.bar{font-size:13px}.bar>span:nth-child(-n+3){display:none}h2{flex-wrap:wrap}}
+.cab:focus-visible,.cab.sel{box-shadow:0 0 0 4px var(--brass),0 0 34px color-mix(in srgb,var(--c) 75%,transparent)}
+.cab:focus-visible .body,.cab.sel .body{border-color:#1a0b22;box-shadow:none}.cab:focus-visible .mq,.cab.sel .mq{border-color:#1a0b22}
+@media(max-width:600px){.row,.row.big{grid-template-columns:1fr 1fr;gap:12px}.cab p{display:none}.cab .mq{font-size:15px;flex-wrap:wrap}.cab .body{grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:10px}.cab .scr{width:44px;height:42px;font-size:22px}.cab .pl{margin:0}}
+@media(max-height:500px){.row,.row.big{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cab p{display:none}.cab .mq{font-size:14px}.cab .body{grid-template-columns:44px 1fr;align-items:center;padding:8px}.cab .scr{width:44px;height:40px;font-size:22px}.cab .pl{margin:0}header{padding-top:8px}.sign{padding:4px 18px}.sign h1{font-size:24px}.sign p,.bulbs{display:none}h2{margin:12px 0 8px}.bar{padding:6px;flex-wrap:nowrap;white-space:nowrap}.bar>span:nth-child(-n+3){display:none}}
+/* wide screens (Dec 23): short shelves share a row, five cabinets across, so a TV or laptop shows the whole couch lineup at once */
+@media(min-width:1100px){main{max-width:1800px}#hall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:22px}#hall>*{grid-column:1/-1}#hall>.shelf.big{grid-column:span min(var(--n),5)}#hall>.shelf.big[style*="--n:4"],#hall>.shelf.big[style*="--n:1"]{grid-column:1/-1}
+ .shelf.big .row{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.shelf h2{white-space:nowrap;margin:16px 0 10px;overflow:hidden}.cab .body{grid-template-columns:48px 1fr;padding:10px}.cab .scr{width:48px;height:46px;font-size:24px}.cab{height:100%}.cab .body{height:100%}
+ header{padding-top:12px}.sign{padding:8px 22px 8px}.sign h1{font-size:34px}.sign p{display:none}}
+@media(min-width:1100px){.shelf:not(.big) .row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px) and (max-width:1599px){.cab .mq{font-size:15.5px;white-space:nowrap;padding:8px 10px 6px}.cab .tag{font-size:10px;padding:3px 4px}.cab p{font-size:14px;line-height:1.35}.cab .body{padding:8px 10px;gap:10px}.cab .pl{margin-top:3px}.shelf h2{font-size:19px;margin:9px 0 7px}.row,.row.big{gap:12px}header{padding:8px 0 0}.sign{padding:4px 18px}.sign h1{font-size:26px}.bulbs{display:none}.bar{padding:7px}}
+@media(min-width:1100px) and (max-width:1599px){.shelf.big .cab p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}}
+@media(min-width:1600px){h2{font-size:28px}h2 small{font-size:19px}.cab .mq{font-size:23px;padding:12px 14px 10px}.cab p{font-size:20px}.cab .pl{font-size:19px}.cab .tag{font-size:15px}.last{font-size:15px}.cab .body{grid-template-columns:72px 1fr;gap:14px;padding:14px}.cab .scr{width:72px;height:64px;font-size:36px}.bar{font-size:20px}.note{font-size:20px;max-width:90ch}.shelf h2{margin:22px 0 12px}.sign h1{font-size:46px}main{padding-bottom:110px}}
+@media(min-width:1100px){#hall>.shelf.big[style*="--n:1"]{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -64,15 +78,17 @@ h2 small{font:800 14px/1 Nunito,sans-serif;color:var(--dim)}
 const G=window.FA_NIGHT_GAMES||[],$=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={};try{S=JSON.parse(localStorage.getItem('fa-night')||'{}');if(!S||typeof S!=='object'||Array.isArray(S))S={}}catch(e){S={}}
-const SECT=[['together','Play together','couch games, controllers and keyboards','big'],['link','Big games','their own app and saves','big'],['solo','On your own','one player',''],['tool','Tools','','']];
+const SECT=[['shoot','Shooters','fly and fight','big'],['race','Racing','real tracks','big'],['fight','Fighters and sports','you against each other, or the computer','big'],['coop','Co-op chaos','one team, one clock','big'],
+ ['plan','Strategy and adventure','think and build','big'],['party','Party, cards and music','pass it around','big'],['phone','For your phone','touch screen only: controllers don\'t work in these yet',''],['tool','Tools','','']];
 function cab(g){
-  const pl=g.kind==='link'?'Opens in its own window':g.players?(g.players==='1'?'1 player':g.players+' players'):'';
+  const pl=g.kind==='link'?g.players+' players · own window':g.note?g.note:g.players?(g.players==='1'?'1 player':g.players+' players'):'';
   return`<button class="cab" style="--c:${esc(g.col)}" data-id="${esc(g.id)}">${S.last===g.id?'<span class="last">Last played</span>':''}
-   <span class="mq"><b>${esc(g.name)}</b>${g.beta?'<span class="tag">BETA</span>':''}</span>
+   <span class="mq"><b>${esc(g.name).replace('Co-op','Co\u2011op')}</b>${g.beta?'<span class="tag">BETA</span>':''}</span>
    <span class="body"><span class="scr" aria-hidden="true">${esc(g.ic)}</span><span><p>${esc(g.blurb)}</p><span class="pl">${esc(pl)}</span></span></span></button>`}
-$('#hall').innerHTML=SECT.map(([k,t,sub,cls])=>{const gs=G.filter(g=>g.kind===k);if(!gs.length)return'';
-  return`<h2>${esc(t)}${sub?` <small>${esc(sub)}</small>`:''}</h2><div class="row ${cls}">${gs.map(cab).join('')}</div>`}).join('')+
-  `<details class="note"><summary><b>What's new</b></summary><p><b>December 15, 2026 — Holding − works after the browser's Back</b></p><ul><li>If you use the browser's Back button to return to a game, holding − / Select works again.</li></ul><p><b>Why:</b> the way back should never stop working.</p><p><b>December 14, 2026 — Steadier controllers</b></p><ul><li>A controller that disconnects has to press a button again before it moves anything.</li><li>A controller the browser lists twice now counts once, all the time, not just when it wakes.</li><li>On the family website, holding − / Select (or Esc) here in the hall goes back to Who's playing.</li></ul><p><b>Why:</b> a sleeping or unplugged controller shouldn't move things around on game night.</p><p><b>December 6, 2026 — The Family Arcade opens</b></p><ul><li>Every finished game in one place: couch games first, then solo games and Controller Check.</li><li>Move with the D-pad or arrows and press A to play. In any game, hold − / Select (or Esc) to come back here, or tap ◀ Arcade.</li><li>Island Hold is in as a Beta while it's tuned.</li></ul><p><b>Why:</b> Dad didn't want to leave a game and hunt through folders to find the next one on game night.</p></details>
+if(matchMedia('(pointer:coarse) and (max-width:950px)').matches)SECT.unshift(SECT.splice(SECT.findIndex(s=>s[0]==='phone'),1)[0]); // a phone in the hand: phone games first
+$('#hall').innerHTML=SECT.map(([k,t,sub,cls])=>{const gs=G.filter(g=>g.shelf===k);if(!gs.length)return'';
+  return`<section class="shelf ${cls}" style="--n:${gs.length}"><h2>${esc(t)}${sub?` <small>${esc(sub)}</small>`:''}</h2><div class="row ${cls}">${gs.map(cab).join('')}</div></section>`}).join('')+
+  `<details class="note"><summary><b>What's new</b></summary><p><b>December 23, 2026 — Shelves, two more games, and the A button</b></p><ul><li>Games are on shelves now: shooters, fighters and sports, co-op chaos, strategy and adventure, party games, and phone games.</li><li>Two more cabinets: Skylark Trials (3D flying, 1–2 players) and Hard Count (couch football, 1–2 players). Both are still in beta.</li><li>The A button now works on the first screen of Kitchen Rush, Haul Pals, Car Wash, Cake Tower and Party Pond, and it no longer kicks you out of Bonk Arena or Ember Wing Co-op. In those seven games, the − button goes back.</li><li>Player counts are right: Rumble Town and Ember Wing Co-op take six.</li></ul><p><b>Why:</b> the kids looked in here and couldn't tell how much there was to play, and A didn't work in half the games.</p><p><b>December 15, 2026 — Holding − works after the browser's Back</b></p><ul><li>If you use the browser's Back button to return to a game, holding − / Select works again.</li></ul><p><b>Why:</b> the way back should never stop working.</p><p><b>December 14, 2026 — Steadier controllers</b></p><ul><li>A controller that disconnects has to press a button again before it moves anything.</li><li>A controller the browser lists twice now counts once, all the time, not just when it wakes.</li><li>On the family website, holding − / Select (or Esc) here in the hall goes back to Who's playing.</li></ul><p><b>Why:</b> a sleeping or unplugged controller shouldn't move things around on game night.</p><p><b>December 6, 2026 — The Family Arcade opens</b></p><ul><li>Every finished game in one place: couch games first, then solo games and Controller Check.</li><li>Move with the D-pad or arrows and press A to play. In any game, hold − / Select (or Esc) to come back here, or tap ◀ Arcade.</li><li>Island Hold is in as a Beta while it's tuned.</li></ul><p><b>Why:</b> Dad didn't want to leave a game and hunt through folders to find the next one on game night.</p></details>
   <p class="note"><b>Saves:</b> games here keep their own stars and bests in this arcade. Stars from the separate game pages don't move over by themselves, so the first night here starts fresh. Controllers: press a button once in each game so the browser sees the pad.</p>`;
 function open(id){const g=G.find(x=>x.id===id);if(!g)return;
   try{S.last=id;localStorage.setItem('fa-night',JSON.stringify(S))}catch(e){}
@@ -84,7 +100,7 @@ function focusCab(b){if(!b)return;cabs().forEach(x=>x.classList.toggle('sel',x==
 function move(dx,dy){const all=cabs(),cur=document.activeElement&&document.activeElement.classList.contains('cab')?document.activeElement:null;
   if(!cur){focusCab(all.find(b=>b.dataset.id===S.last)||all[0]);return}
   const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bd=1e9;
-  for(const b of all){if(b===cur)continue;const q=b.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy,along=x*dx+y*dy;if(along<=4)continue;const d=along+Math.abs(x*dy-y*dx)*2.2;if(d<bd){bd=d;best=b}}
+  for(const b of all){if(b===cur)continue;const q=b.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy,along=x*dx+y*dy;if(along<=4||(dx&&(q.bottom<r.top+8||q.top>r.bottom-8)))continue;const d=along+Math.abs(x*dy-y*dx)*2.2;if(d<bd){bd=d;best=b}}
   if(best)focusCab(best)}
 document.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();move(k[0],k[1])}});
 document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('cab'))cabs().forEach(x=>x.classList.toggle('sel',x===e.target))});

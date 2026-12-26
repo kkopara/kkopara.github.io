@@ -243,6 +243,9 @@ button.b.nav::before,button.b:focus-visible::before{content:'BONK!';position:abs
 <section id="news" class="ov dim" hidden>
   <div class="panel news">
     <h2 style="font-size:5rem">What's new</h2>
+    <h3>December 23, 2026 — A no longer kicks you out</h3>
+    <p>In menus, A and B both mean OK now, so it doesn't matter which controller you pick up. The − button goes back, and on the first screen it gives up your spot. Nothing changed while you play: every move is on the same button.</p>
+    <p style="color:var(--dim)"><b style="color:var(--y)">Why:</b> on a Switch Pro controller, pressing the button marked A on the first screen threw you out of the game.</p>
     <h3>December 5, 2026 — Pillow Fort menus</h3>
     <p>New menu look made just for Bonk Arena: every button is a plump, stitched pillow. The one you're on squishes and pops out of a spinning yellow BONK burst. Mode cards are pillowcases and the panels are quilted.</p>
     <p style="color:var(--dim)"><b style="color:var(--y)">Why:</b> Dad wants every game to have its own menu look instead of the same rounded buttons everywhere.</p>
@@ -567,8 +570,8 @@ function readDevices(dt){
     if(dx||dy){x=dx;y=dy}
     let any=false;for(let i=0;i<nb;i++)if(i!==16&&E(i))any=true;
     D[id]={id,kb:false,pad:p,x:clamp(x,-1,1),y:clamp(y,-1,1),jump:E(0),jumpH:!!cur[0],atk:E(2),atkH:!!cur[2],sp:E(3),grab:E(1),
-      shield:!!(cur[4]||cur[5]||cur[6]||cur[7]),shieldP:E(4)||E(5)||E(6)||E(7),conf:E(0),back:E(1),col:E(2),team:E(3),lsh:E(4)||E(6),rsh:E(5)||E(7),
-      start:E(9)||E(8),any,nx:dx||(Math.abs(ax)>.55?Math.sign(ax):0),ny:dy||(Math.abs(ay)>.55?Math.sign(ay):0),ne:null};
+      shield:!!(cur[4]||cur[5]||cur[6]||cur[7]),shieldP:E(4)||E(5)||E(6)||E(7),conf:E(0)||E(1),back:E(8),col:E(2),team:E(3),lsh:E(4)||E(6),rsh:E(5)||E(7),
+      start:E(9),any,nx:dx||(Math.abs(ax)>.55?Math.sign(ax):0),ny:dy||(Math.abs(ay)>.55?Math.sign(ay):0),ne:null};
     padPrev[id]=cur;
   }
   for(const id in padPrev)if(!D[id])delete padPrev[id];
@@ -1316,7 +1319,8 @@ function fit(c,s,w){if(c.measureText(s).width<=w)return s;while(s.length>2&&c.me
 /* ================= screens & menus ================= */
 let scr='title',mode='menu',navEl=null,subFrom='title',moveTab=0;
 const SCREENS=['title','rules','chars','stages','how','moves','names','news','paused','disc','results'];
-function show(id){SCREENS.forEach(x=>$(x).hidden=x!==id);scr=id;setNav(null);$('pbtn').hidden=!!id;if(id&&id!=='chars')ensureNav()}
+let scrAt=0;
+function show(id){SCREENS.forEach(x=>$(x).hidden=x!==id);if(scr!==id)scrAt=performance.now();scr=id;setNav(null);$('pbtn').hidden=!!id;if(id&&id!=='chars')ensureNav()}
 function navList(){if(!scr)return[];return[...$(scr).querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent!==null)}
 function setNav(el){if(navEl)navEl.classList.remove('nav');navEl=el;if(el){el.classList.add('nav');try{el.focus({preventScroll:true})}catch(e){}}}
 function ensureNav(){const L=navList();if(!L.length){setNav(null);return null}if(!navEl||!L.includes(navEl))setNav(L.find(b=>b.dataset.def!=null)||L[0]);return navEl}
@@ -1328,17 +1332,18 @@ let toastT=0;function toast(s){const t=$('toast');t.textContent=s;t.hidden=false
 function dia(k,c){const pos=[[12,20],[20,12],[4,12],[12,4]];return`<svg class="dia" viewBox="0 0 24 24" aria-hidden="true">${pos.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.7" fill="${i===k?(c||'#FFC93C'):'none'}" stroke="${i===k?(c||'#FFC93C'):'#7A74B8'}" stroke-width="1.6"/>`).join('')}</svg>`}
 const BL=['B','A','Y','X'];const gl=(k)=>`<span class="gl">${dia(k)}<b>${BL[k]}</b></span>`;
 const stickI=`<svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#FFF6E8" stroke-width="1.7"/><circle cx="12" cy="12" r="3.8" fill="#FFF6E8"/></svg>`;
+const minusI=`<span class="gl"><svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FFF6E8" stroke-width="1.7"/><path d="M8 12h8" stroke="#FFF6E8" stroke-width="2"/></svg><b>−</b></span>`;
 const plusI=`<span class="gl"><svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FFF6E8" stroke-width="1.7"/><path d="M8 12h8M12 8v8" stroke="#FFF6E8" stroke-width="2"/></svg><b>+</b></span>`;
 const shI=`<span class="gl"><svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V10Q4 5 12 5H20V18Z" fill="#FFF6E8" opacity=".9"/></svg><b>ZR</b></span>`;
 
 function renderTitle(){
   $('joins').innerHTML=slots.map((s,i)=>{const pc=PCOL[i];
-    if(s)return`<div class="jc on" style="--pc:${pc}"><div class="pn">P${i+1}</div><div style="font-weight:700;font-size:2.8rem">${esc(s.name)}</div><small>${esc(devLabel(s.dev))}</small><small>${s.dev[0]==='k'?'<kbd>'+(s.dev==='kb1'?'R':'I')+'</kbd> leaves':gl(1)+' leaves'}</small></div>`;
+    if(s)return`<div class="jc on" style="--pc:${pc}"><div class="pn">P${i+1}</div><div style="font-weight:700;font-size:2.8rem">${esc(s.name)}</div><small>${esc(devLabel(s.dev))}</small><small>${s.dev[0]==='k'?'<kbd>'+(s.dev==='kb1'?'R':'I')+'</kbd> leaves':minusI+' leaves'}</small></div>`;
     return`<div class="jc ${i===humans().length?'pulse':''}" style="--pc:${pc}"><div class="pn" style="opacity:.55">P${i+1}</div><div>Press any button</div><small>${i===0?'or <kbd>F</kbd> for WASD':i===1?'or <kbd>K</kbd> for arrows':'on a controller'}</small></div>`}).join('');
   const n=humans().length;$('tGo').textContent=n?"Let's bonk!":"Let's bonk!";
   const w=Object.entries(WINS).filter(([k,v])=>v&&v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,6);
   $('hall').innerHTML=w.length?`<span>Hall of Bonks:</span>`+w.map(([k,v])=>`<span class="w"><b>${esc(k)}</b> ${v.w} win${v.w>1?'s':''}</span>`).join(''):'<span>Win a match to get on the Hall of Bonks!</span>';
-  $('tHint').innerHTML=`<span>${stickI} choose</span><span>${gl(0)} select</span><span>${gl(1)} back / leave</span><span>${plusI} start</span><span>Keyboard: <kbd>F</kbd>/<kbd>K</kbd> select · <kbd>R</kbd>/<kbd>I</kbd> back</span>`;
+  $('tHint').innerHTML=`<span>${stickI} choose</span><span>${gl(1)} select</span><span>${minusI} back / leave</span><span>${plusI} start</span><span>Keyboard: <kbd>F</kbd>/<kbd>K</kbd> select · <kbd>R</kbd>/<kbd>I</kbd> back</span>`;
   labels();
 }
 function labels(){const s='Sound: '+(soundOn?'On':'Off');$('tSnd').textContent=s;$('pSnd').textContent=s}
@@ -1390,7 +1395,7 @@ function renderChars(){
     const c=e.c,F=FIGHTERS[c.fi];return`<div class="pc ready" style="--pc:${pc}" data-c="${e.k}"><canvas width="180" height="180"></canvas><div class="in"><span class="pn">CPU${e.i+1}</span><span class="fn">${F.name}</span><span class="dots">${[0,1,2,3].map(a=>`<i class="${a===c.alt?'on':''}" style="background:${F.pal[a][0]}"></i>`).join('')}</span>${teams||RU.mode==='boss'?`<span class="tm" data-team="c${e.k}" style="background:${RU.mode==='boss'?'#7CF24A':TEAMS[c.team].c}">${RU.mode==='boss'?'Ally':TEAMS[c.team].n+' team'}</span>`:''}<span class="st" style="font-family:Fredoka,sans-serif;font-size:2rem;color:var(--dim)">Lv ${RU.lvl} · click to change</span></div></div>`}).join('');
   [...$('pcards').querySelectorAll('.pc')].forEach(el=>{const cvs=el.querySelector('canvas');if(el.dataset.h!=null){const s=slots[+el.dataset.h];const fi=s.ready?s.fi:(s.cur<8?s.cur:-1);if(fi>=0)drawIcon(cvs,fi,s.alt);else{const c=cvs.getContext('2d');c.clearRect(0,0,180,180);c.fillStyle='#FFC93C';c.font='130px "Luckiest Guy", Impact, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',90,100)}}else{const c=cpus[+el.dataset.c];drawIcon(cvs,c.fi,c.alt)}});
   const all=humans().length&&humans().every(s=>s.ready);
-  $('cHint').innerHTML=all?`<span style="color:var(--y);font-family:'Luckiest Guy';font-size:3.2rem">Everyone's ready! Press ${gl(0)} or ${plusI} to pick a stage</span>`:`<span>${stickI} move</span><span>${gl(0)} pick</span><span>${gl(2)} colour</span>${teams?`<span>${gl(3)} team</span>`:''}<span><span class="gl"><b>L/R</b></span> name</span><span>${gl(1)} back</span><span>Keys: <kbd>F</kbd>/<kbd>K</kbd> pick · <kbd>G</kbd>/<kbd>L</kbd> colour${teams?' · <kbd>⇧</kbd>/<kbd>J</kbd> team':''} · <kbd>R</kbd>/<kbd>I</kbd> back</span>`;
+  $('cHint').innerHTML=all?`<span style="color:var(--y);font-family:'Luckiest Guy';font-size:3.2rem">Everyone's ready! Press ${gl(1)} or ${plusI} to pick a stage</span>`:`<span>${stickI} move</span><span>${gl(1)} pick</span><span>${gl(2)} colour</span>${teams?`<span>${gl(3)} team</span>`:''}<span><span class="gl"><b>L/R</b></span> name</span><span>${minusI} back</span><span>Keys: <kbd>F</kbd>/<kbd>K</kbd> pick · <kbd>G</kbd>/<kbd>L</kbd> colour${teams?' · <kbd>⇧</kbd>/<kbd>J</kbd> team':''} · <kbd>R</kbd>/<kbd>I</kbd> back</span>`;
 }
 function bumpAlt(s,fi){const taken=humans().filter(h=>h!==s&&h.ready&&h.fi===fi).map(h=>h.alt).concat(cpus.filter(c=>c.fi===fi).map(c=>c.alt));for(let k=0;k<4&&taken.includes(s.alt);k++)s.alt=(s.alt+1)%4}
 function charInput(D,used){
@@ -1541,10 +1546,12 @@ function menuInput(D){
     if(canJoin&&!joined&&((!d.kb&&d.any)||(d.kb&&d.conf&&scr==='title')||(d.kb&&d.conf&&scr==='chars'))){if(join(id)){used.add(id);if(scr==='title')renderTitle();else if(scr==='rules')renderRules(true);else if(scr==='chars'){const s=slots.find(x=>x&&x.dev===id);if(s){s.ready=false}renderChars()}else if(scr==='stages'){const s=slots.find(x=>x&&x.dev===id);if(s){s.ready=true}toast('P'+(slots.findIndex(x=>x&&x.dev===id)+1)+' joined as '+FIGHTERS[slots.find(x=>x&&x.dev===id).fi].name+'!')}continue}}
     if(mode==='play'&&!joined&&!d.kb&&d.any){toast('New player? Join on the menus after this match!');continue}
   }
-  if(mode==='play'){for(const s of slots){if(!s)continue;const d=D[s.dev];if(d&&d.start){pause();return}}return}
+  if(mode==='play'){for(const s of slots){if(!s)continue;const d=D[s.dev];if(d&&(d.start||(d.back&&!d.kb))){pause();return}}return}
   if(scr==='chars'){charInput(D,used);return}
   if(!scr)return;
+  const early=performance.now()-scrAt<700; // a jump or grab as results or "controller lost" opens must not pick for you
   for(const id in D){const d=D[id];if(used.has(id))continue;
+    if(early&&!d.kb&&(scr==='results'||scr==='disc')&&(d.conf||d.start)){if(scr==='disc')scrAt=performance.now();continue}
     if(scr==='title'&&d.back){const i=slots.findIndex(s=>s&&s.dev===id);if(i>=0){leave(i);renderTitle();continue}}
     if(d.nav&&!(d.kb&&scr==='names'))nav(d.nav);
     if(d.conf&&!(scr==='title'&&d.kb&&!slots.some(s=>s&&s.dev===id))){const a=navEl;if(a&&navList().includes(a))a.click();continue}
