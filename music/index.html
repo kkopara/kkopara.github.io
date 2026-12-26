@@ -608,6 +608,28 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 @media (max-width:700px){#wb-why{display:none}#wb-part{flex:1;overflow:hidden;text-overflow:ellipsis}#s-play.warm #warmbar{gap:8px;padding:0 8px;font-size:14px}}
 @media (min-width:1500px){#s-play.warm{--wb:66px}#s-play.warm #warmbar{height:66px;font-size:24px;gap:22px;padding:0 22px}#wb-why{font-size:21px}#wb-skip{font-size:21px;min-height:50px}#s-play.warm #cv{top:calc(var(--barh) + 66px);height:calc(100% - var(--barh) - 66px)}#s-play.warm #sheet{top:calc(var(--barh) + 66px)}#s-play.warm.v-both #sheet{height:calc((100% - var(--barh)) * .5 - 66px)}#s-play.warm.v-both #cv{top:calc(var(--barh) + (100% - var(--barh)) * .5);height:calc((100% - var(--barh)) * .5)}}
 @media (max-height:520px){#w-report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 16px;padding:10px 14px}#w-report>*{grid-column:1}#w-report>#w-fing{grid-column:2;grid-row:1/6;height:170px}#w-say{font-size:16px}#w-stats .stat{flex-basis:90px;padding:4px}}
+/* ===== Learn a song (Dec 26, 2026) ===== */
+.door.learn{border-color:#a98bff;box-shadow:0 0 18px rgba(169,139,255,.5),inset 0 0 24px rgba(169,139,255,.12)}
+.doors{grid-template-columns:repeat(5,1fr);max-width:1240px}@media (max-width:1000px){.doors{grid-template-columns:repeat(3,1fr)}}@media (max-width:760px){.doors{grid-template-columns:1fr 1fr}.door.kids{grid-column:span 2}.door.kids .demo{display:none}}@media (max-height:520px) and (min-width:600px){.doors{grid-template-columns:repeat(5,1fr);max-width:min(900px,96vw)}.door.kids{grid-column:auto}.door.kids .demo{display:block}.door b{font-size:15px}}
+#s-learn .wrap{max-width:1120px;padding-bottom:30px}#s-learn h3{margin:0 0 8px;font-size:20px}.slintro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;margin:14px 0}.sllede{font-size:20px;margin:0 0 10px}.slhow{margin:0 0 10px;padding-left:22px;font-size:17px;line-height:1.6}#sl-none{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#su-learn{margin:4px 0 6px}#sl-note{display:flex;gap:14px;align-items:center;justify-content:space-between;border:2px solid #7dffb0;font-size:18px}#sl-note.soft{border-color:#5a4b90}#sl-note.won{border-color:#ffcf6b;font-size:22px;font-weight:700}
+#sl-bar{display:flex;gap:2px;height:18px;margin-top:14px}#sl-bar i{flex:1;border-radius:3px;background:#2c2350}#sl-bar .h{background:linear-gradient(#a98bff 50%,#2c2350 50%)}#sl-bar .b{background:#a98bff}#sl-bar .d{background:#7dffb0}#sl-bar .z{background:#191430}#sl-sum{margin:8px 0 0}
+.slcols{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px}.slcols .panel{margin:12px 0;display:flex;flex-direction:column;gap:10px}#sl-now{border:2px solid #a98bff}.slt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#s-learn .slt h3{font-size:26px;margin:0}#sl-tag{color:#c9b8ff;font-weight:700}#sl-roll{width:100%;height:110px;background:#0a0814;border-radius:10px;padding:0;display:block}
+#sl-steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#sl-steps button{border:1.5px solid #4a3f75;border-radius:12px;background:rgba(24,18,44,.85);color:#cfc6f2;font:600 13px/1.25 Inter,"Segoe UI",system-ui,sans-serif;min-height:62px;padding:6px 4px;cursor:pointer}#sl-steps b{display:block;font-size:18px;margin-bottom:2px;color:#fff}#sl-steps .ok{border-color:#7dffb0;color:#d6ffe6}#sl-steps .ok b{color:#7dffb0}#sl-steps .on{border-color:#a98bff;background:rgba(169,139,255,.25);color:#fff}
+#sl-does{margin:0;font-size:17px}#sl-go{min-height:60px;font-size:21px}#sl-pct{font-size:30px;color:#7dffb0}.slwp{margin:0}#sl-sp{width:100%}.slseg{display:flex;gap:6px}.slseg button{flex:1;border:1.5px solid #4a3f75;border-radius:10px;background:transparent;color:#efeaff;font:600 14px Inter,"Segoe UI",system-ui,sans-serif;min-height:44px;padding:4px 10px;cursor:pointer}.slseg button[aria-pressed=true]{background:#a98bff;border-color:#a98bff;color:#120a26}
+.slopts{display:flex;gap:26px;flex-wrap:wrap;margin:2px 0 16px}.slopts>div{display:grid;gap:5px}#sl-sk{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}#sl-sk .chip{text-align:left;padding:8px 14px;border-radius:12px}#sl-sk b{display:block}#sl-sk span{font-size:13px;color:var(--soft)}
+#sl-pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.slp{display:flex;flex-direction:column;gap:6px;text-align:left;border:1.5px solid #4a3f75;border-radius:12px;background:var(--glass);color:#efeaff;padding:10px;font:600 14px Inter,"Segoe UI",system-ui,sans-serif;cursor:pointer}.slp canvas{width:100%;height:46px;display:block}.slh b{display:inline-block;min-width:26px;color:#c9b8ff;font-size:17px}.sls{font-size:13px;color:var(--soft)}.slp.ok{border-color:#7dffb0}.slp.ok .sls{color:#7dffb0}.slp.rev{border-color:#ffcf6b}.slp.rev .sls{color:#ffcf6b}.slp.same{border-style:dashed}.slp.sel{box-shadow:0 0 0 2px #a98bff}
+#sl-cards .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}#sl-cards .meta{margin-top:auto}@media (max-width:760px),(max-height:500px){#sl-cards .card>div:not(.meta){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sllede{font-size:17px}}.sllede{margin:12px 0}
+#s-play:is(.warm,.learn):not(.drive) #banner{background:rgba(10,8,24,.93);border:1px solid rgba(62,224,245,.6);border-radius:18px;padding:12px 24px;font-size:clamp(18px,2vw,34px);text-shadow:none;width:max-content;max-width:88%;z-index:5}#s-play:is(.v-both,.v-sheet):not(.drive) #banner{background:rgba(10,8,24,.93);border:1px solid rgba(62,224,245,.6);border-radius:18px;padding:12px 24px;font-size:clamp(18px,2vw,34px);text-shadow:none;width:max-content;max-width:88%}#s-play #banner:empty{display:none!important}#s-play.v-both:not(.drive) #banner{top:62%}
+#s-play.opening #warmbar>*,#s-play.opening #b-hand{visibility:hidden}#wb-pace small{color:#cfd8c4;font-size:13px}#wb-tip{color:#ffd76a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wb-tip[hidden]{display:none}#wb-word{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#wb-pace i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.6)}#wb-skip{min-height:44px}#warmbar b{flex:none}@media (max-width:900px){#wb-tip,#wb-word{display:none}#wb-pace{gap:7px}}@media (max-width:600px){#s-play.warm.paced #p-hud,#s-play.learn #p-hud{display:none}#wb-pace small{font-size:11px}#wb-pace i{min-width:50px;max-width:90px}#s-play.paced #wb-word{flex:none}}#s-play .bar .chip{border-radius:9px}#s-play:has(#ready:not([hidden])):not(.drive) #banner{top:calc(var(--barh) + 84px)!important}#wb-skip{border-radius:9px}@media (min-width:1000px){#s-play:is(.warm,.learn) #p-spd::before{content:"Speed "}}@media (min-width:1500px){#wb-pace small{font-size:18px}}@media (max-width:599px){#s-play.warm #ready #rd-back{flex-basis:100%;min-height:36px;background:none;border:0;font-size:15px}}
+body.quiet .lk.w.bad{background:linear-gradient(#ffe0a8,#ffb547)}body.quiet .lk.b.bad{background:#ffb547}body.quiet .nt.bad{border-color:#ffb547}
+#s-learn button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:760px){.slintro,.slcols{grid-template-columns:1fr;gap:0}.slintro{gap:12px}#sl-steps{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}#sl-roll{height:80px}#sl-pieces{grid-template-columns:1fr 1fr}#sl-demo{max-width:320px}}
+@media (min-width:1600px){#s-learn .wrap{max-width:1500px;font-size:20px}#sl-steps button,.slseg button,.slp{font-size:18px}.sls,#sl-sk span{font-size:16px}#sl-steps b{font-size:26px}#sl-roll{height:150px}#sl-pieces{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#s-learn .slt h3{font-size:34px}}
+#s-play.learn #warmbar{background:#150f2c;border-bottom-color:#a98bff}#s-play.learn #wb-n,#s-play.learn #wb-left{color:#c9b8ff}
+#s-play.warm #rd-head,#s-play.warm #rd-help,#s-play.warm #rd-keys{display:block}#sl-cards .card{align-self:start;height:100%}#s-play.warm #ready .rd-txt{display:block;max-width:440px;white-space:normal}#s-play.learn #ready{border-color:#a98bff;box-shadow:0 0 24px rgba(169,139,255,.35)}@media (max-width:900px),(max-height:500px){#s-play.warm #ready .rd-txt{flex-basis:100%;max-width:none;font-size:15px}#s-play.warm #rd-keys{display:none}}@media (max-height:500px) and (min-width:600px){#s-play.warm #ready{flex-wrap:nowrap}#s-play.warm #ready .rd-txt{flex:1 1 auto;font-size:14px}#s-play.warm #ready #rd-play{min-width:92px;white-space:nowrap}}
+#wb-pace{flex:1;display:flex;align-items:center;gap:12px;min-width:0}#wb-pace[hidden],#s-play:not(.paced) #wb-pace{display:none}#s-play.warm #ready #rd-play{flex:none}@media (max-width:599px){#s-play.warm #ready .rd-txt{order:-1}}@media (min-width:1600px){#s-play.warm #ready .rd-txt{font-size:22px;max-width:620px}#s-play.warm #ready .rd-txt b{font-size:25px}}#s-play.paced #wb-why{display:none}#wb-pace i{position:relative;flex:0 1 220px;min-width:64px;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,181,71,.55),rgba(125,255,176,.6) 42%,rgba(125,255,176,.6) 58%,rgba(255,181,71,.55))}#wb-dot{position:absolute;top:-4px;width:8px;height:20px;margin-left:-4px;border-radius:4px;background:#fff;transition:left .25s;text-decoration:none}#wb-pace[data-on="1"] #wb-word{color:#7dffb0}@media (max-width:700px){#s-play.paced #wb-part,#s-play.warm.paced #wb-word{font-size:13px}#s-play.paced #wb-part{display:none}}@media (min-width:1500px){#wb-pace i{height:18px;flex-basis:320px}#wb-dot{height:28px;top:-5px;width:10px}}
+.lfb.think{background:rgba(30,24,58,.94)!important;border-color:#8f86c0!important;color:#efeaff!important;box-shadow:none!important}
 #warm-rest{position:absolute;inset:var(--barh) 0 0 0;z-index:3;display:grid;place-items:center;background:rgba(6,10,6,.96);text-align:center}#warm-rest[hidden]{display:none}#warm-rest>div{max-width:520px;padding:16px}#wr-left{display:block;font-size:64px;color:#b6ff5e;margin:6px 0}
 </style>
 
@@ -625,7 +647,8 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
   <h1 class="logo">Light<span>fall</span></h1>
   <p class="tag">Practice piano and drums, read the music, play along.</p>
   <div class="doors" role="group" aria-label="Choose a door">
-    <button class="door practice" id="b-play"><span class="demo" id="d-practice"></span><b>Practice</b><span>Learn songs on the piano or drum kit, with sheet music</span></button>
+    <button class="door practice" id="b-play"><span class="demo" id="d-practice"></span><b>Practice</b><span>Any song, your way: piano or drums, with sheet music</span></button>
+    <button class="door learn" id="b-learn-song"><span class="demo" id="d-learn"></span><b>Learn a song</b><span>Pick one song and learn it piece by piece, start to finish</span></button>
     <button class="door game" id="b-game"><span class="demo" id="d-game"></span><b>Game</b><span>Drive the piano road: shuffled songs, stars and new galaxies</span></button>
     <button class="door lessons qt-first" id="b-lessons"><span class="demo" id="d-lessons"></span><b>Piano lessons</b><span>Short lessons: play songs, read music, how music works</span></button>
     <a class="door kids" id="b-kids" href="play.html"><span class="demo" id="d-drums"></span><b>Drums</b><span>Thump Parade drum games</span></a>
@@ -663,12 +686,13 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
  <div class="wrap">
   <div class="row"><button class="back" data-go="lib">◀ Songs</button><h2 id="su-title" style="margin-left:8px"></h2></div>
   <p class="muted" id="su-info"></p>
+  <button class="key" id="su-learn" hidden>🧩 Learn it step by step</button>
   <div class="panel" id="how-panel"><h3>How to practise</h3>
     <span class="demo" id="su-demo"></span>
     <div class="seg" role="group" aria-label="Mode"><button data-mode="wait" aria-pressed="true">Wait for me</button><button data-mode="play" aria-pressed="false">Play along</button><button data-mode="listen" aria-pressed="false">Listen first</button></div>
     <p class="small muted" id="mode-help"></p>
     <label class="row small" id="su-handsrow"><input type="checkbox" id="su-hands" checked> Hands on the keys <span class="muted">(where your fingers go, with their numbers)</span></label>
-    <label class="row small" id="coach-row"><input type="checkbox" id="coach" checked> Talking coach: says what to fix out loud <span class="muted" id="coach-note"></span></label>
+    <label class="row small" id="coach-row"><input type="checkbox" id="coach" checked> Talking coach: says what to fix out loud. Off: small notes to read instead <span class="muted" id="coach-note"></span></label>
     <div class="seg" role="group" aria-label="What to look at" style="margin-top:10px"><button data-view="notes" aria-pressed="false">Falling notes</button><button data-view="sheet" aria-pressed="false">Sheet music</button><button data-view="both" aria-pressed="true">Both</button></div>
     <p class="small muted" id="view-help"></p>
     <label class="row small" id="marks-row" style="margin-top:8px"><input type="checkbox" id="marks" checked> Show steps and skips on the sheet: <b style="color:#2ed1c0">↑1</b> step · <b style="color:#ffb547">↑2</b> skip · <b style="color:#ff5fa8">↑3+</b> jump</label>
@@ -709,8 +733,9 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
     <button class="chip" id="b-midi" aria-label="Reconnect the keyboard" title="Reconnect the keyboard">🎹</button>
     <button class="chip" id="b-hands" aria-label="Show hands on the keys" title="Show how your hands sit on the keys">✋</button>
     <button class="chip" id="b-names" aria-label="Show note names">ABC</button>
+    <button class="chip voicebtn" id="b-voice">🔊</button>
   </div>
-  <div id="warmbar"><b id="wb-n"></b><span id="wb-part"></span><span id="wb-why"></span><b id="wb-left"></b><button class="chip" id="wb-skip" aria-label="Skip to the next drill">Skip ▸</button></div>
+  <div id="warmbar"><b id="wb-n"></b><span id="wb-part"></span><span id="wb-why"></span><span id="wb-pace" hidden><small>early</small><i><u id="wb-dot"></u></i><small>late</small><span id="wb-word"></span><span id="wb-tip" hidden>Listen for the click</span></span><b id="wb-left"></b><button class="chip" id="wb-skip" aria-label="Skip to the next drill">Skip ▸</button></div>
   <div id="sheet" aria-label="Sheet music"></div>
   <canvas id="cv-bg" aria-hidden="true"></canvas><canvas id="cv"></canvas>
   <div id="page" aria-label="Sheet music game">
@@ -722,7 +747,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
    <svg id="pg-thread" aria-hidden="true"><path fill="none" stroke-width="4" stroke-linecap="round"/></svg>
   </div>
   <div id="banner"></div>
-  <div id="ready" hidden><button class="key pri" id="rd-play">▶ Play</button><div class="rd-txt"><b>Ready when you are</b><span id="rd-help"></span><span class="muted small" id="rd-keys"></span><div id="rd-syms" class="rd-syms" hidden></div></div><button class="key" id="rd-sheet">♪ <span class="rd-long">Show the </span>sheet music</button><button class="key" id="rd-back">◀ Setup</button></div>
+  <div id="ready" hidden><button class="key pri" id="rd-play">▶ Play</button><div class="rd-txt"><b id="rd-head">Ready when you are</b><span id="rd-help"></span><span class="muted small" id="rd-keys"></span><div id="rd-syms" class="rd-syms" hidden></div></div><button class="key" id="rd-hear" hidden>👂 Hear it</button><button class="key" id="rd-sheet">♪ <span class="rd-long">Show the </span>sheet music</button><button class="key" id="rd-back">◀ Setup</button></div>
   <div id="warm-rest" hidden><div><h2>Shake it out</h2><p>Let your arms hang by your sides and shake your hands loose. Roll your shoulders. If anything hurts, stop for today.</p><b id="wr-left"></b><button class="key pri" id="wr-skip">Ready, keep going</button></div></div>
   <div id="symtip" class="symtip" role="status" hidden></div>
   <div id="pause"><div class="menu" style="text-align:center"><h2>Paused</h2><button class="key pri" id="b-resume">Keep going</button><div id="ps-hand" class="seg" role="group" aria-label="Which hand do you play?"><button data-ph="R">Right hand</button><button data-ph="L">Left hand</button><button data-ph="B">Both hands</button></div><button class="key" id="b-restart">Start over</button><button class="key" id="b-finish">Finish and see my score</button><div id="s-pause-run" hidden><button class="key" id="b-pnames">Note letters</button><button class="key" id="b-phands">Hands on the keys</button><div id="pg-help2" role="group" aria-label="Helpers"></div><button class="key" id="b-pmidi">Reconnect the keyboard</button></div><button class="key" id="b-quit">Back to songs</button></div></div>
@@ -741,7 +766,37 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
     <label class="row small"><input type="checkbox" id="w-hands"> Hands on the keys</label>
     <label class="row small"><input type="checkbox" id="w-click"> Metronome</label>
     <label class="row small"><input type="checkbox" id="w-sheet"> Show the sheet music too</label>
-    <p class="small muted">A clean time through makes the next one a little faster. A rough one slows it down.</p></div></div>
+    <p class="small muted">Each drill waits until you're ready, then finds your pace. Two good times in a row and it goes a little faster.</p></div></div>
+ </div>
+</section>
+
+<section class="scr" id="s-learn" aria-label="Learn a song">
+ <div class="wrap">
+  <div class="row wtop"><button class="back" id="sl-back">◀ Back</button><h2 id="sl-h">Learn a song</h2><label class="small" for="sl-who">Who's playing?</label><select id="sl-who" class="txt"></select></div>
+  <div id="sl-pick">
+   <p class="sllede">Pick one song. I cut it into small pieces and take you through them until you can play the whole thing.</p>
+   <div class="cards" id="sl-cards"></div>
+   <div class="slintro"><div><h3>How it works</h3>
+    <ol class="slhow"><li>Hear a piece, then play it one hand at a time.</li><li>Put both hands together, then bring it up to speed.</li><li>Join it to the piece before. Repeats are learned once.</li></ol>
+    <p class="muted">You can play the whole song from the first day. The app plays the parts you haven't learned.</p></div><span class="demo" id="sl-demo"></span></div>
+   <p class="panel" id="sl-none">Got your own piece? Add a MusicXML, MIDI or PDF file and it shows up here. It stays in this browser. <button class="key" id="sl-add">Add my music</button></p>
+  </div>
+  <div id="sl-song" hidden>
+   <div class="panel" id="sl-note" role="status" hidden><span id="sl-say"></span><button class="key" id="sl-fix">Work on it</button></div>
+   <div id="sl-bar" role="img"></div><p class="muted" id="sl-sum"></p>
+   <div class="slcols">
+    <div class="panel" id="sl-now"><div class="slt"><h3 id="sl-t"></h3><span id="sl-tag"></span></div><canvas id="sl-roll" aria-hidden="true"></canvas>
+     <div id="sl-steps" role="group" aria-label="Steps of this piece: pick any one"></div><p id="sl-does"></p><button class="key pri" id="sl-go"></button></div>
+    <div class="panel" id="sl-whole-p"><h3>Play the whole song</h3><p class="slwp"><b id="sl-pct"></b> <span id="sl-wsay"></span></p>
+     <label class="small" for="sl-sp">Speed <b id="sl-spv"></b></label><input type="range" id="sl-sp" min="40" max="100" step="10">
+     <div id="sl-pace" class="slseg" role="group" aria-label="Pace"><button data-pace="time">Keep time</button><button data-pace="wait">Wait for me</button></div>
+     <button class="key" id="sl-whole">▶ Play it all</button><button class="back" id="sl-test">I know some of it already</button></div>
+   </div>
+   <div class="slopts"><div><span class="small">I want to reach</span><div id="sl-goal" class="slseg" role="group" aria-label="Goal speed"><button data-goal="70">70%</button><button data-goal="85">85%</button><button data-goal="100">Full speed</button></div></div>
+    <div><span class="small">Show me</span><div id="sl-view" class="slseg" role="group" aria-label="What to show"><button data-lview="both">Both</button><button data-lview="sheet">Sheet music</button><button data-lview="notes">Falling notes</button></div></div></div>
+   <div id="sl-skills"><h3>Lessons that help with this song</h3><div id="sl-sk"></div></div>
+   <h3>All the pieces</h3><div id="sl-pieces"></div>
+  </div>
  </div>
 </section>
 
@@ -929,7 +984,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 
 <section class="scr" id="s-lesson" aria-label="Lesson">
  <div class="lwrap">
-  <div class="row lbar"><button class="back" id="ll-quit" data-go="lessons">◀ Lessons</button><div class="lttl"><small id="ll-strand"></small><b id="ll-title"></b></div><div class="ldots" id="ll-dots" aria-hidden="true"></div><button class="back" id="ll-hands" aria-label="Show hands on the keys" title="Show how your hand sits on the keys">✋</button></div>
+  <div class="row lbar"><button class="back" id="ll-quit" data-go="lessons">◀ Lessons</button><div class="lttl"><small id="ll-strand"></small><b id="ll-title"></b></div><div class="ldots" id="ll-dots" aria-hidden="true"></div><button class="back" id="ll-hands" aria-label="Show hands on the keys" title="Show how your hand sits on the keys">✋</button><button class="back voicebtn" id="ll-voice">🔊</button></div>
   <div id="ll-body" class="lbody" tabindex="-1"></div>
   <p id="ll-fb" class="lfb" role="status" aria-live="polite"></p>
   <div class="lnext"><button class="key pri" id="ll-next">Next</button></div>
@@ -942,8 +997,10 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">How it works</h2></div>
   <div class="panel"><h3>Hook it up</h3><p>Plug the piano or the drum module into the computer with a USB cable (the drum module's square USB port). Turn it on, open this page in <b>Chrome</b> or <b>Edge</b>, press <b>Connect my instrument</b> and choose <b>Allow</b>. If the page is showing inside the Claude window, MIDI may be blocked there: use the downloaded copy in its own tab.</p></div>
-  <div class="panel"><h3>Three ways to practise</h3><p><b>Wait for me</b> stops each note at the line until you play it. Chords need every note. Take your time: the score counts notes right on the first try.</p><p><b>Play along</b> keeps going. Hits within 60 ms are Perfect, within 140 ms Good. Slow it down until you can stay in time, then speed up.</p><p><b>Listen first</b> plays the song for you with the keys lighting up.</p></div>
+  <div class="panel"><h3>Three ways to practise</h3><p><b>Wait for me</b> stops each note at the line until you play it. Chords need every note. Take your time: the score counts notes right on the first try.</p><p><b>Play along</b> keeps going. Right on the beat is Perfect, close to it is Good. Slow it down until you can stay in time, then speed up.</p><p><b>Listen first</b> plays the song for you with the keys lighting up.</p></div>
   <div class="panel"><h3>Hands and warm-ups</h3><p>The <b>✋ button</b> shows see-through hands over the keys: right hand blue, left hand pink (orange on the Game's road), thumb is 1 and pinky is 5. The white number is the finger to play, a pulsing ring is the one coming up. Computer keys and taps work too.</p><p><b>Warm up first</b> deals 5 to 30 minutes of drills. Pick <b>Easier</b> or <b>Harder</b> to move the whole plan a level. The finger report counts missed notes in full and early or late ones a little.</p></div>
+  <div class="panel"><h3>Learn a song</h3><p>Open <b>🧩 Learn a song</b> and pick one. Add your own with <b>Add music</b> and it shows up on that shelf. Press the big button and it always knows the next step. Tap a piece on the map to go to it yourself, or a step to jump ahead. If you know some of the song already, <b>I know some of it already</b> lets you play it through and marks those pieces for you.</p><p>Hands first, speed last: a piece starts at 60% and climbs to the goal you choose.</p></div>
+  <div class="panel"><h3>The voice, or quiet notes</h3><p>Tap <b>🔊</b> to turn the voice off. Then corrections are short notes to read. The choice belongs to the player picked under Who's playing.</p></div>
   <div class="panel"><h3>Sheet music and your own songs</h3><p>In a song's settings pick <b>Falling notes</b>, <b>Sheet music</b> or <b>Both</b>. Sheet music draws the first time with an internet connection.</p><p><b>Add music</b> takes MIDI, MusicXML (.musicxml, .xml, .mxl: MuseScore can save any score this way) and PDFs. For a PDF, press <b>Read it with Claude</b>: each page becomes notes in the editor, where the checker names any bar that doesn't add up. Fix it by hand or ask Claude to fix it, then save. Printed music reads best.</p><p><b>Play along with a recording</b> plays an MP3 or other audio file while you play. Recordings aren't saved.</p></div>
   <div class="panel"><h3>The Game</h3><p>Pick <b>Game</b> on the title screen. The star map has six galaxies, one for each kind of music. A run is 5 songs, shuffled, and no song comes back until you've had every song in that galaxy. Notes come down the road to the keys on screen: press the matching key as each one lands. Cyan tiles are the right hand; orange tiles with pointed sides are the left.</p><p>Ten in a row raises your multiplier, up to ×4. Perfect notes and long holds fill <b>Nitro</b>: press the sustain pedal, Space or the bar for double points. <b>Easy</b> is one note at a time and slower. <b>Normal</b> is a bit quicker, with both hands unless you pick one. <b>Hard</b> is every note, faster, with a fuel tank that misses burn. Pick <b>Left</b>, <b>Right</b> or <b>Both</b> hands: Left moves the tune down to your left hand. The game plays any notes left out of your part.</p><p><b>Style</b> on the star map swaps the falling lights for a page of real <b>sheet music</b>. It waits for the right note, or keeps time if you'd rather. <b>Helpers</b> sets how much the page tells you: note names, steps and skips, and which key to press.</p></div>
   <div class="panel"><h3>Piano lessons</h3><p>Open <b>Piano lessons</b>, add a person and pick a path. <b>Today</b> lists about 10 minutes of practice; the <b>Skill map</b> shows every lesson with its stars. Lessons hear your keyboard, or tap the keys on screen. Progress is saved in this browser, one profile per person. The app hears which notes you play and when, but it can't see your hands, so check your hand shape against the pictures.</p></div>
@@ -955,6 +1012,25 @@ input[type=checkbox]:focus-visible{outline:2px solid #ff5fd2;outline-offset:2px}
 <section class="scr" id="s-news" aria-label="What's new">
  <div class="wrap">
   <div class="row"><button class="back" data-go="title">◀ Back</button><h2 style="margin-left:8px">What's new</h2></div>
+  <div class="panel"><h3>December 26, 2026 — Learn a song</h3>
+   <ul><li><b>A new door, 🧩 Learn a song.</b> Pick Midnight Mouse or anything you added yourself. It cuts the song into small pieces, and parts that repeat are learned once.</li>
+   <li><b>One piece at a time:</b> hear it, right hand, left hand, both, then up to speed, then joined to the piece before.</li>
+   <li><b>A bar that keeps going wrong</b> gets taken out and played on its own until it's fixed.</li>
+   <li><b>Play the whole song from day one.</b> You play what you've learned, the app plays the rest. Your share grows until it's all you.</li>
+   <li><b>Pieces come back</b> for a quick review a day later, then after longer and longer gaps.</li>
+   <li><b>Fixed:</b> songs that change speed or time in the middle now have the right bar numbers, loops and metronome everywhere.</li></ul>
+   <p class="small muted"><b>Why:</b> lessons teach the skills, but a real song is why you sat down. This takes you from not knowing it to playing it.</p></div>
+  <div class="panel"><h3>December 26, 2026 — Warm-ups that wait for you</h3>
+   <ul><li><b>I'm ready:</b> every drill tells you what to do and waits. You can hear it first. The clock stands still until you start.</li>
+   <li><b>Your pace first:</b> the first time through, the notes wait for you. Then the beat starts at the speed you just played.</li>
+   <li><b>A steadier beat:</b> it only speeds up after two good times in a row, and a full bar is counted in with big numbers.</li>
+   <li><b>A pace meter</b> shows if you're a little early, on the beat or a little late.</li>
+   <li><b>Lost the beat?</b> It stops, slows down and waits for you to start again. There's also more room around each note, and fewer drills with more time on each.</li></ul>
+   <p class="small muted"><b>Why:</b> warm-ups jumped in before your hands were there, and changed speed so often that nobody could settle into a beat.</p></div>
+  <div class="panel"><h3>December 26, 2026 — Quiet notes</h3>
+   <ul><li><b>🔊 turns the voice off</b> wherever it talks: songs, warm-ups, lessons and Learn a song. Each player's choice is remembered.</li>
+   <li><b>With the voice off, help is a small note to read,</b> worded like your own thought: "I want E, one step up." No red, nothing about what went wrong.</li></ul>
+   <p class="small muted"><b>Why:</b> some of us would sooner notice it ourselves than be told.</p></div>
   <div class="panel"><h3>December 26, 2026 — Switch hands while you play</h3>
    <ul><li><b>Not ready for both hands?</b> Tap <b>⇄</b> on the play screen, or press Pause, and pick right, left or both. The song keeps your place.</li>
    <li><b>In the Game too:</b> your points, stars and fuel stay, and it goes on from the next bar.</li></ul>
@@ -2348,12 +2424,13 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     if (!parts.length) throw new Error('This score has no parts');
     const tempos = [{ q: 0, bpm: 0 }];               // tempo changes by quarter-note position (first part decides)
     let timeSig = null, pickup = 0, key = null;
-    const notes = [];
+    const notes = [], bars = [];                     // bars: where each measure of the first part starts, in quarter notes
     parts.forEach((part, pi) => {
       let div = 1, pos = 0, measureStart = 0, lastStart = 0, firstMeasure = true;
       const ties = {};
       for (const meas of part.children) {
         if (meas.nodeName !== 'measure') continue;
+        if (pi === 0) bars.push(pos / div);
         let maxPos = pos;
         for (const el of meas.children) {
           const n = el.nodeName;
@@ -2407,7 +2484,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     tmap.forEach(x => x.t -= t0);
     notes.sort((a, b) => a.t - b.t || a.n - b.n);
     const bpm = Math.round(tmap[0].bpm), m = timeSig || { num: 4, den: 4 };
-    const out = { title, kind: isDrums ? 'drums' : 'piano', bpm, beatsPerBar: m.num * 4 / m.den, timeSig: m, pickup, tmap, notes };
+    const out = { title, kind: isDrums ? 'drums' : 'piano', bpm, beatsPerBar: m.num * 4 / m.den, timeSig: m, pickup, tmap, bars, notes };
     if (key != null) out.key = key;
     return out;
   }
@@ -2644,7 +2721,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
 
   // Symbols (Dec 22, 2026): what a song's sheet music uses, and the beat (in quarter notes) where each first shows up
   const SYM = {
-    treble: ['Treble clef', 'The curly sign. This staff is for the right hand and the higher notes.'],
+    treble: ['Treble clef', 'The curly sign. The higher notes live on this staff, and the right hand usually plays them.'],
     bass: ['Bass clef', 'The sign with two dots. This staff is for the left hand and the lower notes. The dots hug the F line.'],
     whole: ['Whole note', 'Hollow, no stem. Hold it for 4 beats.'],
     half: ['Half note', 'Hollow, with a stem. Hold it for 2 beats.'],
@@ -3155,7 +3232,7 @@ function pressing(R, h, s) { if (!R.waiting) return s.down; const out = [0, 0, 0
 function ruler(keys, lo, ww, geo) { let k = lo; while (isBlack(k) || !keys[k]) k++; geo.p0 = place(k) - 0.5; geo.x0 = keys[k].x; geo.ww = ww; return geo; }
 // R: a song being played (app.js), on any of its keyboards. Draws the hands you play, or both while you listen; then the key names, just under the keys and in front of the hands.
 function draw(c, L, R, geo, now, name) {
-  if (!L || L.drums) return; const p = plan(R.notes); ruler(L.keys, L.lo, L.ww || W0(L), geo);
+  if (!L || L.drums) return; const p = plan(R.handNotes || R.notes); ruler(L.keys, L.lo, L.ww || W0(L), geo);
   for (const h of ['L', 'R']) { const ev = p[h]; if (!ev || !ev.length || !(R.hand === 'B' || R.hand === h || R.mode === 'listen')) continue; const s = at(ev, R.waiting ? R.t - 0.03 : R.t); if (R.waiting) for (let f = 0; f < 5; f++) if (s.down[f] && !ev.slice(Math.max(0, ev.i - 8), ev.i + 1).some(e => e.notes.some(n => n.finger === f + 1 && n.t + n.d > R.t + 0.05))) s.down[f] = 0;      // only a note you must keep holding stays filled in
     hand(c, h === 'R' ? 1 : -1, s, geo, geo[h], now, pressing(R, h, s)); }
   if (name) for (const n in L.keys) if (!L.keys[n].black) name(+n, L.keys[n]);
@@ -3179,6 +3256,7 @@ window.LFHands = { plan, at, pressing, draw, hand, ruler, reach, place, isBlack,
 const M = window.MidiCore, SONGS = window.MIDI_SONGS.SONGS, G_DIFFS = ['easy', 'normal', 'hard'], TAGS = window.SONG_TAGS;
 const LG = () => window.LFGame;   // game scoring + badges (game.js, loaded after this file)
 const WARM = () => window.LFWarm;   // timed warm-ups (warm.js): deals the drills, sets the speed, keeps the clock
+const LEARN = () => window.LFLearn;   // Learn a song (learn.js): cuts a song into pieces, picks the next step, judges each time through
 const RUN = () => window.LFRun;   // the Game door: star map, shuffled runs (run.js); drive.js draws it
 const $ = id => document.getElementById(id);
 const KEY = 'lightfall-v1';
@@ -3215,6 +3293,12 @@ if (typeof S.settings.coach !== 'boolean') S.settings.coach = true;
 if (typeof S.settings.hands !== 'boolean') S.settings.hands = true; if (typeof S.settings.roadHands !== 'boolean') S.settings.roadHands = false;
 const CO = window.LFCoach, coachKid = () => { try { const st = window.Lessons.state, p = st.profiles.find(x => x.id === st.cur); return !!(p && p.kid); } catch (e) { return false; } };
 CO.setOn(S.settings.coach);
+// the coach's voice, on or off for each person. Off means quiet notes: a correction shows as a small thought to read, never spoken
+function voicePerson() { if (!RUN()) return null; const st = window.Lessons && window.Lessons.state, p = st && (['lesson', 'lessons'].includes(screen) || window.Lessons.inSong) && st.profiles.find(x => x.id === st.cur); return RUN().person(p ? p.name : LG().player()); }
+function voiceOn() { const p = voicePerson(); return p && (p.voice === 'on' || p.voice === 'off') ? p.voice === 'on' : S.settings.coach; }
+function showVoice() { const on = voiceOn(); CO.setOn(on); document.body.classList.toggle('quiet', !on); document.querySelectorAll('.voicebtn').forEach(b => { b.textContent = on ? '🔊' : '🔇'; b.setAttribute('aria-label', on ? 'Voice on: tap to mute it' : 'Voice off, quiet notes on: tap to turn the voice on'); b.title = on ? 'Mute the voice' : 'Quiet notes: no voice'; }); $('coach').checked = on; }
+function setVoice(v) { const p = voicePerson(); if (p) p.voice = v ? 'on' : 'off'; else S.settings.coach = v; save(); showVoice(); toast(v ? 'Voice on' : 'Voice off. Notes to read instead.'); }
+document.querySelectorAll('.voicebtn').forEach(b => b.onclick = () => { setVoice(!voiceOn()); if (!(window.HQ_PAD && HQ_PAD.on)) b.blur(); });
 function save() { if (window.__lfFrozen) return true;   // family sync is reloading with merged saves
   // a lesson may borrow mode/hand/view/speed for one song; the saved copy always keeps your own settings
   const b = window.Lessons && window.Lessons.borrowed, out = Object.assign({}, S, b ? { settings: Object.assign({}, S.settings, b) } : {}, { mine: mineOk ? [] : S.mine });
@@ -3238,7 +3322,7 @@ function go(id) {
   if (window.LFDemo) window.LFDemo.wake();
   rainOn = id === 'title'; if (!rainOn) rx.clearRect(0, 0, rc.width, rc.height);
   if (window.Lessons) window.Lessons.enter(id);
-  if (RUN()) RUN().enter(id); if (WARM()) WARM().enter(id);
+  if (RUN()) RUN().enter(id); if (WARM()) WARM().enter(id); if (LEARN()) LEARN().enter(id); showVoice();
   if (LG()) { LG().menuLoop(id === 'map'); if (id === 'badges') LG().renderBadges(); }
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
@@ -3313,18 +3397,31 @@ function renderLib() {
 const MODE_HELP = { wait: 'Each note stops at the line until you play it. Best for learning a new song.', play: 'The song keeps going. Stay in time for Perfect and Good.', listen: 'Hear the song and watch the keys first. No score.' };
 function songEnd(s) { let e = 0; for (const n of s.notes) e = Math.max(e, n.t + n.d); return e; }
 function barDur(s) { return s.beatsPerBar * 60 / s.bpm; }
+// where each bar starts, in seconds (t) and quarter notes (q). A piece can change tempo or time signature, so bars aren't all the same length
+const timeOf = (s, q) => { let g = s.tmap[0]; for (const x of s.tmap) { if (x.b <= q + 1e-9) g = x; else break; } return g.t + (q - g.b) * 60 / g.bpm; };
+const bpmAt = (s, t) => { let v = s.bpm; if (s.tmap) for (const x of s.tmap) { if (x.t <= t + 1e-6) v = x.bpm; else break; } return v; };
+function barsOf(s) {
+  if (s._bars && s._bars.of === s.notes.length) return s._bars; const end = songEnd(s), t = [], q = [], bd = barDur(s);
+  if (s.tmap && s.tmap.length && (s.bars && s.bars.length || s.notes.some(n => n.b != null))) {
+    const from = s.pickup || 0, list = s.bars && s.bars.length > 1 ? s.bars.filter(b => b >= from - 1e-6) : [from]; for (const b of list) if (!t.length || timeOf(s, b) < end - 1e-6) { q.push(b); t.push(timeOf(s, b)); }
+    if (!(s.bars && s.bars.length > 1)) for (let b = from + s.beatsPerBar, i = 0; timeOf(s, b) < end - 1e-6 && i < 4000; b += s.beatsPerBar, i++) { q.push(b); t.push(timeOf(s, b)); }
+  } else for (let b = 0; !b || b * bd < end - 1e-6; b++) { q.push(b * s.beatsPerBar); t.push(b * bd); }
+  const last = t[t.length - 1], len = s.beatsPerBar * 60 / bpmAt(s, last); return s._bars = { t, q, n: t.length, end: Math.max(end + 0.01, last + len), of: s.notes.length };
+}
+const barAt = (s, i) => { const b = barsOf(s); return i < b.n ? b.t[Math.max(0, i)] : b.end + (i - b.n) * barDur(s); };
+const barIdx = (s, t) => { const b = barsOf(s).t; let lo = 0, hi = b.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (b[m] <= t + 1e-6) lo = m; else hi = m - 1; } return lo; };
 function openSetup(s) {
   cur = s; s.end = songEnd(s);
   $('su-title').textContent = s.title; $('su-info').textContent = s.info + ' · ' + Math.round(s.bpm) + ' beats a minute';
   $('hands-panel').hidden = s.kind !== 'piano' || !s.notes.some(n => n.hand === 'L') || !s.notes.some(n => n.hand === 'R');
   $('parts-panel').hidden = s.kind !== 'drums' || !s.notes.some(n => n.lane === 'kick');
   $('metro').checked = S.settings.metro == null ? s.kind === 'drums' : S.settings.metro;
-  const bars = Math.max(1, Math.ceil(s.end / barDur(s) - 1e-6)), a = $('loop-a'), b = $('loop-b'); a.textContent = ''; b.textContent = '';
+  const bars = barsOf(s).n, a = $('loop-a'), b = $('loop-b'); a.textContent = ''; b.textContent = '';
   for (let i = 1; i <= bars; i++) { a.add(new Option(i, i)); b.add(new Option(i, i)); }
   b.value = bars; $('loop-on').checked = false;
   setMode(S.settings.mode); setView(S.settings.view); const hid = s.kind === 'drums' ? $('parts-panel').hidden : $('hands-panel').hidden;
   setHand(hid ? 'B' : s.kind === 'drums' ? (['B', 'H', 'F'].includes(S.settings.part) ? S.settings.part : 'B') : S.settings.hand, hid);   // a one-hand song doesn't change your saved choice
-  $('spd').value = S.settings.speed; $('spd-v').textContent = S.settings.speed + '%'; $('hear-other').checked = S.settings.hearOther; $('marks').checked = S.settings.marks; $('sheet-names').checked = S.settings.sheetNames; $('coach').checked = S.settings.coach; $('su-hands').checked = S.settings.hands; $('su-handsrow').hidden = s.kind === 'drums';
+  $('spd').value = S.settings.speed; $('spd-v').textContent = S.settings.speed + '%'; $('hear-other').checked = S.settings.hearOther; $('marks').checked = S.settings.marks; $('sheet-names').checked = S.settings.sheetNames; $('coach').checked = voiceOn(); $('su-learn').hidden = !(LEARN() && LEARN().can(s)); $('su-hands').checked = S.settings.hands; $('su-handsrow').hidden = s.kind === 'drums';
   showBest(); go('setup');
 }
 const VIEW_HELP = { notes: 'Notes fall onto the keys. Easiest to start with.', sheet: 'Read real sheet music. A teal cursor shows the note to play, and the keys light up below.', both: 'Sheet music on top and falling notes below, so you can learn to read while you play.' };
@@ -3343,7 +3440,7 @@ document.querySelectorAll('[data-hand]').forEach(b => b.onclick = () => setHand(
 $('spd').oninput = () => { S.settings.speed = +$('spd').value; $('spd-v').textContent = S.settings.speed + '%'; };
 $('metro').onchange = () => { S.settings.metro = $('metro').checked; };
 $('hear-other').onchange = () => { S.settings.hearOther = $('hear-other').checked; };
-$('coach').onchange = () => { S.settings.coach = $('coach').checked; save(); CO.setOn(S.settings.coach); if (S.settings.coach) CO.lesson(true); };
+$('coach').onchange = () => { setVoice($('coach').checked); if (CO.on) CO.lesson(true); };
 $('su-hands').onchange = () => { S.settings.hands = $('su-hands').checked; save(); demo(); };
 $('sheet-names').onchange = () => { S.settings.sheetNames = $('sheet-names').checked; save(); demo(); window.Sheet.setNames(S.settings.sheetNames); };
 $('marks').onchange = () => { S.settings.marks = $('marks').checked; save(); demo(); window.Sheet.setMarks(S.settings.marks); };
@@ -3353,61 +3450,63 @@ $('b-start').onclick = () => { save(); startWithSheet({ ready: true }); };
 // sheet music needs its drawing library first (loaded once from the internet); if that fails, play with falling notes only
 let sheetFor = null;
 async function startWithSheet(opts, view) {
-  const v = view || S.settings.view, song = cur, warm = opts && opts.warm, load = warm ? warm.load = (warm.load || 0) + 1 : 0, gone = () => !!warm && (cur !== song || screen !== 'play' || warm.over || warm.load !== load); if (warm) warm.loading = false; $('s-play').className = 'scr' + (screen === 'play' ? ' on' : '') + ' v-notes';
+  const warm = opts && (opts.warm || opts.learn), v0 = view || S.settings.view, v = v0 === 'both' && warm && innerHeight < 480 ? 'notes' : v0, song = cur, load = warm ? warm.load = (warm.load || 0) + 1 : 0, gone = () => !!warm && (cur !== song || screen !== 'play' || warm.over || warm.load !== load); if (warm) warm.loading = false; $('s-play').className = 'scr' + (screen === 'play' ? ' on' : '') + ' v-notes';
   if (v === 'notes' || !cur) { sheetFor = null; return start(opts); }
   if (warm) warm.loading = true;
   const btn = $('b-start'), was = btn.textContent; btn.disabled = true; btn.textContent = 'Getting the sheet music ready…';
   try {
-    $('s-play').classList.replace('v-notes', 'v-' + v); go('play'); resize();
+    $('s-play').classList.replace('v-notes', 'v-' + v); if (warm) { $('s-play').classList.add('opening'); $('p-title').textContent = song.title; toast('Getting the music…'); } go('play'); resize();
     window.Sheet.setMarks(S.settings.marks); window.Sheet.setNames(S.settings.sheetNames); await window.Sheet.show($('sheet'), song, song.xml); if (gone()) throw new Error('left'); sheetFor = cur;
   } catch (e) { if (gone()) { btn.disabled = false; btn.textContent = was; return; } sheetFor = null; if (warm) warm.noSheet = true; $('s-play').classList.remove('v-sheet', 'v-both'); toast(e && /timeout|blocked|missing/.test(e.message) ? 'Sheet music needs the internet the first time. Falling notes for now.' : 'Couldn\'t draw this sheet music. Falling notes for now.'); }
-  btn.disabled = false; btn.textContent = was;
+  btn.disabled = false; btn.textContent = was; $('s-play').classList.remove('opening'); if ($('banner').textContent === 'Getting the music…') toast('');
   if (warm) warm.loading = false;
   start(opts);
 }
 
 // ---------- engine ----------
 const GOOD = 0.14, PERFECT = 0.06, EARLY = 0.35;   // real seconds
+const goodWin = () => R.warm || R.learn ? 0.2 : GOOD * (R.game ? R.game.d.window : 1);      // learning is not a test: more room around each note
 let R = null;
 const keyOf = n => cur.kind === 'drums' ? n.lane : n.n;
 function start(opts) {
   opts = opts || {}; if (R && R.game && LG()) LG().stop(R); $('symtip').hidden = true;
   const s = cur, hand = opts.hand || curHand, speed = (opts.speed || S.settings.speed) / 100, run = opts.run || null, sheetRun = !!run && run.style === 'sheet', mode = run ? (sheetRun && run.wait ? 'wait' : 'play') : opts.mode || S.settings.mode;   // a game run is Play along with points, Nitro and a band
   const notes = s.notes.map(n => Object.assign({}, n, { hit: false, miss: false, played: false }));
-  const mine = n => mode !== 'listen' && n.hand !== 'X' && (s.kind === 'drums' ? hand === 'B' || (hand === 'H' ? n.lane !== 'kick' : hand === 'F' ? n.lane === 'kick' : true) : hand === 'B' || n.hand === hand);
+  const mine = opts.pick && mode !== 'listen' ? n => n.hand !== 'X' && opts.pick(n) : n => mode !== 'listen' && n.hand !== 'X' && (s.kind === 'drums' ? hand === 'B' || (hand === 'H' ? n.lane !== 'kick' : hand === 'F' ? n.lane === 'kick' : true) : hand === 'B' || n.hand === hand);
   const targets = notes.filter(mine), auto = notes.filter(n => !mine(n));
   targets.forEach(n => n.target = true);
   const chords = [];
   for (const n of targets) { const c = chords[chords.length - 1]; if (c && Math.abs(n.t - c.t) < 0.03) { c.notes.push(n); c.need.add(keyOf(n)); } else chords.push({ t: n.t, notes: [n], need: new Set([keyOf(n)]), got: new Set(), wrong: 0 }); }
-  const bd = barDur(s), loopOn = $('loop-on').checked && !opts.noLoop;
-  const loop = loopOn ? { a: (+$('loop-a').value - 1) * bd, b: Math.min(s.end + 0.01, +$('loop-b').value * bd), passes: 0 } : null;
+  const loopOn = $('loop-on').checked && !opts.noLoop;
+  const loop = opts.loopAt ? { a: opts.loopAt.a, b: opts.loopAt.b, passes: 0 } : loopOn ? { a: barAt(s, +$('loop-a').value - 1), b: Math.min(s.end + 0.01, barAt(s, +$('loop-b').value)), passes: 0 } : null;
   const first = notes.length ? Math.min(0, notes[0].t) : 0, startAt = loop ? loop.a : first;
   const metro = opts.metro != null ? opts.metro : $('metro').checked;
   R = { ready: !!opts.ready, startAt, s, mode, hand, speed, notes, targets, auto, chords, ci: 0, loop, t: 0, last: performance.now(), waiting: false, paused: false, done: false, natural: false, metro,
     clicks: [], metroBeat: 0, stats: { perfect: 0, good: 0, miss: 0, wrong: 0, first: 0, chords: 0, streak: 0, best: 0, offs: [], pts: 0, longs: 0, heldFull: 0, holdPts: 0, vels: [] }, holds: [], trouble: {}, hint: null,
-    flash: {}, lit: {}, pops: [], sparks: [], startReal: performance.now(), speedMin: speed, lastLane: {}, warm: opts.warm || null, opts: { mode, hand, speed: speed * 100 }, run, keyHand: {} };
+    flash: {}, lit: {}, pops: [], sparks: [], startReal: performance.now(), speedMin: speed, lastLane: {}, warm: opts.warm || null, learn: opts.learn || null, showAll: !!opts.showAll, opts: { mode, hand, speed: speed * 100 }, run, keyHand: {} };
   if (LG()) LG().init(R, { game: !!run, diff: run && run.diff, style: run && run.gal.style, band: S.settings.band !== false && mode === 'play' });
-  $('s-play').classList.toggle('drive', !!run); $('s-play').classList.toggle('page', sheetRun); $('s-pause-run').hidden = !run; $('b-finish').hidden = !!run; $('b-restart').textContent = run ? 'Start this song over' : opts.warm ? 'Start this drill over' : 'Start over'; $('b-quit').textContent = run ? 'End the run' : opts.warm ? 'Leave the warm-up' : 'Back to songs';
+  $('s-play').classList.toggle('drive', !!run); $('s-play').classList.toggle('page', sheetRun); $('s-pause-run').hidden = !run; $('b-finish').hidden = !!run || !!opts.learn; $('b-restart').textContent = run ? 'Start this song over' : opts.warm ? 'Start this drill over' : opts.learn ? 'Start this part over' : 'Start over'; $('b-quit').textContent = run ? 'End the run' : opts.warm ? 'Leave the warm-up' : opts.learn ? 'Back to the song map' : 'Back to songs';
   if (!run || sheetRun) for (const id of ['b-pause', 'b-glow']) $(id).removeAttribute('style');     // the Game places these itself
   const from = opts.resume; if (from) {      // hands switched in the middle of a Game song: the score so far stays
     const o = from.R; if (o.stats.longs) o.stats.longs -= o.holds.length; Object.assign(R, { stats: o.stats, trouble: o.trouble, owed: o.owed, startReal: o.startReal, mixed: true });
     if (R.game && o.game) for (const k of ['mult', 'glow', 'glowLeft', 'glows', 'energy', 'lowest', 'combo', 'comboBroken', 'cheerAt', 'shoutsDone']) R.game[k] = o.game[k];
   }
   countIn(from ? from.at : startAt); if (from) skipBefore(from.at); if (from && R.game) { R.game.lastT = R.t; R.game.beat = Math.ceil(R.t / R.game.pulse); }
-  if (loop) skipBefore(loop.a); if (R.warm) { R.t -= R.warm.lead * R.speed; if (window.LFHands) window.LFHands.plan(R.notes); }     // a moment to read the drill's name and move your hands
+  if (loop) skipBefore(loop.a); R.lag = (R.warm || R.learn) ? Math.max(-0.1, Math.min(0.1, +S.settings.lag || 0)) : 0; if ((R.warm || R.learn) && window.LFHands) window.LFHands.plan(R.notes);
+  if (R.learn) { if (loop) R.lastIn = Math.max(loop.a, ...notes.filter(n => n.t < loop.b - 1e-6).map(n => n.t)); for (const n of notes) if (n.finger && !n.fg) n.fg = n.hand + n.finger; R.handNotes = opts.pick ? targets : loop ? notes.filter(n => n.t >= loop.a - 1e-6 && n.t < loop.b - 1e-6) : null; }      // the hands start on your first note
   $('p-title').textContent = s.title; $('pause').classList.remove('on'); updSpd();
-  $('b-hand').hidden = s.kind !== 'piano' || mode === 'listen' || !!R.warm; $('b-finish').textContent = R.warm ? 'Finish the warm-up here' : 'Finish and see my score'; $('s-play').classList.toggle('warm', !!R.warm); $('b-glow').hidden = !run; showHand();
-  go('play'); resize(); showReady(); if (!run && !R.ready && !R.warm) toast(mode === 'wait' ? 'Play each note as it reaches the line' : mode === 'play' ? 'Count-in…' : 'Listen and watch');
+  $('b-hand').hidden = s.kind !== 'piano' || mode === 'listen' || !!R.warm; $('b-voice').hidden = !!run; $('b-finish').textContent = R.warm ? 'Finish the warm-up here' : 'Finish and see my score'; $('s-play').classList.toggle('warm', !!(R.warm || R.learn)); $('s-play').classList.toggle('learn', !!R.learn); $('b-glow').hidden = !run; showHand();
+  go('play'); resize(); showReady(); if (!run && !R.ready && !R.warm && !R.learn) toast(mode === 'wait' ? 'Play each note as it reaches the line' : mode === 'play' ? 'Count-in…' : 'Listen and watch');
 }
 // a song opened from its setup waits on its first bar: read ahead (drag, scroll, arrow keys), then Play starts from the top
 function showReady() {
-  const on = !!(R && R.ready); $('ready').hidden = !on; if (!on) { $('b-pause').textContent = '❚❚'; $('b-pause').setAttribute('aria-label', 'Pause'); return; }
-  const sheetOn = sheetFor === R.s, drums = R.s.kind === 'drums'; $('rd-sheet').hidden = sheetOn || !!R.warm;
-  $('rd-help').textContent = (!sheetOn ? 'Look through the notes first: ' : 'Read through the music first: ') + (matchMedia('(pointer:coarse)').matches ? 'drag to read ahead.' : 'drag, scroll or use ← → to read ahead.') + (R.loop ? ' Play starts at bar ' + Math.round(R.loop.a / barDur(R.s) + 1) + ' (your loop).' : ' Play starts from the top.');
+  const on = !!(R && R.ready); $('ready').hidden = !on; if (on && (R.learn || R.warm) && !/internet|sheet music/.test($('banner').textContent)) toast(''); if (!on) { $('b-pause').textContent = '❚❚'; $('b-pause').setAttribute('aria-label', 'Pause'); return; }
+  const sheetOn = sheetFor === R.s, drums = R.s.kind === 'drums'; const card = R.learn ? LEARN().card() : R.warm ? WARM().card() : null; $('rd-play').textContent = card && card.go ? '▶ ' + card.go : '▶ Play'; $('rd-head').textContent = card ? card.head : 'Ready when you are'; $('rd-hear').hidden = !(card && card.hear); $('rd-sheet').hidden = sheetOn || !!R.warm || !!card;
+  $('rd-help').textContent = (!sheetOn ? 'Look through the notes first: ' : 'Read through the music first: ') + (matchMedia('(pointer:coarse)').matches ? 'drag to read ahead.' : 'drag, scroll or use ← → to read ahead.') + (R.loop ? ' Play starts at bar ' + (barIdx(R.s, R.loop.a) + 1) + ' (your loop).' : ' Play starts from the top.');
   $('rd-keys').textContent = drums ? 'Enter also starts it.' : 'Space, Enter or the sustain pedal also start it.';
   const sv = S.settings.view === 'sheet' && sheetOn && innerHeight > 500; $('ready').classList.toggle('side', sv); $('ready').style.bottom = (sv ? 162 : (layout ? layout.kh + (layout.foot || 0) : 100) + 12) + 'px';   // sheet only: tuck it bottom-right, where the last line usually ends
-  if (R.warm) { $('rd-help').textContent = R.warm.hands() ; $('rd-back').textContent = '◀ Back'; } else $('rd-back').textContent = '◀ Setup';
-  const fresh = sheetOn && !drums && !R.warm && !R.run ? songSyms(R.s).filter(x => !S.seen[x.id]) : [], box = $('rd-syms');
+  if (card) { $('rd-help').textContent = card.help; $('rd-back').textContent = R.warm ? '◀ Leave' : '◀ Song map'; } else $('rd-back').textContent = '◀ Setup';
+  const fresh = sheetOn && !drums && !R.warm && !R.run && !R.learn ? songSyms(R.s).filter(x => !S.seen[x.id]) : [], box = $('rd-syms');
   box.hidden = !fresh.length; box.textContent = '';
   if (fresh.length) {
     box.insertAdjacentHTML('beforeend', '<span class="small">New in this song (tap one):</span>');
@@ -3442,13 +3541,15 @@ function beginPlay() {
   if (!R || !R.ready || R.loadingSheet || R.paused) return; R.ready = false;
   $('symtip').hidden = true; { const b0 = window.Notation.scoreBeat(R.s, Math.max(0, R.startAt)); R.syms = sheetFor === R.s && R.s.kind !== 'drums' && !R.run ? songSyms(R.s).filter(x => !S.seen[x.id] && x.beat >= b0 - 0.01) : []; R.symAt = 0; } $('ready').hidden = true; $('b-pause').textContent = '❚❚'; $('b-pause').setAttribute('aria-label', 'Pause');
   if (!R.run && R.mode !== 'listen') { CO.setKid(coachKid()); CO.start(); }
+  if (R.learn) { const b0 = window.Notation.scoreBeat(R.s, R.loop ? R.loop.b : 1e9); R.syms = R.mode === 'listen' ? R.syms.filter(x => x.beat < b0) : []; }      // new signs are explained while you listen, never while you play
   skipBefore(R.startAt); for (const n of R.auto) n.played = n.t < R.startAt - 1e-6;
   R.pos = null; R.pops = []; R.scrubbed = false; countIn(R.startAt); R.last = performance.now(); R.startReal = performance.now();
-  if (R.warm) R.t -= 1.2 * R.speed; else toast(R.mode === 'wait' ? 'Play each note as it reaches the line' : R.mode === 'play' ? 'Count-in…' : 'Listen and watch');
+  if (R.warm) { if (R.mode === 'play') WARM().countBar(R); } else if (!(R.learn && R.mode === 'play')) toast(R.mode === 'wait' ? 'Play each note as it reaches the line' : R.mode === 'play' ? 'Count-in…' : 'Listen and watch');
 }
 $('rd-play').onclick = () => beginPlay();
 $('rd-sheet').onclick = () => { S.settings.view = 'both'; save(); R.loadingSheet = true; $('ready').hidden = true; startWithSheet({ ready: true }); };
-$('rd-back').onclick = () => { if (R.warm) { R.ready = false; $('ready').hidden = true; $('b-pause').textContent = '❚❚'; return WARM().quit(); } R.done = true; R.ready = false; if (LG()) LG().stop(R); $('ready').hidden = true; $('b-pause').textContent = '❚❚'; go('setup'); };
+$('rd-hear').onclick = () => { if (R && R.learn) LEARN().hear(); else if (R && R.warm) WARM().hear(); };
+$('rd-back').onclick = () => { if (R.learn) { $('b-pause').textContent = '❚❚'; return LEARN().quit(); } if (R.warm) { R.ready = false; $('ready').hidden = true; $('b-pause').textContent = '❚❚'; return WARM().quit(); } R.done = true; R.ready = false; if (LG()) LG().stop(R); $('ready').hidden = true; $('b-pause').textContent = '❚❚'; go('setup'); };
 addEventListener('keydown', e => { if (screen !== 'play' || !R || !R.ready || R.paused || (e.key !== ' ' && e.key !== 'Enter')) return;
   const a = document.activeElement; if (a && a.tagName === 'BUTTON' && a.id !== 'rd-play') return;   // Enter on Setup or the sheet button does that button's job
   if (e.key === ' ' && R.s.kind === 'drums') return;                                              // Space is a drum key
@@ -3465,7 +3566,7 @@ function startRunSong(song, run, speed, resume) {
 }
 // count-in: about one bar of clicks, never more than ~4 s of waiting, with clicks at least every 0.9 s
 function countIn(at) {
-  const s = R.s, beat = 60 / s.bpm, bpb = s.beatsPerBar;
+  const s = R.s, beat = 60 / (R.run ? s.bpm : bpmAt(s, at)), bpb = s.beatsPerBar;
   let unit = beat, n = Math.round(bpb); if (n < 2) { unit = beat / 2; n = Math.round(bpb * 2); }
   if (R.run) {       // a full bar in the song's own pulse, lined up with the bar even when it starts on a pickup
     const g = LG().gridOf(s), u = g.p * beat, bar = barDur(s), k = g.n < 3 ? g.n * 2 : g.n; R.clicks = [];
@@ -3476,12 +3577,15 @@ function countIn(at) {
   else {
     while (n > 1 && n * unit / R.speed > 3.2) n--;
     const sub = Math.max(1, Math.ceil((unit / R.speed) / 0.9));
-    R.t = at - n * unit; R.clicks = [];
+    R.t = at - n * unit; R.clicks = []; if (R.learn) R.count = { k: n, beat: unit, at };
     for (let i = 0; i < n * sub; i++) R.clicks.push({ t: R.t + i * unit / sub, hi: i === 0, soft: i % sub !== 0 });
   }
-  R.metroBeat = Math.ceil((at - 1e-6) / beat);
+  R.metroBeat = R.run ? Math.ceil((at - 1e-6) / beat) : clickAt(s, at);
 }
-function barOf(t) { return Math.floor((t + 1e-6) / barDur(R.s)) + 1; }
+// the metronome counts the score's own beats, so it speeds up and slows down with the piece
+const clickT = (s, k) => s.tmap ? timeOf(s, (s.pickup || 0) + k) : k * 60 / s.bpm;
+function clickAt(s, t) { let k = Math.max(0, Math.floor(s.tmap ? window.Notation.scoreBeat(s, Math.max(0, t)) - (s.pickup || 0) : t * s.bpm / 60) - 1); while (clickT(s, k) < t - 1e-6) k++; return k; }
+function barOf(t) { return barIdx(R.s, t) + 1; }
 function coachMiss() { if (!R || R.run) return; const now = performance.now(); R.coachMiss = (R.coachMiss || []).filter(x => now - x < 2500).concat(now); if (R.coachMiss.length >= 4) { R.coachMiss = []; CO.lost(); } }
 function trouble(t) { if (t < 0) return; const b = barOf(t); R.trouble[b] = (R.trouble[b] || 0) + 1; }
 function skipBefore(t0) {
@@ -3492,10 +3596,10 @@ function skipBefore(t0) {
 }
 // jump to any point of the song (drag the bar or the notes, scroll, or the arrow keys). A run you jump around in is practice: no best score.
 function seekTo(t, quiet) {
-  if (!R || R.done || R.run || R.warm) return; const s = R.s, lo = R.loop ? R.loop.a : 0, hi = R.loop ? R.loop.b : s.end;
+  if (!R || R.done || R.run || R.warm || R.learn) return; const s = R.s, lo = R.loop ? R.loop.a : 0, hi = R.loop ? R.loop.b : s.end;
   t = Math.max(lo, Math.min(hi - 0.05, t)); R.pos = t; R.posAt = performance.now();
   skipBefore(t); for (const n of R.auto) n.played = n.t < t - 1e-6;
-  R.clicks = []; R.pops = []; R.t = t - (R.mode === 'wait' ? 0.4 : 1) * R.speed; R.metroBeat = Math.ceil((t - 1e-6) / (60 / s.bpm));
+  R.clicks = []; R.pops = []; R.t = t - (R.mode === 'wait' ? 0.4 : 1) * R.speed; R.metroBeat = clickAt(s, t);
   if (!R.scrubbed && !R.ready) { R.scrubbed = true; if (!quiet) toast('Practice run: jump anywhere'); }
 }
 const songPos = () => R.pos != null && performance.now() - R.posAt < 600 ? R.pos : Math.max(0, R.t);
@@ -3508,14 +3612,14 @@ function step(now) {
   // count-in clicks, then the metronome (Play along and Listen only)
   while (R.clicks.length && R.clicks[0].t <= R.t) { const c = R.clicks.shift(); M.drum(c.hi ? 'clickHi' : 'click', c.soft ? 45 : 90); }
   if (R.metro && R.run && !R.clicks.length) { const g = LG().gridOf(s), u = g.p * beat; for (R.metroBeat = Math.max(R.metroBeat, Math.ceil((R.t - 0.2) / u)); R.metroBeat * u <= R.t; R.metroBeat++) if (R.metroBeat * u <= s.end) M.drum(R.metroBeat % g.n === 0 ? 'clickHi' : 'click', 55); }
-  else if (R.metro && R.mode !== 'wait' && !R.clicks.length) while (R.metroBeat * beat <= R.t) { if (R.metroBeat * beat <= s.end) M.drum(R.metroBeat % Math.max(1, Math.round(s.beatsPerBar)) === 0 ? 'clickHi' : 'click', 55); R.metroBeat++; }
+  else if (R.metro && R.mode !== 'wait' && !R.clicks.length) while (clickT(s, R.metroBeat) <= R.t) { if (clickT(s, R.metroBeat) <= s.end) M.drum(R.metroBeat % Math.max(1, Math.round(s.beatsPerBar)) === 0 ? 'clickHi' : 'click', 55); R.metroBeat++; }
   // wait mode: hold at the next chord
   if (R.mode === 'wait') { const c = R.chords[R.ci]; if (c && t >= c.t) { R.t = c.t; if (!R.waiting) R.waitAt = now; R.waiting = true; } }
   // auto notes (other hand, backing, listen)
   const autoTo = R.waiting ? R.chords[R.ci].t - 0.001 : R.t;   // in Wait for me, notes that sound with yours wait for you
-  for (const n of R.auto) if (!n.played && n.t <= autoTo) {
+  for (const n of R.auto) if (!n.played && n.t <= autoTo) { if (R.learn && R.loop && n.t >= R.loop.b - 1e-6) break;
     n.played = true; if (n.t < R.t - 0.25) continue;
-    const audible = R.mode === 'listen' || n.hand === 'X' || S.settings.hearOther || s.kind === 'drums';
+    const audible = R.mode === 'listen' || n.hand === 'X' || R.showAll || S.settings.hearOther || s.kind === 'drums';
     if (audible) n.lane ? M.drum(n.lane, n.v) : M.piano(n.n, R.run ? Math.min(127, n.v * 1.4) : n.v, 0, n.d / R.speed);   // in a run the game's half of the tune plays up to your level
     if (audible || n.hand === 'X') R.lit[s.kind === 'drums' ? n.lane : n.n] = performance.now() + Math.max(120, n.d / R.speed * 1000);
   }
@@ -3524,13 +3628,14 @@ function step(now) {
   // play-along misses
   if (R.mode === 'play') for (const n of R.targets) {
     if (n.hit || n.miss) continue; if (n.t > R.t) break;
-    if (R.t > n.t + (GOOD * (R.game ? R.game.d.window : 1) + Math.max(0, S.settings.lat / 1000)) * R.speed) { n.miss = true; R.stats.miss++; R.stats.streak = 0; if (R.game) LG().miss(R, false); trouble(n.t); pop(n, 'Miss', '#ff5d73'); if (R.run) R.flash[keyOf(n)] = { col: '#ff5d73', until: performance.now() + 260 }; }
+    if (R.t > n.t + (goodWin() + Math.max(0, S.settings.lat / 1000 + (R.lag || 0))) * R.speed) { n.miss = true; R.stats.miss++; R.stats.streak = 0; if (R.game) LG().miss(R, false); trouble(n.t); if ((CO.on || R.run) && !R.learn && !R.warm) pop(n, 'Miss', '#ff5d73'); if (R.run) R.flash[keyOf(n)] = { col: '#ff5d73', until: performance.now() + 260 }; }
   }
   // end / loop
   let over;
-  if (R.mode === 'wait') { const c = R.chords[R.ci], lastT = R.chords.length ? R.chords[R.chords.length - 1].t : 0; over = R.loop ? (!c || c.t >= R.loop.b - 1e-6) && !R.holds.length : R.ci >= R.chords.length && R.t >= lastT + 0.8 * R.speed && !R.holds.length; }
-  else over = R.t >= (R.loop ? R.loop.b : s.end + 0.6);
+  if (R.mode === 'wait') { const c = R.chords[R.ci], lastT = R.chords.length ? R.chords[R.chords.length - 1].t : 0; over = R.loop ? (!c || c.t >= R.loop.b - 1e-6) && !R.holds.length : R.ci >= R.chords.length && R.t >= (R.showAll ? s.end : lastT + 0.8 * R.speed) && !R.holds.length; }
+  else over = R.t >= (R.loop ? R.loop.b + (R.learn && R.mode === 'play' ? 0.18 * R.speed : 0) : s.end + 0.6);      // a piece waits a moment for a late last note
   if (over && R.warm) { if (R.holds.length) updHolds(true); WARM().pass(R); return; }
+  if (over && R.learn) { if (R.holds.length) updHolds(true); LEARN().pass(R); return; }
   if (over) {
     const loopable = R.loop && R.loop.b - R.loop.a > 0.2 && (R.mode !== 'wait' || R.chords.some(c => c.t >= R.loop.a - 1e-6 && c.t < R.loop.b));
     if (loopable) { R.loop.passes++; countIn(R.loop.a); skipBefore(R.loop.a); toast('Again! Time ' + (R.loop.passes + 1)); }
@@ -3559,38 +3664,44 @@ M.on(ev => {
     judge(k, ev);
   }
 });
+// quiet notes: the correction as the player's own thought ("I want E, one step up"), with nothing about what went wrong
+function thought(k, c, need) {
+  if (R.s.kind === 'drums') return 'I want ' + need + '.'; const want = [...c.need].filter(x => !c.got.has(x)).sort((a, b) => Math.abs(a - k) - Math.abs(b - k)); if (want.length !== 1) return 'I want ' + need + '.';
+  const d = want[0] - k, a = Math.abs(d); return 'I want ' + need + ', ' + (a % 12 === 0 ? 'an octave ' : a <= 2 ? 'one step ' : a <= 4 ? 'a skip ' : 'a bit further ') + (d > 0 ? 'up.' : 'down.');
+}
 function judge(k, ev) {
   const st = R.stats, col = R.s.kind === 'drums' ? (M.LANES.find(l => l.id === k) || {}).col : null;
   if (R.mode === 'wait') {
     const c = R.chords[R.ci];
-    if (c && R.t >= c.t - EARLY * R.speed) {
+    const find = R.warm && R.warm.find;      // a warm-up finding your pace: play ahead as fast as you like, the page keeps up
+    if (c && (find || R.t >= c.t - EARLY * R.speed)) {
       if (c.need.has(k) && !c.got.has(k)) {
         c.got.add(k); c.notes.filter(n => keyOf(n) === k).forEach(n => { n.hit = true; const quick = !R.run || !R.waiting || performance.now() - R.waitAt < 900; n.perfect = quick && !c.wrong; n.slip = c.wrong > 0; scoreHit(n, k, ev, c.wrong ? 0 : quick ? 50 : 20); });
         R.flash[k] = { col: '#7dffb0', until: performance.now() + 200 }; spark(k, col || '#7dffb0');
         if (c.got.size === c.need.size) {
           st.chords++; if (!c.wrong) { st.first++; st.streak++; st.best = Math.max(st.best, st.streak); if (!R.run) CO.streak(st.streak); } else st.streak = 0;
-          R.ci++; R.waiting = false;
+          R.ci++; R.waiting = false; if (find) { R.t = Math.max(R.t, c.t); R.warm.taps.push({ t: c.t, at: ev && ev.t || performance.now(), wrong: c.wrong }); }
         }
         return;
       }
       if (!c.need.has(k) && R.run && R.auto.some(n => n.n === k && Math.abs(n.t - c.t) < 0.6 * R.speed)) { R.keyHand[k] = 'X'; R.flash[k] = { col: '#7dffb0', until: performance.now() + 200 }; return; }   // a note the game plays for you
-      if (!c.need.has(k)) { c.wrong++; if (R.game) LG().miss(R, true); if (R.run && R.run.style === 'sheet') window.LFPage.wrong(k, c); st.wrong++; st.streak = 0; trouble(c.t); R.flash[k] = { col: '#ff5d73', until: performance.now() + 300 };
+      if (!c.need.has(k)) { c.wrong++; c.slipped = true; const quiet = !CO.on && !R.run; if (R.game) LG().miss(R, true); if (R.run && R.run.style === 'sheet') window.LFPage.wrong(k, c); st.wrong++; st.streak = 0; trouble(c.t); R.flash[k] = { col: quiet ? '#ffb547' : '#ff5d73', until: performance.now() + 300 };
         const nm = x => R.s.kind === 'drums' ? 'the ' + ((M.LANES.find(l => l.id === x) || {}).name || x) : M.nameOf(x).replace(/-?\d+$/, '');
         const need = [...c.need].filter(x => !c.got.has(x)).map(nm).join(' + ');
-        R.hint = { text: (R.s.kind === 'drums' ? 'That was ' : 'You played ') + nm(k) + '. This one is ' + need + '.', at: performance.now() };
+        R.hint = quiet ? { quiet: true, ci: R.ci, text: thought(k, c, need), at: performance.now() } : { text: (R.s.kind === 'drums' ? 'That was ' : 'You played ') + nm(k) + '. This one is ' + need + '.', at: performance.now() };
         if (R.s.kind === 'piano' && !R.run) { const want = [...c.need].filter(x => !c.got.has(x)).sort((a, b) => Math.abs(a - k) - Math.abs(b - k))[0]; if (want != null) CO.wrongNote(k, want); } }
       return;
     }
     return;
   }
   const since = Math.max(-0.05, Math.min(0.05, ((ev && ev.t) - R.last) / 1000 || 0));   // the note's own time, not the last frame's
-  const tt = R.t + since * R.speed - (S.settings.lat / 1000) * R.speed; let best = null, bd = 1e9;
-  const gw = GOOD * (R.game ? R.game.d.window : 1);
+  const tt = R.t + since * R.speed - (S.settings.lat / 1000 + (R.lag || 0)) * R.speed; let best = null, bd = 1e9;
+  const gw = goodWin();
   for (const n of R.targets) { if (n.t > tt + gw * R.speed) break; if (n.hit || n.miss || keyOf(n) !== k) continue; const d = Math.abs(n.t - tt); if (d < bd && d <= gw * R.speed) { bd = d; best = n; } }
   if (!best && R.run && R.auto.some(n => n.n === k && tt >= n.t - gw * R.speed && tt <= n.t + Math.max(n.d, gw * R.speed))) { R.keyHand[k] = 'X'; R.flash[k] = { col: '#7dffb0', until: performance.now() + 200 }; return; }   // a note the game plays for you on this level: playing it too is fine
   if (!best && R.run && (R.clicks.length || R.t < R.countEnd)) { R.keyHand[k] = 'X'; R.flash[k] = { col: '#7dffb0', until: performance.now() + 160 }; return; }   // finding your place during the count-in is free
-  if (!best) { if (R.game && R.t >= 0 && !R.clicks.length) { LG().miss(R, true); st.streak = 0; } st.wrong++; coachMiss(); trouble(tt); R.flash[k] = { col: '#ff5d73', until: performance.now() + 250 }; return; }
-  const off = (tt - best.t) / R.speed; best.hit = true; best.off = off; st.offs.push(off); const PF = R.game ? R.game.d.perfect : PERFECT;
+  if (!best) { if (R.game && R.t >= 0 && !R.clicks.length) { LG().miss(R, true); st.streak = 0; } st.wrong++; coachMiss(); trouble(tt); R.flash[k] = { col: CO.on || R.run ? '#ff5d73' : '#ffb547', until: performance.now() + 250 }; return; }
+  const off = (tt - best.t) / R.speed; best.hit = true; best.off = off; st.offs.push(off); const PF = R.game ? R.game.d.perfect : R.warm || R.learn ? 0.08 : PERFECT;
   best.perfect = Math.abs(off) <= PF; if (best.perfect) { st.perfect++; pop(best, 'Perfect', '#efeaff'); } else { st.good++; pop(best, off < 0 ? 'Good (early)' : 'Good (late)', '#ffe08a'); }
   scoreHit(best, k, ev, Math.abs(off) <= PF ? 50 : 20);
   st.streak++; st.best = Math.max(st.best, st.streak); if (!R.run) CO.streak(st.streak);
@@ -3621,11 +3732,11 @@ function updHolds(force) {
 function accuracy() {
   const st = R.stats;
   if (R.mode === 'wait') return st.chords ? st.first / st.chords : 0;
-  const judged = st.perfect + st.good + st.miss; return judged ? (st.perfect + 0.75 * st.good) / (judged + 0.4 * st.wrong) : 0;   // extra notes cost a little
+  const judged = st.perfect + st.good + st.miss; return judged ? (st.perfect + (R.warm || R.learn ? 0.9 : 0.75) * st.good) / (judged + 0.4 * st.wrong) : 0;   // extra notes cost a little
 }
 const starsFor = a => a >= 0.95 ? 3 : a >= 0.8 ? 2 : a >= 0.6 ? 1 : 0;
 function finish() {
-  if (!R || R.done) return; if (R.warm) return WARM().end(); if (R.holds.length) updHolds(true); R.done = true; R.paused = false; $('pause').classList.remove('on');
+  if (!R || R.done) return; if (R.warm) return WARM().end(); if (R.learn) return LEARN().finishHere(); if (R.holds.length) updHolds(true); R.done = true; R.paused = false; $('pause').classList.remove('on');
   const st = R.stats, early = (!R.natural || R.failed) && R.mode !== 'listen', acc = accuracy(), stars = early ? 0 : R.run ? RUN().starsAt(R.run.diff, acc) : starsFor(acc), secs = (performance.now() - R.startReal) / 1000;
   if (R.game) { LG().stop(R, R.natural ? 0.4 : 0.04); if (R.failed) { if (M.sfx) M.sfx('fail'); } else if (!early && M.cheer) M.cheer(0, 0.4 + 0.3 * stars); }
   if (R.run) { RUN().songDone(R, { acc, stars, early }); return; }
@@ -3634,7 +3745,7 @@ function finish() {
   $('r-song').textContent = R.s.title + ' · ' + ({ wait: 'Wait for me', play: 'Play along', listen: 'Listen first' })[R.mode] + (R.mode !== 'listen' ? ' · ' + part : '') + ' · ' + Math.round(R.speed * 100) + '% speed';
   // the two bars in a row with the most misses
   let tb = 0, tv = 0; for (const b in R.trouble) { const v = R.trouble[b] + (R.trouble[+b + 1] || 0); if (v > tv) { tv = v; tb = +b; } }
-  const lastBar = Math.max(1, Math.ceil(R.s.end / barDur(R.s) - 1e-6)); if (tb >= lastBar) tb = Math.max(1, lastBar - 1);
+  const lastBar = Math.max(1, barsOf(R.s).n); if (tb >= lastBar) tb = Math.max(1, lastBar - 1);
   R.tricky = tv >= 2 && !R.loop ? [tb, Math.min(lastBar, tb + 1)] : null;
   $('b-tricky').hidden = !R.tricky; if (R.tricky) $('b-tricky').textContent = 'Practise bars ' + R.tricky[0] + '–' + R.tricky[1] + ' slowly';
   const stat = (v, l) => '<div class="stat"><b>' + v + '</b>' + l + '</div>';
@@ -3679,14 +3790,15 @@ function showBadges(box, earned, all) {
 }
 const fmtTime = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 function togglePause(force) {
+  if (LEARN() && LEARN().loading) { if (force !== false) LEARN().quit(); return; }
   if (WARM() && WARM().loading) { if (force !== false) WARM().quit(); return; }      // a drill's sheet music is still being drawn: Pause and Esc leave
   if (!R) return leaveOpening(); if (R.done) return; R.paused = force != null ? force : !R.paused; $('pause').classList.toggle('on', R.paused); if (R.paused && LG()) LG().stop(R);
   if (R.paused) { CO.stop(); $('b-resume').focus({ preventScroll: true }); }
 }
 $('b-pause').onclick = () => { if (R && R.ready && !R.paused) beginPlay(); else togglePause(); }; $('b-resume').onclick = () => togglePause(false);
-$('b-restart').onclick = () => !R ? null : R.warm ? WARM().redo() : R.run ? RUN().again() : start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
+$('b-restart').onclick = () => !R ? null : R.warm ? WARM().redo() : R.learn ? LEARN().redo() : R.run ? RUN().again() : start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
 $('b-finish').onclick = () => finish();
-$('b-quit').onclick = () => { if (!R) return; R.done = true; if (LG()) LG().stop(R); if (R.run) RUN().end(); else if (R.warm) WARM().quit(); else go('lib'); };
+$('b-quit').onclick = () => { if (!R) return; R.done = true; if (LG()) LG().stop(R); if (R.run) RUN().end(); else if (R.warm) WARM().quit(); else if (R.learn) LEARN().quit(); else go('lib'); };
 $('b-again').onclick = () => start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100 });
 $('b-slow').onclick = () => { S.settings.speed = Math.max(25, Math.round(R.speed * 100) - 15); save(); start({ mode: R.opts.mode, hand: R.hand, speed: S.settings.speed }); };
 $('b-songs').onclick = () => go('lib');
@@ -3702,16 +3814,16 @@ $('b-midi').onclick = async () => { if (R && !R.done && !R.paused) togglePause(t
 $('b-pmidi').onclick = () => $('b-midi').click();
 // switch hands mid-song: Right, Left, Both. Starts again from the same bar (a practice run).
 const HAND_NAME = { R: 'Right', L: 'Left', B: 'Both' };
-const handNow = () => !R ? 'B' : R.run ? R.run.hand : R.hand;
+const handNow = () => !R ? 'B' : R.run ? R.run.hand : R.learn ? LEARN().handNow() : R.hand;
 function showHand() {
   const h = handNow(), can = !!R && R.s.kind === 'piano' && R.mode !== 'listen' && !R.warm; $('b-hand').textContent = HAND_NAME[h] || 'Both'; $('b-hand').dataset.h = h; $('b-hand').setAttribute('aria-label', 'Playing ' + (h === 'B' ? 'both hands' : (HAND_NAME[h] || '').toLowerCase() + ' hand only') + ': tap to switch');
   $('ps-hand').hidden = !can; $('ps-hand').querySelectorAll('button').forEach(b => { const has = !!R && (!!R.run || b.dataset.ph === 'B' || R.s.notes.some(n => n.hand === b.dataset.ph)); b.hidden = !has; b.setAttribute('aria-pressed', b.dataset.ph === h); });
 }
 $('ps-hand').querySelectorAll('button').forEach(b => b.onclick = () => { if (R && b.dataset.ph === handNow()) togglePause(false); else switchHand(b.dataset.ph); });
-function switchHand(to) { if (!R || R.done || R.s.kind !== 'piano') return; let nx = to || { R: 'L', L: 'B', B: 'R' }[handNow()]; const at = songPos();
+function switchHand(to) { if (!R || R.done || R.s.kind !== 'piano') return; let nx = to || { R: 'L', L: 'B', B: 'R' }[handNow()]; const at = songPos(); if (R.learn) { LEARN().swap(nx); return toast(HAND_NAME[handNow()] + (handNow() === 'B' ? ' hands' : ' hand only')); }
   const said = () => toast(HAND_NAME[nx] + (nx === 'B' ? ' hands' : ' hand only')); if (R.run) { RUN().swap(nx, R); return said(); }
   if (nx !== 'B' && !R.s.notes.some(n => n.hand === nx)) nx = { R: 'L', L: 'B' }[nx];   // skip a hand the song doesn't have
-  setHand(nx, true); start({ mode: R.opts.mode, hand: nx, speed: R.speed * 100, noLoop: !R.loop, ready: R.ready }); if (at > 0.5) seekTo(Math.floor(at / barDur(R.s)) * barDur(R.s), true); said(); }
+  setHand(nx, true); start({ mode: R.opts.mode, hand: nx, speed: R.speed * 100, noLoop: !R.loop, ready: R.ready }); if (at > 0.5) seekTo(barAt(R.s, barIdx(R.s, at)), true); said(); }
 $('b-hand').onclick = () => switchHand();
 function showNames() { if (window.LFDemo) window.LFDemo.fresh(); $('b-names').setAttribute('aria-pressed', S.settings.names); $('b-pnames').textContent = 'Note letters: ' + (S.settings.names ? 'on' : 'off'); }
 $('b-names').onclick = $('b-pnames').onclick = () => { S.settings.names = !S.settings.names; save(); showNames(); };
@@ -3757,10 +3869,11 @@ function makeLayout() {
     lanes.kick = { x: 0, w: W, kick: true };
     return { drums: true, kh, hitY, lanes, keyX: k => lanes[k] };
   }
-  let lo = 127, hi = 0; for (const n of cur.notes) { lo = Math.min(lo, n.n); hi = Math.max(hi, n.n); }
+  const part = !mini && R && R.learn && R.loop ? cur.notes.filter(n => n.t >= R.loop.a - 0.02 && n.t < R.loop.b) : cur.notes, seen = part.length ? part : cur.notes;      // learning one piece: only its keys, so they are bigger
+  let lo = 127, hi = 0; for (const n of seen) { lo = Math.min(lo, n.n); hi = Math.max(hi, n.n); }
   if (lo > hi) { lo = 48; hi = 72; }
   lo -= 2; hi += 2; while (hi - lo < 24) { lo--; hi++; }
-  if (handsOn()) [lo, hi] = window.LFHands.reach(cur.notes, lo, hi, R ? R.mode === 'listen' ? 'B' : R.hand : 'B');
+  if (handsOn()) [lo, hi] = window.LFHands.reach(seen, lo, hi, R ? R.mode === 'listen' ? 'B' : R.hand : 'B');
   lo = Math.max(21, lo); hi = Math.min(108, hi);
   while (M.isBlack(lo) || ![0, 5].includes(lo % 12)) lo--;
   while (M.isBlack(hi) || ![4, 11].includes(hi % 12)) hi++;
@@ -3793,19 +3906,19 @@ function draw(now) {
   if (L.drums) { DRUM_ORDER.forEach((id, i) => { const ln = L.lanes[id]; cx.fillStyle = i % 2 ? 'rgba(255,255,255,.025)' : 'rgba(0,0,0,0)'; cx.fillRect(ln.x, 0, ln.w, L.hitY); }); }
   else for (let n = L.lo; n <= L.hi; n++) if (n % 12 === 0 || n % 12 === 5) { const k = L.keys[n]; cx.strokeStyle = n % 12 === 0 ? 'rgba(154,166,194,.22)' : 'rgba(154,166,194,.08)'; cx.beginPath(); cx.moveTo(k.x + .5, 0); cx.lineTo(k.x + .5, L.hitY); cx.stroke(); }
   // bar lines
-  const bd = barDur(R.s); cx.strokeStyle = 'rgba(243,234,216,.12)'; cx.fillStyle = 'rgba(243,234,216,.35)'; cx.font = 12 * U + 'px system-ui';
-  if (L.hitY > 12) for (let b = Math.max(0, Math.floor(R.t / bd)); b * bd < R.t + look; b++) { const y = L.hitY - (b * bd - R.t) * pps; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); cx.fillText(b + 1, 6, y - 4); }
+  cx.strokeStyle = 'rgba(243,234,216,.12)'; cx.fillStyle = 'rgba(243,234,216,.35)'; cx.font = 12 * U + 'px system-ui';
+  if (L.hitY > 12) for (let b = barIdx(R.s, Math.max(0, R.t)), z = 0; barAt(R.s, b) < R.t + look && z < 200; b++, z++) { const y = L.hitY - (barAt(R.s, b) - R.t) * pps; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); cx.fillText(b + 1, 6, y - 4); }
   // loop shading
   if (R.loop) { const ya = L.hitY - (R.loop.a - R.t) * pps, yb = L.hitY - (R.loop.b - R.t) * pps; cx.fillStyle = 'rgba(255,181,71,.05)'; cx.fillRect(0, Math.max(0, yb), W, Math.min(L.hitY, ya) - Math.max(0, yb)); }
   // notes
   const pend = R.mode === 'wait' && R.chords[R.ci], pulse = 0.55 + 0.45 * Math.sin(now / 160);
   cx.font = 'bold ' + 12 * U + 'px system-ui'; cx.textAlign = 'center';
-  if (L.hitY > 12) for (const n of R.notes) {
+  if (L.hitY > 12) for (const n of R.notes) { if (R.learn && R.loop && (n.t < R.loop.a - 1e-6 || n.t >= R.loop.b - 1e-6)) continue;
     if (n.t > R.t + look + 0.1) break; if (n.t + n.d < R.t - 0.6) continue;
-    if (!n.target && R.mode !== 'listen' && !L.drums && n.hand !== 'X') continue;   // Right or Left only: the other hand's notes are gone, not greyed
+    if (!n.target && R.mode !== 'listen' && !L.drums && n.hand !== 'X' && !R.showAll) continue;   // Right or Left only: the other hand's notes are gone, not greyed
     const r = noteRect(n, pps); if (!r || r.y > L.hitY + 30) continue;
     let col = L.drums ? ((M.LANES.find(l => l.id === n.lane) || {}).col || '#ccc') : n.hand === 'L' ? '#ff5fd2' : n.hand === 'X' ? '#8a83a8' : '#3ee0f5';
-    cx.globalAlpha = n.target ? 1 : 0.3;
+    cx.globalAlpha = n.target || R.learn && R.mode === 'listen' ? 1 : 0.3;
     if (n.holding) {   // a long note you're holding: the part still to hold glows; it shrinks into the line
       const top = r.y, bot = Math.min(r.y + r.h, L.hitY); if (bot > top) { cx.shadowColor = col; cx.shadowBlur = 14; cx.fillStyle = col; rr(r.x, top, r.w, bot - top, 4); cx.fill(); cx.shadowBlur = 0;
         cx.fillStyle = 'rgba(255,255,255,.55)'; cx.fillRect(r.x + r.w / 2 - 2, top + 3, 4, Math.max(0, bot - top - 6)); }
@@ -3816,8 +3929,9 @@ function draw(now) {
     cx.fillStyle = col; rr(r.x, r.y, r.w, r.h, 4); cx.fill();
     if (n.hit && n.held != null && n.held < 0.999) { cx.globalAlpha = 0.9; cx.strokeStyle = '#ffb547'; cx.lineWidth = 2; rr(r.x, r.y, r.w, r.h * (1 - n.held), 4); cx.stroke(); }
     if (pend && pend.notes.includes(n) && !n.hit) { cx.globalAlpha = pulse; cx.strokeStyle = '#fff'; cx.lineWidth = 3; rr(r.x - 2, r.y - 2, r.w + 4, r.h + 4, 6); cx.stroke(); }
-    if (n.miss) { cx.globalAlpha = 0.8; cx.strokeStyle = '#ff5d73'; cx.lineWidth = 2; rr(r.x, r.y, r.w, r.h, 4); cx.stroke(); }
-    if (S.settings.names && !L.drums && r.h > 14 && n.target) { cx.globalAlpha = 1; cx.fillStyle = '#0d1424'; cx.fillText(M.nameOf(n.n).replace(/-?\d+$/, ''), r.x + r.w / 2, r.y + r.h - 4); }
+    if (n.miss && !R.learn && !R.warm) { cx.globalAlpha = 0.8; cx.strokeStyle = '#ff5d73'; cx.lineWidth = 2; rr(r.x, r.y, r.w, r.h, 4); cx.stroke(); }
+    if (S.settings.names && !L.drums && r.h > 14 && n.target) { cx.globalAlpha = 1; cx.fillStyle = '#0d1424'; const nm = M.nameOf(n.n).replace(/-?\d+$/, ''), out = cx.measureText(nm).width > r.w; if (out) cx.fillStyle = '#efeaff'; cx.fillText(nm, r.x + r.w / 2, out ? r.y - 4 : r.y + r.h - 4); }
+    else if (S.settings.names && (R.learn || R.warm) && r.h <= 14 && n.target && !n.hit) { cx.globalAlpha = 1; cx.fillStyle = '#efeaff'; cx.textAlign = 'left'; cx.fillText(M.nameOf(n.n).replace(/-?\d+$/, ''), r.x + r.w + 4, r.y + r.h / 2 + 4); cx.textAlign = 'center'; }
   }
   cx.globalAlpha = 1;
   const keyName = (n, k, y, col) => { const c = n % 12 === 0; if (!c && (!S.settings.names || k.w < 13 && ![4, 7].includes(n % 12))) return; cx.fillStyle = col; cx.textAlign = 'center'; cx.font = (c ? 'bold ' : '') + Math.max(10, Math.min(13 * U, k.w * 0.42)) + 'px system-ui'; cx.fillText(S.settings.names ? M.nameOf(n).replace(/-?\d+$/, '') + (c ? Math.floor(n / 12) - 1 : '') : M.nameOf(n), k.x + k.w / 2, y); };
@@ -3856,9 +3970,12 @@ function draw(now) {
   for (const p of R.pops) { const k = L.keyX(p.k); if (!k) continue; const a = (tnow - p.at) / 700; cx.globalAlpha = a < 0.55 ? 1 : (1 - a) / 0.45; cx.fillStyle = p.col; const px = k.kick ? W / 2 : Math.min(W - 50, Math.max(50, k.x + k.w / 2 + (mini && !L.drums ? k.w / 2 + 28 : 0))), py = mini ? L.hitY - 6 : L.hitY < 40 ? L.hitY + 24 : L.hitY - 18 - a * 30 - (k.kick ? 24 : 0) - p.dy * U; cx.strokeText(p.text, px, py); cx.fillText(p.text, px, py); }
   cx.globalAlpha = 1;
   cx.globalAlpha = 1; cx.textAlign = 'left';
-  if (R.hint && tnow - R.hint.at < 2200) { cx.globalAlpha = Math.min(1, (2200 - (tnow - R.hint.at)) / 500); cx.font = 'bold ' + Math.min(22 * U, W / 30) + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.textAlign = 'center'; let hx = W / 2; const hy = Math.max(40, L.hitY - 70); if (mini) { const w = cx.measureText(R.hint.text).width + 18; hx = w / 2 + 6; cx.fillStyle = 'rgba(8,7,15,.92)'; rr(6, hy - 16, w, 23, 8); cx.fill(); } cx.fillStyle = '#ffe08a'; cx.fillText(R.hint.text, hx, hy); cx.textAlign = 'left'; cx.globalAlpha = 1; }
+  if (R.hint && R.hint.quiet && R.waiting && R.hint.ci === R.ci) R.hint.at = Math.max(R.hint.at, tnow - 1600);      // a quiet note stays until the right key
+  if (R.hint && tnow - R.hint.at < 2200) { cx.globalAlpha = Math.min(1, (2200 - (tnow - R.hint.at)) / 500); cx.font = 'bold ' + Math.min(22 * U, W / 30) + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.textAlign = 'center'; let hx = W / 2; const hy = Math.max(40, L.hitY - 70); if (mini) { const w = cx.measureText(R.hint.text).width + 18; hx = w / 2 + 6; cx.fillStyle = 'rgba(8,7,15,.92)'; rr(6, hy - 16, w, 23, 8); cx.fill(); } if (R.hint.quiet) { const s = '💭 ' + R.hint.text, w = cx.measureText(s).width + 32 * U; cx.fillStyle = 'rgba(30,24,58,.94)'; rr(hx - w / 2, hy - 25 * U, w, 38 * U, 19 * U); cx.fill(); cx.strokeStyle = 'rgba(255,255,255,.35)'; cx.lineWidth = 1.5; cx.stroke(); cx.fillStyle = '#efeaff'; cx.fillText(s, hx, hy); } else { cx.fillStyle = '#ffe08a'; cx.fillText(R.hint.text, hx, hy); } cx.textAlign = 'left'; cx.globalAlpha = 1; }
   if (mini) return;
-  if (R.warm) { WARM().tick(R, tnow); return; }
+  if ((R.warm || R.learn) && R.count && R.mode === 'play' && !R.ready) {      // the count-in, big enough to read from the piano
+    const k = R.count, at = (R.t - (k.at || 0)) / k.beat + k.k, i = Math.floor(at + 1e-6); if (i >= 0 && i < k.k) { cx.globalAlpha = 1 - 0.55 * Math.max(0, at - i); cx.textAlign = 'center'; cx.fillStyle = R.warm ? '#b6ff5e' : '#c9b8ff'; cx.font = '800 ' + Math.min(150 * U, L.hitY * 0.5) + 'px Inter, "Segoe UI", system-ui, sans-serif'; cx.fillText(i + 1, W / 2, L.hitY * 0.62); cx.textAlign = 'left'; cx.globalAlpha = 1; } }
+  if (R.warm) { WARM().tick(R, tnow); return; } if (R.learn) { LEARN().tick(R); return; }
   // HUD
   const st = R.stats; $('p-prog').style.width = Math.max(0, Math.min(100, (R.t / Math.max(0.1, R.s.end)) * 100)) + '%';
   $('p-hud').textContent = R.mode === 'listen' ? 'Listening' : (R.mode === 'wait' ? st.first + '/' + st.chords + (W <= 900 ? '' : ' first try' + (st.streak > 2 ? ' · ' + st.streak + ' in a row' : '')) : Math.round(accuracy() * 100) + '%' + (W <= 900 ? '' : ' · streak ' + st.streak)) + ' · ' + st.pts.toLocaleString() + ' pts';
@@ -3881,14 +3998,14 @@ function drawMini(c, w, h, RR, now) {
 // rewind: drag the progress bar, drag the falling notes, scroll, or use the arrow keys
 const progEl = document.querySelector('#s-play .prog');
 function progSeek(e) { const r = progEl.getBoundingClientRect(); seekTo(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * R.s.end); }
-progEl.addEventListener('pointerdown', e => { if (!R || R.done) return; if (R.warm) return; e.preventDefault(); progEl.setPointerCapture && progEl.setPointerCapture(e.pointerId); R.dragging = true; progSeek(e);
+progEl.addEventListener('pointerdown', e => { if (!R || R.done || R.warm || R.learn) return; e.preventDefault(); progEl.setPointerCapture && progEl.setPointerCapture(e.pointerId); R.dragging = true; progSeek(e);
   const mv = ev => progSeek(ev), up = () => { R.dragging = false; progEl.removeEventListener('pointermove', mv); progEl.removeEventListener('pointerup', up); progEl.removeEventListener('pointercancel', up); };
   progEl.addEventListener('pointermove', mv); progEl.addEventListener('pointerup', up); progEl.addEventListener('pointercancel', up); });
-progEl.addEventListener('keydown', e => { if (!R) return; const bd = barDur(R.s), b = Math.floor((Math.max(0, R.t) + 1e-6) / bd);
-  if (e.key === 'ArrowLeft') { e.preventDefault(); seekTo(Math.max(0, b - 1) * bd); } else if (e.key === 'ArrowRight') { e.preventDefault(); seekTo((b + 1) * bd); } else if (e.key === 'Home') { e.preventDefault(); seekTo(0); } });
+progEl.addEventListener('keydown', e => { if (!R) return; const b = barIdx(R.s, Math.max(0, R.t));
+  if (e.key === 'ArrowLeft') { e.preventDefault(); seekTo(barAt(R.s, Math.max(0, b - 1))); } else if (e.key === 'ArrowRight') { e.preventDefault(); seekTo(barAt(R.s, b + 1)); } else if (e.key === 'Home') { e.preventDefault(); seekTo(0); } });
 let drag = null;
 cv.addEventListener('pointerdown', e => {
-  if (!layout || !R || R.done || R.run || R.warm) return; const r = cv.getBoundingClientRect(), y = e.clientY - r.top; if (y >= layout.hitY) return;
+  if (!layout || !R || R.done || R.run || R.warm || R.learn) return; const r = cv.getBoundingClientRect(), y = e.clientY - r.top; if (y >= layout.hitY) return;
   e.preventDefault(); cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
   const pps = Math.max(90, layout.hitY) / (2.8 * Math.pow(R.speed, 0.6)); drag = { id: e.pointerId, y0: e.clientY, t0: songPos(), pps, moved: false }; R.dragging = true;
 });
@@ -3896,8 +4013,8 @@ cv.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) 
 ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, e => { if (drag && e.pointerId === drag.id) { drag = null; if (R) R.dragging = false; } }));
 cv.addEventListener('wheel', e => { if (!R || R.done || !layout || R.run) return; e.preventDefault(); const pps = Math.max(90, layout.hitY) / (2.8 * Math.pow(R.speed, 0.6)); seekTo(songPos() + e.deltaY / pps * 0.6); R.posAt = performance.now(); }, { passive: false });
 addEventListener('keydown', e => { if (screen !== 'play' || !R || R.done || R.run || e.target === progEl) return; if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault();
-  const bd = barDur(R.s), b = Math.floor((Math.max(0, R.t) + 1e-6) / bd); seekTo((e.key === 'ArrowLeft' ? Math.max(0, b - 1) : b + 1) * bd); });
-$('b-over').onclick = () => !R || WARM().loading ? null : R.warm ? WARM().redo() : start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
+  const b = barIdx(R.s, Math.max(0, R.t)); seekTo(barAt(R.s, e.key === 'ArrowLeft' ? Math.max(0, b - 1) : b + 1)); });
+$('b-over').onclick = () => !R || WARM().loading || LEARN().loading ? null : R.warm ? WARM().redo() : R.learn ? LEARN().redo() : start({ mode: R.opts.mode, hand: R.hand, speed: R.speed * 100, noLoop: !R.loop });
 
 // touch / mouse on the keys and pads
 const touches = new Map();
@@ -3938,7 +4055,7 @@ $('b-learn').onclick = () => { learning = { i: -1 }; $('b-learn-skip').disabled 
 $('b-learn-skip').onclick = () => { if (learning) nextLearn(); };
 $('b-learn-reset').onclick = () => { M.resetDrumMap(); learning = null; $('b-learn-skip').disabled = true; $('b-learn').textContent = 'Start'; renderConn(); toast('Standard map'); };
 $('b-c-go').onclick = () => M.connect();
-$('lat').oninput = () => { S.settings.lat = +$('lat').value; $('lat-v').textContent = S.settings.lat + ' ms'; };
+$('lat').oninput = () => { S.settings.lat = +$('lat').value; S.settings.lag = 0; $('lat-v').textContent = S.settings.lat + ' ms'; };
 $('lat').onchange = () => save();
 $('snd').onchange = () => { S.settings.snd = $('snd').checked; save(); };
 $('vol').oninput = () => { S.settings.vol = +$('vol').value; M.setVolume(S.settings.vol / 100); };
@@ -3976,7 +4093,7 @@ async function addMany(files) {
       if (text.length > 6e5) { skipped.push(f.name); continue; }
       const song = window.Notation.fromMusicXML(text), title = (song.title && song.title !== 'My piece' ? song.title : f.name.replace(/\.[a-z]+$/i, '')).slice(0, 60);
       const m = { id: 'mine-' + Date.now().toString(36) + i, title, kind: song.kind, xml: text, from: 'xml', added: new Date().toISOString().slice(0, 10) };
-      const imp = t => S.mine.findIndex(x => x.xml && x.from === 'xml' && !x.src && x.title === t), j = imp(title) >= 0 ? imp(title) : imp(title.slice(0, 55) + ' (2)'); if (j >= 0) { m.title = S.mine[j].title; m.id = S.mine[j].id; S.mine[j] = m; } else { if (S.mine.some(x => x.title === title)) m.title = (title.slice(0, 55) + ' (2)'); S.mine.push(m); } added.push(m.title);   // only an imported copy of the same piece is updated; your own edits are never overwritten
+      const imp = t => S.mine.findIndex(x => x.xml && x.from === 'xml' && !x.src && x.title === t), j = imp(title) >= 0 ? imp(title) : imp(title.slice(0, 55) + ' (2)'); if (j >= 0) { m.title = S.mine[j].title; m.id = S.mine[j].id; if (S.mine[j].lk) m.lk = S.mine[j].lk; S.mine[j] = m; } else { if (S.mine.some(x => x.title === title)) m.title = (title.slice(0, 55) + ' (2)'); S.mine.push(m); } added.push(m.title);   // only an imported copy of the same piece is updated; your own edits are never overwritten
     } catch (e) { skipped.push(f.name); }
   }
   if (added.length && !saveMine()) { S.mine = before; return; }
@@ -4005,6 +4122,7 @@ $('b-xml-save').onclick = () => {
 function addMine(m) {
   if (m.xml && m.xml.length > 6e5) { toast('That score is too big to keep here (over 600 KB of notes).'); return false; }
   const i = S.mine.findIndex(x => x.id === m.id), old = i >= 0 ? S.mine[i] : null; if (i >= 0) S.mine[i] = m; else S.mine.push(m);
+  if (old && old.lk && S.mine[i]) S.mine[i].lk = old.lk;      // what you learned stays with the song when you edit it
   if (!saveMine()) { if (i < 0) S.mine.pop(); else S.mine[i] = old; return false; }   // nothing half-saved stays in memory
   save();
   hideImports(); tab = 'mine'; setTab('mine'); go('lib'); toast('Saved to My songs'); return true;
@@ -4227,7 +4345,7 @@ function rain(now) {
   for (const d of drops) { d.y += d.v / 60; if (d.y > h) { d.y = -d.l; d.x = Math.random() * w; } rx.globalAlpha = .35; rx.fillStyle = d.c; rx.fillRect(d.x, d.y, d.w, d.l); }
 }
 
-function loop(now) { requestAnimationFrame(loop); padPause(); step(now); if (R && sheetFor === R.s && screen === 'play') { const b = window.Notation.scoreBeat(R.s, Math.max(0, R.t)); window.Sheet.follow(b); symTick(b, now); } draw(now); rain(now); }   // the next frame is booked first, so one bad frame can't stop the app
+function loop(now) { requestAnimationFrame(loop); padPause(); step(now); if (R && sheetFor === R.s && screen === 'play') { const b = window.Notation.scoreBeat(R.s, R.learn && R.loop ? Math.max(R.loop.a, Math.min(R.lastIn, R.t)) : Math.max(0, R.t)); window.Sheet.follow(b); symTick(b, now); } draw(now); rain(now); }   // the next frame is booked first, so one bad frame can't stop the app
 requestAnimationFrame(loop);
 M.setVolume(S.settings.vol / 100);
 document.addEventListener('visibilitychange', () => { if (document.hidden && R && screen === 'play' && !R.done) togglePause(true); if (LG() && screen === 'map') LG().menuLoop(!document.hidden); });
@@ -4240,7 +4358,7 @@ window.__lfSongList = () => SONGS.map(s => ({ id: s.id, title: s.title })).conca
 window.__lfSongById = id => { const b = SONGS.find(s => s.id === id); if (b) return b; const m = S.mine.find(x => x.id === id); try { return m ? songFromMine(m) : null; } catch (e) { return null; } };
 
 // test hook for the gate and the tests
-window.__lf = { drawMini, switchHand, pause: togglePause, speedShown: updSpd, setHands, get handsOn() { return handsOn(); }, get layout() { return layout; }, toast, starsFor, showBadges, startRunSong, songEnd, starHtml, esc, save, barDur, S, get R() { return R; }, get screen() { return screen; }, songs: SONGS, open: id => openSetup(SONGS.find(s => s.id === id)), start, startWithSheet, countIn, skipBefore, accuracy, get cur() { return cur; }, set cur(s) { cur = s; if (s) s.end = songEnd(s); }, finish, go, prepare, buildSong, guess, songFromMine, openEditor, edSongNow: () => edSong(), get rec() { return rec; } };
+window.__lf = { drawMini, voiceOn, setVoice, readyCard: showReady, switchHand, pause: togglePause, speedShown: updSpd, setHands, get handsOn() { return handsOn(); }, get layout() { return layout; }, toast, starsFor, showBadges, startRunSong, songEnd, starHtml, esc, save, barDur, barsOf, barIdx, S, saveMine, get R() { return R; }, get screen() { return screen; }, songs: SONGS, open: id => openSetup(SONGS.find(s => s.id === id)), start, startWithSheet, countIn, skipBefore, accuracy, get cur() { return cur; }, set cur(s) { cur = s; if (s) s.end = songEnd(s); }, finish, go, prepare, buildSong, guess, songFromMine, openEditor, edSongNow: () => edSong(), get rec() { return rec; } };
 })();
 
 </script>
@@ -5330,7 +5448,7 @@ const earSay = p => p.map(n => fullName(n)).join(' to ') + ': ' + (p[0] === p[1]
 function earReveal(notes, title, say, go) {      // go: what Next does, or null when the step's own Next button takes over
   const box = $('ll-body'), n2 = notes.length === 2;
   box.innerHTML = '<div class="lcard task side2"><div><small>What you heard</small><h3>' + esc(title) + '</h3><p>' + esc(say) + '</p><div class="row lrb"><button class="key" id="lk-play">▶ Hear it again</button>' + (go ? '<button class="key pri" id="lk-on">Next</button>' : '') + '</div></div><div class="lpaper">' + paperFor(notes, { names: true, gaps: !n2 ? null : !isBlack(notes[0]) && !isBlack(notes[1]) || notes[0] === notes[1] ? gapsOf(notes) : [notes[1] > notes[0] ? 'up ↑' : 'down ↓'] }) + '</div></div>'; $('ll-fb').classList.add('gone');
-  setKeys(notes); kb.mark([...new Set(notes)], 'tgt'); const play = () => playSeq(notes, 0.8); $('lk-play').onclick = e => soundAfter(e.currentTarget, READY, '▶ Hear it again', play); soundAfter($('lk-play'), LF.S.settings.coach === false ? 700 : 1500, '▶ Hear it again', play);      // the talking coach finishes first
+  setKeys(notes); kb.mark([...new Set(notes)], 'tgt'); const play = () => playSeq(notes, 0.8); $('lk-play').onclick = e => soundAfter(e.currentTarget, READY, '▶ Hear it again', play); soundAfter($('lk-play'), !window.LFCoach.on ? 700 : 1500, '▶ Hear it again', play);      // the talking coach finishes first
  
   if (go) { $('lk-on').onclick = () => { if (cue) { clearInterval(cue.t); cue = null; } stopSounds(); go(); }; $('lk-on').focus({ preventScroll: true }); }
 }
@@ -5388,7 +5506,14 @@ function finishLesson() {
 
 // ---------- tasks ----------
 function keepFocus() { const a = document.activeElement; if (!a || a === document.body || !a.isConnected) { const c = $('ll-body').querySelector('button:not([disabled])') || $('ll-body'); c.focus({ preventScroll: true }); } }
-function fbSet(txt, cls) { const fb = $('ll-fb'); fb.textContent = txt; fb.className = 'lfb ' + (cls || ''); if (cls === 'ok' || cls === 'no') { window.LFCoach.setKid(!!(L && L.p.kid)); window.LFCoach.lesson(cls === 'ok'); } if (txt) { fb.classList.remove('pop'); void fb.offsetWidth; fb.classList.add('pop'); const k = $('ll-keys').getBoundingClientRect(), r = fb.getBoundingClientRect(), sc = $('s-lesson'); if (k.height && r.bottom > k.top) sc.scrollTop += r.bottom - k.top + 8; } }
+// quiet notes (voice off): a correction as your own thought, without the part about what went wrong. "Not quite: you played D. Next is E." reads "Next is E."
+const VERBS = 'Play|Listen|Press|Hold|Find|Count|Start|Go|Try|Have|Look|Take|Read|Tap|Wait|Keep|Move|Use';
+function thought(t) {
+  const soft = t.replace(/^(?:Not quite|Not that one|Almost|Oops|Close|Nearly)[.!]\s*/i, '').replace(/^(?:Not quite: )?(?:you played|that was) [^.!]*[.!]\s*/i, '') || 'Once more.';
+  return soft.replace(new RegExp('(^|[.!?:] )(' + VERBS + ')\\b', 'g'), (m, a, v) => a + 'I\'ll ' + v.toLowerCase()).replace(/\byou are\b/gi, 'I am').replace(/\byou're\b/gi, 'I\'m').replace(/\byours\b/gi, 'mine').replace(/\byour\b/gi, m => m[0] === 'Y' ? 'My' : 'my').replace(/\byou\b/gi, 'I');
+}
+window.LFThought = thought;
+function fbSet(txt, cls) { const fb = $('ll-fb'), quiet = /\bno\b/.test(cls || '') && !window.LFCoach.on; if (quiet) txt = '💭 ' + thought(txt); fb.textContent = txt; fb.className = 'lfb ' + (quiet ? 'think ' : '') + (cls || ''); if (cls === 'ok' || cls === 'no') { window.LFCoach.setKid(!!(L && L.p.kid)); window.LFCoach.lesson(cls === 'ok'); } if (txt) { fb.classList.remove('pop'); void fb.offsetWidth; fb.classList.add('pop'); const k = $('ll-keys').getBoundingClientRect(), r = fb.getBoundingClientRect(), sc = $('s-lesson'); if (k.height && r.bottom > k.top) sc.scrollTop += r.bottom - k.top + 8; } }
 const oops = (adult, kidHint) => L && L.p.kid ? 'Not that one. Try again!' + (kidHint ? ' ' + kidHint : '') : adult;
 function runTask(t, isCheck, done) {
   const kid = L.p.kid, box = $('ll-body');
@@ -5631,7 +5756,7 @@ $('ll-quit').addEventListener('click', () => { stopSounds(); stopFlow(); onNote 
 
 let lastScreen = '';
 window.Lessons = {
-  get borrowed() { return borrowed; },
+  get borrowed() { return borrowed; }, get inSong() { return !!songFrom; },
   enter(id) {
     const from = lastScreen; lastScreen = id;
     if (id === 'lib' && from === 'setup' && songFrom && songFrom.use) { songFrom = null; giveBack(); LF.go('lessons'); return; }   // back out of a lesson's song: back to the lessons
@@ -6583,13 +6708,14 @@ window.LFRun = { swap, place, isKid, songStars, forPage, starsAt, paceOf, enter(
 <script>
 /* Timed warm-ups (Dec 26, 2026): 5, 10, 15 or 30 minutes of drills, dealt to fit the time you have and how you have been playing.
    Order and lengths follow common teaching advice: loosen the hands first, then evenness, scales, chords, the weak spot, speed, and
-   a slow one to finish, with breaks in the long ones. Each drill repeats, a little faster after a clean pass and slower after a rough
-   one, until its share of the clock is used. Every note knows its finger (hands.js), so a warm-up ends with a report on your fingers,
+   a slow one to finish, with breaks in the long ones. Each drill waits for you ("I'm ready"), then finds your pace: the first time
+   through, the notes wait for you, and the beat starts at the speed you just played. It goes up only after two clean passes in a row,
+   comes down after a rough one, and stops to start over when the beat got away from you, until its share of the clock is used. Every note knows its finger (hands.js), so a warm-up ends with a report on your fingers,
    and the next one gives the weakest finger extra time. app.js plays the drills; this file deals, times and scores them. */
 (function () {
 'use strict';
 const LF = window.__lf, S = LF.S, G = window.LFGame, $ = id => document.getElementById(id), esc = LF.esc, SONG = id => LF.songs.find(s => s.id === id);
-const KEEP = 14, TIMES = [5, 10, 15, 30], CLEAN = 0.87, ROUGH = 0.65, LATE = 0.06;
+const KEEP = 14, TIMES = [5, 10, 15, 30], CLEAN = 0.87, ROUGH = 0.65, LATE = 0.08, LOST = 4;
 const FINGER = ['', 'thumb', 'pointer finger', 'middle finger', 'ring finger', 'pinky'], SIDE = { R: 'right', L: 'left' };
 
 // ---------- the parts of a warm-up, and the drills for each at three levels. A set of two is one drill for each hand. ----------
@@ -6615,13 +6741,13 @@ const SETS = {
 };
 const KIDS = { even: ['reach', 'five-l five-r'], chords: ['reach'], focus: ['five-l', 'five-r'] };      // a kid's first level uses only the easiest drills
 const FOCUS = { R1: ['scale-r', 'chrom'], L1: ['scale-l', 'chrom-l'], R2: ['thirds'], L2: ['thirds-l'], R3: ['thirds', 'weak-r'], L3: ['thirds-l', 'weak-l'], R4: ['weak-r trill'], L4: ['weak-l trill-l'], R5: ['weak-r trill'], L5: ['weak-l trill-l'] };
-// seconds for each part
+// seconds for each part: few drills, enough time on each to find your pace and then settle into it
 const SHAPE = {
-  5: [['loosen', 60], ['even', 70], ['scale', 80], ['focus', 90]],
-  10: [['loosen', 80], ['even', 100], ['scale', 120], ['chords', 90], ['focus', 120], ['sing', 90]],
-  15: [['loosen', 100], ['even', 120], ['scale', 140], ['rest', 20], ['chords', 130], ['focus', 150], ['speed', 120], ['sing', 120]],
-  30: [['loosen', 150], ['even', 180], ['scale', 210], ['rest', 30], ['chords', 210], ['focus', 210], ['move', 180], ['rest', 30], ['scale', 180], ['speed', 180], ['rest', 30], ['focus', 120], ['sing', 90]]
-};
+  5: [['loosen', 85], ['scale', 105], ['focus', 110]],
+  10: [['loosen', 95], ['scale', 150], ['chords', 120], ['focus', 145], ['sing', 90]],
+  15: [['loosen', 120], ['even', 150], ['scale', 170], ['rest', 20], ['chords', 150], ['focus', 170], ['sing', 120]],
+  30: [['loosen', 180], ['even', 210], ['scale', 240], ['rest', 30], ['chords', 210], ['focus', 240], ['rest', 30], ['move', 210], ['speed', 210], ['rest', 30], ['focus', 120], ['sing', 90]]
+}, PAIR = 200;      // a drill for each hand needs this long; a shorter part takes one hand, and the next one takes the other
 
 // ---------- what we remember, per person: the last warm-ups and the fastest clean speed of each drill ----------
 const isKid = who => window.LFRun.isKid(who), today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -6665,7 +6791,7 @@ const said = k => SIDE[k[0]] + ' ' + FINGER[k[1]];
 // ---------- dealing a warm-up ----------
 function deal(who, mins, push) {
   const w = mem(who), kid = isKid(who), recent = {}; w.log.forEach((e, i) => { for (const id in e.d) recent[id] = i + 1; });
-  const f = fingers(w.log.slice(-4)), weak = weakest(f), used = {}, parts = []; let spot = weak;
+  const f = fingers(w.log.slice(-4)), weak = weakest(f), used = {}, parts = []; let spot = weak, side = null;
   const shape = SHAPE[mins], scale = mins * 60 / shape.reduce((a, p) => a + p[1], 0);
   shape.forEach(([part, secs0], i) => {
     const secs = secs0 * scale; if (part === 'rest') { parts.push({ part, secs, why: PARTS.rest.why, items: [] }); return; }
@@ -6676,7 +6802,7 @@ function deal(who, mins, push) {
       sets = easy ? [spot[0] === 'L' ? KIDS.focus[0] : KIDS.focus[1]] : FOCUS[spot].filter(s => s.split(' ').every(id => SONG('dr-' + id).level <= (kid || push < 0 ? t : Math.max(t, 2)))); if (!sets.length) sets = [spot[0] === 'L' ? 'five-l' : 'five-r']; if (easy && !f[spot]) why = 'Extra time for the ' + SIDE[spot[0]] + ' hand, the one that needs it most.'; used.focus = 1;
     } else sets = easy && KIDS[part] || SETS[part][t - 1];
     const cost = s => s.split(' ').reduce((a, id) => a + (used['dr-' + id] ? 100 : 0) + (recent['dr-' + id] || 0), 0), pick = sets.slice().sort((a, b) => cost(a) - cost(b))[0];
-    let ids = pick.split(' ').map(x => 'dr-' + x); if (ids.length > 1 && secs < 50) ids = [ids.sort((a, b) => (recent[a] || 0) - (recent[b] || 0))[0]];
+    let ids = pick.split(' ').map(x => 'dr-' + x); if (ids.length > 1 && secs < PAIR) { const L = x => /-l$/.test(x) ? 1 : 0; ids = [ids.sort((a, b) => side != null && L(a) !== L(b) ? (L(a) === side) - (L(b) === side) : (recent[a] || 0) - (recent[b] || 0))[0]]; side = L(ids[0]); }
     ids.forEach(id => used[id] = 1); parts.push({ part, tier: t, secs, why, items: ids });
   });
   // one line per drill, with the moment each should be over
@@ -6692,50 +6818,87 @@ function speedFor(who, id, part) {
 // ---------- playing it ----------
 let W = null, view = { mins: 10, push: 0, who: null }, done = null;
 function begin(deck) {
-  mem(deck.who, true); done = null; W = { id: Date.now().toString(36), deck, i: 0, used: 0, lead: 2.4, hands: () => (S.settings.hands ? 'Put your hands where the picture shows.' : 'Find your first notes.') + ' The clock starts when you press Play.', over: false, last: 0, d: {}, f: {}, t: {}, notes: 0, right: 0, passes: 0, idle: 0, speed: 0 };
-  play(true);
+  mem(deck.who, true); done = null; W = { id: Date.now().toString(36), deck, i: 0, used: 0, over: false, last: 0, d: {}, f: {}, t: {}, notes: 0, right: 0, passes: 0, idle: 0, speed: 0 };
+  play();
 }
 const now1 = () => W.deck.list[W.i];
-function play(first, keep) {
+function play() {
   const it = now1(), R = LF.R; if (R && !R.done) R.done = true; clearInterval(W.nap); $('warm-rest').hidden = true; $('s-play').classList.remove('resting');
   if (!it.id) return rest();
-  const song = SONG(it.id); LF.cur = song; W.speed = keep || speedFor(W.deck.who, it.id, it.part); W.pass = 0; W.lead = first ? 0.4 : 2.4; W.last = 0;
-  LF.startWithSheet({ warm: W, mode: 'play', hand: 'B', speed: W.speed, noLoop: true, metro: S.settings.warmClick !== false, ready: !!first }, S.settings.warmSheet && !W.noSheet ? 'both' : 'notes');
-  bar(); if (!first) LF.toast('Next: ' + song.title);
+  const song = SONG(it.id); LF.cur = song; const s = W.deck.kid ? 100 : speedFor(W.deck.who, it.id, it.part); Object.assign(W, { speed: s, pass: 0, beats: 0, clean: 0, lost: 0, silent: 0, find: true, hearing: false, taps: [], last: 0 });
+  launch({ mode: 'wait', speed: s, ready: true });
+}
+function launch(o) { LF.startWithSheet(Object.assign({ warm: W, hand: 'B', noLoop: true, metro: S.settings.warmClick !== false }, o), S.settings.warmSheet && !W.noSheet ? 'both' : 'notes'); bar(); }
+// the card before a drill: nothing moves, and the clock stands still, until you say you're ready
+function card() {
+  const it = now1(), s = SONG(it.id); if (W.lost && !W.find) return { head: 'Let\'s catch the beat again', help: 'Slower this time: ' + W.speed + '%. Listen to the ' + ['', '', 'two', 'three', 'four', 'five', 'six'][Math.min(6, counts(s, W.speed / 100))] + ' counts, then come in.', go: 'I\'m ready', hear: true };
+  if (!W.find) return { head: 'Take your time', help: 'I couldn\'t hear you play. Press the button when your hands are in place.', go: 'I\'m ready', hear: true };
+  return { head: s.title, help: s.info + ' First time through, the notes wait for you: play at a speed that feels easy, and I\'ll set the beat to match.', go: 'I\'m ready', hear: true };
+}
+// hear the drill before you play it, then the same card again
+function hear() { if (!W || W.over || W.loading) return; W.hearing = true; launch({ mode: 'listen', speed: W.find ? Math.min(90, W.speed) : W.speed }); }
+function heard() { W.hearing = false; launch(W.find ? { mode: 'wait', speed: W.speed, ready: true } : { mode: 'play', speed: W.speed, ready: true }); }
+// your own speed, from the time between the notes you played in the waiting pass
+function paceOf(taps) {
+  const q = []; for (let i = 1; i < taps.length; i++) { const a = taps[i - 1], b = taps[i], real = (b.at - a.at) / 1000, d = b.t - a.t; if (!b.wrong && real > 0.03 && d > 0.02) q.push(d / real); }
+  if (q.length < 4) return 0; q.sort((x, y) => x - y); return Math.round(q[q.length >> 1] * 100);
+}
+// a full bar is counted in, with the numbers on screen, after a breath
+const counts = (s, speed) => { let k = Math.max(2, Math.round(s.beatsPerBar)); while (k > 2 && k * 60 / s.bpm / speed > 5) k--; return k; };
+function countBar(R) {
+  const beat = 60 / R.s.bpm, k = counts(R.s, R.speed);
+  R.t = -k * beat - 1.4 * R.speed; R.clicks = []; R.count = { k, beat }; const sub = Math.max(1, Math.ceil(beat / R.speed / 0.9)); for (let i = 0; i < k * sub; i++) R.clicks.push({ t: -k * beat + i * beat / sub, hi: !i, soft: i % sub !== 0 });
+}
+const mid = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 0; };
+// a screen or a keyboard can be late by the same bit every time: when your notes are steady but all off by that much, the beat moves to them
+function settleLag(offs) {
+  if (offs.length < 10) return; const s = offs.slice().sort((x, y) => x - y), m = mid(s); if (s[Math.floor(s.length * 0.8)] - s[Math.floor(s.length * 0.2)] > 0.09 || Math.abs(m) < 0.02) return;
+  S.settings.lag = Math.max(-0.1, Math.min(0.1, +((+S.settings.lag || 0) + m * 0.7).toFixed(3)));
 }
 function rest() {
-  const it = now1(), R = LF.R; if (R) { R.done = false; R.dragging = true; } let left = it.secs; bar(); LF.toast(''); $('p-title').textContent = 'Shake it out';      // the clock of the drill behind it stands still
+  const it = now1(), R = LF.R; if (R) { R.done = false; R.ready = false; R.dragging = true; } $('ready').hidden = true; let left = it.secs; bar(); LF.toast(''); $('p-title').textContent = 'Shake it out';      // the clock of the drill behind it stands still
   $('warm-rest').hidden = false; $('s-play').classList.add('resting'); $('wr-skip').focus({ preventScroll: true });
   const show = () => { $('wr-left').textContent = Math.ceil(left); }; show(); let was = performance.now();
   W.nap = setInterval(() => { const n = performance.now(), dt = Math.min(1, (n - was) / 1000); was = n; if (!W || W.over || LF.screen !== 'play') return clearInterval(W && W.nap); if (LF.R && LF.R.paused) return; left -= dt; W.used += dt; show(); bar(); if (left <= 0) next(); }, 200);
 }
 // the drill came to its end: score the pass, then go again or move on
 function pass(R) {
-  const it = now1(), st = R.stats, acc = LF.accuracy(), touched = st.perfect + st.good + st.wrong > 0, pct = Math.round(R.speed * 100), kid = W.deck.kid;
-  if (!touched) { W.idle++; if (W.idle >= 2) { W.idle = 0; again(R); LF.pause(true); LF.toast('Paused: I couldn\'t hear you play'); return; } }
-  else {
-    W.idle = 0; W.passes++; W.notes += R.targets.length; W.right += R.targets.filter(n => n.hit).length;
-    for (const n of R.targets) if (n.finger) { const q = W.f[n.hand + n.finger] = W.f[n.hand + n.finger] || [0, 0, 0]; q[0]++; if (!n.hit) q[1]++; else if (Math.abs(n.off || 0) > LATE) q[2]++; }
-    const d = W.d[it.id]; W.d[it.id] = d ? [+Math.max(d[0], acc).toFixed(2), acc >= CLEAN ? Math.max(d[1], pct) : d[1], d[2] + 1] : [+acc.toFixed(2), acc >= CLEAN ? pct : 0, 1];
-    const t = W.t[it.part]; W.t[it.part] = [it.tier, +(t ? (t[1] + acc) / 2 : acc).toFixed(2), pct];
-    if (acc >= CLEAN) { const b = mem(W.deck.who).best; b[it.id] = Math.max(+b[it.id] || 0, pct); }
+  if (W.hearing) return heard();
+  const it = now1(), st = R.stats, acc = LF.accuracy(), touched = st.perfect + st.good + st.wrong + st.first > 0, pct = Math.round(R.speed * 100), kid = W.deck.kid, found = W.find;
+  if (!touched) { W.speed = pct; W.silent++; if (W.used >= it.till) return next(); again(R, true); return; }
+  W.silent = W.lost = 0; W.passes++; W.notes += R.targets.length; W.right += R.targets.filter(n => n.hit && !n.slip).length;
+  tally(R.targets);
+  const d = W.d[it.id], ok = !found && acc >= CLEAN; W.d[it.id] = d ? [+Math.max(d[0], acc).toFixed(2), ok ? Math.max(d[1], pct) : d[1], d[2] + 1] : [+acc.toFixed(2), ok ? pct : 0, 1];
+  if (!found) { const t = W.t[it.part]; W.t[it.part] = [it.tier, +(t ? (t[1] + acc) / 2 : acc).toFixed(2), pct]; W.beats++; if (ok) { const b = mem(W.deck.who).best; b[it.id] = Math.max(+b[it.id] || 0, pct); } }
+  if (W.used >= 60) { mem(W.deck.who).live = JSON.stringify(Object.assign(entry(false), { u: Date.now() })); LF.save(); }
+  const top = kid || it.part === 'sing' || it.part === 'loosen' ? 100 : 150;
+  if (found) {      // now with the beat, at the speed they just played
+    const p = paceOf(W.taps); W.find = false; W.speed = Math.max(40, Math.min(kid ? 100 : 130, top, p ? Math.round(p * 0.95) : Math.round(W.speed * 0.8))); again(R); LF.toast('That\'s your pace. Now with the beat, at ' + W.speed + '%'); return;
   }
-  if (W.passes && W.used >= 60) { mem(W.deck.who).live = JSON.stringify(Object.assign(entry(false), { u: Date.now() })); LF.save(); }
-  const len = R.s.end / R.speed + 1.5; if (W.used + len * 0.5 >= it.till) return next();
-  let sp = pct, say = 'Again, same speed'; const top = kid ? 100 : it.part === 'sing' || it.part === 'loosen' ? 100 : 150;
-  if (touched && acc >= CLEAN && pct < top) { sp = Math.min(top, pct + (acc >= 0.97 ? 10 : 6)); say = 'Clean! A little faster'; } else if (touched && acc >= CLEAN) say = 'Clean again!'; else if (touched && acc < ROUGH && pct > 50) { sp = Math.max(50, pct - 10); say = 'Easing off a little'; }
-  W.speed = sp; again(R); LF.toast(say + (sp !== pct ? ': ' + sp + '%' : ''));
+  const offs = st.offs.slice(), m = mid(offs), lean = Math.abs(m) < 0.045 ? '' : m < 0 ? ' You\'re a little early.' : ' You\'re a little late.'; settleLag(offs);
+  const len = R.s.end / R.speed + 4; if (W.used + len * 0.5 >= it.till) return next();
+  let sp = pct, say = 'Same speed again.' + lean;
+  if (ok) { W.clean++; if (pct >= top) say = 'Got it again!'; else if (W.clean >= 2) { W.clean = 0; sp = Math.min(top, pct + (acc >= 0.97 ? 8 : 5)); say = 'Twice right! A little faster: ' + sp + '%'; } else say = 'Got it! Once more at this speed.'; }
+  else { W.clean = 0; if (acc < ROUGH && pct > 40) { sp = Math.max(40, pct - 10); say = 'A little slower: ' + sp + '%'; } }
+  W.speed = sp; again(R); LF.toast(say);
 }
-function again(R) {
-  W.pass++; R.speed = W.speed / 100; R.stats = Object.assign(R.stats, { perfect: 0, good: 0, miss: 0, wrong: 0, offs: [], longs: 0, heldFull: 0, vels: [] }); R.holds = []; R.trouble = {}; R.pops = [];
-  for (const n of R.notes) { n.off = null; n.held = null; n.perfect = false; } LF.countIn(0); LF.skipBefore(0); for (const n of R.auto) n.played = false;
-  const beat = 60 / R.s.bpm, k = 60 / R.s.bpm / R.speed > 1 ? 1 : 2; R.t = -k * beat; R.clicks = []; for (let i = 0; i < k; i++) R.clicks.push({ t: R.t + i * beat, hi: !i }); LF.speedShown();
+function tally(ns) { for (const n of ns) if (n.finger) { const q = W.f[n.hand + n.finger] = W.f[n.hand + n.finger] || [0, 0, 0]; q[0]++; if (!n.hit || n.slip) q[1]++; else if (Math.abs(n.off || 0) > LATE) q[2]++; } }
+// the same drill from the top; with wait, only when they say so
+function again(R, wait) {
+  R.lag = Math.max(-0.1, Math.min(0.1, +S.settings.lag || 0));      // the correction just learned counts from this pass on
+  W.pass++; W.taps = []; R.mode = W.find ? 'wait' : 'play'; R.speed = W.speed / 100; R.stats = Object.assign(R.stats, { perfect: 0, good: 0, miss: 0, wrong: 0, first: 0, chords: 0, streak: 0, offs: [], longs: 0, heldFull: 0, vels: [] }); R.holds = []; R.trouble = {}; R.pops = []; R.hint = null;
+  LF.skipBefore(0); for (const n of R.notes) { n.off = null; n.held = null; n.perfect = n.slip = n.holding = false; } for (const n of R.auto) n.played = false; LF.countIn(0); if (!W.find) countBar(R); LF.speedShown(); if (wait) { R.ready = true; LF.readyCard(); }
+}
+// about half a bar or more missed in a row after playing along: stop chasing it, slow down, start over when they're ready
+function lostBeat(R) {
+  if (W.find || W.hearing || R.dragging || !now1().id || R.mode !== 'play' || R.done || R.ready || !(R.stats.perfect + R.stats.good)) return; const miss = new Set(); for (let i = R.targets.length - 1; i >= 0; i--) { const x = R.targets[i]; if (x.miss) miss.add(x.t); else if (x.hit) break; }      // moments, not notes: one missed chord is one slip
+  const ts = [...miss]; if (ts.length < 2 || Math.max(...ts) - Math.min(...ts) < 120 / R.s.bpm - 0.01 || ts.length < LOST && Math.max(...ts) - Math.min(...ts) < 240 / R.s.bpm - 0.01) return; const seen = R.targets.filter(x => x.hit || x.miss); W.passes++; W.notes += seen.length; W.right += seen.filter(x => x.hit).length; tally(seen); { const a = LF.accuracy(), t = W.t[now1().part]; W.t[now1().part] = [now1().tier, +(t ? (t[1] + a) / 2 : a).toFixed(2), Math.round(R.speed * 100)]; } W.clean = 0; W.lost++; if (W.used >= now1().till) return next(); W.speed = Math.max(40, Math.round(R.speed * 100) - 10); again(R, true);
 }
 function next() {
   clearInterval(W.nap); $('warm-rest').hidden = true; $('s-play').classList.remove('resting'); W.i++; const l = W.deck.list; while (W.i < l.length - 1 && l[W.i].till - W.used < 8) W.i++;
   if (W.i >= l.length) return end(true); play();
 }
-function redo() { if (!W || W.loading) return; const R = LF.R, keep = R && R.s.id === now1().id ? Math.round(R.speed * 100) : 0; LF.pause(false); play(false, keep); }
+function redo() { if (!W || W.loading) return; LF.pause(false); play(); }
 function skip() { if (!W || W.over) return; const it = now1(), l = W.deck.list; if (W.i >= l.length - 1) return end(true);      // the time you skip goes to the drills that are left
   const spare = Math.max(0, it.till - W.used), rest = l.slice(W.i + 1), all = rest.reduce((a, x) => a + (x.id ? x.secs : 0), 0) || 1; let at = W.used; for (const x of rest) { if (x.id) x.secs += spare * x.secs / all; at += x.secs; x.till = at; } LF.pause(false); next(); }
 function stop() { clearInterval(W.nap); W.over = true; $('warm-rest').hidden = true; $('s-play').classList.remove('resting'); const R = LF.R; if (R) { R.done = true; R.paused = false; } $('pause').classList.remove('on'); }
@@ -6748,14 +6911,21 @@ function end(whole) {
 }
 // called every frame while a drill is on screen
 function tick(R, now) {
-  if (!W || W.over) return; if (!R.paused && !R.ready && !R.done && !R.dragging && W.last) W.used += Math.min(0.25, (now - W.last) / 1000); W.last = now; if (now - (W.shown || 0) > 200) { W.shown = now; bar(R); }
+  if (!W || W.over) return; if (!R.paused && !R.ready && !R.done && !R.dragging && !W.hearing && !(R.waiting && now - R.waitAt > 4000) && W.last) W.used += Math.min(0.25, (now - W.last) / 1000); W.last = now; if (now - (W.shown || 0) > 200) { W.shown = now; lostBeat(R); if (W && !W.over) bar(R); }
 }
 const clock = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function bar(R) {
   const l = W.deck.list, it = now1(), n = l.filter(x => x.id).length, at = l.slice(0, W.i + 1).filter(x => x.id).length, left = W.deck.total - W.used, P = PARTS[it.part];
   const put = (id, v) => { const e = $(id); if (e.textContent !== v) e.textContent = v; };
-  put('wb-n', it.id ? at + ' of ' + n : 'Break'); put('wb-part', P.ic + ' ' + P.name); put('wb-why', it.why); put('wb-left', left > 0 ? clock(left) + ' left' : 'last time through');
-  $('p-prog').style.width = Math.min(100, W.used / W.deck.total * 100) + '%'; if (R) { const s = R.stats, seen = s.perfect + s.good + s.miss; put('p-hud', seen ? Math.round(LF.accuracy() * 100) + '%' : ''); }
+  put('wb-n', it.id ? at + ' of ' + n : 'Break'); put('wb-part', P.ic + ' ' + P.name); put('wb-why', !it.id ? it.why : W.hearing ? 'Just listen. Your turn comes next.' : W.find ? 'Finding your pace: the notes wait for you.' : it.why); put('wb-left', left > 0 ? clock(left) + ' left' : 'last time through');
+  $('p-prog').style.width = Math.min(100, W.used / W.deck.total * 100) + '%'; if (R) { const s = R.stats, seen = s.perfect + s.good + s.miss; pace(R); put('p-hud', seen ? 'Notes ' + Math.round(LF.accuracy() * 100) + '%' : ''); }
+}
+
+// ahead of the beat, on it, or behind: the middle of your last six notes
+function pace(R) {
+  const e = $('wb-pace'), o = R.stats.offs.slice(-6), on = R.mode === 'play' && !(W && W.hearing); if (e.hidden === on) e.hidden = !on; $('s-play').classList.toggle('paced', on); if (!on) return;
+  const m = o.length >= 3 ? mid(o) : 0, tiny = innerWidth < 900, w = o.length < 3 ? (tiny ? '' : 'Play along with the count') : m < -0.045 ? (tiny ? 'Early' : 'A little early') : m > 0.045 ? (tiny ? 'Late' : 'A little late') : tiny ? 'On it' : 'On the beat', far = o.length >= 3 && Math.abs(m) > 0.045, d = $('wb-dot'); if ($('wb-word').textContent !== w) $('wb-word').textContent = w;
+  d.style.left = Math.max(4, Math.min(96, 50 + m * 300)) + '%'; { const tip = R.metro ? 'Listen for the click' : m < 0 ? 'Wait for the line' : 'Look one note ahead'; $('wb-tip').hidden = !far; if (far && $('wb-tip').textContent !== tip) $('wb-tip').textContent = tip; } e.dataset.on = o.length >= 3 && Math.abs(m) <= 0.045 ? 1 : 0;
 }
 
 // ---------- the screen: pick a time, see the plan; afterwards, how it went ----------
@@ -6777,7 +6947,7 @@ function report(who, log) {
   const box = $('w-report'), e = done && done.who === who ? done.e : null, src = e ? [e] : log.slice(-4), f = fingers(src), weak = weakest(f), n = days(mem(who)); box.hidden = !e && !Object.keys(f).length; $('w-again').hidden = !e; $('s-warm').classList.toggle('after', !!e); if (box.hidden) return;
   $('w-rh').textContent = e ? done.played ? (e.whole ? 'Warm-up done' : 'Stopped early, still counts') : 'No notes heard' : 'Your fingers lately';
   const st = (v, l) => '<div class="stat"><b>' + v + '</b>' + l + '</div>', up = e ? Object.values(e.d).filter(d => d[1]).length : 0;
-  $('w-stats').innerHTML = e && done.played ? st(clock(e.secs), 'played') + st(Math.round(e.acc * 100) + '%', 'right notes') + st(up + ' of ' + Object.keys(e.d).length, 'drills clean') + (n > 1 ? st(n, 'days in a row') : '') : '';
+  $('w-stats').innerHTML = e && done.played ? st(clock(e.secs), 'played') + st(Math.round(e.acc * 100) + '%', 'right notes') + st(up + ' of ' + Object.keys(e.d).length, 'drills played well') + (n > 1 ? st(n, 'days in a row') : '') : '';
   const rate = k => f[k] ? Math.round(f[k].rate * 100) + '%' : 'not enough notes yet'; $('w-fing').setAttribute('aria-label', 'How each finger did. ' + ['L', 'R'].map(h => SIDE[h] + ' hand: ' + [1, 2, 3, 4, 5].map(i => FINGER[i] + ' ' + rate(h + i)).join(', ')).join('. '));
   const best = Object.keys(f).sort((a, b) => f[b].rate - f[a].rate)[0];
   $('w-say').textContent = Object.keys(f).length < 5 ? (e && !done.played ? 'Connect your keyboard, or play with the computer keys, and go again.' : 'Play a little longer and I can tell you how each finger is doing.') : weak ? 'Your ' + said(weak) + ' needs the most work (' + Math.round(f[weak].rate * 100) + '%). ' + (best && f[best].rate > f[weak].rate + 0.05 ? 'Your ' + said(best) + ' is the steadiest. ' : '') + 'The next warm-up gives the weak one extra time.' : 'All your fingers are close to each other. That is what even playing looks like.';
@@ -6795,7 +6965,289 @@ $('w-start').onclick = () => begin(view.deck); $('w-again').onclick = () => { do
 $('w-click').onchange = () => { S.settings.warmClick = $('w-click').checked; LF.save(); }; $('w-sheet').onchange = () => { S.settings.warmSheet = $('w-sheet').checked; LF.save(); }; $('w-hands').onchange = () => { S.settings.hands = $('w-hands').checked; LF.save(); render(); };
 $('wb-skip').onclick = $('wr-skip').onclick = e => { if (!(window.HQ_PAD && HQ_PAD.on)) e.currentTarget.blur(); skip(); }; addEventListener('resize', () => { if (LF.screen === 'warm' && !$('w-report').hidden) render(); });
 document.querySelectorAll('[data-warm]').forEach(b => b.onclick = () => open(+b.dataset.warm));
-window.LFWarm = { deal, begin, pass, tick, end, quit, redo, skip, enter, open, get loading() { return !!(W && !W.over && W.loading); }, mem, fingers, weakest, tier, baseTier, speedFor, SHAPE, PARTS, SETS, FOCUS, KIDS, get now() { return W; }, get done() { return done; } };
+window.LFWarm = { pace, card, hear, countBar, paceOf, settleLag, deal, begin, pass, tick, end, quit, redo, skip, enter, open, get loading() { return !!(W && !W.over && W.loading); }, mem, fingers, weakest, tier, baseTier, speedFor, SHAPE, PARTS, SETS, FOCUS, KIDS, get now() { return W; }, get done() { return done; } };
+})();
+
+</script>
+<script>
+/* Learn a song (Dec 26, 2026): takes one song from "can't play it" to "playing it". The song is cut into short pieces along its bars;
+   bars that come back later are learned once. Each piece goes: hear it, right hand, left hand, both, up to speed, join it to the one
+   before. A bar that keeps going wrong gets practised on its own. Learned pieces come back after 1, 2, 4... days. And from the first
+   day you can play the whole song: you play what you've learned, the app plays the rest. app.js plays the notes; this file cuts the song up, picks
+   the next step, judges each time through and remembers. Songs people add stay in their browser: only a number made from the title
+   is saved with the progress, never the title or the notes. */
+(function () {
+'use strict';
+const LF = window.__lf, S = LF.S, G = window.LFGame, $ = id => document.getElementById(id), esc = LF.esc, obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+const STEPS = {
+  H: { ic: '👂', name: 'Hear it', does: 'Listen first and watch the keys. Nothing to play yet.' },
+  R: { ic: 'R', name: 'Right hand', hand: 'R', does: 'Right hand only. Each note waits for you.' },
+  L: { ic: 'L', name: 'Left hand', hand: 'L', does: 'Left hand only. Each note waits for you.' },
+  B: { ic: 'R+L', name: 'Both hands', does: 'Both hands. The notes still wait for you.' },
+  S: { ic: '⚡', name: 'Up to speed', time: true, does: 'Now it keeps time. It starts slow and speeds up as you get it right.' },
+  J: { ic: '🔗', name: 'Join it on', time: true, does: 'Start from the piece before and play on into this one.' },
+  V: { ic: '⟳', name: 'Quick review', time: true, does: 'You learned this one before. Play it right once to keep it.' }
+};
+const CLEAN = 0.87, KID_CLEAN = 0.75, ROUGH = 0.65, STUCK = 3, GOALS = [70, 85, 100];
+const today = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };      // a day as a number, so two devices keep the newer one
+const isKid = who => window.LFRun.isKid(who);
+
+// ---------- which songs, and the key their progress is saved under ----------
+const can = s => !!s && s.kind === 'piano' && (/^mine-/.test(s.id) || /^mouse/.test(s.id));
+const hash = t => { let h = 5381; for (const c of String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')) h = (Math.imul(h, 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+// a song of yours gets its key once and keeps it, whatever is renamed, edited or removed later. A second song with the same title adds a number made from its file
+function keyFor(s) {
+  if (!/^mine-/.test(s.id)) return s.id; const h = 'm-' + hash(s.title), m = S.mine.find(x => x.id === s.id); if (!m) return h; if (typeof m.lk === 'string' && /^m-/.test(m.lk)) return m.lk;
+  m.lk = S.mine.some(x => x !== m && x.lk === h) ? h + '-' + hash(m.xml || m.b64 || m.id) : h; LF.saveMine(); return m.lk;
+}
+const kept = new Map();      // one song object for each song, so its sheet music is drawn once
+function songOf(id) {
+  const b = LF.songs.find(s => s.id === id); if (b) return b; const m = S.mine.find(x => x.id === id); if (!m) return null;
+  const src = (m.xml || m.b64) + m.title, was = kept.get(id); if (was && was.src === src) return was.s;
+  const s = LF.songFromMine(m); kept.set(id, { src, s }); return s;
+}
+const shelf = () => S.mine.filter(m => m.kind !== 'drums').map(m => ({ id: m.id, title: m.title, mine: true })).concat(LF.songs.filter(can).map(s => ({ id: s.id, title: s.title, info: s.info })));
+
+// ---------- cutting a song into pieces ----------
+function cut(s) {
+  const bars = LF.barsOf(s), at = bars.t.slice(), idx = t => LF.barIdx(s, t + 0.02), N = Math.max(...s.notes.map(n => idx(n.t))) + 1, rows = Array.from({ length: N }, () => []);      // a note a hair early still belongs to its bar
+  at[0] = Math.min(at[0], ...s.notes.map(n => n.t)); at[N] = N < bars.n ? bars.t[N] : bars.end; for (const n of s.notes) if (n.hand !== 'X') { const b = idx(n.t); rows[b].push(n); at[b] = Math.min(at[b], n.t); }
+  const spot = (n, b) => n.b != null && s.tmap ? Math.round((n.b - bars.q[b]) * 12) : Math.round((n.t - bars.t[b]) * s.bpm / 5), sig = rows.map((r, b) => r.map(n => n.hand + n.n + '@' + spot(n, b)).sort().join(' ')), from = new Array(N).fill(-1), seen = {};
+  for (let b = 0; b < N; b++) { const q = seen[sig[b]]; if (sig[b] && q) from[b] = b && from[b - 1] >= 0 && q.includes(from[b - 1] + 1) ? from[b - 1] + 1 : q[0]; if (sig[b]) (seen[sig[b]] = seen[sig[b]] || []).push(b); }
+  const back = new Array(N).fill(false);      // bars learned earlier: only runs of two or more, so a piece isn't chopped to bits
+  for (let b = 0; b < N;) { let e = b + 1; if (from[b] >= 0) { while (e < N && from[e] === from[e - 1] + 1 && from[e] < b) e++; if (e - b >= 2) for (let i = b; i < e; i++) back[i] = true; } b = e; }
+  const busy = r => new Set(r.map(n => n.hand + Math.round(n.t * 50))).size, list = [];
+  for (let b = 0; b < N;) {
+    let e = b + 1; if (back[b]) { while (e < N && back[e] && from[e] === from[e - 1] + 1) e++; list.push({ a: b, b: e, from: from[b] }); b = e; continue; }
+    while (e < N && !back[e]) e++;
+    const mean = rows.slice(b, e).reduce((a, r) => a + busy(r), 0) / (e - b), len = mean > 22 ? 1 : mean > 9 ? 2 : 4;
+    for (let i = b; i < e;) { let j = Math.min(e, (Math.floor(i / len) + 1) * len); if (j < e && j - i < len / 2) j = Math.min(e, j + len);      // pieces start where phrases usually do: every 4th (or 2nd) bar
+      if (e - j < Math.max(1, len / 2) && len > 1) j = e; list.push({ a: i, b: j }); i = j; }
+    b = e;
+  }
+  for (let i = 0; i < list.length; i++) if (list[i].from == null && !rows.slice(list[i].a, list[i].b).some(r => r.length) && list.length > 1) {      // silent bars go with a neighbour
+    const p = list[i - 1]; if (p && p.from == null) { p.b = list[i].b; list.splice(i--, 1); } else if (list[i + 1] && list[i + 1].from == null) { list[i + 1].a = list[i].a; list.splice(i--, 1); } }
+  return { at, idx, N, rows, list, from };
+}
+const write = c => c.N + ':' + c.list.map(p => p.a + '-' + p.b + (p.from != null ? '=' + p.from : '')).join(',');
+function read(str, c) {      // the cuts saved the first time win, so a later update never moves the pieces somebody has learned
+  const m = /^(\d+):(.+)$/.exec(str || ''); if (!m || +m[1] !== c.N) return null; const list = []; let at = 0;
+  for (const x of m[2].split(',')) { const q = /^(\d+)-(\d+)(?:=(\d+))?$/.exec(x); if (!q || +q[1] !== at || +q[2] <= at || (q[3] != null && +q[3] >= at)) return null; at = +q[2]; list.push(q[3] == null ? { a: +q[1], b: at } : { a: +q[1], b: at, from: +q[3] }); }
+  return at === c.N ? list : null;
+}
+
+// ---------- what we remember, per person and song ----------
+const plans = new Map();
+function plan(s) { const was = plans.get(s.id); if (was && was.s === s) return was; const c = Object.assign(cut(s), { s, key: keyFor(s) }); plans.set(s.id, c); return c; }
+function mem(who, c) {
+  const p = window.LFRun.person(who), all = p.learn = obj(p.learn), r = all[c.key] = obj(all[c.key]), kid = isKid(who); r.pcs = obj(r.pcs);
+  if (r.cuts !== write(c)) { const list = read(r.cuts, c), other = /^(\d+):\d+-\d+/.exec(r.cuts || ''); if (list) c.list = list; else { if (other && +other[1] !== c.N) { r.pcs = {}; delete r.done; } r.cuts = write(c); } }      // the song itself changed: start its map over
+  for (const k in r.pcs) { const q = obj(r.pcs[k]), o = r.pcs[k] = {}; for (const x of ['H', 'R', 'L', 'B', 'S', 'J']) if (q[x]) o[x] = 1; for (const x of ['sp', 'sk', 'day', 'gap']) if (+q[x] > 0 && isFinite(q[x])) o[x] = +q[x]; }
+  if (!GOALS.includes(+r.goal)) r.goal = kid ? '70' : '100'; for (const k in r.pcs) { const q = r.pcs[k]; if (q.S && !(q.sp >= +r.goal) && !(q.sk >= +r.goal)) delete q.S; } if (r.pace !== 'wait') r.pace = 'time';
+  const sp = +r.speed; r.speed = String(sp >= 40 && sp <= 100 ? Math.round(sp / 10) * 10 : kid ? 60 : 70); return r;      // choices are kept as words: a sync keeps this device's own
+}
+const goalOf = r => +r.goal, pc = (r, p) => r.pcs[p.a] || (r.pcs[p.a] = {});
+function handsIn(c, a, b) { const o = {}; for (let i = a; i < b; i++) for (const n of c.rows[i]) o[n.hand] = 1; return o; }
+// the steps of one piece: a hand that rests has no step, and joining needs a piece before it that you know
+function stepsOf(c, r, p) {
+  const h = handsIn(c, p.a, p.b), two = h.R && h.L, out = ['H']; if (h.R) out.push('R'); if (h.L) out.push('L'); if (two) out.push('B'); out.push('S');
+  const i = c.list.indexOf(p); if (i > 0 && (knows(c, r, c.list[i - 1].a, 'S') || pc(r, p).J)) out.push('J'); return out;
+}
+const pieceAt = (c, bar) => { for (let g = 0; g < 20; g++) { const p = c.list.find(x => bar >= x.a && bar < x.b); if (!p || p.from == null) return p; bar = p.from + bar - p.a; } return null; };      // follows "same as" back to where it is learned
+const knows = (c, r, bar, step) => { const p = pieceAt(c, bar); return !!p && !!pc(r, p)[step]; };
+const left = (c, r, p) => stepsOf(c, r, p).filter(k => !pc(r, p)[k]), learned = (c, r, p) => !left(c, r, p).filter(k => k !== 'J').length;
+// which hands of a bar are yours: both once you have put them together, else the one you know
+function yours(c, r, bar) {
+  const p = pieceAt(c, bar); if (!p) return ''; const q = pc(r, p), h = handsIn(c, p.a, p.b), two = h.R && h.L; if (two && (q.B || q.S)) return 'RL'; if (h.R && q.R) return 'R'; if (h.L && q.L) return 'L'; return '';
+}
+function share(c, r) { let mine = 0, all = 0; c.rows.forEach((row, b) => { const y = yours(c, r, b); all += row.length; mine += row.filter(n => y.includes(n.hand)).length; }); return all ? mine / all : 0; }
+const due = (c, r) => c.list.filter(p => p.from == null && learned(c, r, p) && pc(r, p).day && today() >= pc(r, p).day + (pc(r, p).gap || 1));
+function nextUp(c, r, after) {
+  const d = due(c, r); if (d.length && !after) return { p: d[0], k: 'V' };
+  const list = c.list.filter(p => p.from == null), p = list.find(p => left(c, r, p).length); return p ? { p, k: left(c, r, p)[0] } : d.length ? { p: d[0], k: 'V' } : null;
+}
+
+// ---------- playing a step ----------
+let W = null, song = null, sel = null, selK = null, note = null;
+const who = () => G.player(), here = () => { const c = plan(song); return { c, r: mem(who(), c) }; };
+const barsSay = (a, b) => b - a === 1 ? 'bar ' + (a + 1) : 'bars ' + (a + 1) + ' to ' + b;
+const nameOf = (c, p) => 'Piece ' + (c.list.filter(x => x.from == null).indexOf(p) + 1);
+const pct = v => Math.round(v * 100);
+function begin(p, k, noSheet) {
+  const { c, r } = here(), me = who(), kid = isKid(me); W = { c, r, who: me, kid, p, k, over: false, clean: 0, bad: 0, tries: 0, idle: 0, spot: null, only: null, badAt: {}, noSheet }; note = null; launch(true);
+}
+function range() {
+  const { c, p, k } = W; if (W.spot != null) return [W.spot, W.spot + 1]; if (k !== 'J') return [p.a, p.b];
+  const q = c.list[c.list.indexOf(p) - 1]; return [Math.max(q.a, q.b - 4), p.b];
+}
+const need = () => W.k === 'H' || W.k === 'J' || W.k === 'V' || W.k === 'S' || W.kid ? 1 : 2;
+function speedNow() {
+  const g = goalOf(W.r), q = pc(W.r, W.p); if (W.speed) return W.speed; if (W.k === 'H') return Math.min(g, 80); if (W.k === 'S') return q.sp ? Math.min(g, q.sp) : Math.min(60, g); if (W.k === 'J' || W.k === 'V') return Math.round(g * 0.8 / 5) * 5; return 100;
+}
+function launch(ready) {
+  const { c, k } = W, [a, b] = range(), hand = W.only || STEPS[k].hand || 'B'; LF.cur = song; W.a = a; W.b = b; if (LF.R) LF.R.done = true; W.hearing = W.again && k !== 'H';
+  const t = STEPS[k].time, mode = W.hearing || k === 'H' ? 'listen' : t ? 'play' : 'wait';
+  return LF.startWithSheet({ learn: W, mode, hand: mode === 'listen' ? 'B' : hand, speed: W.hearing ? Math.min(goalOf(W.r), 80) : speedNow(), loopAt: { a: c.at[a], b: c.at[b] }, noLoop: true, metro: !!t && !W.hearing, ready }, W.noSheet ? 'notes' : null);
+}
+// the words on the card before each step: what to do, and why this step comes now
+function card() {
+  if (W.k === '*' || W.k === '?') return { head: W.k === '?' ? 'Find what you know' : W.none ? 'The whole song, from day one' : 'The whole song', help: W.k === '?' ? 'Play whatever you can, at ' + W.speed + '%. Bars you play well get marked as learned. Just let the rest go by.' : W.none ? 'You play the bright notes: the first one in each bar. The app plays everything else.' : 'You play the bright notes. The app plays the rest.', hear: false };
+  const st = STEPS[W.k], list = W.k === 'V' ? ['V'] : stepsOf(W.c, W.r, W.p), n = list.indexOf(W.k) + 1; let help = st.does;
+  if (W.hearing) return { head: 'Hear it again', help: 'Then you go back to: ' + st.name.toLowerCase() + '.', hear: false };
+  if (W.spot != null) return { head: 'Just bar ' + (W.spot + 1), help: 'That bar tripped you up most. Play it right ' + (need() > 1 ? 'twice' : 'once') + ' by itself, then go back to the whole piece.', hear: true };
+  if (W.only) help = (W.only === 'R' ? 'Right' : 'Left') + ' hand only, for practice. Switch back to both hands to finish this step.';
+  else if (need() > 1) help += ' Play it right twice to move on.'; return { head: W.k === 'V' ? st.name : 'Step ' + n + ' of ' + list.length + ': ' + st.name, help: (W.say ? W.say + ' ' : '') + help, hear: W.k !== 'H' };
+}
+function score(R) {      // this time through: how much was right, and which bars weren't
+  const a = R.loop ? R.loop.a : 0, b = R.loop ? R.loop.b : 1e9, inside = t => t >= a - 1e-6 && t < b - 1e-6, bad = {}; let good = 0, all = 0; const add = (t, ok) => { all++; if (ok) good++; else { const k = W.c.idx(t); bad[k] = (bad[k] || 0) + 1; } };
+  if (R.mode === 'wait') for (const c of R.chords) { if (inside(c.t)) add(c.t, !c.slipped && c.got.size === c.need.size); }
+  else for (const n of R.targets) if (inside(n.t)) add(n.t, n.hit);
+  const extra = R.mode === 'wait' ? 0 : R.stats.wrong; return { acc: all ? good / (all + 0.4 * extra) : 0, all, good, bad, touched: good > 0 || R.stats.wrong > 0 };
+}
+// the end of one time through
+function pass(R) {
+  if (!W || W.over) return; if (W.k === '*' || W.k === '?') return finish(R, true);
+  if (W.hearing) { W.again = false; return launch(true); } if (W.k === 'H') return done1('Now you know how it goes.');
+  if (W.speed) W.speed = pct(R.speed);      // − and + count: the next try starts from the speed you just played
+  const x = score(R), ok = x.acc >= (W.kid ? KID_CLEAN : CLEAN), sp = pct(R.speed); W.last = x;
+  if (!x.touched) { W.idle++; again(R); if (W.idle >= 2) { W.idle = 0; LF.pause(true); LF.toast('Paused: I couldn\'t hear you play'); } return; } W.idle = 0; W.tries++;
+  if (W.only) { again(R); LF.toast(pct(x.acc) + '% with the ' + (W.only === 'R' ? 'right' : 'left') + ' hand'); return; }
+  if (ok) { W.clean++; W.bad = 0; } else { W.bad++; for (const k in x.bad) W.badAt[k] = (W.badAt[k] || 0) + x.bad[k]; }
+  if (W.spot != null) { if (W.clean >= need()) { W.spot = null; W.clean = W.bad = 0; W.badAt = {}; W.speed = W.spotSpeed; W.say = 'That bar is fixed.'; cheer(0.3); return launch(true); } return more(R, ok, x); }
+  if (W.k === 'S') {
+    const g = goalOf(W.r), q = pc(W.r, W.p); if (ok) { q.sp = Math.max(q.sp || 0, sp); LF.save(); if (sp >= g) return done1('You did it at ' + sp + '%.'); W.speed = Math.min(g, sp + (x.acc >= 0.97 ? 15 : 10)); again(R); LF.toast('Got it! Now ' + W.speed + '%'); return; }
+    if (x.acc < ROUGH && sp > 40) { W.speed = Math.max(40, sp - 10); if (W.bad < STUCK) { again(R); LF.toast('Slower: ' + W.speed + '%'); return; } }
+  } else if (ok && W.clean >= need()) return done1(W.k === 'V' ? 'Still got it.' : 'Got it.');
+  if (W.bad >= STUCK && W.b - W.a > 1 && Object.keys(W.badAt).length) return spot(); more(R, ok, x);
+}
+function more(R, ok, x) { again(R); LF.toast(ok ? 'Got it! ' + (need() - W.clean) + ' more like that' : x.acc >= ROUGH ? 'Close: ' + pct(x.acc) + '%. Again' : 'Again, take your time'); }
+function spot() {      // three rough tries: just the bar that goes wrong most
+  const k = Object.keys(W.badAt).map(Number).filter(b => b >= W.a && b < W.b).sort((a, b) => W.badAt[b] - W.badAt[a] || a - b)[0]; W.spotSpeed = W.speed || (W.k === 'S' ? speedNow() : 0); W.spot = k == null ? W.a : k; W.clean = W.bad = 0; if (STEPS[W.k].time) W.speed = Math.max(40, Math.round((W.spotSpeed || speedNow()) * 0.8 / 5) * 5); launch(true);
+}
+function again(R) {
+  const sp = W.speed || pct(R.speed); R.speed = sp / 100; Object.assign(R.stats, { perfect: 0, good: 0, miss: 0, wrong: 0, first: 0, chords: 0, offs: [], longs: 0, heldFull: 0, vels: [] }); R.holds = []; R.pops = [];
+  for (const n of R.notes) { n.off = null; n.held = null; n.perfect = false; } for (const c of R.chords) c.slipped = false; const at = R.loop ? R.loop.a : 0; LF.countIn(at); LF.skipBefore(at); LF.speedShown();
+}
+const cheer = v => { if (window.MidiCore.cheer) window.MidiCore.cheer(0, v); };
+// a step is finished: remember it, then the next step's card, or back to the map when the piece is learned
+function done1(say, skipped) {
+  const { c, r, p, k } = W, q = pc(r, p); if (k === 'V' && skipped) return quit(); if (k === 'V') { if (today() >= (q.day || 0) + (q.gap || 1)) q.gap = Math.min(16, (q.gap || 1) * 2); q.day = today(); LF.save(); return home({ ok: true, p, text: nameOf(c, p) + ' is still in your fingers. It comes back in ' + q.gap + (q.gap === 1 ? ' day.' : ' days.') }); }
+  q[k] = 1; q.H = 1; if (skipped && k === 'S') q.sk = goalOf(r); if (learned(c, r, p) && (!q.day || k === 'S')) { q.day = today(); q.gap = 1; } LF.save(); const rest = left(c, r, p);
+  if (!rest.length) { cheer(0.7); return home({ ok: true, p, text: nameOf(c, p) + ' is learned. You now play ' + pct(share(c, r)) + '% of the song.' }); }
+  const all = stepsOf(c, r, p); begin(p, rest.find(x => all.indexOf(x) > all.indexOf(k)) || rest[0], W.noSheet); W.say = say; if (k !== 'H') cheer(0.3); refresh();
+}
+const refresh = () => { if (LF.R && LF.R.learn === W) LF.readyCard(); };
+// skip: this step counts as done because you say so
+function skip() { if (!W || W.over || W.loading) return; LF.pause(false); if (W.k === '*' || W.k === '?') return LF.R && LF.R.ready ? quit() : finish(LF.R, false); if (W.hearing) { W.again = false; return launch(true); } if (W.spot != null) { W.spot = null; W.clean = W.bad = 0; W.badAt = {}; W.speed = W.spotSpeed; return launch(true); } done1('Skipped.', true); }
+function hear() { if (!W || W.loading) return; W.again = true; launch(false); }
+function redo() { if (!W || W.loading) return; LF.pause(false); if (W.k === '*' || W.k === '?') return whole(W.k, W.only); launch(false); }
+// right, left or both, in the middle of anything
+function swap(h) {
+  if (!W || W.over || W.loading) return; if (W.k === '*' || W.k === '?') { W.only = h === 'B' ? null : h; return whole(W.k, W.only); }
+  const has = stepsOf(W.c, W.r, W.p), wait = !STEPS[W.k].time; if (wait && W.k !== 'H') { const to = h === 'B' ? (has.includes('B') ? 'B' : null) : has.includes(h) ? h : null; if (to && to !== W.k) begin(W.p, to, W.noSheet); return; }
+  W.only = h === 'B' ? null : h; W.clean = W.bad = 0; launch(true);
+}
+const handNow = () => !W ? 'B' : W.only || (STEPS[W.k] || {}).hand || 'B';
+function stop() { if (!W) return; W.over = true; const R = LF.R; if (R) { R.done = true; R.ready = false; R.paused = false; } $('ready').hidden = true; $('pause').classList.remove('on'); }
+function home(n) { note = n || null; stop(); W = null; sel = null; LF.go('learn'); }
+function quit() { if (!W) return LF.go('learn'); const p = W.p, k0 = W.k; stop(); W = null; note = null; LF.go('learn'); if (p) { sel = p.a; selK = k0; render(); } }
+
+// ---------- the whole song: you play what you know, the app plays the rest ----------
+const first = (c, b, hand) => { const of = h => c.rows[b].filter(n => n.hand === h), r = hand ? of(hand) : of('R').length ? of('R') : of('L'); if (!r.length) return null; const t = Math.min(...r.map(n => n.t)); return r.filter(n => n.t - t < 0.03).sort((a, z) => z.n - a.n)[0]; };
+function whole(k, hand) {
+  const { c, r } = here(), me = who(), test = k === '?', none = !test && share(c, r) === 0, sp = test ? 70 : +r.speed, w0 = W; W = { c, r, who: me, kid: isKid(me), p: null, k, over: false, only: hand || null, none, speed: sp, noSheet: w0 && w0.noSheet }; note = null;
+  const start1 = new Set(); if (!test) c.rows.forEach((row, b) => { if (!yours(c, r, b)) { const n = first(c, b, W.only); if (n) start1.add(n); } });      // a bar you haven't learned: its first note is yours
+  const id = n => n.hand + n.n + '@' + n.t, firsts = new Set([...start1].map(id)), pick = n => (!W.only || n.hand === W.only) && (test || yours(c, r, c.idx(n.t)).includes(n.hand) || firsts.has(id(n))); W.pick = pick;
+  LF.cur = song; return LF.startWithSheet({ learn: W, pick, showAll: true, mode: !test && r.pace === 'wait' ? 'wait' : 'play', hand: hand || 'B', speed: sp, noLoop: true, metro: false, ready: true }, W.noSheet ? 'notes' : null);
+}
+function finish(R, natural) {
+  const { c, r, k, only: one } = W, t = natural ? 1e9 : R.t, by = {}; let hit = 0, all = 0;
+  const add = (time, ok) => { if (time > t) return; const b = c.idx(time); by[b] = by[b] || [0, 0]; by[b][1]++; all++; if (ok) { by[b][0]++; hit++; } };
+  if (R.mode === 'wait') for (const x of R.chords) add(x.t, !x.slipped && x.got.size === x.need.size); else for (const n of R.targets) add(n.t, n.hit);
+  const acc = all ? hit / (all + 0.4 * (R.mode === 'wait' ? 0 : R.stats.wrong)) : 0;
+  if (k === '?') {      // bars you played well count as learned, up to the speed step
+    let got = 0; const okBar = b => by[b] && by[b][0] / by[b][1] >= CLEAN; for (const p of c.list) if (p.from == null && !one) { let ok = true; for (let b = p.a; b < p.b; b++) if (c.rows[b].length && !okBar(b)) ok = false; if (ok && acc > 0.2) { const q = pc(r, p); for (const x of stepsOf(c, r, p)) if (!'SJ'.includes(x)) q[x] = 1; q.sp = Math.max(q.sp || 0, 70); got++; } }
+    LF.save(); return home({ ok: got > 0, text: got ? 'You already know ' + got + (got === 1 ? ' piece.' : ' pieces.') + ' They start at the speed step.' : one ? 'That was one hand. Play both hands to find what you know.' : 'Nothing to skip yet, so we start from the first piece.' });
+  }
+  if (!all && !R.stats.wrong) return quit(); if (!hit && R.stats.wrong) return home({ ok: false, text: 'That one went by fast. Try it slower, or pick Wait for me and it waits for every note.' });
+  if (!hit) return home({ ok: false, text: 'I didn\'t hear any notes. Check your keyboard is connected, then try again.' });
+  const full = c.list.every(p => p.from != null || learned(c, r, p)), sp = pct(R.speed), won = natural && full && !one && R.mode === 'play' && acc >= CLEAN && sp >= goalOf(r); if (won && !r.done) r.done = today(); if (natural && !one) r.runs = (+r.runs || 0) + 1;
+  let worst = null, v = 0.8; for (const p of c.list) { let g = 0, n = 0; for (let b = p.a; b < p.b; b++) if (by[b] && yours(c, r, b)) { g += by[b][0]; n += by[b][1]; } if (n >= 4 && g / n < v) { v = g / n; worst = p; } }
+  if (natural && acc >= CLEAN && R.mode === 'play' && +r.speed < 100 && !won) r.speed = String(+r.speed + 10); LF.save(); if (natural) cheer(won ? 1 : 0.5); const src = worst && pieceAt(c, worst.a);
+  home({ ok: true, won, fix: src && src.a, text: won ? 'You learned this song. Both hands, start to finish, at ' + sp + '% speed.' : pct(acc) + '% of your notes were right' + (one ? ' with the ' + (one === 'R' ? 'right' : 'left') + ' hand' : '') + (natural ? '' : ' so far') + ', at ' + sp + '% speed.' + (worst ? ' ' + barsSay(worst.a, worst.b).replace(/^b/, 'B') + ' need the most work.' : acc >= CLEAN && natural && R.mode === 'play' ? ' Next time it goes a little faster.' : '') });
+}
+
+// ---------- the bar on top while you play ----------
+const put = (id, v) => { const e = $(id); if (e.textContent !== v) e.textContent = v; };
+function tick(R) {
+  if (!W || W.over) return; window.LFWarm.pace(R); const lo = R.loop ? R.loop.a : 0, hi = R.loop ? R.loop.b : R.s.end; $('p-prog').style.width = Math.max(0, Math.min(100, (R.t - lo) / (hi - lo) * 100)) + '%';
+  if (!W.p) { put('wb-n', W.k === '?' ? 'What do you know?' : 'Whole song'); put('wb-part', W.k === '?' ? '' : W.none ? 'First note of each bar' : pct(share(W.c, W.r)) + '% is yours'); put('wb-why', W.k === '?' ? 'Play what you can, let the rest go by.' : 'You play the bright notes. The app plays the rest.'); put('wb-left', (innerWidth < 700 ? '' : 'Bar ') + Math.max(1, Math.min(W.c.N, W.c.idx(Math.max(0, R.t)) + 1)) + (innerWidth < 700 ? '/' : ' of ') + W.c.N); put('wb-skip', 'Finish ▸'); put('p-hud', ''); return; }
+  put('wb-n', nameOf(W.c, W.p)); put('wb-part', W.hearing ? 'Hear it again' : W.spot != null ? 'Just bar ' + (W.spot + 1) : STEPS[W.k].name + (W.only ? ' (' + (W.only === 'R' ? 'right' : 'left') + ' hand)' : '')); put('wb-why', barsSay(W.a, W.b).replace(/^b/, 'B'));
+  put('wb-left', R.mode === 'listen' || W.only ? '' : W.k === 'S' && W.spot == null ? 'Goal ' + goalOf(W.r) + '%' : need() > 1 ? '✓'.repeat(Math.min(W.clean, 2)) + '○'.repeat(Math.max(0, need() - W.clean)) : 'Once right'); put('wb-skip', 'Skip ▸'); put('p-hud', R.mode === 'listen' ? 'Listening' : W.last && W.last.acc >= 0.5 && innerWidth >= 900 ? 'Last time ' + pct(W.last.acc) + '%' : '');
+}
+
+// ---------- the screen: pick a song, then its map ----------
+const SKILLS = [      // [lesson, when the song needs it, why]
+  ['l2-eighths', (c, s) => c.rows.flat().some(n => Math.abs(((n.b != null ? n.b : n.t / (60 / s.bpm)) % 1) - 0.5) < 0.03), 'two notes to a beat'],
+  ['l2-chord', c => c.rows.some(r => r.some(n => r.filter(m => m.hand === n.hand && Math.abs(m.t - n.t) < 0.03).length >= 3)), 'chords of three notes'],
+  ['l2-move', c => ['R', 'L'].some(h => { const k = c.rows.flat().filter(n => n.hand === h).map(n => n.n); return k.length && Math.max(...k) - Math.min(...k) > 9; }), 'the hand travels'],
+  ['l3-octave', c => ['R', 'L'].some(h => { const k = c.rows.flat().filter(n => n.hand === h); return k.filter((n, i) => i && Math.abs(n.n - k[i - 1].n) >= 12).length >= 3; }), 'jumps of an octave'],
+  ['l3-keys', c => { const k = c.rows.flat(); return k.filter(n => window.MidiCore.isBlack(n.n)).length > k.length * 0.08; }, 'sharps and flats'],
+  ['l2-mary-both', c => c.rows.some(r => r.some(n => n.hand === 'R') && r.some(n => n.hand === 'L')), 'both hands at once']
+];
+function skills(c) {
+  const st = window.Lessons.state, p = st.profiles.find(x => x.name === who()), done = p ? obj(p.done) : {}, D = window.Lessons.data, find = id => (D.LESSONS || []).find(l => l.id === id); return SKILLS.filter(k => !done[k[0]] && find(k[0]) && k[1](c, c.s)).slice(0, 3).map(k => ({ id: k[0], title: find(k[0]).title, why: k[2] }));
+}
+function enter(id) { if (id === 'learn') render(); else if (id === 'title' || id === 'lib') { note = null; } if (id !== 'play' && W && !W.over) { stop(); W = null; } }
+function open(id) { note = null; sel = null; song = null; if (id) { try { song = songOf(id); } catch (e) { LF.toast('That song couldn\'t be opened: ' + e.message); } if (song && !song.notes.some(n => n.hand === 'R' || n.hand === 'L')) { song = null; LF.toast('That song has no notes for your hands.'); } } LF.go('learn'); $('s-learn').scrollTop = 0; }
+function roll(cv, c, a, b, r) {      // the notes of some bars as a small picture: right hand blue, left hand pink
+  const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; const D = Math.min(2, devicePixelRatio || 1); cv.width = w * D; cv.height = h * D; const x = cv.getContext('2d'); x.scale(D, D); const ns = c.rows.slice(a, b).flat(); if (!ns.length) return;
+  const lo = Math.min(...ns.map(n => n.n)) - 1, hi = Math.max(...ns.map(n => n.n)) + 1, t0 = c.at[a], t1 = c.at[b], X = t => (t - t0) / (t1 - t0) * w, H = Math.max(2.5, Math.min(7, h / (hi - lo + 1)));
+  x.fillStyle = 'rgba(255,255,255,.1)'; for (let i = 1; i < b - a; i++) x.fillRect(X(c.at[a + i]), 0, 1, h);
+  for (const n of ns) { const mine = !r || yours(c, r, c.idx(n.t)).includes(n.hand); x.globalAlpha = mine ? 1 : 0.5; x.fillStyle = n.hand === 'L' ? '#ff5fd2' : '#3ee0f5'; x.fillRect(X(n.t), (hi - n.n) / (hi - lo + 1) * (h - H), Math.max(2, Math.min(n.d, t1 - n.t) / (t1 - t0) * w - 1), H); }
+}
+function render() {
+  const ok = !!song; $('sl-pick').hidden = ok; $('sl-song').hidden = !ok; $('sl-back').textContent = ok ? '◀ Songs' : '◀ Back'; $('sl-h').textContent = ok ? song.title : 'Learn a song';
+  G.fillPlayerSelect($('sl-who')); const keep = $('sl-who').onchange; $('sl-who').onchange = () => { keep(); note = null; sel = null; render(); }; return ok ? map() : shelfShow();
+}
+function shelfShow() {
+  const box = $('sl-cards'), list = shelf(), mine = list.filter(x => x.mine).length, learn = obj(window.LFRun.person(who()).learn); box.textContent = '';
+  $('sl-none').hidden = mine > 0; for (const x of list) {
+    const b = document.createElement('button'), r = learn[keyFor(x)]; b.className = 'card key'; b.dataset.learn = x.id; let say = 'Not started';
+    if (r && r.cuts) { try { const s = songOf(x.id), c = plan(s); say = r.done ? '★ Learned' : pct(share(c, mem(who(), c))) + '% of it is yours'; } catch (e) { say = 'This file can\'t be read'; } }
+    b.innerHTML = '<h3>' + esc(x.title) + '</h3><div>' + esc(x.mine ? 'Your song, kept in this browser' : x.info || '') + '</div><div class="meta">' + say + '</div>'; b.onclick = () => open(x.id); box.append(b);
+  }
+  if (window.LFDemo) window.LFDemo.set('sl-demo', 'learn', {});
+}
+function map() {
+  const { c, r } = here(), nx = nextUp(c, r), mineNow = share(c, r), pieces = c.list.filter(p => p.from == null), have = pieces.filter(p => learned(c, r, p)).length;
+  const chosen = sel != null && c.list.find(p => p.a === sel), p = chosen || (nx && nx.p) || pieces[0], rest = left(c, r, p), k = !chosen && nx ? nx.k : rest.includes(selK) ? selK : rest[0] || 'V', steps = stepsOf(c, r, p), q = pc(r, p);
+  $('sl-note').hidden = !note; if (note) { $('sl-note').className = 'panel' + (note.won ? ' won' : note.ok ? '' : ' soft'); $('sl-say').textContent = (note.won ? '★ ' : '') + note.text; $('sl-fix').hidden = note.fix == null; $('sl-fix').onclick = () => { sel = note.fix; note = null; render(); $('sl-go').focus(); }; }
+  $('sl-bar').innerHTML = c.rows.map((row, b) => { const y = yours(c, r, b), h = handsIn(c, b, b + 1), whole1 = Object.keys(h).every(x => y.includes(x)); return '<i class="' + (!row.length ? 'z' : knows(c, r, b, 'S') ? 'd' : whole1 ? 'b' : y ? 'h' : '') + '"></i>'; }).join(''); $('sl-bar').setAttribute('aria-label', have + ' of ' + pieces.length + ' pieces learned');
+  $('sl-sum').textContent = r.done ? 'You\'ve learned this song. Reviews keep it fresh.' : have + ' of ' + pieces.length + ' pieces learned. ' + (c.N - pieces.reduce((a, x) => a + x.b - x.a, 0) ? 'It has ' + c.N + ' bars, but only ' + pieces.reduce((a, x) => a + x.b - x.a, 0) + ' to learn: the others are repeats.' : 'It has ' + c.N + ' bars.');
+  $('sl-t').textContent = nameOf(c, p) + ' · ' + barsSay(p.a, p.b); $('sl-tag').textContent = !chosen && k === 'V' ? 'Time for a review' : learned(c, r, p) ? 'Learned' : !Object.keys(q).length ? 'New' : 'In progress';
+  $('sl-steps').innerHTML = steps.map(x => '<button data-step="' + x + '" class="' + (q[x] ? 'ok' : x === k ? 'on' : '') + '"><b>' + (q[x] ? '✓' : STEPS[x].ic) + '</b>' + STEPS[x].name + '</button>').join(''); $('sl-steps').querySelectorAll('button').forEach(b => b.onclick = () => begin(p, b.dataset.step));
+  $('sl-does').textContent = STEPS[k].does; $('sl-go').textContent = '▶ ' + STEPS[k].name; $('sl-go').onclick = () => begin(p, k);
+  $('sl-goal').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.goal === r.goal); b.onclick = () => { const more = +b.dataset.goal > +r.goal; r.goal = b.dataset.goal; for (const x of pieces) { const z = pc(r, x); if (z.S && more && (z.sp || 0) < +r.goal) delete z.S; else if (!z.S && (z.sp >= +r.goal || z.sk >= +r.goal)) z.S = 1; } LF.save(); render(); $('sl-goal').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); }; });
+  $('sl-pct').textContent = pct(mineNow) + '%'; $('sl-wsay').textContent = mineNow ? 'of the notes are yours. The app plays the rest with you.' : 'learned so far, and you can still play it today: you play the first note of each bar, the app plays the rest.';
+  $('sl-spv').textContent = r.speed + '%'; $('sl-sp').value = r.speed; $('sl-sp').oninput = () => { r.speed = $('sl-sp').value; $('sl-spv').textContent = r.speed + '%'; }; $('sl-sp').onchange = () => LF.save();
+  $('sl-pace').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.pace === r.pace); b.onclick = () => { r.pace = b.dataset.pace; LF.save(); render(); $('sl-pace').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); }; });
+  $('sl-whole').onclick = () => whole('*'); $('sl-test').onclick = () => whole('?'); $('sl-test').hidden = have === pieces.length;
+  $('sl-view').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lview === S.settings.view); b.onclick = () => { S.settings.view = b.dataset.lview; LF.save(); render(); $('sl-view').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); }; });
+  const sk = skills(c); $('sl-skills').hidden = !sk.length; $('sl-sk').innerHTML = sk.map(x => '<button class="chip" data-less="' + x.id + '"><b>' + esc(x.title) + '</b><span>' + esc(x.why) + '</span></button>').join(''); $('sl-sk').querySelectorAll('button').forEach(b => b.onclick = () => { const st = window.Lessons.state, me = st.profiles.find(x => x.name === who()); if (!me) return $('b-lessons').click(); st.cur = me.id; window.Lessons.startLesson(b.dataset.less, false); });
+  const D = due(c, r), box = $('sl-pieces'); box.textContent = '';
+  c.list.forEach(x => {
+    const b = document.createElement('button'), z = pc(r, x), src = x.from == null ? null : pieceAt(c, x.a), all = x.from == null ? stepsOf(c, r, x) : [], ok = x.from == null ? learned(c, r, x) : c.rows.slice(x.a, x.b).every((row, i) => !row.length || knows(c, r, x.a + i, 'S')), rev = D.includes(x);
+    b.className = 'slp' + (ok ? ' ok' : '') + (rev ? ' rev' : '') + (x.from != null ? ' same' : '') + (x === p ? ' sel' : ''); b.dataset.at = x.a; const say = x.from != null ? 'Same as ' + barsSay(x.from, x.from + x.b - x.a) : rev ? 'Review today' : ok ? 'Learned' : all.filter(y => z[y]).length ? all.filter(y => z[y]).length + ' of ' + all.length + ' steps' : 'New';
+    b.innerHTML = '<span class="slh"><b>' + (x.from != null ? '↩' : pieces.indexOf(x) + 1) + '</b>' + barsSay(x.a, x.b).replace(/^b/, 'B') + '</span><canvas aria-hidden="true"></canvas><span class="sls">' + (ok && !rev ? '✓ ' : '') + say + '</span>'; b.setAttribute('aria-pressed', x === p);
+    b.onclick = () => { sel = (src || x).a; selK = null; note = null; render(); $('sl-now').scrollIntoView({ block: 'nearest' }); $('sl-go').focus({ preventScroll: true }); }; box.append(b);
+  });
+  requestAnimationFrame(() => { if (LF.screen !== 'learn' || !song) return; roll($('sl-roll'), c, p.a, p.b); box.querySelectorAll('.slp').forEach((b, i) => { const x = c.list[i]; if (x) roll(b.querySelector('canvas'), c, x.a, x.b, r); }); });
+}
+$('sl-back').onclick = () => { if (song) { song = null; sel = null; note = null; render(); $('s-learn').scrollTop = 0; } else LF.go('title'); };
+$('b-learn-song').onclick = () => { song = null; note = null; LF.go('learn'); }; $('sl-add').onclick = () => LF.go('load'); $('su-learn').onclick = () => open(LF.cur.id);
+$('wb-skip').addEventListener('click', () => { if (LF.R && LF.R.learn) skip(); }); addEventListener('resize', () => { if (LF.screen === 'learn' && song) { clearTimeout(render.t); render.t = setTimeout(render, 150); } });
+window.LFLearn = { can, cut, plan, mem, stepsOf, learned, yours, share, due, nextUp, pieceAt, open, begin, whole, pass, tick, card, skip, hear, redo, swap, quit, handNow, enter, keyFor, songOf, skills, finishHere() { if (LF.R) finish(LF.R, false); }, get loading() { return !!(W && !W.over && W.loading); }, get now() { return W; }, get song() { return song; }, get note() { return note; } };
 })();
 
 </script>
@@ -6948,6 +7400,7 @@ const KIND = {
   drums: null,
   // a warm-up: the practice screen with the hands on
   warm: { v: V, song: true, make: o => { const R = player({ mode: 'play', hand: 'B', drill: true }); R.hands = o.hands !== false; R.s.title = ''; return { R }; }, draw: (c, d, now) => LF.drawMini(c, V.W, V.H, d.R, now), say: o => o.hands === false ? 'Short drills, one after another' : 'Short drills, with your fingers shown' },
+  learn: { v: LV, make: () => ({}), draw: learnSong, say: () => 'One small piece at a time' },
   lesson: { v: LV, make: () => ({}), draw: lesson, say: o => scenes(o)[0].cap },
   thump: { v: LV, make: () => ({}), draw: thump, dur: 6 }
 };
@@ -6989,6 +7442,16 @@ function lesson(c, d, now, dt) {
   const full = d.R && list[i].cap.startsWith('Then you play'); if (!full) list.forEach((s, k) => { c.fillStyle = k === i ? PK : '#4a3f75'; c.beginPath(); c.arc(160 + (k - 1) * 14, 15, 4, 0, TAU); c.fill(); });     // the lesson's step dots
 }
 
+// ---------- Learn a song: a piece goes through its steps, and its place in the song lights up ----------
+function learnSong(c, d) {
+  const t = d.t % 9, k = Math.min(4, Math.floor(t / 1.6)), done = t > 8, steps = [['Hear'], ['Right'], ['Left'], ['Both'], ['Speed']]; const bg = c.createLinearGradient(0, 0, 0, 180); bg.addColorStop(0, '#0a0814'); bg.addColorStop(1, '#1d1240'); c.fillStyle = bg; c.fillRect(0, 0, 320, 180);
+  for (let i = 0; i < 12; i++) { box(c, 14 + i * 24.5, 12, 22, 12, 3); c.fillStyle = i < 4 || i > 9 ? '#7dffb0' : i < 6 ? (done ? '#7dffb0' : '#a98bff') : '#2c2350'; c.fill(); }
+  box(c, 14, 34, 292, 78, 9); c.fillStyle = 'rgba(8,6,18,.9)'; c.fill(); c.strokeStyle = '#a98bff'; c.lineWidth = 2; c.stroke();
+  const f = (t % 1.6) / 1.6, lit = {}; for (const [ns, hand, col] of [[RH, 'R', CY], [LH, 'L', PK]]) for (const [b, len, n] of ns) { if (b >= 8) continue; const on = done || k === 0 || k > 2 || (k === 1 ? hand === 'R' : hand === 'L'), x = 20 + b * 35, now = !done && on && f * 8 >= b && f * 8 < b + len; c.globalAlpha = on ? 1 : 0.22; c.fillStyle = now ? '#fff' : col; box(c, x, hand === 'R' ? 62 - (n - 64) * 5 : 98 - (n - 43) * 1.6, len * 35 - 4, 6, 3); c.fill(); c.globalAlpha = 1; }
+  if (!done) { c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(20 + f * 280, 38, 1.5, 70); }
+  steps.forEach(([s], i) => { const X = 14 + i * 59, ok = done || i < k, on = !done && i === k; box(c, X, 124, 55, 42, 9); c.fillStyle = on ? 'rgba(169,139,255,.35)' : 'rgba(24,18,44,.95)'; c.fill(); c.strokeStyle = ok ? '#7dffb0' : on ? '#a98bff' : '#4a3f75'; c.lineWidth = 1.8; c.stroke(); text(c, ok ? '✓' : i + 1, X + 27.5, 143, '800 15px ' + INT, ok ? '#7dffb0' : '#fff', 'center'); text(c, s, X + 27.5, 159, '700 11.5px ' + INT, '#e4dcff', 'center'); });
+}
+
 // ---------- Drums: Thump Parade's critters popping bubbles ----------
 function thump(c, d) {
   const t = d.t % 6; const bg = c.createLinearGradient(0, 0, 0, 180); bg.addColorStop(0, '#231653'); bg.addColorStop(1, '#4a2d8a'); c.fillStyle = bg; c.fillRect(0, 0, 320, 180);
@@ -7024,7 +7487,7 @@ function wake() { if (quiet()) { for (const d of all.values()) if (d.seen && !d.
 const eye = 'IntersectionObserver' in window ? new IntersectionObserver(es => { for (const e of es) { const d = [...all.values()].find(d => d.cv === e.target); if (d) d.seen = e.isIntersecting; } wake(); }) : null;
 // put a demo in a place, or change what it shows. kind null = keep the kind. The same settings again change nothing, so it doesn't jump back to the start.
 const SOFT = ['names', 'marks', 'help'];      // switches that change the picture at once, without starting it over
-const NAMES = { drive: 'Demo of the Game with falling lights', page: 'Demo of the Game on sheet music', practice: 'Demo of practising a song', drums: 'Demo of practising drums', warm: 'Demo of a warm-up', lesson: 'Demo of the piano lessons', thump: 'Demo of the drum games' };
+const NAMES = { drive: 'Demo of the Game with falling lights', page: 'Demo of the Game on sheet music', practice: 'Demo of practising a song', drums: 'Demo of practising drums', warm: 'Demo of a warm-up', lesson: 'Demo of the piano lessons', learn: 'Demo of learning a song', thump: 'Demo of the drum games' };
 function set(id, kind, o) {
   const host = $(id); if (!host) return; let d = all.get(id); if (d && d.host !== host) { if (eye) eye.unobserve(d.cv); all.delete(id); d = null; }
   if (!d) { if (!kind) return; const cv = document.createElement('canvas'), cap = document.createElement('small'); cap.className = 'dcap'; cap.setAttribute('aria-hidden', 'true'); host.textContent = ''; host.append(cv, cap); d = { id, host, cv, cap, o: {}, kind: '', seen: !eye }; d.say = s => { if (cap.textContent !== s) cap.textContent = s; }; all.set(id, d); if (eye) eye.observe(cv); }
@@ -7039,7 +7502,7 @@ addEventListener('resize', () => { for (const d of all.values()) d.still = false
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const d of all.values()) { d.still = false; if (d.bg) d.bg.key = ''; } wake(); });
 
 // the front page: one small screen on each door
-set('d-practice', 'practice', { mode: 'play', view: 'both', hand: 'R' }); set('d-game', 'drive', { diff: 'normal', hand: 'B' }); set('d-lessons', 'lesson', { path: 'all' }); set('d-drums', 'thump', {});
+set('d-practice', 'practice', { mode: 'play', view: 'both', hand: 'R' }); set('d-game', 'drive', { diff: 'normal', hand: 'B' }); set('d-lessons', 'lesson', { path: 'all' }); set('d-learn', 'learn', {}); set('d-drums', 'thump', {});
 window.LFDemo = { set, wake, fresh() { for (const d of all.values()) d.still = false; wake(); }, all, get running() { return !!raf; } };
 })();
 
