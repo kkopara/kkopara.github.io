@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="shared/testlog.js" data-game="thumpparade" onerror="document.head.append(Object.assign(document.createElement('script'),{src:'shared/testlog.js'}))"></script>
 <title>Thump Parade</title>
 <meta name="claude:search" content="Thump Parade is a kids' drum game where an electronic drum kit, keyboard or game controller plays cartoon critters. Four modes: pop bubbles, copy a drum pattern, march to the beat, and a free jam with a flashing beat ring. Bright parade look with bunting and drum-skin buttons, stars and badges for each player.">
 <style>
@@ -613,7 +614,7 @@ window.HQ_PAD={get on(){return on},get active(){return active},start,move,press,
     const notes = hand(right, 'R', bpm, beatsPerBar, opts.pickup).concat(left ? hand(left, 'L', bpm, beatsPerBar, opts.pickup) : []);
     notes.sort((a, b) => a.t - b.t || a.n - b.n);
     const song = { id, title, info, kind: 'piano', bpm, beatsPerBar, level: opts.level || 1, pickup: opts.pickup || 0, notes };
-    if (opts.key != null) song.key = opts.key;
+    if (opts.key != null) song.key = opts.key; if (opts.fg) song.fg = opts.fg;   // fg: fingerings written down, a digit per note (Lightfall's hovering hands)
     if (/(^|[\s+])[A-G]b-?\d/.test(right + ' ' + (left || ''))) song.spell = 'flat';   // typed flats stay flats on the page
     return song;
   }
