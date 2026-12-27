@@ -198,6 +198,9 @@ kbd{display:inline-block;min-width:24px;padding:1px 6px;border-radius:7px;backgr
   <div class="drip"></div>
   <h2>What's new</h2>
   <div class="news">
+    <b>December 23, 2026 — The A button works in menus</b>
+    <ul class="steps"><li>In menus, A and B both mean OK now, so it doesn't matter which controller you pick up.</li><li>The − button goes back. On the first screen it leaves your spot, same as before.</li><li>Nothing changed while you play: every move is on the same button.</li></ul>
+    <p><b>Why:</b> on a Switch Pro controller the button marked A did nothing on the first screen, because the game only listened to the button below it.</p>
     <b>December 5, 2026 — Wash Bay menus</b>
     <ul class="steps"><li>New menu look made just for Car Wash: buttons are chrome-framed wash-package signs, the one you're on lights up with a pink and aqua neon tube, washer slots are painted bay lines, and each shift is a striped WASH ticket.</li></ul>
     <p><b>Why:</b> Dad wants every game to have its own menu look instead of the same rounded buttons everywhere.</p>
@@ -1029,8 +1032,8 @@ function padMenus(dt){
     if(k!=='0,0'){if(navRep[i].k!==k){spatial(dx,dy);navRep[i].t=.38}else{navRep[i].t-=dt;if(navRep[i].t<=0){spatial(dx,dy);navRep[i].t=.16}}}
     navRep[i].k=k;
     if(state==='results'&&performance.now()-stateAt<700)continue; // a dash/jump press as results open must not skip them
-    if(btnEdge(i,0)){const a=document.activeElement,bs=navButtons();if(a&&bs.includes(a))a.click();else if(bs[0])focusEl(bs.find(b=>b.dataset.first)||bs[0])}
-    else if(btnEdge(i,1)&&state!=='title')backAction();
+    if(btnEdge(i,0)||btnEdge(i,1)){const a=document.activeElement,bs=navButtons();if(a&&bs.includes(a))a.click();else if(bs[0])focusEl(bs.find(b=>b.dataset.first)||bs[0])}
+    else if(btnEdge(i,8)&&state!=='title')backAction(); // − is back; both face buttons are OK (Dec 23)
     else if(btnEdge(i,9)){if(state==='title')$('b-start').click();else if(state==='paused')resume()}}
 }
 function checkDisconnect(){

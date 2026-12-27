@@ -209,6 +209,10 @@ body.playing #pauseBtn{display:block}
   <div class="card narrow">
     <h2>What's new</h2>
     <div class="news">
+      <div class="d">December 23, 2026 — New players start on Normal</div>
+      <p>The first time someone plays, the challenge is set to Normal instead of Kid. If you've played before, yours stays where it was. Kid is still one press away on the first screen.</p>
+      <p><b>Why:</b> the family are gamers, and Kid was too easy as the starting point.</p>
+
       <div class="d">December 5, 2026 — Demolition Yard menus</div>
       <p>New menu look made just for Rumble Town: buttons are riveted steel plates and a big arrow-shaped PLAY sign. The one you're on gets a yellow hazard frame with moving caution tape. City blocks are green street signs, and boss blocks are red.</p>
       <p><b>Why:</b> Dad wants every game to have its own menu look instead of the same rounded buttons everywhere.</p>
@@ -280,8 +284,9 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const ls={get(k,d){try{const v=localStorage.getItem('rt-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('rt-'+k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- settings and saved progress ---------- */
-let soundOn=ls.get('sound',false)===true,rumbleOn=ls.get('rumble',true)!==false,diff=ls.get('diff','kid'),rowdy=ls.get('rowdy',false)===true;
-if(!['kid','normal','wild'].includes(diff))diff='kid';
+let soundOn=ls.get('sound',false)===true,rumbleOn=ls.get('rumble',true)!==false,diff=ls.get('diff',null),rowdy=ls.get('rowdy',false)===true;
+/* new players start on Normal; anyone who has been here before and never picked stays on Kid, where they were playing (Dec 23) */
+if(!['kid','normal','wild'].includes(diff)){diff=['meta','picks','sound','rumble','rowdy'].some(k=>ls.get(k,null)!==null)?'kid':'normal';ls.set('diff',diff)}
 const DIFF={
   kid:{name:'Kid',dmg:.45,spawn:1.55,time:1.4,cont:5,thr:.4,fire:1.5,bossHp:.7,maxE:0},
   normal:{name:'Normal',dmg:1,spawn:1,time:1.12,cont:3,thr:.47,fire:1,bossHp:1,maxE:1},
@@ -1422,7 +1427,8 @@ function drawPreviews(){
 /* ---------- screens ---------- */
 const SCREENS=['title','select','map','closet','howto','news','paused','disc','result'];
 let navEl=null,subFrom='title';const selReady=[false,false,false,false,false,false];let selGoT=0;
-function show(id){
+let screenAt=0;
+function show(id){if(screen!==id)screenAt=performance.now();
   SCREENS.forEach(x=>$(x).hidden=x!==id);screen=id;setNav(null);
   document.body.classList.toggle('playing',state==='play'&&!id);
   if(id)ensureNav();
@@ -1507,7 +1513,7 @@ function howTable(){
     row('Leave the lobby',minusSvg+' minus',kbd(k.kb1.leave),kbd(k.kb2.leave));
 }
 function sub(id,from){subFrom=from||'title';show(id);if(id==='closet')renderCloset()}
-function back(){if(screen==='howto'||screen==='news'||screen==='closet'){if(subFrom==='paused')show('paused');else toTitle();return}if(screen==='select'){toTitle();return}if(screen==='map'){show('select');renderSelect();return}if(screen==='paused'){resume();return}}
+function back(){if(screen==='howto'||screen==='news'||screen==='closet'){if(subFrom==='paused')show('paused');else toTitle();return}if(screen==='select'){toTitle();return}if(screen==='map'){selReady.fill(false);selGoT=0;show('select');renderSelect();return}if(screen==='paused'){resume();return}}
 function showResult(){
   state='result';const r=G.result,s=G.stage,won=r.won,last=s>=14;
   $('rTitle').textContent=won?(G.boss?(last?'All three cities smashed!':'Boss busted!'):'Block flattened!'):G.phase==='over'?'Nap time!':"Time's up!";
@@ -1640,6 +1646,7 @@ function handleInput(dt){
       if((screen==='title'||screen==='map'||screen==='disc')&&!joined)continue;
       if(screen==='title'&&d.leave){leaveSlot(slotOf(id));used.add(id);break}
       if(d.nav){nav(d.nav);used.add(id)}
+      if(screen==='disc'&&!d.kb&&(d.ok||d.start)&&performance.now()-screenAt<700){screenAt=performance.now();used.add(id);break} // still mashing from the fight: wait for a pause before a press can drop a teammate
       if(d.ok){const el=ensureNav();used.add(id);if(el){SFX.tick();el.click()}break}
       else if(d.start){used.add(id);if(screen==='title')toSelect();else if(screen==='paused')resume();else{const el=ensureNav();if(el)el.click()}break}
       else if(d.leave&&screen!=='title'){used.add(id);back();break}

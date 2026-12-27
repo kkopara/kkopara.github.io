@@ -210,6 +210,12 @@ kbd{display:inline-block;min-width:26px;padding:1px 7px;border-radius:7px;backgr
   <div class="awning"></div>
   <h2>What's new</h2>
   <div class="news">
+    <b>December 23, 2026 — The A button works in menus</b>
+    <p>• In menus, A and B both mean OK now, so it doesn't matter which controller you pick up.<br>• The − button goes back. On the first screen it leaves your spot, same as before.<br>• Nothing changed while you play: every move is on the same button.</p>
+    <p><b>Why:</b> on a Switch Pro controller the button marked A did nothing on the first screen, because the game only listened to the button below it.</p>
+  </div>
+
+  <div class="news">
     <b>December 5, 2026 — Order ticket menus</b>
     <p>• New menu look made just for Kitchen Rush: every button is a paper order ticket clipped to a steel ticket rail, with a torn bottom edge. The one you're on drops down, glows and gets a red pin. Kitchens are tickets too.</p>
     <p><b>Why:</b> Dad wants every game to have its own menu look instead of the same rounded buttons everywhere.</p>
@@ -2200,8 +2206,9 @@ function render(){
 /* ================= screens ================= */
 const SCREENS={title:'s-title',levels:'s-levels',how:'s-how',news:'s-news',paused:'s-pause',results:'s-results',disc:'s-disc'};
 let howBack='title',discSlot=-1;
+let stateAt=0;
 function setState(s){
-  prevState=state;state=s;
+  prevState=state;state=s;stateAt=performance.now();
   for(const k in SCREENS)$(SCREENS[k]).hidden=k!==s;
   if(s==='title')renderSlots();
   if(s==='levels')renderLevels();
@@ -2379,8 +2386,9 @@ function padMenus(dt){
     const k=dx+','+dy;navRep[i]=navRep[i]||{k:'0,0',t:0};
     if(k!=='0,0'){if(navRep[i].k!==k){spatial(dx,dy);navRep[i].t=.38}else{navRep[i].t-=dt;if(navRep[i].t<=0){spatial(dx,dy);navRep[i].t=.16}}}
     navRep[i].k=k;
-    if(btnEdge(i,0)){const a=document.activeElement;const bs=navButtons();if(a&&bs.includes(a))a.click();else if(bs[0]){focusEl(bs.find(b=>b.dataset.first)||bs[0])}}
-    else if(btnEdge(i,1)&&state!=='title')backAction();
+    if(state==='results'&&performance.now()-stateAt<700)continue; // a dash press as results open must not skip them
+    if(btnEdge(i,0)||btnEdge(i,1)){const a=document.activeElement;const bs=navButtons();if(a&&bs.includes(a))a.click();else if(bs[0]){focusEl(bs.find(b=>b.dataset.first)||bs[0])}}
+    else if(btnEdge(i,8)&&state!=='title')backAction(); // − is back; both face buttons are OK (Dec 23)
     else if(btnEdge(i,9)){if(state==='title')$('b-start').click();else if(state==='paused')resume()}
   }
 }

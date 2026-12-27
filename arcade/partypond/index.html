@@ -42,6 +42,9 @@ td{padding:5px 8px;border-bottom:2px solid #E6DCC8}
 
 <div class="ov" id="ovNews" hidden><div class="card" role="dialog" aria-label="What's new">
 <h2>What's new</h2>
+<h3>December 23, 2026 — The A button works in menus</h3>
+<p>In menus, A and B both mean OK now, so it doesn't matter which controller you pick up. The − button goes back: in the lobby it un-readies you, then gives up your spot. Nothing changed while you play: every move is on the same button.</p>
+<p class="why"><b>Why:</b> on a Switch Pro controller the button marked A did nothing on the first screen, because the game only listened to the button below it.</p>
 <h3>December 5, 2026 — Board Space menus</h3>
 <p>New menu look made just for Party Pond: menu buttons are board-game spaces with a colored band, joined by a dotted path, and a little frog hops along to show which one you're on.</p>
 <p class="why"><b>Why:</b> Dad wants every game to have its own menu look instead of the same rounded buttons everywhere.</p>
@@ -153,7 +156,7 @@ function poll(dt){
   setRaw(d,x,y,bt(0),bt(1),bt(9),bt(8),any,dt)}
  for(const id in DV){const d=DV[id];if(d.kind==='pad'&&!seen.has(id)&&d.connected){d.connected=false;setRaw(d,0,0,false,false,false,false,false,dt);d.actP=d.altP=d.anyP=false}}
 }
-function MI(){const r={u:0,d:0,l:0,r:0,a:0,b:0,back:0};for(const id in DV){const d=DV[id];if(!d.connected)continue;r.u|=d.nav.u;r.d|=d.nav.d;r.l|=d.nav.l;r.r|=d.nav.r;r.a|=d.actP;r.b|=d.altP;r.back|=d.backP}if(keyP.has('Escape'))r.back=1;return r}
+function MI(){const r={u:0,d:0,l:0,r:0,a:0,b:0,back:0};for(const id in DV){const d=DV[id];if(!d.connected)continue;r.u|=d.nav.u;r.d|=d.nav.d;r.l|=d.nav.l;r.r|=d.nav.r;const pd=d.kind==='pad';r.a|=d.actP||(pd&&d.altP);r.b|=!pd&&d.altP;r.back|=d.backP}if(keyP.has('Escape'))r.back=1;return r}
 function anyHeld(){for(const id in DV){const d=DV[id];if(d.connected&&d.act)return true}return false}
 function anyActP(){for(const id in DV){const d=DV[id];if(d.connected&&d.actP)return true}return false}
 function rumble(devId,ms,mag){if(!settings.rumble||!devId||!devId.startsWith('pad'))return;try{const idx=+devId.slice(3);const p=(navigator.getGamepads()||[])[idx];if(p&&p.vibrationActuator&&p.vibrationActuator.playEffect){const pr=p.vibrationActuator.playEffect('dual-rumble',{startDelay:0,duration:ms,weakMagnitude:mag,strongMagnitude:mag});if(pr&&pr.catch)pr.catch(()=>{})}}catch(e){}}
@@ -200,6 +203,8 @@ function btn(x,y,w,h,label,sel,fn,o){o=o||{};const bob=sel?Math.sin(now*6)*2:0,y
 function diamond(x,y,r,which,col,light){if(col==='#0E3B43')light=true;const P={t:[0,-1],r:[1,0],b:[0,1],l:[-1,0]};for(const k in P){const cx=x+P[k][0]*r,cy=y+P[k][1]*r;circle(cx,cy,r*0.52);if(k===which){g.fillStyle=col||'#FFD447';g.fill();g.lineWidth=Math.max(1.5,r*0.22);g.strokeStyle=OL;g.stroke()}else{g.lineWidth=Math.max(1.2,r*0.18);g.strokeStyle=light?'rgba(14,59,67,.6)':'rgba(255,255,255,.8)';g.stroke()}}}
 // prompt: diamond + label (+key name for keyboard players)
 function prompt(x,y,which,label,o){o=o||{};const r=o.r||11;const dark=o.dark;const kn=o.dev?keyName(o.dev,which):'';const lab=label+(kn?' ('+kn+')':'');const size=o.size||24;const tw=TW(lab,size,600);let sx=x;if(o.align==='center')sx=x-(tw+r*3)/2;diamond(sx+r,y,r,which,which==='b'?'#FFD447':'#FF8A7A',dark);T(lab,sx+r*2.8,y+1,{size,align:'left',col:dark?'#0E3B43':'#fff',stroke:dark?null:'rgba(10,40,48,.85)',sw:5});return tw+r*3}
+// the way back in menus: − on a controller, the ALT key on a keyboard side
+function backPrompt(x,y,label,o){if(!String(o.dev).startsWith('pad'))return prompt(x,y,'r',label,o);const r=o.r||9;circle(x+r,y,r*1.15);g.fillStyle='#FFF7E8';g.fill();g.lineWidth=2;g.strokeStyle='#0E3B43';g.stroke();g.beginPath();g.moveTo(x+r*.45,y);g.lineTo(x+r*1.55,y);g.lineWidth=2.6;g.stroke();T(label,x+r*2.8,y+1,{size:o.size||21,align:'left',col:'#0E3B43'})}
 function stickIcon(x,y,r,dark){const c=dark?'#0E3B43':'#fff';circle(x,y,r);g.fillStyle=dark?'rgba(14,59,67,.12)':'rgba(255,255,255,.18)';g.fill();g.lineWidth=3;g.strokeStyle=c;g.stroke();circle(x+Math.sin(now*3)*r*0.3,y+Math.cos(now*2.3)*r*0.3,r*0.5);g.fillStyle=c;g.fill()}
 function dpadIcon(x,y,r,dark){const c=dark?'#0E3B43':'#fff';g.fillStyle=c;const a=r*0.36;rr(x-a,y-r,a*2,r*2,4);g.fill();rr(x-r,y-a,r*2,a*2,4);g.fill()}
 function arrow(x,y,s,dir,col){g.save();g.translate(x,y);g.rotate(dir*Math.PI/2);g.beginPath();g.moveTo(0,-s);g.lineTo(s*0.85,-s*0.05);g.lineTo(s*0.36,-s*0.05);g.lineTo(s*0.36,s*0.85);g.lineTo(-s*0.36,s*0.85);g.lineTo(-s*0.36,-s*0.05);g.lineTo(-s*0.85,-s*0.05);g.closePath();g.fillStyle=col;g.fill();g.lineWidth=Math.max(2,s*0.12);g.lineJoin='round';g.strokeStyle=OL;g.stroke();g.restore()}
@@ -734,11 +739,11 @@ MGS.push({id:'paint',name:'Splash Paint',goal:'Run around to paint the plaza you
   const ps=m.ps.slice().sort((a,b)=>a.y-b.y);for(const p of ps){drawPl(m,p,p.x,p.y,26,{face:p.face,tag:true});if(p.cd<=0){circle(p.x+24,p.y-26,7);g.fillStyle=pcol(m,p);g.fill();g.lineWidth=2;g.strokeStyle=OL;g.stroke()}}}});
 
 // ---------- pause / disconnect ----------
-function updPause(){const mi=MI();const items=4;if(mi.u){pauseSel=(pauseSel+items-1)%items;quitConfirm=false;sfx('sel')}if(mi.d){pauseSel=(pauseSel+1)%items;quitConfirm=false;sfx('sel')}if(mi.b){paused=false}if(mi.a)pauseAct(pauseSel);for(const c of clickQ)hitTest(c)}
+function updPause(){const mi=MI();const items=4;if(mi.u){pauseSel=(pauseSel+items-1)%items;quitConfirm=false;sfx('sel')}if(mi.d){pauseSel=(pauseSel+1)%items;quitConfirm=false;sfx('sel')}if(mi.b||mi.back){paused=false;return}if(mi.a)pauseAct(pauseSel);for(const c of clickQ)hitTest(c)}
 function pauseAct(i){pauseSel=i;if(i===0)paused=false;else if(i===1)toggleSound();else if(i===2){settings.rumble=!settings.rumble;saveSettings()}else if(i===3){if(quitConfirm){paused=false;quitConfirm=false;M=null;B=null;wake(false);toTitle()}else quitConfirm=true}}
 function drawPause(){g.fillStyle='rgba(6,35,42,.7)';g.fillRect(0,0,W,H);panel(390,130,500,440,{r:30});T('Paused',640,190,{size:60,col:'#0E3B43',w:700});
  const labels=['Resume',`Sound: ${settings.sound?'On':'Off'}`,`Rumble: ${settings.rumble?'On':'Off'}`,quitConfirm?'Press again to quit':'Quit to title'];labels.forEach((l,i)=>btn(470,245+i*72,340,56,l,pauseSel===i,()=>pauseAct(i),{fill:i===3&&quitConfirm?'#FFD9D4':null}));
- T('Esc / P / + button to resume',640,545,{size:20,col:'#3A6670'})}
+ T('Esc / P / + or − to resume',640,545,{size:20,col:'#3A6670'})}
 function drawDisc(){g.fillStyle='rgba(6,35,42,.78)';g.fillRect(0,0,W,H);const p=players[disc];panel(240,220,800,260,{r:30,fill:'#FFF2B3'});if(p)drawCritter(p.critter,330,350,50,{out:true});
  fitT(`Player ${p?p.slot+1:'?'}'s controller disconnected`,690,310,560,{size:36,col:'#0E3B43',w:700});T('— press a button to reconnect —',690,370,{size:28,col:'#0E3B43'});diamond(690,428,14,'b','#FFD447',true);}
 function checkDisc(){if(!(scene==='board'||scene==='mg'))return;if(disc<0){for(let i=0;i<players.length;i++){const d=DV[players[i].dev];if(!d||!d.connected){disc=i;sfx('bad');return}}return}
@@ -767,13 +772,14 @@ function drawTitle(){water('#49CFC4','#1A8C9C');for(const [x,y,r,a] of [[120,120
 // ---------- lobby ----------
 function lobbyOpen(mode){lobby.mode=mode;lobby.cd=-1;if(!lobby.slots.some(Boolean)&&players.length){players.forEach(p=>{lobby.slots[p.slot]={dev:p.dev,critter:p.critter,ready:false,name:p.name}})}lobby.slots.forEach(s=>{if(s)s.ready=false});setScene('lobby')}
 function usedCritters(except){return lobby.slots.filter(s=>s&&s!==except).map(s=>s.critter)}
-function updLobby(dt){const mi=MI();if(keyP.has('Escape')||mi.back){toTitle();return}
+function updLobby(dt){if(keyP.has('Escape')){toTitle();return}
  for(let i=0;i<6;i++){const s=lobby.slots[i];if(!s)continue;const d=DV[s.dev];if(!d||!d.connected){lobby.slots[i]=null;continue}
+  const pd=d.kind==='pad',okP=d.actP||(pd&&d.altP),noP=pd?d.backP:d.altP; // pads: both face buttons are OK, − is back (Dec 23)
   if(!s.ready){const used=usedCritters(s);const step=d.nav.l?-1:d.nav.r?1:0;if(step){let c=s.critter;for(let k=0;k<6;k++){c=(c+step+6)%6;if(!used.includes(c))break}s.critter=c;s.bounce=0.2;sfx('sel')}
-   if(d.actP){s.ready=true;sfx('ok');rumble(s.dev,100,0.5);burst(slotX(i)+190,slotY(i)+110,CR[s.critter].col,16,240,0.6,6)}else if(d.altP){lobby.slots[i]=null;sfx('bad')}}
-  else if(d.altP){s.ready=false;sfx('sel')}}
+   if(okP){s.ready=true;sfx('ok');rumble(s.dev,100,0.5);burst(slotX(i)+190,slotY(i)+110,CR[s.critter].col,16,240,0.6,6)}else if(noP){lobby.slots[i]=null;d.anyP=false;sfx('bad');if(!lobby.slots.some(Boolean)){toTitle();return}}}
+  else if(noP){s.ready=false;sfx('sel')}}
  for(const id in DV){const d=DV[id];if(!d.connected)continue;if(lobby.slots.some(s=>s&&s.dev===id))continue;const want=d.kind==='pad'?d.anyP:d.actP;if(!want)continue;const k=lobby.slots.indexOf(null);if(k<0)break;
-  const used=usedCritters(null);let c=0;while(used.includes(c))c++;lobby.slots[k]={dev:id,critter:c,ready:false,name:savedNames[k]||'',bounce:0.3};sfx('ok');rumble(id,120,0.5);d.actP=false;d.altP=false}
+  const used=usedCritters(null);let c=0;while(used.includes(c))c++;lobby.slots[k]={dev:id,critter:c,ready:false,name:savedNames[k]||'',bounce:0.3};sfx('ok');rumble(id,120,0.5);d.actP=false;d.altP=false;d.backP=false}
  const joined=lobby.slots.filter(Boolean);const min=lobby.mode==='free'?1:2;
  if(joined.length>=min&&joined.every(s=>s.ready)){if(lobby.cd<0)lobby.cd=3;const before=Math.ceil(lobby.cd);lobby.cd-=dt;if(Math.ceil(lobby.cd)!==before)sfx('tick');if(lobby.cd<=0)lobbyGo()}else lobby.cd=-1;
  lobby.slots.forEach(s=>{if(s&&s.bounce>0)s.bounce-=dt})}
@@ -788,12 +794,12 @@ function drawLobby(){water('#49CFC4','#1A8C9C');T(lobby.mode==='party'?"Who's pl
   T(`Player ${i+1}`,x+20,y+28,{size:24,col:'#0E3B43',align:'left',w:700});fitT(devLabel(s.dev),x+360,y+28,220,{size:16,col:'#3A6670',align:'right'});
   const b=s.bounce>0?Math.sin(s.bounce*30)*0.08:0;lilyPad(x+110,y+175,58,'#5CC877',i);drawCritter(s.critter,x+110,y+130-(s.ready?Math.abs(Math.sin(now*6))*10:0),48,{sq:b});
   T(c.name,x+270,y+96,{size:36,col:c.dark,w:700});
-  if(!s.ready){T('◀',x+196,y+96,{size:30,col:'#0E3B43'});T('▶',x+346,y+96,{size:30,col:'#0E3B43'});prompt(x+200,y+150,'b','Ready!',{dev:s.dev,dark:true,size:21,r:9});prompt(x+200,y+190,'r','Leave',{dev:s.dev,dark:true,size:21,r:9})}
-  else{g.save();g.translate(x+270,y+150);g.rotate(-0.12);rr(-80,-26,160,52,14);g.fillStyle='#5BD46A';g.fill();g.lineWidth=4;g.strokeStyle=OL;g.stroke();T('READY!',0,2,{size:32,col:'#fff',stroke:OL,sw:5,w:700});g.restore();prompt(x+200,y+205,'r','Not ready',{dev:s.dev,dark:true,size:19,r:8})}}
+  if(!s.ready){T('◀',x+196,y+96,{size:30,col:'#0E3B43'});T('▶',x+346,y+96,{size:30,col:'#0E3B43'});prompt(x+200,y+150,'b','Ready!',{dev:s.dev,dark:true,size:21,r:9});backPrompt(x+200,y+190,'Leave',{dev:s.dev,dark:true,size:21,r:9})}
+  else{g.save();g.translate(x+270,y+150);g.rotate(-0.12);rr(-80,-26,160,52,14);g.fillStyle='#5BD46A';g.fill();g.lineWidth=4;g.strokeStyle=OL;g.stroke();T('READY!',0,2,{size:32,col:'#fff',stroke:OL,sw:5,w:700});g.restore();backPrompt(x+200,y+205,'Not ready',{dev:s.dev,dark:true,size:19,r:8})}}
  const joined=lobby.slots.filter(Boolean);const min=lobby.mode==='free'?1:2;
  let msg=joined.length<min?(min===2?'Need at least 2 players':'Join to play'):joined.every(s=>s.ready)?'':'Pick a critter with ◀ ▶ then press Ready';
  if(lobby.cd>=0){panel(440,640,400,64,{r:22,fill:'#FFD447'});T(`Starting in ${Math.ceil(lobby.cd)}…`,640,673,{size:34,col:'#0E3B43',w:700})}else T(msg,640,672,{size:28,col:'#fff',stroke:OL,sw:6,w:600});
- T('Esc or − button: back',1230,700,{size:17,col:'rgba(255,255,255,.85)',align:'right'})}
+ T('Esc: back to title',1230,700,{size:17,col:'rgba(255,255,255,.85)',align:'right'})}
 
 // ---------- setup ----------
 function updSetup(){const mi=MI();if(mi.back){lobbyOpen('party');return}const n=4;if(mi.u){setup.sel=(setup.sel+n-1)%n;sfx('sel')}if(mi.d){setup.sel=(setup.sel+1)%n;sfx('sel')}
@@ -821,7 +827,7 @@ function drawPicker(){water('#49CFC4','#1A8C9C');T('Minigame Free Play',640,50,{
   else{T('Random!',x+143,y+50+bob,{size:34,col:'#0E3B43',w:700});T('?',x+143,y+92+bob,{size:30,col:'#C25A00',w:700})}}
  btn(200,530,420,56,players.length>=4?`Team mode: ${FP.team?'On (team ok games)':'Off'}`:'Team mode (needs 4+ players)',FP.r===3&&FP.c===0,()=>pickerAct(3,0),{size:22});btn(660,530,420,56,'Back to title',FP.r===3&&FP.c===1,()=>pickerAct(3,1));
  const n=players.length;players.forEach((p,i)=>{const x=640+(i-(n-1)/2)*170;drawCritter(p.critter,x-40,640,24);T(pname(p),x-6,628,{size:20,col:'#fff',align:'left',stroke:OL,sw:4,w:700});T(`${FP.wins[i]||0} wins`,x-6,656,{size:20,col:'#FFE36E',align:'left',stroke:OL,sw:4})});
- T('Choose with stick/arrows · ACTION to play · ALT: back',640,700,{size:18,col:'rgba(255,255,255,.9)'})}
+ T('Choose with stick/arrows · A plays · − or Esc goes back',640,700,{size:18,col:'rgba(255,255,255,.9)'})}
 
 // ---------- results ----------
 function toResults(){setScene('results');wake(false);const order=players.map((p,i)=>i).sort((a,b)=>(players[b].lotus-players[a].lotus)||(players[b].shells-players[a].shells));const top=players[order[0]];const winners=order.filter(i=>players[i].lotus===top.lotus&&players[i].shells===top.shells);
