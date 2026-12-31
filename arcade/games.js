@@ -24,6 +24,7 @@ window.FA_NIGHT_GAMES = [
   {id:'thumpparade', folder:'thumpparade', branch:'claude/midi-music-apps', name:'Thump Parade', kind:'together', players:'1–4', col:'#ffd166', ic:'🥁', beta:true,
    blurb:'Play the drum kit (or keys, or a controller) to pop bubbles, copy patterns and march to the beat. Take turns.'},
   // ---- on your own ----
+  {id:'starmoss', folder:'starmoss', name:'Starmoss', kind:'solo', shelf:'plan', players:'1', col:'#a9d59a', ic:'📖', blurb:'For grown-ups: a sci-fi mystery you read and play, with jump scares. Chapter 1.'},
   {id:'bastion', folder:'bastion', name:'Bastion Road', kind:'solo', players:'1', col:'#a8bccf', ic:'🏰', blurb:'Build towers and hold the road.'},
   {id:'riverstones', folder:'riverstones', name:'River Stones', kind:'solo', players:'1', col:'#6fa8ff', ic:'🪨', blurb:'A calm merge puzzle.'},
   {id:'shatterwall', folder:'shatterwall', name:'Shatterwall', kind:'solo', players:'1', col:'#ffc83d', ic:'🧱', blurb:'Slide the paddle and smash the wall.'},
